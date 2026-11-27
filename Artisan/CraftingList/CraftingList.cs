@@ -22,6 +22,8 @@ using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 using static Artisan.UI.ListEditor;
 using static ECommons.GenericHelpers;
 
@@ -140,8 +142,11 @@ namespace Artisan.CraftingLists
                 orderCheck.RecipeDepth = maxDepth;
                 orderCheck.ListQuantity = item.Quantity;
                 orderCheck.ops = item.ListItemOptions ?? new ListItemOptions();
+                Svc.Log.Debug($"Recipe {r.ItemResult.Value.Name} has depth {orderCheck.RecipeDepth}");
                 order.Add(orderCheck);
             }
+
+            Svc.Log.Debug(JsonSerializer.Serialize(order, new JsonSerializerOptions { WriteIndented = true, IncludeFields = true }));
 
             foreach (var ord in order.OrderBy(x => x.RecipeDepth).ThenBy(x => x.RecipeDiff).ThenBy(x => x.CraftType).ThenBy(x => x.RecID))
             {

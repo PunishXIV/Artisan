@@ -183,6 +183,8 @@ internal class ListEditor : Window, IDisposable
 
         public int ListQuantity = 0;
         public ListItemOptions? ops;
+
+        public string Name => RecID.NameOfRecipe();
     }
 
     public async override void Draw()

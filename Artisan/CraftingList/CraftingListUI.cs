@@ -296,25 +296,38 @@ namespace Artisan.CraftingLists
 
         public static void AddAllSubcrafts(Recipe SelectedRecipe, NewCraftingList selectedList, int amounts = 1, int loops = 1)
         {
-            foreach (var subItem in SelectedRecipe!.Ingredients().Where(x => x.Amount > 0))
+            if (LuminaSheets.RecipeSheet is { } recSheet)
             {
-                var craftType = SelectedRecipe.CraftType;
-                var subRecipe = CraftingListHelpers.GetIngredientRecipe(subItem.Item.RowId, (int)craftType.RowId);
-                if (subRecipe != null)
+                foreach (var subItem in SelectedRecipe!.Ingredients().Where(x => x.Amount > 0))
                 {
-                    AddAllSubcrafts(subRecipe.Value, selectedList, subItem.Amount * amounts, loops);
-
-                    var quant = Math.Ceiling(subItem.Amount / (double)subRecipe.Value.AmountResult * loops * amounts);
-                    if (selectedList.Recipes.Any(x => x.ID == subRecipe.Value.RowId))
+                    int craftType = (int)SelectedRecipe.CraftType.RowId;
+                    if (selectedList.Recipes.TryGetFirst(x => recSheet.TryGetValue(x.ID, out var rec) && rec.ItemResult.RowId == subItem.Item.RowId, out var dupe))
                     {
-                        selectedList.Recipes.First(x => x.ID == subRecipe.Value.RowId).Quantity += (int)quant;
+                        craftType = (int)LuminaSheets.RecipeSheet[dupe.ID].CraftType.RowId;
+                        Svc.Log.Debug($"Found dupe {dupe.ID.NameOfRecipe()} with craft type {craftType}");
                     }
-                    else
+
+                    var subRecipe = CraftingListHelpers.GetIngredientRecipe(subItem.Item.RowId, craftType);
+                    if (subRecipe != null)
                     {
-                        Svc.Log.Debug($"Adding as new {subRecipe.Value.RowId.NameOfRecipe()}");
-                        selectedList.Recipes.Add(new() { ID = subRecipe.Value.RowId, Quantity = (int)quant });
+                        AddAllSubcrafts(subRecipe.Value, selectedList, subItem.Amount * amounts, loops);
+
+                        var quant = Math.Ceiling(subItem.Amount / (double)subRecipe.Value.AmountResult * loops * amounts);
+                        if (selectedList.Recipes.Any(x => x.ID == subRecipe.Value.RowId))
+                        {
+                            selectedList.Recipes.First(x => x.ID == subRecipe.Value.RowId).Quantity += (int)quant;
+                        }
+                        else
+                        {
+                            Svc.Log.Debug($"Adding as new {subRecipe.Value.RowId.NameOfRecipe()}");
+                            selectedList.Recipes.Add(new() { ID = subRecipe.Value.RowId, Quantity = (int)quant });
+                        }
                     }
                 }
+            }
+            else
+            {
+                Svc.Log.Error("Recipe sheet is null, cannot add subcrafts.");
             }
         }
 
