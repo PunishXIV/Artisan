@@ -47,14 +47,6 @@ internal class ListEditor : Window, IDisposable
 
     internal List<uint> jobs = new();
 
-    internal List<int> listMaterials = new();
-
-    internal Dictionary<int, int> listMaterialsNew = new();
-
-    internal string newListName = string.Empty;
-
-    internal List<int> rawIngredientsList = new();
-
     internal Recipe? SelectedRecipe;
 
     internal Dictionary<uint, int> SelectedRecipeRawIngredients = new();
@@ -72,8 +64,6 @@ internal class ListEditor : Window, IDisposable
     private bool RenameMode;
 
     internal string Search = string.Empty;
-
-    public Dictionary<uint, int> SelectedListMateralsNew = new();
 
     public IngredientTable? Table;
 
@@ -362,10 +352,8 @@ internal class ListEditor : Window, IDisposable
             {
                 foreach (var recipe in copyList.Recipes)
                 {
-                    if (SelectedList.Recipes.Any(x => x.ID == recipe.ID))
-                    {
-                        SelectedList.Recipes.First(x => x.ID == recipe.ID).Quantity += recipe.Quantity;
-                    }
+                    if (SelectedList.Recipes.TryGetFirst(x => x.ID == recipe.ID, out var existingRecipe))
+                        existingRecipe.Quantity += recipe.Quantity;
                     else
                         SelectedList.Recipes.Add(new ListItem() { Quantity = recipe.Quantity, ID = recipe.ID });
                 }
@@ -583,33 +571,22 @@ internal class ListEditor : Window, IDisposable
 
     private void AddToList(Recipe r, bool withSubcrafts, bool regenerate = false)
     {
-        SelectedListMateralsNew.Clear();
-        listMaterialsNew.Clear();
-
         if (withSubcrafts)
             CraftingListUI.AddAllSubcrafts(r, SelectedList, 1, timesToAdd);
 
         Svc.Log.Debug($"Adding: {r.ItemResult.Value.Name.ToDalamudString().ToString()} {timesToAdd} times");
-        if (SelectedList.Recipes.Any(x => x.ID == r.RowId))
+        if (!SelectedList.Recipes.TryGetFirst(x => x.ID == r.RowId, out var listItem))
         {
-            SelectedList.Recipes.First(x => x.ID == r.RowId).Quantity += timesToAdd;
+            listItem = new ListItem() { ID = r.RowId, Quantity = 0 };
+            SelectedList.Recipes.Add(listItem);
         }
-        else
-        {
-            SelectedList.Recipes.Add(new ListItem() { ID = r.RowId, Quantity = timesToAdd });
-        }
+        listItem.Quantity += timesToAdd;
 
         if (SelectedList.TidyAfter && regenerate)
             CraftingListHelpers.TidyUpList(SelectedList);
 
-        if (SelectedList.Recipes.First(x => x.ID == r.RowId).ListItemOptions is null)
-        {
-            SelectedList.Recipes.First(x => x.ID == r.RowId).ListItemOptions = new ListItemOptions { NQOnly = SelectedList.AddAsQuickSynth };
-        }
-        else
-        {
-            SelectedList.Recipes.First(x => x.ID == r.RowId).ListItemOptions.NQOnly = SelectedList.AddAsQuickSynth;
-        }
+        listItem.ListItemOptions ??= new ListItemOptions();
+        listItem.ListItemOptions.NQOnly = SelectedList.AddAsQuickSynth;
 
         RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
 
@@ -692,7 +669,10 @@ internal class ListEditor : Window, IDisposable
         if (P.Config.ShowOnlyCraftable && !RetainerInfo.CacheBuilt)
         {
             if (RetainerInfo.ATools)
-                ImGui.TextWrapped($"Building Retainer Cache: {(RetainerInfo.RetainerData.Values.Any() ? RetainerInfo.RetainerData.FirstOrDefault().Value.Count : "0")}/{LuminaSheets.RecipeSheet!.Select(x => x.Value).SelectMany(x => x.Ingredients()).Where(x => x.Item.RowId != 0 && x.Amount > 0).DistinctBy(x => x.Item.RowId).Count()}");
+            {
+                var cachedRetainerItems = RetainerInfo.RetainerData.Values.FirstOrDefault()?.Count ?? 0;
+                ImGui.TextWrapped($"Building Retainer Cache: {cachedRetainerItems}/{LuminaSheets.RecipeSheet!.Select(x => x.Value).SelectMany(x => x.Ingredients()).Where(x => x.Item.RowId != 0 && x.Amount > 0).DistinctBy(x => x.Item.RowId).Count()}");
+            }
             ImGui.TextWrapped($"Building Craftable Items List: {CraftingListUI.CraftableItems.Count}/{LuminaSheets.RecipeSheet.Count}");
             ImGui.Spacing();
         }
@@ -1343,17 +1323,18 @@ internal class ListEditor : Window, IDisposable
                     {
                         try
                         {
-                            if (SelectedList.Recipes.Any(x => x.ID == altJob.RowId))
+                            var selectedRecipe = SelectedList.Recipes.First(x => x.ID == selectedListItem);
+                            if (SelectedList.Recipes.TryGetFirst(x => x.ID == altJob.RowId, out var existingRecipe))
                             {
-                                SelectedList.Recipes.First(x => x.ID == altJob.RowId).Quantity += SelectedList.Recipes.First(x => x.ID == selectedListItem).Quantity;
-                                SelectedList.Recipes.Remove(SelectedList.Recipes.First(x => x.ID == selectedListItem));
+                                existingRecipe.Quantity += selectedRecipe.Quantity;
+                                SelectedList.Recipes.Remove(selectedRecipe);
                                 RecipeSelector.Items.RemoveAt(RecipeSelector.CurrentIdx);
                                 RecipeSelector.Current = RecipeSelector.Items.First(x => x.ID == altJob.RowId);
                                 RecipeSelector.CurrentIdx = RecipeSelector.Items.IndexOf(RecipeSelector.Current);
                             }
                             else
                             {
-                                SelectedList.Recipes.First(x => x.ID == selectedListItem).ID = altJob.RowId;
+                                selectedRecipe.ID = altJob.RowId;
                                 RecipeSelector.Items[RecipeSelector.CurrentIdx].ID = altJob.RowId;
                                 RecipeSelector.Current = RecipeSelector.Items[RecipeSelector.CurrentIdx];
                             }
@@ -1585,43 +1566,31 @@ internal class RecipeSelector : ItemSelector<ListItem>
 
     protected override bool OnAdd(string name)
     {
+        Recipe? recipe = null;
         if (name.Trim().All(char.IsDigit))
         {
             var id = Convert.ToUInt32(name);
-            if (LuminaSheets.RecipeSheet.Values.Any(x => x.ItemResult.RowId == id))
-            {
-                var recipe = LuminaSheets.RecipeSheet.Values.First(x => x.ItemResult.RowId == id);
-                if (recipe.Number == 0) return false;
-                if (List.Recipes.Any(x => x.ID == recipe.RowId))
-                {
-                    List.Recipes.First(x => x.ID == recipe.RowId).Quantity += 1;
-                }
-                else
-                {
-                    List.Recipes.Add(new ListItem() { ID = recipe.RowId, Quantity = 1 });
-                }
-
-                if (!Items.Any(x => x.ID == recipe.RowId)) Items.Add(List.Recipes.First(x => x.ID == recipe.RowId));
-            }
+            if (LuminaSheets.RecipeSheet.Values.TryGetFirst(x => x.ItemResult.RowId == id, out var recipeById))
+                recipe = recipeById;
         }
-        else
+        else if (LuminaSheets.RecipeSheet.Values.TryGetFirst(
+                     x => x.ItemResult.Value.Name.ToDalamudString().ToString().Equals(name, StringComparison.CurrentCultureIgnoreCase),
+                     out var recipeByName))
         {
-            if (LuminaSheets.RecipeSheet.Values.TryGetFirst(
-                    x => x.ItemResult.Value.Name.ToDalamudString().ToString().Equals(name, StringComparison.CurrentCultureIgnoreCase),
-                    out var recipe))
-            {
-                if (recipe.Number == 0) return false;
-                if (List.Recipes.Any(x => x.ID == recipe.RowId))
-                {
-                    List.Recipes.First(x => x.ID == recipe.RowId).Quantity += 1;
-                }
-                else
-                {
-                    List.Recipes.Add(new ListItem() { ID = recipe.RowId, Quantity = 1 });
-                }
+            recipe = recipeByName;
+        }
 
-                if (!Items.Any(x => x.ID == recipe.RowId)) Items.Add(List.Recipes.First(x => x.ID == recipe.RowId));
+        if (recipe is { } selectedRecipe)
+        {
+            if (selectedRecipe.Number == 0) return false;
+            if (!List.Recipes.TryGetFirst(x => x.ID == selectedRecipe.RowId, out var listItem))
+            {
+                listItem = new ListItem() { ID = selectedRecipe.RowId, Quantity = 0 };
+                List.Recipes.Add(listItem);
             }
+            listItem.Quantity++;
+
+            if (!Items.Any(x => x.ID == selectedRecipe.RowId)) Items.Add(listItem);
         }
 
         P.Config.Save();

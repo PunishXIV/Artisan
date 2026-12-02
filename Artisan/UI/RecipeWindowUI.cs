@@ -411,15 +411,16 @@ namespace Artisan
                 return;
 
             var phaseNum = Convert.ToInt32(addonPtr->GetTextNodeById(16)->NodeText.ToString().First().ToString());
-            var matchingParts = project.CompanyCraftPart.Where(x => x.RowId > 0);
-            var hasSinglePart = matchingParts.Count() == 1;
+            var matchingParts = project.CompanyCraftPart.Where(x => x.RowId > 0).ToArray();
+            var hasSinglePart = matchingParts.Length == 1;
             var partStep = hasSinglePart ? string.Empty : addonPtr->GetTextNodeById(13)->NodeText.GetText().Split(":").Last();
-            if (!hasSinglePart && !matchingParts.Any(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep))
+            var matchingPart = hasSinglePart
+                ? matchingParts[0]
+                : matchingParts.FirstOrDefault(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep);
+            if (matchingPart.RowId == 0)
                 return;
 
-            var part = hasSinglePart
-                ? matchingParts.First().Value
-                : matchingParts.First(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep).Value;
+            var part = matchingPart.Value;
             var phase = part.CompanyCraftProcess[phaseNum - 1];
             FCWorkshopUI.CreatePhaseList(phase.Value!, part.CompanyCraftType.Value.Name.GetText(), phaseNum, includePrecrafts, null, project);
             Notify.Success("FC Workshop List Created");

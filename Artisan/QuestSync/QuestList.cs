@@ -318,11 +318,10 @@ namespace Artisan.QuestSync
         {
             if (EmoteQuests.TryGetValue(questId, out var data))
             {
-                if (Svc.Objects.Any(x => x.BaseId == data.NPCDataId))
-                {
-                    var npc = Svc.Objects.First(x => x.BaseId == data.NPCDataId);
+                var npc = Svc.Objects.FirstOrDefault(x => x.BaseId == data.NPCDataId);
+                if (npc != null)
                     Svc.Targets.Target = npc;
-                }
+
                 if (Svc.Targets.Target != null && Svc.Targets.Target.BaseId == data.NPCDataId)
                 {
                     CommandProcessor.ExecuteThrottled(data.Emote!);

@@ -239,9 +239,9 @@ namespace Artisan.RawInformation
             if (id > 0)
             {
                 var digits = id.ToString().Length;
-                if (LuminaSheets.QuestSheet!.Any(x => Convert.ToInt16(x.Value.Id.ToString().GetLast(digits)) == id))
+                if (LuminaSheets.QuestSheet!.TryGetFirst(x => Convert.ToInt16(x.Value.Id.ToString().GetLast(digits)) == id, out var quest))
                 {
-                    return LuminaSheets.QuestSheet!.First(x => Convert.ToInt16(x.Value.Id.ToString().GetLast(digits)) == id).Value.Name.GetText().Replace("", "").Trim();
+                    return quest.Value.Name.GetText().Replace("", "").Trim();
                 }
             }
             return "";

@@ -930,17 +930,19 @@ namespace Artisan.UI
 
             if (!CustomStatMode)
             {
-                var validGS = Instance()->Entries.ToArray().Count(x => Instance()->IsValidGearset(x.Id) && x.ClassJob == SelectedRecipe!?.CraftType.RowId + 8);
+                var validGearsets = Instance()->Entries.ToArray()
+                    .Where(x => Instance()->IsValidGearset(x.Id) && x.ClassJob == SelectedRecipe!?.CraftType.RowId + 8)
+                    .ToArray();
 
-                if (validGS == 0)
+                if (validGearsets.Length == 0)
                 {
                     ImGuiEx.Text($"Please add a gearset for {LuminaSheets.ClassJobSheet[SelectedRecipe!.Value.CraftType.RowId + 8].Abbreviation}");
                     SimGS = null;
                     return;
                 }
-                if (validGS == 1)
+                if (validGearsets.Length == 1)
                 {
-                    var gs = Instance()->Entries.ToArray().First(x => Instance()->IsValidGearset(x.Id) && x.ClassJob == SelectedRecipe!?.CraftType.RowId + 8);
+                    var gs = validGearsets[0];
                     SimGS = gs;
                     string name = gs.NameString;
                     bool materiaDiff = gs.Items.ToArray().Any(x => x.Flags.HasFlag(GearsetItemFlag.MateriaDiffers));
@@ -964,12 +966,8 @@ namespace Artisan.UI
                     SimGS = null;
                 }
 
-                foreach (var gs in Instance()->Entries)
+                foreach (var gs in validGearsets)
                 {
-                    if (!Instance()->IsValidGearset(gs.Id)) continue;
-                    if (gs.ClassJob != SelectedRecipe!?.CraftType.RowId + 8)
-                        continue;
-
                     string name = gs.NameString;
                     bool materiaDiff = gs.Items.ToArray().Any(x => x.Flags.HasFlag(GearsetItemFlag.MateriaDiffers));
                     var selected = ImGui.Selectable($"{name} (ilvl {gs.ItemLevel}){(materiaDiff ? " Warning: Detected Materia difference. Please update gearset" : "")}##GS{gs.Id}");

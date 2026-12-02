@@ -57,14 +57,11 @@ internal static class CraftingListContextMenu
     private static void AddChat2Menu(uint ItemId)
     {
         if (P.Config.HideContextMenus) return;
-
-        if (!LuminaSheets.RecipeSheet.Values.Any(x => x.ItemResult.RowId == ItemId)) return;
-
-        var recipeId = LuminaSheets.RecipeSheet.Values.First(x => x.ItemResult.RowId == ItemId).RowId;
+        if (!LuminaSheets.RecipeSheet.Values.TryGetFirst(x => x.ItemResult.RowId == ItemId, out var recipe)) return;
 
         if (ImGui.Selectable($"Open Recipe Log"))
         {
-            CraftingListFunctions.OpenRecipeByID(recipeId);
+            CraftingListFunctions.OpenRecipeByID(recipe.RowId);
         }
     }
 
@@ -393,7 +390,6 @@ internal static class CraftingListContextMenu
     {
         return Task.Run(() =>
         {
-            CraftingListUI.listMaterialsNew.Clear();
             if (!LuminaSheets.RecipeSheet.Values.TryGetFirst(x => x.ItemResult.RowId == ItemId && x.CraftType.RowId == craftType, out var recipe))
             {
                 recipe = LuminaSheets.RecipeSheet.Values.First(x => x.ItemResult.RowId == ItemId);
@@ -403,9 +399,9 @@ internal static class CraftingListContextMenu
                 CraftingListUI.AddAllSubcrafts(recipe, CraftingListUI.selectedList, 1, P.Config.ContextMenuLoops);
 
 
-            if (CraftingListUI.selectedList.Recipes.Any(x => x.ID == recipe.RowId))
+            if (CraftingListUI.selectedList.Recipes.TryGetFirst(x => x.ID == recipe.RowId, out var existingRecipe))
             {
-                CraftingListUI.selectedList.Recipes.First(x => x.ID == recipe.RowId).Quantity += P.Config.ContextMenuLoops;
+                existingRecipe.Quantity += P.Config.ContextMenuLoops;
             }
             else
             {

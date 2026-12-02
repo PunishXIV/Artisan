@@ -29,24 +29,20 @@ namespace Artisan.Autocraft
         {
             if (handler.LogKind == XivChatType.Crafting && handler.SourceKind == XivChatRelationKind.LocalPlayer && Crafting.CurState == Crafting.State.WaitFinish)
             {
-                if (handler.Message.Payloads.Any(x => x.Type == PayloadType.Item))
+                var item = handler.Message.Payloads.FirstOrDefault(x => x.Type == PayloadType.Item) as ItemPayload;
+                if (item is not null && Svc.Data.Excel.GetSheet<Item>().GetRow(item.Item.RowId).CanBeHq &&
+                    Endurance.Enable && P.Config.EnduranceStopNQ && !item.IsHQ)
                 {
-                    var item = (ItemPayload)handler.Message.Payloads.First(x => x.Type == PayloadType.Item);
-                    if (Svc.Data.Excel.GetSheet<Item>().GetRow(item.Item.RowId).CanBeHq)
+                    if (Crafting.CurCraft is not null)
                     {
-                        if (Endurance.Enable && P.Config.EnduranceStopNQ && !item.IsHQ)
-                        {
-                            if (Crafting.CurCraft is not null)
-                            {
-                                var config = P.Config.RecipeConfigs.GetValueOrDefault(Crafting.CurCraft.Recipe.RowId) ?? new();
-                                if (config.CurrentSolverType.Contains("Progress"))
-                                    return;
-                            }
-                            Endurance.ToggleEndurance(false);
-                            Svc.Toasts.ShowError("You crafted a non-HQ item. Disabling Endurance.");
-                            DuoLog.Error("You crafted a non-HQ item. Disabling Endurance.");
-                        }
+                        var config = P.Config.RecipeConfigs.GetValueOrDefault(Crafting.CurCraft.Recipe.RowId) ?? new();
+                        if (config.CurrentSolverType.Contains("Progress"))
+                            return;
                     }
+
+                    Endurance.ToggleEndurance(false);
+                    Svc.Toasts.ShowError("You crafted a non-HQ item. Disabling Endurance.");
+                    DuoLog.Error("You crafted a non-HQ item. Disabling Endurance.");
                 }
             }
         }

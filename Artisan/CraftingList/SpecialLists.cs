@@ -627,9 +627,9 @@ namespace Artisan.CraftingLists
                 {
                     Svc.Log.Debug($"{recipe.RowId.NameOfRecipe()}");
                     CraftingListUI.AddAllSubcrafts(recipe, craftingList, 1);
-                    if (craftingList.Recipes.Any(x => x.ID == recipe.RowId))
+                    if (craftingList.Recipes.TryGetFirst(x => x.ID == recipe.RowId, out var existingRecipe))
                     {
-                        craftingList.Recipes.First(x => x.ID == recipe.RowId).Quantity++;
+                        existingRecipe.Quantity++;
                     }
                     else
                     {

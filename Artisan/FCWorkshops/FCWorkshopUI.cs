@@ -404,19 +404,20 @@ namespace Artisan.FCWorkshops
                 {
                     var timesToAdd = item.SetsRequired * item.SetQuantity * NumberOfLoops;
                     var supplyItemID = LuminaSheets.WorkshopSupplyItemSheet[item.SupplyItem.RowId].Item.Value.RowId;
-                    if (LuminaSheets.RecipeSheet.Values.Any(x => x.ItemResult.RowId == supplyItemID))
+                    var recipeID = LuminaSheets.RecipeSheet.Values.FirstOrDefault(x => x.ItemResult.RowId == supplyItemID);
+                    if (recipeID.RowId != 0)
                     {
-                        var recipeID = LuminaSheets.RecipeSheet.Values.First(x => x.ItemResult.RowId == supplyItemID);
                         if (includePrecraft)
                         {
                             Svc.Log.Debug($"I want to add {recipeID.ItemResult.Value.Name.ToDalamudString().ToString()} {timesToAdd} times");
                             CraftingListUI.AddAllSubcrafts(recipeID, existingList, timesToAdd);
                         }
 
-                        if (existingList.Recipes.Any(x => x.ID == recipeID.RowId))
+                        var existingRecipe = existingList.Recipes.FirstOrDefault(x => x.ID == recipeID.RowId);
+                        if (existingRecipe != null)
                         {
                             var addition = timesToAdd / recipeID.AmountResult;
-                            existingList.Recipes.First(x => x.ID == recipeID.RowId).Quantity += addition;
+                            existingRecipe.Quantity += addition;
                         }
                         else
                         {

@@ -173,7 +173,7 @@ namespace Artisan.CraftingLists
         {
             var rng = new Random();
             var proposedRNG = rng.Next(100, 50000);
-            while (P.Config.NewCraftingLists.Where(x => x.ID == proposedRNG).Any())
+            while (P.Config.NewCraftingLists.Any(x => x.ID == proposedRNG))
             {
                 proposedRNG = rng.Next(100, 50000);
             }

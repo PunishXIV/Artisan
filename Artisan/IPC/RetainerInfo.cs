@@ -407,19 +407,12 @@ namespace Artisan.IPC
                     Svc.Log.Warning($"No retainer stock available for item {request.ItemId}.");
             }
 
-            var visits = new List<(uint ItemId, long TargetQuantity, ulong RetainerId)>();
+            // Inventory quantity we want to end up with for each item.
+            var targets = requests.ToDictionary(x => x.ItemId, x => (long)CraftingListUI.NumberOfIngredient(x.ItemId) + x.Amount);
+
+            List<(ulong RetainerId, List<uint> ItemIds)> visits;
             lock (CacheLock)
-            {
-                foreach (var request in requests)
-                {
-                    var targetQuantity = (long)CraftingListUI.NumberOfIngredient(request.ItemId) + request.Amount;
-                    var retainers = RetainerData
-                        .Where(x => x.Value.TryGetValue(request.ItemId, out var item) && item.Quantity > 0)
-                        .OrderByDescending(x => x.Value[request.ItemId].HQQuantity > 0);
-                    foreach (var retainer in retainers)
-                        visits.Add((request.ItemId, targetQuantity, retainer.Key));
-                }
-            }
+                visits = PlanRetainerVisits(requests);
 
             if (visits.Count == 0)
             {
@@ -427,45 +420,245 @@ namespace Artisan.IPC
                 return;
             }
 
-            TM.Enqueue(() => Svc.Framework.Update += Tick, "AddTick");
-            TM.Enqueue(() => AutoRetainerIPC.Suppress(), "AutoRetainerSuppress");
-            TM.EnqueueBell();
+            if (TM.IsBusy)
+            {
+                DuoLog.Error("Unable to restock from retainers: another retainer task is still running.");
+                return;
+            }
+
+            if (GetReachableRetainerBell() == null)
+            {
+                DuoLog.Error("Unable to restock from retainers: no summoning bell in range.");
+                return;
+            }
+
+            Svc.Log.Debug($"Restocking {requests.Count} item(s) from {visits.Count} retainer(s).");
+
+            // Every step below aborts the whole queue (and cleans up) if it throws or times out.
+            EnqueueRestockStep("AddTick", () =>
+            {
+                Svc.Framework.Update -= Tick;
+                Svc.Framework.Update += Tick;
+                return true;
+            });
+            EnqueueRestockStep("AutoRetainerSuppress", () => { AutoRetainerIPC.Suppress(); return true; });
+            EnqueueRestockStep("YesAlreadyLock", () => { YesAlready.Lock(); return true; });
+            EnqueueRestockStep("SelectNearestBell", PlayerWorldHandlers.SelectNearestBell);
+            EnqueueRestockStep("InteractWithBell", PlayerWorldHandlers.InteractWithTargetedBell);
+            EnqueueRestockStep("WaitForBell", () => Svc.Condition[ConditionFlag.OccupiedSummoningBell]);
             TM.DelayNext("BellInteracted", 200);
 
+            // One trip per retainer, withdrawing every requested item it holds while we're there.
             foreach (var visit in visits)
             {
                 var shouldVisit = false;
-                TM.Enqueue(() =>
+                EnqueueRestockStep("CheckRetainerRestockNeeded", () =>
                 {
-                    shouldVisit = CraftingListUI.NumberOfIngredient(visit.ItemId) < visit.TargetQuantity;
-                }, "CheckItemRestockNeeded");
-                TM.Enqueue(() => !shouldVisit ? true : RetainerListHandlers.SelectRetainerByID(visit.RetainerId), 5000, true, "SelectRetainer");
+                    shouldVisit = visit.ItemIds.Any(id => CraftingListUI.NumberOfIngredient(id) < targets[id]);
+                    return true;
+                });
+                EnqueueRestockStep("SelectRetainer", () => !shouldVisit || RetainerListHandlers.SelectRetainerByID(visit.RetainerId) == true);
                 TM.DelayNext("WaitToSelectEntrust", 200);
-                TM.Enqueue(() => !shouldVisit ? true : RetainerHandlers.SelectEntrustItems(), "SelectEntrustItems");
+                EnqueueRestockStep("SelectEntrustItems", () => !shouldVisit || RetainerHandlers.SelectEntrustItems() == true);
                 TM.DelayNext("EntrustSelected", 200);
-                TM.Enqueue(() =>
+
+                for (var i = 0; i < visit.ItemIds.Count; i++)
                 {
-                    if (!shouldVisit) return;
-                    GetRetainerItemCount(visit.ItemId, false);
-                    if (RetainerData.TryGetValue(visit.RetainerId, out var items) &&
-                        items.TryGetValue(visit.ItemId, out var item) && item.Quantity > 0)
+                    var itemId = visit.ItemIds[i];
+                    long expected = 0;
+                    if (i > 0)
+                        TM.DelayNext("SwitchItems", 200);
+
+                    // ExtractSingular queues immediate tasks, which all finish before the verify step starts.
+                    EnqueueRestockStep("ExtractIngredientEntry", () =>
                     {
-                        var remaining = visit.TargetQuantity - CraftingListUI.NumberOfIngredient(visit.ItemId);
-                        if (remaining > 0)
-                            ExtractSingular(visit.ItemId, (int)Math.Min(Math.Min(remaining, item.Quantity), int.MaxValue), visit.RetainerId);
-                    }
-                }, "ExtractIngredientEntry");
+                        expected = 0;
+                        if (!shouldVisit) return true;
+
+                        GetRetainerItemCount(itemId, false);
+                        if (RetainerData.TryGetValue(visit.RetainerId, out var items) &&
+                            items.TryGetValue(itemId, out var item) && item.Quantity > 0)
+                        {
+                            var have = (long)CraftingListUI.NumberOfIngredient(itemId);
+                            var remaining = targets[itemId] - have;
+                            if (remaining > 0)
+                            {
+                                var amount = (int)Math.Min(Math.Min(remaining, item.Quantity), int.MaxValue);
+                                expected = have + amount;
+                                ExtractSingular(itemId, amount, visit.RetainerId);
+                            }
+                        }
+
+                        return true;
+                    });
+
+                    EnqueueRestockStep("VerifyIngredientWithdrawn",
+                        () => expected == 0 || CraftingListUI.NumberOfIngredient(itemId) >= expected,
+                        onTimeout: () => $"expected to have {expected} of {itemId.NameOfItem()} after withdrawing, but only have {CraftingListUI.NumberOfIngredient(itemId)}. Is your inventory full?");
+                }
+
                 TM.DelayNext("CloseRetainer", 200);
-                TM.Enqueue(() => !shouldVisit ? true : RetainerHandlers.CloseAgentRetainer(), "CloseRetainer");
+                EnqueueRestockStep("CloseRetainer", () => !shouldVisit || RetainerHandlers.CloseAgentRetainer() == true);
                 TM.DelayNext("ClickQuit", 200);
-                TM.Enqueue(() => !shouldVisit ? true : RetainerHandlers.SelectQuit(), "SelectQuit");
+                EnqueueRestockStep("SelectQuit", () => !shouldVisit || RetainerHandlers.SelectQuit() == true);
             }
 
             TM.DelayNext("CloseRetainerList", 200);
-            TM.Enqueue(() => RetainerListHandlers.CloseRetainerList(), "CloseRetainerList");
-            TM.Enqueue(() => YesAlready.Unlock(), "YesAlreadyUnlock");
-            TM.Enqueue(() => AutoRetainerIPC.Unsuppress(), "AutoRetainerUnsuppress");
-            TM.Enqueue(() => Svc.Framework.Update -= Tick, "RemoveTick");
+            EnqueueRestockStep("CloseRetainerList", RetainerListHandlers.CloseRetainerList);
+            TM.Enqueue(FinishRestock, "FinishRestock");
+        }
+
+        /// <summary>
+        /// Queues a restock step that is retried until it returns true. If it throws, or hasn't succeeded
+        /// within <paramref name="timeoutMs"/>, the remaining queue is aborted via <see cref="AbortRestock"/>.
+        /// </summary>
+        private static void EnqueueRestockStep(string name, Func<bool?> step, int timeoutMs = 5000, Func<string>? onTimeout = null)
+        {
+            long deadline = 0;
+            Func<bool?> task = () =>
+            {
+                try
+                {
+                    if (deadline == 0)
+                        deadline = Environment.TickCount64 + timeoutMs;
+
+                    if (step() == true)
+                        return true;
+
+                    if (Environment.TickCount64 <= deadline)
+                        return false;
+
+                    AbortRestock(onTimeout?.Invoke() ?? $"step \"{name}\" timed out.");
+                }
+                catch (Exception ex)
+                {
+                    ex.Log();
+                    AbortRestock($"step \"{name}\" failed: {ex.Message}");
+                }
+
+                return true;
+            };
+
+            // Keep the task manager's own limit above ours so our abort (with cleanup) always fires first.
+            TM.Enqueue(task, timeoutMs + 5000, false, name);
+        }
+
+        /// <summary>
+        /// Drops every queued restock task, then backs out of the retainer menus as far as possible
+        /// and restores Yes Already / AutoRetainer.
+        /// </summary>
+        private static void AbortRestock(string reason)
+        {
+            DuoLog.Error($"Retainer restock aborted: {reason}");
+            TM.Abort();
+
+            EnqueueRestockCleanupStep("AbortCloseRetainer", () => RetainerHandlers.CloseAgentRetainer() == true, 500);
+            TM.DelayNext("AbortClickQuit", 300);
+            EnqueueRestockCleanupStep("AbortSelectQuit", () => RetainerHandlers.SelectQuit() == true, 1500);
+            TM.DelayNext("AbortCloseRetainerList", 300);
+            EnqueueRestockCleanupStep("AbortCloseRetainerList", () => RetainerListHandlers.CloseRetainerList() == true, 1500);
+            TM.Enqueue(FinishRestock, "FinishRestock");
+        }
+
+        /// <summary>Best-effort cleanup step: gives up quietly instead of aborting, and is skipped when not at a bell.</summary>
+        private static void EnqueueRestockCleanupStep(string name, Func<bool> step, int timeoutMs)
+        {
+            long deadline = 0;
+            Func<bool?> task = () =>
+            {
+                try
+                {
+                    if (deadline == 0)
+                        deadline = Environment.TickCount64 + timeoutMs;
+
+                    return !Svc.Condition[ConditionFlag.OccupiedSummoningBell] || step() || Environment.TickCount64 > deadline;
+                }
+                catch (Exception ex)
+                {
+                    ex.Log();
+                    return true;
+                }
+            };
+
+            TM.Enqueue(task, timeoutMs + 5000, false, name);
+        }
+
+        private static void FinishRestock()
+        {
+            try { YesAlready.Unlock(); } catch (Exception ex) { ex.Log(); }
+            try { AutoRetainerIPC.Unsuppress(); } catch (Exception ex) { ex.Log(); }
+            Svc.Framework.Update -= Tick;
+        }
+
+        /// <summary>
+        /// Picks the smallest set of retainers that can supply as much of every request as the cached stock allows.
+        /// Ties are broken in favour of the set holding the most HQ. Caller must hold <see cref="CacheLock"/>.
+        /// </summary>
+        private static List<(ulong RetainerId, List<uint> ItemIds)> PlanRetainerVisits(List<(uint ItemId, long Amount)> requests)
+        {
+            var candidates = RetainerData
+                .Select(x => (
+                    RetainerId: x.Key,
+                    Stock: requests
+                        .Where(r => x.Value.TryGetValue(r.ItemId, out var item) && item.Quantity > 0)
+                        .ToDictionary(r => r.ItemId, r => (Quantity: (long)x.Value[r.ItemId].Quantity, HQ: (long)x.Value[r.ItemId].HQQuantity))))
+                .Where(x => x.Stock.Count > 0)
+                .ToList();
+
+            List<(ulong RetainerId, List<uint> ItemIds)> ToVisits(Func<int, bool> selected) => candidates
+                .Where((_, i) => selected(i))
+                .Select(c => (c.RetainerId, requests.Select(r => r.ItemId).Where(c.Stock.ContainsKey).ToList()))
+                .ToList();
+
+            // A character has at most 10 retainers, so checking every combination is cheap. Bail out if that ever stops being true.
+            var n = candidates.Count;
+            if (n <= 1 || n > 16)
+                return ToVisits(_ => true);
+
+            // The most of each item we can get: what was asked for, or everything the retainers have if that's less.
+            var goals = requests
+                .Select(r => (r.ItemId, Goal: Math.Min(r.Amount, candidates.Sum(c => c.Stock.TryGetValue(r.ItemId, out var s) ? s.Quantity : 0))))
+                .Where(g => g.Goal > 0)
+                .ToList();
+
+            var bestMask = (1 << n) - 1;
+            var bestCount = int.MaxValue;
+            long bestHq = -1;
+            for (var mask = 1; mask < 1 << n; mask++)
+            {
+                var count = BitOperations.PopCount((uint)mask);
+                if (count > bestCount) continue;
+
+                var covers = true;
+                long hq = 0;
+                foreach (var (itemId, goal) in goals)
+                {
+                    long quantity = 0;
+                    for (var i = 0; i < n; i++)
+                    {
+                        if ((mask & (1 << i)) == 0 || !candidates[i].Stock.TryGetValue(itemId, out var s)) continue;
+                        quantity += s.Quantity;
+                        hq += s.HQ;
+                    }
+
+                    if (quantity < goal)
+                    {
+                        covers = false;
+                        break;
+                    }
+                }
+
+                if (!covers) continue;
+
+                if (count < bestCount || hq > bestHq)
+                {
+                    bestMask = mask;
+                    bestCount = count;
+                    bestHq = hq;
+                }
+            }
+
+            return ToVisits(i => (bestMask & (1 << i)) != 0);
         }
 
         public static bool ExtractSingular(uint ItemId, int howManyToGet, ulong retainerKey)
