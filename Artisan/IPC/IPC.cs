@@ -183,9 +183,9 @@ namespace Artisan.IPC
         static void SetStopRequest(bool s)
         {
             if (s)
-                DuoLog.Information("Artisan has been requested to stop by an external plugin.");
+                DuoLog.Information(CraftingStrings.ArtisanHasBeenRequestedToStopBy);
             else
-                DuoLog.Information("Artisan has been requested to restart by an external plugin.");
+                DuoLog.Information(CraftingStrings.ArtisanHasBeenRequestedToRestartBy);
 
             StopCraftingRequest = s;
         }

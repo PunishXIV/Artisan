@@ -1,0 +1,596 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbortCollectingFromRetainer" xml:space="preserve">
+    <value>リテイナーからの受け取りを中止</value>
+  </data>
+  <data name="AddAllVisible" xml:space="preserve">
+    <value>表示中のものをすべて追加</value>
+  </data>
+  <data name="AddAllVisibleWithSubCrafts" xml:space="preserve">
+    <value>表示中のものをすべて追加（中間素材を含む）</value>
+  </data>
+  <data name="AddedXXXToGatherChill" xml:space="preserve">
+    <value>{1} x{0} を Gather &amp; Chill に追加しました。</value>
+  </data>
+  <data name="AddToGatherChillList" xml:space="preserve">
+    <value>Gather &amp; Chill のリストに追加</value>
+  </data>
+  <data name="AddToList" xml:space="preserve">
+    <value>リストに追加</value>
+  </data>
+  <data name="AddToListWithAllSubCrafts" xml:space="preserve">
+    <value>リストに追加（すべての中間素材を含む）</value>
+  </data>
+  <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
+    <value>数量変更後にすべての中間素材を調整する</value>
+  </data>
+  <data name="AdjustQuantity" xml:space="preserve">
+    <value>数量を調整</value>
+  </data>
+  <data name="AllItemsCopiedFromXToX" xml:space="preserve">
+    <value>{0} から {1} にすべてのアイテムをコピーしました。</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>すべてに適用</value>
+  </data>
+  <data name="ApplyToAll2" xml:space="preserve">
+    <value>すべてに適用</value>
+  </data>
+  <data name="ApproximateListTimeX" xml:space="preserve">
+    <value>リストの所要時間の目安: {0}</value>
+  </data>
+  <data name="AssumeMaxStartingQualityForSimulator" xml:space="preserve">
+    <value>初期品質を最大と仮定する (シミュレーター用)</value>
+  </data>
+  <data name="BeginCraftingList" xml:space="preserve">
+    <value>製作リストを開始</value>
+  </data>
+  <data name="BuildingCraftableItemsListXX" xml:space="preserve">
+    <value>製作可能アイテムのリストを構築中: {0}/{1}</value>
+  </data>
+  <data name="BuildingRetainerCacheXX" xml:space="preserve">
+    <value>リテイナーキャッシュを構築中: {0}/{1}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="CatchingXXXWithFeesh" xml:space="preserve">
+    <value>Feeshで {1} x{0} を釣っています。</value>
+  </data>
+  <data name="CatchWithFeesh" xml:space="preserve">
+    <value>Feeshで釣る</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>カテゴリ</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>フィルターをクリア</value>
+  </data>
+  <data name="ClickingAndDraggingOnTheSpaceOn" xml:space="preserve">
+    <value>ヘッダーの列と列の間のスペース（光って表示されます）をクリック＆ドラッグすると、列を並べ替えられます。</value>
+  </data>
+  <data name="ClickToTravelToX" xml:space="preserve">
+    <value>クリックして {0} に移動します。</value>
+  </data>
+  <data name="ClipboardIsEmpty" xml:space="preserve">
+    <value>クリップボードが空です。</value>
+  </data>
+  <data name="CloseHelp" xml:space="preserve">
+    <value>ヘルプを閉じる</value>
+  </data>
+  <data name="CombinationOfInventoryCraftableHasAllRequired" xml:space="preserve">
+    <value> - 所持品と製作可能分を合わせると、必要なアイテムがすべて揃います。</value>
+  </data>
+  <data name="CombinationOfRetainerInventoryHasAllRequired" xml:space="preserve">
+    <value> - リテイナーと所持品を合わせると、必要なアイテムがすべて揃います</value>
+  </data>
+  <data name="CopyFromOtherList" xml:space="preserve">
+    <value>他のリストからコピー</value>
+  </data>
+  <data name="CopyItems" xml:space="preserve">
+    <value>アイテムをコピー</value>
+  </data>
+  <data name="Crafted" xml:space="preserve">
+    <value>製作</value>
+  </data>
+  <data name="CraftedByX" xml:space="preserve">
+    <value>製作クラス: {0}</value>
+  </data>
+  <data name="CraftingListsAreAFantasticWayTo" xml:space="preserve">
+    <value>製作リストは、さまざまな製作をキューに入れて1つずつ製作させるのに最適な方法です。下部のボタンでTeamcraftからインポートするか、「+」アイコンをクリックしてリストに名前を付けることでリストを作成できます。また、ゲームのレシピメニューでアイテムを右クリックして、選択中のリストに追加したり、リストが選択されていない場合はそのアイテムを最初の項目とする新しいリストを作成したりすることもできます。</value>
+  </data>
+  <data name="CraftingX" xml:space="preserve">
+    <value>製作中: {0}</value>
+  </data>
+  <data name="CurrentItemProgressXX" xml:space="preserve">
+    <value>現在のアイテムの進捗: {0} / {1}</value>
+  </data>
+  <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
+    <value>取得中です。お待ちください。</value>
+  </data>
+  <data name="DifficultyXDurabilityXQualityX" xml:space="preserve">
+    <value>工数: {0} | 耐久: {1} | 品質: {2}</value>
+  </data>
+  <data name="DontSeeAnyItemsCheckTheTable" xml:space="preserve">
+    <value>アイテムが表示されませんか？テーブルのヘッダーに赤い見出しがないか確認してください。赤い見出しは、その列でフィルターがかかっていることを示します。ヘッダーを右クリックするとフィルターが解除されます。</value>
+  </data>
+  <data name="EnableColourValidation" xml:space="preserve">
+    <value>色による検証を有効にする</value>
+  </data>
+  <data name="ExportList" xml:space="preserve">
+    <value>リストをエクスポート</value>
+  </data>
+  <data name="ExportRemainingIngredientsAsPlainText" xml:space="preserve">
+    <value>残りの素材をプレーンテキストでエクスポート</value>
+  </data>
+  <data name="ExportRequiredIngredientsAsPlainText" xml:space="preserve">
+    <value>必要な素材をプレーンテキストでエクスポート</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingItsLog" xml:space="preserve">
+    <value>Feeshは釣りを開始できませんでした。理由はFeeshのログに記録されています。</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingXIts" xml:space="preserve">
+    <value>Feeshは {0} の釣りを開始できませんでした。理由はFeeshのログに記録されています。</value>
+  </data>
+  <data name="FeeshIsCatchingXFish" xml:space="preserve">
+    <value>Feeshが {0} 匹の魚を釣っています。</value>
+  </data>
+  <data name="FetchFromRetainer" xml:space="preserve">
+    <value>リテイナーから受け取る</value>
+  </data>
+  <data name="FetchFromRetainerPleaseStandByA" xml:space="preserve">
+    <value>リテイナーから受け取る (呼び鈴の近くに立ってください)</value>
+  </data>
+  <data name="FetchPrices" xml:space="preserve">
+    <value>価格を取得</value>
+  </data>
+  <data name="FinalItems" xml:space="preserve">
+    <value>完成品</value>
+  </data>
+  <data name="ForSomeReasonTriedToQuickSynth" xml:space="preserve">
+    <value>なぜか {0} を0個簡易製作しようとしました。スキップします。</value>
+  </data>
+  <data name="GatherChillCouldNotAddX" xml:space="preserve">
+    <value>Gather &amp; Chill は {0} を追加できませんでした。</value>
+  </data>
+  <data name="GatherChillCouldNotStartGatheringX" xml:space="preserve">
+    <value>Gather &amp; Chill は {0} の採集を開始できませんでした。</value>
+  </data>
+  <data name="Gathered" xml:space="preserve">
+    <value>採集</value>
+  </data>
+  <data name="GatheredZone" xml:space="preserve">
+    <value>採集エリア</value>
+  </data>
+  <data name="GatheringXXXWithGatherChill" xml:space="preserve">
+    <value>Gather &amp; Chill で {1} x{0} を採集しています。</value>
+  </data>
+  <data name="GatherWithGatherbuddy" xml:space="preserve">
+    <value>Gatherbuddyで採集</value>
+  </data>
+  <data name="GatherWithGatherbuddyPleaseInstallGatherbuddy" xml:space="preserve">
+    <value>Gatherbuddyで採集 (Gatherbuddyをインストールしてください)</value>
+  </data>
+  <data name="GatherWithGatherChill" xml:space="preserve">
+    <value>Gather &amp; Chill で採集</value>
+  </data>
+  <data name="GuideToImportingListsStep1Open" xml:space="preserve">
+    <value>リストのインポート手順。
+
+手順1. 製作したいアイテムが入ったリストをTeamcraftで開きます。
+
+手順2. 中間素材（pre crafts）のセクションを探し、「Copy as Text」ボタンをクリックします。
+
+手順3. このウィンドウの中間素材欄に貼り付けます。
+
+手順4. 完成品（final items）のセクションについて、手順2 &amp; 3を繰り返します。
+
+手順5. リストに名前を付けてインポートをクリックします。</value>
+  </data>
+  <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
+    <value>残りの魚をすべてFeeshに釣らせます。釣った魚は、このリストが完了または削除されるまで、Feeshのかばん整理の対象外として保護されます。</value>
+  </data>
+  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
+    <value>Shiftを押している間、「残り」から「必要」に切り替わります。</value>
+  </data>
+  <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
+    <value>製作可能な素材については、所持品とリテイナーのHQの数のみを表示します。</value>
+  </data>
+  <data name="HQCountsInventoryOnlyHelp" xml:space="preserve">
+    <value>製作可能な素材については、所持品のHQの数のみを表示します。</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>インポート</value>
+  </data>
+  <data name="ImportAsQuickSynth" xml:space="preserve">
+    <value>簡易製作としてインポート</value>
+  </data>
+  <data name="ImportListFromClipboardArtisanExport" xml:space="preserve">
+    <value>クリップボードからリストをインポート (Artisanエクスポート形式)</value>
+  </data>
+  <data name="IncludeRetainers" xml:space="preserve">
+    <value>リテイナーを含める</value>
+  </data>
+  <data name="Ingredient" xml:space="preserve">
+    <value>素材</value>
+  </data>
+  <data name="Ingredients" xml:space="preserve">
+    <value>素材</value>
+  </data>
+  <data name="IngredientTableIsStillPopulatingPleaseWait" xml:space="preserve">
+    <value>素材テーブルを読み込み中です。お待ちください。</value>
+  </data>
+  <data name="InsufficientLevelForXMovingOn" xml:space="preserve">
+    <value>{0} のレベルが足りません。次に進みます。</value>
+  </data>
+  <data name="InsufficientMaterialsForXMovingOn" xml:space="preserve">
+    <value>{0} の素材が足りません。次に進みます。</value>
+  </data>
+  <data name="InvalidImportString" xml:space="preserve">
+    <value>インポート文字列が無効です。</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>アイテム名</value>
+  </data>
+  <data name="ItemVendorLookup" xml:space="preserve">
+    <value>販売NPCを検索</value>
+  </data>
+  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
+    <value>販売NPCを検索 (Item Vendor Locationをインストールしてください)</value>
+  </data>
+  <data name="LeftClickAListToOpenThe" xml:space="preserve">
+    <value>リストを左クリックするとエディターを開きます。右クリックするとエディターを開かずに選択します。</value>
+  </data>
+  <data name="LegendInventoryHasAllOrNotRequired" xml:space="preserve">
+    <value> - 所持品に必要なアイテムがすべて揃っているか、この素材を使う製作済みの素材を所持しているため不要です</value>
+  </data>
+  <data name="LegendInventoryHasAllRequiredItems" xml:space="preserve">
+    <value> - 所持品に必要なアイテムがすべて揃っています</value>
+  </data>
+  <data name="LinkCopiedToClipboard" xml:space="preserve">
+    <value>リンクをクリップボードにコピーしました</value>
+  </data>
+  <data name="ListExportedToClipboard" xml:space="preserve">
+    <value>リストをクリップボードにエクスポートしました。</value>
+  </data>
+  <data name="MarketBoardLookup" xml:space="preserve">
+    <value>マーケットボードで検索</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>方法</value>
+  </data>
+  <data name="MonsterLootLookup" xml:space="preserve">
+    <value>モンスタードロップを検索</value>
+  </data>
+  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
+    <value>モンスタードロップを検索 (Monster Loot Hunterをインストールしてください)</value>
+  </data>
+  <data name="NameCopiedToClipboard" xml:space="preserve">
+    <value>名前をクリップボードにコピーしました</value>
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>ヘルプが必要ですか？</value>
+  </data>
+  <data name="NoItemsRemainingToBeCopied" xml:space="preserve">
+    <value>コピーする残りのアイテムがありません。</value>
+  </data>
+  <data name="NoItemsRequiredToBeCopied" xml:space="preserve">
+    <value>コピーする必要アイテムがありません。</value>
+  </data>
+  <data name="NoNeedToBuy" xml:space="preserve">
+    <value>購入不要</value>
+  </data>
+  <data name="NoRemainingFishThatFeeshCanCatch" xml:space="preserve">
+    <value>Feeshが釣れる残りの魚はありません。</value>
+  </data>
+  <data name="NoRemainingItemsThatGatherChillCan" xml:space="preserve">
+    <value>Gather &amp; Chill が採集できる残りのアイテムはありません。</value>
+  </data>
+  <data name="NowProcessingX" xml:space="preserve">
+    <value>処理中: {0}</value>
+  </data>
+  <data name="NumberCraftable" xml:space="preserve">
+    <value>製作可能数</value>
+  </data>
+  <data name="NumberOfTimesToAdd" xml:space="preserve">
+    <value>追加する回数</value>
+  </data>
+  <data name="OnlyRestockNonCraftedItems" xml:space="preserve">
+    <value>製作品以外のアイテムのみ補充する</value>
+  </data>
+  <data name="OnlyShowHQCrafts" xml:space="preserve">
+    <value>HQ製作品のみ表示</value>
+  </data>
+  <data name="OpenRecipeLog" xml:space="preserve">
+    <value>製作手帳を開く</value>
+  </data>
+  <data name="OptimalWorldForBuying" xml:space="preserve">
+    <value>購入に最適なワールド</value>
+  </data>
+  <data name="OverallListProgressXX" xml:space="preserve">
+    <value>リスト全体の進捗: {0} / {1}</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="PleaseAddItemsToYourListTo" xml:space="preserve">
+    <value>素材タブに内容を表示するには、リストにアイテムを追加してください。</value>
+  </data>
+  <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>リテイナー機能を使用するには、Allagan Toolsを有効にしてください。</value>
+  </data>
+  <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>リテイナー機能を使用するには、Allagan Toolsをインストールしてください。</value>
+  </data>
+  <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
+    <value>結果を確認するには、このレシピをシミュレーターで実行してください。</value>
+  </data>
+  <data name="PreCraftItems" xml:space="preserve">
+    <value>中間素材</value>
+  </data>
+  <data name="PremadeLists" xml:space="preserve">
+    <value>プリセットリスト</value>
+  </data>
+  <data name="QuantityForSaleAllWorlds" xml:space="preserve">
+    <value>出品数 (全ワールド)</value>
+  </data>
+  <data name="QuickSynthAppliedToAllListItems" xml:space="preserve">
+    <value>リスト内のすべてのアイテムに簡易製作を適用しました。</value>
+  </data>
+  <data name="QuickSynthesisThisItem" xml:space="preserve">
+    <value>このアイテムを簡易製作する</value>
+  </data>
+  <data name="RawIngredients" xml:space="preserve">
+    <value>原材料</value>
+  </data>
+  <data name="RawIngredientsRequired" xml:space="preserve">
+    <value>必要な原材料</value>
+  </data>
+  <data name="RecipeInformation" xml:space="preserve">
+    <value>レシピ情報</value>
+  </data>
+  <data name="Recipes" xml:space="preserve">
+    <value>レシピ</value>
+  </data>
+  <data name="REFRESHINGLISTQUANTITIES" xml:space="preserve">
+    <value>リストの数量を更新中</value>
+  </data>
+  <data name="RemainingItemsCopiedToClipboard" xml:space="preserve">
+    <value>残りのアイテムをクリップボードにコピーしました。</value>
+  </data>
+  <data name="RemainingNeeded" xml:space="preserve">
+    <value>残り必要数</value>
+  </data>
+  <data name="ReplacesGatherChillsGatherListWithAll" xml:space="preserve">
+    <value>Gather &amp; Chill の採集リストを、残りの採集可能な素材すべてに置き換えます。</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>必要数</value>
+  </data>
+  <data name="RequiredItemsCopiedToClipboard" xml:space="preserve">
+    <value>必要なアイテムをクリップボードにコピーしました。</value>
+  </data>
+  <data name="Requirements" xml:space="preserve">
+    <value>必要条件:</value>
+  </data>
+  <data name="RestockFromRetainers" xml:space="preserve">
+    <value>リテイナーから補充</value>
+  </data>
+  <data name="RestockInventoryFromRetainers" xml:space="preserve">
+    <value>リテイナーから所持品を補充</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>再開</value>
+  </data>
+  <data name="RightClickingOnAHeaderWillAllow" xml:space="preserve">
+    <value>ヘッダーを右クリックすると、列の表示/非表示の切り替えやサイズ変更ができます。</value>
+  </data>
+  <data name="RightClickingOnAnIngredientNameOpens" xml:space="preserve">
+    <value>素材名を右クリックすると、追加のオプションがあるコンテキストメニューが開きます。</value>
+  </data>
+  <data name="RightClickToEnableThisRecipe" xml:space="preserve">
+    <value>右クリックでこのレシピを有効にします。</value>
+  </data>
+  <data name="RightClickToSkipThisRecipe" xml:space="preserve">
+    <value>右クリックでこのレシピをスキップします。</value>
+  </data>
+  <data name="SearchForItem" xml:space="preserve">
+    <value>アイテムを検索</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>リストを選択</value>
+  </data>
+  <data name="SendRemainingToFeesh" xml:space="preserve">
+    <value>残りをFeeshに送る</value>
+  </data>
+  <data name="SendRemainingToGatherChill" xml:space="preserve">
+    <value>残りを Gather &amp; Chill に送る</value>
+  </data>
+  <data name="SentXItemsToGatherChill" xml:space="preserve">
+    <value>{0} 個のアイテムを Gather &amp; Chill に送りました。</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs" xml:space="preserve">
+    <value>リストに追加した新しいアイテムを簡易製作に設定する</value>
+  </data>
+  <data name="ShowIngredientsUsedForThis" xml:space="preserve">
+    <value>これに使用する素材を表示</value>
+  </data>
+  <data name="ShowOnlyRecipesYouHaveMaterialsFor" xml:space="preserve">
+    <value>素材が揃っているレシピのみ表示 (切り替えで更新)</value>
+  </data>
+  <data name="ShowsTheCraftingRequirementsProgressNeededTo" xml:space="preserve">
+    <value>製作の必要条件を表示します。製作の完了に必要な工数、レシピの耐久、および最高の品質段階に到達するために必要な品質の目標値（収集品の場合）です。必要に応じて、この情報を参考に適切なマクロを選択してください。</value>
+  </data>
+  <data name="SkipCraftingUnnecessaryMaterials" xml:space="preserve">
+    <value>不要な素材の製作をスキップ</value>
+  </data>
+  <data name="SkippingXDueToHavingEnoughIn" xml:space="preserve">
+    <value>所持品に十分な数があるため {0} をスキップします [すでに十分な数を所持しているアイテムをスキップ]</value>
+  </data>
+  <data name="SkipUpToListAmount" xml:space="preserve">
+    <value>リストの数量までスキップ</value>
+  </data>
+  <data name="SomethingWentWrongCreatingTheTableTry" xml:space="preserve">
+    <value>テーブルの作成中に問題が発生しました。もう一度試しますか？</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>並べ替え</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>入手方法</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>入手方法</value>
+  </data>
+  <data name="StartCraftingList" xml:space="preserve">
+    <value>製作リストを開始</value>
+  </data>
+  <data name="StopFeesh" xml:space="preserve">
+    <value>Feeshを停止</value>
+  </data>
+  <data name="StopGatherChill" xml:space="preserve">
+    <value>Gather &amp; Chill を停止</value>
+  </data>
+  <data name="SwitchCraftedJob" xml:space="preserve">
+    <value>製作ジョブを切り替え</value>
+  </data>
+  <data name="TheImportedListHasNoItemsPlease" xml:space="preserve">
+    <value>インポートしたリストにアイテムがありません。インポート内容を確認して、もう一度お試しください。</value>
+  </data>
+  <data name="TheseItemsWillTryToBeAdded" xml:space="preserve">
+    <value>デフォルト設定が有効になっているため、これらのアイテムは可能な限り簡易製作として追加されます。</value>
+  </data>
+  <data name="ThisHasBeenReworkedHavingThisEnabled" xml:space="preserve">
+    <value>この機能は作り直されました！有効にすると、不要な製作を取り除くだけでなく、リスト内のすべての数量を調整します。必要に応じて製作を追加するようにもなりました。また、アイテムを削除した場合でも正しい順序で製作されるよう、調整後にリストを並べ替えます。
+
+注意点: 選択したアイテムは「完成品」として扱われ、そのアイテムに必要な中間素材のみが調整されます。そのアイテムの使用先は調整されません。例えば、木材の数量を変更しても、その木材を使う製作は更新されません。</value>
+  </data>
+  <data name="ThisIngredientsTableShowsYouEverythingNeeded" xml:space="preserve">
+    <value>この素材テーブルには、リスト内のアイテムの製作に必要なものがすべて表示されます。基本機能として、素材の所持数、素材の入手方法、採集できるエリアがあるかどうかなどの情報が表示されます。</value>
+  </data>
+  <data name="ThisItemCannotBeQuickSynthed" xml:space="preserve">
+    <value>このアイテムは簡易製作できません。</value>
+  </data>
+  <data name="ThisWillCopy" xml:space="preserve">
+    <value>コピーされる内容:</value>
+  </data>
+  <data name="ThisWillSortYourListByRecipe" xml:space="preserve">
+    <value>リストをレシピの深さ、次に難易度の順で並べ替えます。レシピの深さは、素材のうちいくつがリスト内の他のレシピに依存しているかで決まります。
+
+例: {0} には {1} が必要で、さらにそれには {2} が必要です。これらのアイテムがすべてリストにある場合、このレシピの深さは3になります。
+他のレシピに依存しないアイテムは深さが1で、リストの先頭に配置されます。例: {3}
+
+最後に、ゲーム内の製作難易度で並べ替えられるため、似た製作がまとまるはずです。</value>
+  </data>
+  <data name="ThisWillToggleAllItemsInThis" xml:space="preserve">
+    <value>このリスト内のすべてのアイテムについて、スキップと有効を切り替えます。</value>
+  </data>
+  <data name="TipFilterOnRemainingNeededAndSources" xml:space="preserve">
+    <value>ヒント: 採集するときは「残り必要数」と「入手方法」でフィルターをかけると不足アイテムを絞り込めます。さらに採集エリアで並べ替えると、
+移動時間を短縮できます。</value>
+  </data>
+  <data name="Toggle" xml:space="preserve">
+    <value>切り替え</value>
+  </data>
+  <data name="UsedInX" xml:space="preserve">
+    <value>使用先:
+{0}</value>
+  </data>
+  <data name="UsedToCraft" xml:space="preserve">
+    <value>使用先</value>
+  </data>
+  <data name="UserLists" xml:space="preserve">
+    <value>ユーザーリスト</value>
+  </data>
+  <data name="WillContinueToCraftMaterialsWhilstYour" xml:space="preserve">
+    <value>所持品の素材が、ゼロから始めた場合にリストが製作する数量に満たない間は、その素材を製作し続けます。
+
+[レシピの完成個数] x [製作回数] が [所持数] より少ない。
+
+リストにないアイテム（地下工房のプロジェクトなど）用の素材を製作するときに使用してください。
+
+また、素材テーブルの「残り」列と色による検証も調整され、その素材の使用先となる製作品のチェックが除外されます。</value>
+  </data>
+  <data name="WillSkipCraftingAnyUnnecessaryMaterials" xml:space="preserve">
+    <value>リストに不要な素材の製作をスキップします。</value>
+  </data>
+  <data name="YouCanClickOnTheColumnHeaders" xml:space="preserve">
+    <value>列のヘッダーをクリックすると、文字入力または定義済みのフィルターで結果を絞り込めます。</value>
+  </data>
+  <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
+    <value>次のプラグインをインストールすると、テーブルの機能を拡張できます:
+- Allagan Tools (リテイナー機能をすべて有効化)
+- Item Vendor Lookup
+- Gatherbuddy
+- Gather &amp; Chill (アイテムを採集、またはその採集リストに追加)
+- WahTools (Feeshで魚を釣る)
+- Monster Loot Hunter</value>
+  </data>
+  <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
+    <value>簡易製作での消耗品の使用が有効になっていません。有効にしますか？</value>
+  </data>
+  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
+    <value>Allagan Toolsとの連携をオフにしています。</value>
+  </data>
+</root>

@@ -25,13 +25,13 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.TextWrapped($"An expert solver profile is a snapshot, or \"loadout\", of specific expert solver settings. Like macros, different profiles can be assigned to specific expert recipes.");
+                ImGui.TextWrapped(ExpertSolverStrings.AnExpertSolverProfileIsASnapshot);
 
-                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"IMPORTANT: These are not advanced settings or \"expert user\" profiles. They are exclusively for the expert recipe solver.");
+                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.IMPORTANTTheseAreNotAdvancedSettingsOr);
                 var expertIcon = P.PluginUi.ExpertSettingsUI.expertIcon;
                 if (expertIcon != null)
                 {
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"Expert recipes have this icon in the crafting log:");
+                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.ExpertRecipesHaveThisIconInThe);
                     ImGui.SameLine();
                     ImGui.Image(expertIcon.Handle, expertIcon.Size, new Vector2(0, 0), new Vector2(1, 1), new Vector4(0.94f, 0.57f, 0f, 1f));
                 }
@@ -43,7 +43,7 @@ namespace Artisan.UI
                 }
 
                 ImGui.Dummy(new Vector2(0, 10f));
-                ImGui.TextWrapped("Left click a profile to edit. Right click a profile to select it without editing.");
+                ImGui.TextWrapped(ExpertSolverStrings.LeftClickAProfileToEditRight);
 
                 ImGui.Dummy(new Vector2(0, 5f));
                 ImGui.Separator();
@@ -128,7 +128,7 @@ namespace Artisan.UI
                 ImGui.BeginDisabled();
 
             using var id = ImRaii.PushId(idx);
-            var selected = ImGui.Selectable($"{P.Config.ExpertSolverProfiles.ExpertProfiles[idx].Name} (ID: {P.Config.ExpertSolverProfiles.ExpertProfiles[idx].ID})", idx == CurrentIdx);
+            var selected = ImGui.Selectable(string.Format(CommonStrings.XIDX, P.Config.ExpertSolverProfiles.ExpertProfiles[idx].Name, P.Config.ExpertSolverProfiles.ExpertProfiles[idx].ID), idx == CurrentIdx);
             if (selected)
             {
                 if (!P.ws.Windows.Any(x => x.WindowName.Contains(P.Config.ExpertSolverProfiles.ExpertProfiles[idx].ID.ToString())))

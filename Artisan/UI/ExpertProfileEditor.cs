@@ -59,7 +59,7 @@ internal class ExpertProfileEditor : Window, IDisposable
         bool changed = false;
         try
         {
-            ImGuiEx.TextV($"Name:");
+            ImGuiEx.TextV(ExpertSolverStrings.Name);
             ImGui.SameLine(50f.Scale());
 
             profileName = profile.Name!;
@@ -70,13 +70,13 @@ internal class ExpertProfileEditor : Window, IDisposable
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            if (ImGuiEx.ButtonCtrl("Reset to Global Expert Settings"))
+            if (ImGuiEx.ButtonCtrl(ExpertSolverStrings.ResetToGlobalExpertSettings))
             {
                 profile.Settings = P.Config.ExpertSolverConfig.JSONClone();
                 changed = true;
             }
             ImGui.SameLine();
-            if (ImGuiEx.ButtonCtrl("Reset to Artisan Default Expert Settings"))
+            if (ImGuiEx.ButtonCtrl(ExpertSolverStrings.ResetToArtisanDefaultExpertSettings))
             {
                 profile.Settings = new ExpertSolverSettings();
                 changed = true;

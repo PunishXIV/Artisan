@@ -1,0 +1,596 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbortCollectingFromRetainer" xml:space="preserve">
+    <value>Abholen vom Gehilfen abbrechen</value>
+  </data>
+  <data name="AddAllVisible" xml:space="preserve">
+    <value>Alle sichtbaren hinzufügen</value>
+  </data>
+  <data name="AddAllVisibleWithSubCrafts" xml:space="preserve">
+    <value>Alle sichtbaren hinzufügen (mit Vorprodukten)</value>
+  </data>
+  <data name="AddedXXXToGatherChill" xml:space="preserve">
+    <value>{0}x {1} zu Gather &amp; Chill hinzugefügt.</value>
+  </data>
+  <data name="AddToGatherChillList" xml:space="preserve">
+    <value>Zur Gather-&amp;-Chill-Liste hinzufügen</value>
+  </data>
+  <data name="AddToList" xml:space="preserve">
+    <value>Zur Liste hinzufügen</value>
+  </data>
+  <data name="AddToListWithAllSubCrafts" xml:space="preserve">
+    <value>Zur Liste hinzufügen (mit allen Vorprodukten)</value>
+  </data>
+  <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
+    <value>Alle Vorprodukte nach Mengenänderungen anpassen</value>
+  </data>
+  <data name="AdjustQuantity" xml:space="preserve">
+    <value>Menge anpassen</value>
+  </data>
+  <data name="AllItemsCopiedFromXToX" xml:space="preserve">
+    <value>Alle Gegenstände von {0} nach {1} kopiert.</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>Auf alle anwenden</value>
+  </data>
+  <data name="ApplyToAll2" xml:space="preserve">
+    <value>Auf alle anwenden</value>
+  </data>
+  <data name="ApproximateListTimeX" xml:space="preserve">
+    <value>Ungefähre Listendauer: {0}</value>
+  </data>
+  <data name="AssumeMaxStartingQualityForSimulator" xml:space="preserve">
+    <value>Maximale Startqualität annehmen (für Simulator)</value>
+  </data>
+  <data name="BeginCraftingList" xml:space="preserve">
+    <value>Herstellungsliste beginnen</value>
+  </data>
+  <data name="BuildingCraftableItemsListXX" xml:space="preserve">
+    <value>Liste herstellbarer Gegenstände wird erstellt: {0}/{1}</value>
+  </data>
+  <data name="BuildingRetainerCacheXX" xml:space="preserve">
+    <value>Gehilfen-Cache wird erstellt: {0}/{1}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="CatchingXXXWithFeesh" xml:space="preserve">
+    <value>Fange {0}x {1} mit Feesh.</value>
+  </data>
+  <data name="CatchWithFeesh" xml:space="preserve">
+    <value>Mit Feesh fangen</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Kategorie</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Filter zurücksetzen</value>
+  </data>
+  <data name="ClickingAndDraggingOnTheSpaceOn" xml:space="preserve">
+    <value>Durch Klicken und Ziehen im Bereich zwischen den Spalten in der Kopfzeile (erkennbar am Aufleuchten) kannst du die Spalten neu anordnen.</value>
+  </data>
+  <data name="ClickToTravelToX" xml:space="preserve">
+    <value>Klicken, um nach {0} zu reisen.</value>
+  </data>
+  <data name="ClipboardIsEmpty" xml:space="preserve">
+    <value>Die Zwischenablage ist leer.</value>
+  </data>
+  <data name="CloseHelp" xml:space="preserve">
+    <value>Hilfe schließen</value>
+  </data>
+  <data name="CombinationOfInventoryCraftableHasAllRequired" xml:space="preserve">
+    <value> - Inventar und Herstellbares zusammen decken alle benötigten Gegenstände ab.</value>
+  </data>
+  <data name="CombinationOfRetainerInventoryHasAllRequired" xml:space="preserve">
+    <value> - Gehilfen und Inventar zusammen decken alle benötigten Gegenstände ab</value>
+  </data>
+  <data name="CopyFromOtherList" xml:space="preserve">
+    <value>Aus anderer Liste kopieren</value>
+  </data>
+  <data name="CopyItems" xml:space="preserve">
+    <value>Gegenstände kopieren</value>
+  </data>
+  <data name="Crafted" xml:space="preserve">
+    <value>Hergestellt</value>
+  </data>
+  <data name="CraftedByX" xml:space="preserve">
+    <value>Hergestellt von: {0}</value>
+  </data>
+  <data name="CraftingListsAreAFantasticWayTo" xml:space="preserve">
+    <value>Herstellungslisten sind eine fantastische Möglichkeit, verschiedene Herstellungen einzureihen und nacheinander ausführen zu lassen. Erstelle eine Liste, indem du über die Schaltfläche unten aus Teamcraft importierst, oder klicke auf das '+'-Symbol und gib deiner Liste einen Namen. Du kannst auch im Rezeptmenü des Spiels einen Gegenstand rechtsklicken, um ihn zur ausgewählten Liste hinzuzufügen oder - falls keine Liste ausgewählt ist - eine neue Liste mit ihm als erstem Gegenstand zu erstellen.</value>
+  </data>
+  <data name="CraftingX" xml:space="preserve">
+    <value>Herstellung: {0}</value>
+  </data>
+  <data name="CurrentItemProgressXX" xml:space="preserve">
+    <value>Fortschritt des aktuellen Gegenstands: {0} / {1}</value>
+  </data>
+  <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
+    <value>Wird gerade abgerufen. Bitte warten.</value>
+  </data>
+  <data name="DifficultyXDurabilityXQualityX" xml:space="preserve">
+    <value>Schwierigkeit: {0} | Belastbarkeit: {1} | Qualität: {2}</value>
+  </data>
+  <data name="DontSeeAnyItemsCheckTheTable" xml:space="preserve">
+    <value>Du siehst keine Gegenstände? Prüfe, ob eine Spaltenüberschrift der Tabelle rot ist. Das bedeutet, dass nach dieser Spalte gefiltert wird. Ein Rechtsklick auf die Überschrift setzt den Filter zurück.</value>
+  </data>
+  <data name="EnableColourValidation" xml:space="preserve">
+    <value>Farbvalidierung aktivieren</value>
+  </data>
+  <data name="ExportList" xml:space="preserve">
+    <value>Liste exportieren</value>
+  </data>
+  <data name="ExportRemainingIngredientsAsPlainText" xml:space="preserve">
+    <value>Verbleibende Zutaten als reinen Text exportieren</value>
+  </data>
+  <data name="ExportRequiredIngredientsAsPlainText" xml:space="preserve">
+    <value>Benötigte Zutaten als reinen Text exportieren</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingItsLog" xml:space="preserve">
+    <value>Feesh konnte nicht mit dem Fangen beginnen. Der Grund steht in dessen Log.</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingXIts" xml:space="preserve">
+    <value>Feesh konnte nicht mit dem Fangen von {0} beginnen. Der Grund steht in dessen Log.</value>
+  </data>
+  <data name="FeeshIsCatchingXFish" xml:space="preserve">
+    <value>Feesh fängt {0} Fische.</value>
+  </data>
+  <data name="FetchFromRetainer" xml:space="preserve">
+    <value>Vom Gehilfen holen</value>
+  </data>
+  <data name="FetchFromRetainerPleaseStandByA" xml:space="preserve">
+    <value>Vom Gehilfen holen (bitte stell dich an eine Klingel)</value>
+  </data>
+  <data name="FetchPrices" xml:space="preserve">
+    <value>Preise abrufen</value>
+  </data>
+  <data name="FinalItems" xml:space="preserve">
+    <value>Endprodukte</value>
+  </data>
+  <data name="ForSomeReasonTriedToQuickSynth" xml:space="preserve">
+    <value>Aus irgendeinem Grund wurde versucht, 0 von {0} per Eilsynthese herzustellen. Wird übersprungen.</value>
+  </data>
+  <data name="GatherChillCouldNotAddX" xml:space="preserve">
+    <value>Gather &amp; Chill konnte {0} nicht hinzufügen.</value>
+  </data>
+  <data name="GatherChillCouldNotStartGatheringX" xml:space="preserve">
+    <value>Gather &amp; Chill konnte nicht mit dem Sammeln von {0} beginnen.</value>
+  </data>
+  <data name="Gathered" xml:space="preserve">
+    <value>Gesammelt</value>
+  </data>
+  <data name="GatheredZone" xml:space="preserve">
+    <value>Sammelgebiet</value>
+  </data>
+  <data name="GatheringXXXWithGatherChill" xml:space="preserve">
+    <value>Sammle {0}x {1} mit Gather &amp; Chill.</value>
+  </data>
+  <data name="GatherWithGatherbuddy" xml:space="preserve">
+    <value>Mit Gatherbuddy sammeln</value>
+  </data>
+  <data name="GatherWithGatherbuddyPleaseInstallGatherbuddy" xml:space="preserve">
+    <value>Mit Gatherbuddy sammeln (bitte Gatherbuddy installieren)</value>
+  </data>
+  <data name="GatherWithGatherChill" xml:space="preserve">
+    <value>Mit Gather &amp; Chill sammeln</value>
+  </data>
+  <data name="GuideToImportingListsStep1Open" xml:space="preserve">
+    <value>Anleitung zum Importieren von Listen.
+
+Schritt 1. Öffne auf Teamcraft eine Liste mit den Gegenständen, die du herstellen möchtest.
+
+Schritt 2. Suche den Abschnitt mit den Vorprodukten und klicke auf die Schaltfläche "Copy as Text".
+
+Schritt 3. Füge den Text in diesem Fenster in das Feld für Vorprodukte ein.
+
+Schritt 4. Wiederhole Schritt 2 &amp; 3 für den Abschnitt mit den Endprodukten.
+
+Schritt 5. Gib deiner Liste einen Namen und klicke auf Importieren.</value>
+  </data>
+  <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
+    <value>Lässt Feesh alle verbleibenden Fische fangen. Sie sind vor Feeshs Taschenbereinigung geschützt, bis diese Liste abgeschlossen oder gelöscht wird.</value>
+  </data>
+  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
+    <value>Umschalt gedrückt halten, um von verbleibend auf benötigt zu wechseln.</value>
+  </data>
+  <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
+    <value>Bei herstellbaren Zutaten werden nur die HQ-Bestände in Inventar und bei Gehilfen angezeigt.</value>
+  </data>
+  <data name="HQCountsInventoryOnlyHelp" xml:space="preserve">
+    <value>Bei herstellbaren Zutaten werden nur die HQ-Bestände im Inventar angezeigt.</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <data name="ImportAsQuickSynth" xml:space="preserve">
+    <value>Als Eilsynthese importieren</value>
+  </data>
+  <data name="ImportListFromClipboardArtisanExport" xml:space="preserve">
+    <value>Liste aus Zwischenablage importieren (Artisan-Export)</value>
+  </data>
+  <data name="IncludeRetainers" xml:space="preserve">
+    <value>Gehilfen einbeziehen</value>
+  </data>
+  <data name="Ingredient" xml:space="preserve">
+    <value>Zutat</value>
+  </data>
+  <data name="Ingredients" xml:space="preserve">
+    <value>Zutaten</value>
+  </data>
+  <data name="IngredientTableIsStillPopulatingPleaseWait" xml:space="preserve">
+    <value>Die Zutatentabelle wird noch befüllt. Bitte warten.</value>
+  </data>
+  <data name="InsufficientLevelForXMovingOn" xml:space="preserve">
+    <value>Unzureichende Stufe für {0}. Weiter zum Nächsten.</value>
+  </data>
+  <data name="InsufficientMaterialsForXMovingOn" xml:space="preserve">
+    <value>Unzureichende Materialien für {0}. Weiter zum Nächsten.</value>
+  </data>
+  <data name="InvalidImportString" xml:space="preserve">
+    <value>Ungültige Importzeichenfolge.</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>Gegenstandsname</value>
+  </data>
+  <data name="ItemVendorLookup" xml:space="preserve">
+    <value>Händlersuche für Gegenstand</value>
+  </data>
+  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
+    <value>Händlersuche für Gegenstand (bitte Item Vendor Location installieren)</value>
+  </data>
+  <data name="LeftClickAListToOpenThe" xml:space="preserve">
+    <value>Linksklick auf eine Liste, um den Editor zu öffnen. Rechtsklick auf eine Liste, um sie auszuwählen, ohne den Editor zu öffnen.</value>
+  </data>
+  <data name="LegendInventoryHasAllOrNotRequired" xml:space="preserve">
+    <value> - Das Inventar enthält alle benötigten Gegenstände, oder die Zutat wird nicht benötigt, da du bereits hergestellte Materialien besitzt, die diese Zutat verwenden</value>
+  </data>
+  <data name="LegendInventoryHasAllRequiredItems" xml:space="preserve">
+    <value> - Das Inventar enthält alle benötigten Gegenstände</value>
+  </data>
+  <data name="LinkCopiedToClipboard" xml:space="preserve">
+    <value>Link in die Zwischenablage kopiert</value>
+  </data>
+  <data name="ListExportedToClipboard" xml:space="preserve">
+    <value>Liste in die Zwischenablage exportiert.</value>
+  </data>
+  <data name="MarketBoardLookup" xml:space="preserve">
+    <value>Marktbrett-Suche</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>Methode</value>
+  </data>
+  <data name="MonsterLootLookup" xml:space="preserve">
+    <value>Monsterbeute-Suche</value>
+  </data>
+  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
+    <value>Monsterbeute-Suche (bitte Monster Loot Hunter installieren)</value>
+  </data>
+  <data name="NameCopiedToClipboard" xml:space="preserve">
+    <value>Name in die Zwischenablage kopiert</value>
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>Brauchst du Hilfe?</value>
+  </data>
+  <data name="NoItemsRemainingToBeCopied" xml:space="preserve">
+    <value>Keine verbleibenden Gegenstände zum Kopieren.</value>
+  </data>
+  <data name="NoItemsRequiredToBeCopied" xml:space="preserve">
+    <value>Keine benötigten Gegenstände zum Kopieren.</value>
+  </data>
+  <data name="NoNeedToBuy" xml:space="preserve">
+    <value>Kauf nicht nötig</value>
+  </data>
+  <data name="NoRemainingFishThatFeeshCanCatch" xml:space="preserve">
+    <value>Keine verbleibenden Fische, die Feesh fangen kann.</value>
+  </data>
+  <data name="NoRemainingItemsThatGatherChillCan" xml:space="preserve">
+    <value>Keine verbleibenden Gegenstände, die Gather &amp; Chill sammeln kann.</value>
+  </data>
+  <data name="NowProcessingX" xml:space="preserve">
+    <value>Wird verarbeitet: {0}</value>
+  </data>
+  <data name="NumberCraftable" xml:space="preserve">
+    <value>Herstellbare Anzahl</value>
+  </data>
+  <data name="NumberOfTimesToAdd" xml:space="preserve">
+    <value>Anzahl der Hinzufügungen</value>
+  </data>
+  <data name="OnlyRestockNonCraftedItems" xml:space="preserve">
+    <value>Nur nicht hergestellte Gegenstände auffüllen</value>
+  </data>
+  <data name="OnlyShowHQCrafts" xml:space="preserve">
+    <value>Nur HQ-Herstellungen anzeigen</value>
+  </data>
+  <data name="OpenRecipeLog" xml:space="preserve">
+    <value>Rezept im Notizbuch öffnen</value>
+  </data>
+  <data name="OptimalWorldForBuying" xml:space="preserve">
+    <value>Optimale Welt zum Kaufen</value>
+  </data>
+  <data name="OverallListProgressXX" xml:space="preserve">
+    <value>Gesamtfortschritt der Liste: {0} / {1}</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pausieren</value>
+  </data>
+  <data name="PleaseAddItemsToYourListTo" xml:space="preserve">
+    <value>Bitte füge deiner Liste Gegenstände hinzu, um den Zutaten-Tab zu befüllen.</value>
+  </data>
+  <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>Bitte aktiviere Allagan Tools für die Gehilfen-Funktionen.</value>
+  </data>
+  <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>Bitte installiere Allagan Tools für die Gehilfen-Funktionen.</value>
+  </data>
+  <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
+    <value>Bitte führe dieses Rezept im Simulator aus, um Ergebnisse zu erhalten.</value>
+  </data>
+  <data name="PreCraftItems" xml:space="preserve">
+    <value>Vorprodukte</value>
+  </data>
+  <data name="PremadeLists" xml:space="preserve">
+    <value>Vorgefertigte Listen</value>
+  </data>
+  <data name="QuantityForSaleAllWorlds" xml:space="preserve">
+    <value>Zum Verkauf stehende Menge (alle Welten)</value>
+  </data>
+  <data name="QuickSynthAppliedToAllListItems" xml:space="preserve">
+    <value>Eilsynthese auf alle Listeneinträge angewendet.</value>
+  </data>
+  <data name="QuickSynthesisThisItem" xml:space="preserve">
+    <value>Diesen Gegenstand per Eilsynthese herstellen</value>
+  </data>
+  <data name="RawIngredients" xml:space="preserve">
+    <value>Rohzutaten</value>
+  </data>
+  <data name="RawIngredientsRequired" xml:space="preserve">
+    <value>Benötigte Rohzutaten</value>
+  </data>
+  <data name="RecipeInformation" xml:space="preserve">
+    <value>Rezeptinformationen</value>
+  </data>
+  <data name="Recipes" xml:space="preserve">
+    <value>Rezepte</value>
+  </data>
+  <data name="REFRESHINGLISTQUANTITIES" xml:space="preserve">
+    <value>LISTENMENGEN WERDEN AKTUALISIERT</value>
+  </data>
+  <data name="RemainingItemsCopiedToClipboard" xml:space="preserve">
+    <value>Verbleibende Gegenstände in die Zwischenablage kopiert.</value>
+  </data>
+  <data name="RemainingNeeded" xml:space="preserve">
+    <value>Noch benötigt</value>
+  </data>
+  <data name="ReplacesGatherChillsGatherListWithAll" xml:space="preserve">
+    <value>Ersetzt die Sammelliste von Gather &amp; Chill durch alle verbleibenden sammelbaren Zutaten.</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Benötigt</value>
+  </data>
+  <data name="RequiredItemsCopiedToClipboard" xml:space="preserve">
+    <value>Benötigte Gegenstände in die Zwischenablage kopiert.</value>
+  </data>
+  <data name="Requirements" xml:space="preserve">
+    <value>Anforderungen:</value>
+  </data>
+  <data name="RestockFromRetainers" xml:space="preserve">
+    <value>Über Gehilfen auffüllen</value>
+  </data>
+  <data name="RestockInventoryFromRetainers" xml:space="preserve">
+    <value>Inventar über Gehilfen auffüllen</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="RightClickingOnAHeaderWillAllow" xml:space="preserve">
+    <value>Mit einem Rechtsklick auf eine Spaltenüberschrift kannst du Spalten ein- und ausblenden oder ihre Größe ändern.</value>
+  </data>
+  <data name="RightClickingOnAnIngredientNameOpens" xml:space="preserve">
+    <value>Ein Rechtsklick auf einen Zutatennamen öffnet ein Kontextmenü mit weiteren Optionen.</value>
+  </data>
+  <data name="RightClickToEnableThisRecipe" xml:space="preserve">
+    <value>Rechtsklick, um dieses Rezept zu aktivieren.</value>
+  </data>
+  <data name="RightClickToSkipThisRecipe" xml:space="preserve">
+    <value>Rechtsklick, um dieses Rezept zu überspringen.</value>
+  </data>
+  <data name="SearchForItem" xml:space="preserve">
+    <value>Nach Gegenstand suchen</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>Liste auswählen</value>
+  </data>
+  <data name="SendRemainingToFeesh" xml:space="preserve">
+    <value>Verbleibende an Feesh senden</value>
+  </data>
+  <data name="SendRemainingToGatherChill" xml:space="preserve">
+    <value>Verbleibende an Gather &amp; Chill senden</value>
+  </data>
+  <data name="SentXItemsToGatherChill" xml:space="preserve">
+    <value>{0} Gegenstände an Gather &amp; Chill gesendet.</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs" xml:space="preserve">
+    <value>Neu zur Liste hinzugefügte Gegenstände als Eilsynthese festlegen</value>
+  </data>
+  <data name="ShowIngredientsUsedForThis" xml:space="preserve">
+    <value>Dafür verwendete Zutaten anzeigen</value>
+  </data>
+  <data name="ShowOnlyRecipesYouHaveMaterialsFor" xml:space="preserve">
+    <value>Nur Rezepte anzeigen, für die du Materialien hast (zum Aktualisieren umschalten)</value>
+  </data>
+  <data name="ShowsTheCraftingRequirementsProgressNeededTo" xml:space="preserve">
+    <value>Zeigt die Herstellungsanforderungen: den nötigen Fortschritt zum Abschluss der Herstellung, die Belastbarkeit des Rezepts und das Qualitätsziel für die höchste Qualitätsstufe (bei einem Sammlerstück). Nutze diese Informationen, um bei Bedarf ein passendes Makro auszuwählen.</value>
+  </data>
+  <data name="SkipCraftingUnnecessaryMaterials" xml:space="preserve">
+    <value>Herstellung unnötiger Materialien überspringen</value>
+  </data>
+  <data name="SkippingXDueToHavingEnoughIn" xml:space="preserve">
+    <value>{0} wird übersprungen, da genug im Inventar vorhanden ist [Gegenstände überspringen, von denen du bereits genug hast]</value>
+  </data>
+  <data name="SkipUpToListAmount" xml:space="preserve">
+    <value>Bis zur Listenmenge überspringen</value>
+  </data>
+  <data name="SomethingWentWrongCreatingTheTableTry" xml:space="preserve">
+    <value>Beim Erstellen der Tabelle ist etwas schiefgelaufen. Erneut versuchen?</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Sortieren</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Quellen</value>
+  </data>
+  <data name="StartCraftingList" xml:space="preserve">
+    <value>Herstellungsliste starten</value>
+  </data>
+  <data name="StopFeesh" xml:space="preserve">
+    <value>Feesh stoppen</value>
+  </data>
+  <data name="StopGatherChill" xml:space="preserve">
+    <value>Gather &amp; Chill stoppen</value>
+  </data>
+  <data name="SwitchCraftedJob" xml:space="preserve">
+    <value>Herstellenden Job wechseln</value>
+  </data>
+  <data name="TheImportedListHasNoItemsPlease" xml:space="preserve">
+    <value>Die importierte Liste enthält keine Gegenstände. Bitte überprüfe deinen Import und versuche es erneut.</value>
+  </data>
+  <data name="TheseItemsWillTryToBeAdded" xml:space="preserve">
+    <value>Diese Gegenstände werden nach Möglichkeit als Eilsynthese hinzugefügt, da die Standardeinstellung aktiviert ist.</value>
+  </data>
+  <data name="ThisHasBeenReworkedHavingThisEnabled" xml:space="preserve">
+    <value>Dies wurde überarbeitet! Ist dies aktiviert, werden alle Mengen in deiner Liste angepasst, statt nur nicht benötigte Herstellungen zu entfernen. Bei Bedarf werden nun auch weitere Herstellungen hinzugefügt. Außerdem wird die Liste anschließend sortiert, damit in der richtigen Reihenfolge hergestellt wird, falls du Gegenstände entfernt hast.
+
+Kurzer Hinweis: Der ausgewählte Gegenstand wird als "Endprodukt" behandelt, und es werden nur die dafür benötigten Vorprodukte angepasst - nicht aber das, wofür dieser Gegenstand verwendet wird. Wenn du z. B. Bauholz änderst, werden Herstellungen, die dieses Bauholz verwenden, nicht aktualisiert.</value>
+  </data>
+  <data name="ThisIngredientsTableShowsYouEverythingNeeded" xml:space="preserve">
+    <value>Diese Zutatentabelle zeigt dir alles, was du zum Herstellen der Gegenstände auf deiner Liste brauchst. In ihrer Grundfunktion zeigt die Tabelle z. B., wie viel von einer Zutat du im Inventar hast, woher eine Zutat stammt, ob sie in einem bestimmten Gebiet gesammelt werden kann usw.</value>
+  </data>
+  <data name="ThisItemCannotBeQuickSynthed" xml:space="preserve">
+    <value>Dieser Gegenstand kann nicht per Eilsynthese hergestellt werden.</value>
+  </data>
+  <data name="ThisWillCopy" xml:space="preserve">
+    <value>Folgendes wird kopiert:</value>
+  </data>
+  <data name="ThisWillSortYourListByRecipe" xml:space="preserve">
+    <value>Dadurch wird deine Liste erst nach Rezepttiefe und dann nach Schwierigkeit sortiert. Die Rezepttiefe ergibt sich daraus, wie viele der Zutaten von anderen Rezepten auf der Liste abhängen.
+
+Zum Beispiel: {0} benötigt {1}, das wiederum {2} benötigt, wodurch dieses Rezept eine Tiefe von 3 hat, wenn all diese Gegenstände auf der Liste stehen.
+Gegenstände ohne Abhängigkeit von anderen Rezepten haben eine Tiefe von 1 und stehen daher ganz oben in der Liste, z. B. {3}
+
+Abschließend wird nach der Schwierigkeit der Rezepte im Spiel sortiert, was hoffentlich ähnliche Herstellungen gruppiert.</value>
+  </data>
+  <data name="ThisWillToggleAllItemsInThis" xml:space="preserve">
+    <value>Dadurch werden alle Gegenstände in dieser Liste zwischen übersprungen und aktiviert umgeschaltet.</value>
+  </data>
+  <data name="TipFilterOnRemainingNeededAndSources" xml:space="preserve">
+    <value>Tipp: Filtere beim Sammeln nach "Noch benötigt" und "Quellen", um fehlende Gegenstände einzugrenzen, und sortiere zusätzlich nach Sammelgebiet,
+um Reisezeiten zu verkürzen.</value>
+  </data>
+  <data name="Toggle" xml:space="preserve">
+    <value>Umschalten</value>
+  </data>
+  <data name="UsedInX" xml:space="preserve">
+    <value>Verwendet in:
+{0}</value>
+  </data>
+  <data name="UsedToCraft" xml:space="preserve">
+    <value>Verwendet für</value>
+  </data>
+  <data name="UserLists" xml:space="preserve">
+    <value>Benutzerlisten</value>
+  </data>
+  <data name="WillContinueToCraftMaterialsWhilstYour" xml:space="preserve">
+    <value>Stellt weiterhin Materialien her, solange dein Inventar weniger von einem Material enthält als die Menge, die die Liste herstellen würde, wenn sie bei null beginnen würde.
+
+[Ergebnismenge des Rezepts] x [Anzahl der Herstellungen] ist kleiner als [Menge im Inventar].
+
+Verwende dies, wenn du Materialien für Gegenstände herstellst, die nicht auf deiner Liste stehen (z. B. Projekte der Gesellschaftswerkstätte)
+
+Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvalidierung so angepasst, dass hergestellte Gegenstände, in denen die Zutat verwendet werden könnte, nicht mehr geprüft werden.</value>
+  </data>
+  <data name="WillSkipCraftingAnyUnnecessaryMaterials" xml:space="preserve">
+    <value>Überspringt die Herstellung aller Materialien, die für deine Liste nicht nötig sind.</value>
+  </data>
+  <data name="YouCanClickOnTheColumnHeaders" xml:space="preserve">
+    <value>Du kannst auf die Spaltenüberschriften klicken, um die Ergebnisse zu filtern - entweder per Texteingabe oder über einen vorgegebenen Filter.</value>
+  </data>
+  <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
+    <value>Du kannst den Funktionsumfang der Tabelle erweitern, indem du folgende Plugins installierst:
+- Allagan Tools (aktiviert alle Gehilfen-Funktionen)
+- Item Vendor Lookup
+- Gatherbuddy
+- Gather &amp; Chill (Gegenstände sammeln oder zu dessen Sammelliste hinzufügen)
+- WahTools (Fische mit Feesh fangen)
+- Monster Loot Hunter</value>
+  </data>
+  <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
+    <value>Du hast Verbrauchsgegenstände für Eilsynthesen nicht aktiviert. Jetzt einschalten?</value>
+  </data>
+  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
+    <value>Du hast die Allagan-Tools-Integration deaktiviert.</value>
+  </data>
+</root>

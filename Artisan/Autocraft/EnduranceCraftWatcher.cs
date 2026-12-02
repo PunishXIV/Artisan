@@ -41,8 +41,8 @@ namespace Artisan.Autocraft
                     }
 
                     Endurance.ToggleEndurance(false);
-                    Svc.Toasts.ShowError("You crafted a non-HQ item. Disabling Endurance.");
-                    DuoLog.Error("You crafted a non-HQ item. Disabling Endurance.");
+                    Svc.Toasts.ShowError(EnduranceStrings.YouCraftedANonHQItemDisabling);
+                    DuoLog.Error(EnduranceStrings.YouCraftedANonHQItemDisabling);
                 }
             }
         }
@@ -77,14 +77,14 @@ namespace Artisan.Autocraft
                 if (cancelled)
                 {
                     Endurance.ToggleEndurance(false);
-                    Svc.Toasts.ShowError("You've cancelled a craft. Disabling Endurance.");
-                    DuoLog.Error("You've cancelled a craft. Disabling Endurance.");
+                    Svc.Toasts.ShowError(EnduranceStrings.YouveCancelledACraftDisablingEndurance);
+                    DuoLog.Error(EnduranceStrings.YouveCancelledACraftDisablingEndurance);
                 }
                 else if (finalStep.Progress < craft.CraftProgress && P.Config.EnduranceStopFail)
                 {
                     Endurance.ToggleEndurance(false);
-                    Svc.Toasts.ShowError("You failed a craft. Disabling Endurance.");
-                    DuoLog.Error("You failed a craft. Disabling Endurance.");
+                    Svc.Toasts.ShowError(EnduranceStrings.YouFailedACraftDisablingEndurance);
+                    DuoLog.Error(EnduranceStrings.YouFailedACraftDisablingEndurance);
                 }
                 else if (P.Config.CraftingX && P.Config.CraftX > 0)
                 {

@@ -49,19 +49,19 @@ namespace Artisan.UI.Tables
             return Math.Max(baseWidth * ImGuiHelpers.GlobalScale, headerWidth);
         }
 
-        public readonly IdColumn _idColumn = new() { Label = "ID" };
-        public readonly NameColumn _nameColumn = new() { Label = "Item Name" };
-        public readonly RequiredColumn _requiredColumn = new() { Label = "Required" };
-        public readonly InventoryCountColumn _inventoryColumn = new() { Label = "Inventory" };
-        public readonly RetainerCountColumn _retainerColumn = new() { Label = "Retainers" };
-        public readonly RemaingCountColumn _remainingColumn = new() { Label = "Remaining Needed" };
-        public readonly CraftableColumn _craftableColumn = new() { Label = "Sources" };
-        public readonly CraftableCountColumn _craftableCountColumn = new() { Label = "Number Craftable" };
-        public readonly CraftItemsColumn _craftItemsColumn = new() { Label = "Used to Craft" };
-        public readonly ItemCategoryColumn _itemCategoryColumn = new() { Label = "Category" };
-        public readonly GatherItemLocationColumn _gatherItemLocationColumn = new() { Label = "Gathered Zone" };
-        public readonly CheapestServerColumn _cheapestServerColumn = new() { Label = "Optimal World For Buying" };
-        public readonly NumberForSaleColumn _numberForSaleColumn = new() { Label = "Quantity For Sale (All Worlds)" };
+        public readonly IdColumn _idColumn = new() { Label = ListsStrings.ID };
+        public readonly NameColumn _nameColumn = new() { Label = ListsStrings.ItemName };
+        public readonly RequiredColumn _requiredColumn = new() { Label = ListsStrings.Required };
+        public readonly InventoryCountColumn _inventoryColumn = new() { Label = CommonStrings.Inventory };
+        public readonly RetainerCountColumn _retainerColumn = new() { Label = CommonStrings.Retainers };
+        public readonly RemaingCountColumn _remainingColumn = new() { Label = ListsStrings.RemainingNeeded };
+        public readonly CraftableColumn _craftableColumn = new() { Label = ListsStrings.Sources };
+        public readonly CraftableCountColumn _craftableCountColumn = new() { Label = ListsStrings.NumberCraftable };
+        public readonly CraftItemsColumn _craftItemsColumn = new() { Label = ListsStrings.UsedToCraft };
+        public readonly ItemCategoryColumn _itemCategoryColumn = new() { Label = ListsStrings.Category };
+        public readonly GatherItemLocationColumn _gatherItemLocationColumn = new() { Label = ListsStrings.GatheredZone };
+        public readonly CheapestServerColumn _cheapestServerColumn = new() { Label = ListsStrings.OptimalWorldForBuying };
+        public readonly NumberForSaleColumn _numberForSaleColumn = new() { Label = ListsStrings.QuantityForSaleAllWorlds };
 
         private static bool GatherBuddy =>
             DalamudReflector.TryGetDalamudPlugin("GatherBuddy", out var _, false, true);
@@ -203,7 +203,7 @@ namespace Artisan.UI.Tables
                 if (selected)
                 {
                     ImGui.SetClipboardText(item.Data.Name.ToString());
-                    Notify.Success("Name copied to clipboard");
+                    Notify.Success(ListsStrings.NameCopiedToClipboard);
                 }
 
                 if (ImGui.IsItemHovered())
@@ -217,7 +217,7 @@ namespace Artisan.UI.Tables
                         sb.Append($"{usedin.NameOfRecipe()} - {amountUsed}\r\n");
                     }
                     ImGui.BeginTooltip();
-                    ImGui.Text($"Used in:\r\n{sb}");
+                    ImGui.Text(string.Format(ListsStrings.UsedInX, sb));
                     ImGui.EndTooltip();
                 }
             }
@@ -430,7 +430,7 @@ namespace Artisan.UI.Tables
                         if (ImGui.IsItemHovered())
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"Click to travel to {server}.");
+                            ImGui.Text(string.Format(ListsStrings.ClickToTravelToX, server));
                             ImGui.EndTooltip();
                         }
 
@@ -444,12 +444,12 @@ namespace Artisan.UI.Tables
                 {
                     if (item.Remaining == 0)
                     {
-                        ImGui.Text($"No need to buy");
+                        ImGui.Text(ListsStrings.NoNeedToBuy);
                         return;
                     }
 
                     using var smallBtnStyle = ImRaii.PushStyle(ImGuiStyleVar.FramePadding, new Vector2(ImGui.GetStyle().FramePadding.X, 0));
-                    if (ImGui.Button($"Fetch Prices"))
+                    if (ImGui.Button(ListsStrings.FetchPrices))
                     {
                         P.UniversalsisClient.PlayerWorld = Svc.Objects.LocalPlayer?.CurrentWorld.RowId;
                         Task.Run(() => P.UniversalsisClient.GetRegionData(item.Data.RowId, ref item.MarketboardData));
@@ -744,7 +744,7 @@ namespace Artisan.UI.Tables
 
             if (Marketboard)
             {
-                if (ImGui.Selectable("Market Board Lookup"))
+                if (ImGui.Selectable(ListsStrings.MarketBoardLookup))
                 {
                     Chat.SendMessage($"/pmb {item.Data.Name.ToDalamudString()}");
                 }
@@ -758,17 +758,17 @@ namespace Artisan.UI.Tables
 
             if (RetainerInfo.GetReachableRetainerBell() == null)
             {
-                ImGui.TextDisabled($"Fetch From Retainer (please stand by a bell)");
+                ImGui.TextDisabled(ListsStrings.FetchFromRetainerPleaseStandByA);
             }
             else
             {
                 if (RetainerInfo.TM.IsBusy)
                 {
-                    ImGui.TextDisabled($"Currently fetching. Please wait.");
+                    ImGui.TextDisabled(ListsStrings.CurrentlyFetchingPleaseWait);
                     return;
                 }
 
-                if (!ImGui.Selectable("Fetch From Retainer"))
+                if (!ImGui.Selectable(ListsStrings.FetchFromRetainer))
                     return;
 
                 var howManyToGet = item.Required - item.Inventory;
@@ -793,7 +793,7 @@ namespace Artisan.UI.Tables
 
                 if (item.Sources.Contains(1) && isOnList.Value)
                 {
-                    if (ImGui.Selectable($"Show ingredients used for this"))
+                    if (ImGui.Selectable(ListsStrings.ShowIngredientsUsedForThis))
                     {
                         FilteredItems.Clear();
                         var idx = 0;
@@ -813,7 +813,7 @@ namespace Artisan.UI.Tables
 
             if (CraftFiltered)
             {
-                if (!ImGui.Selectable($"Clear Filters"))
+                if (!ImGui.Selectable(ListsStrings.ClearFilters))
                     return;
 
                 CraftFiltered = false;
@@ -829,7 +829,7 @@ namespace Artisan.UI.Tables
 
             if (MonsterLookup)
             {
-                if (!ImGui.Selectable("Monster Loot Lookup"))
+                if (!ImGui.Selectable(ListsStrings.MonsterLootLookup))
                     return;
 
                 try
@@ -843,7 +843,7 @@ namespace Artisan.UI.Tables
             }
             else
             {
-                ImGui.TextDisabled("Monster Loot Lookup (Please install Monster Loot Hunter)");
+                ImGui.TextDisabled(ListsStrings.MonsterLootLookupPleaseInstallMonsterLoot);
             }
         }
 
@@ -856,7 +856,7 @@ namespace Artisan.UI.Tables
             {
                 if (ItemVendorLocation.ItemHasVendor(item.Data.RowId))
                 {
-                    if (!ImGui.Selectable("Item Vendor Lookup"))
+                    if (!ImGui.Selectable(ListsStrings.ItemVendorLookup))
                         return;
 
                     try
@@ -871,7 +871,7 @@ namespace Artisan.UI.Tables
             }
             else
             {
-                ImGui.TextDisabled("Item Vendor Lookup (Please install Item Vendor Location)");
+                ImGui.TextDisabled(ListsStrings.ItemVendorLookupPleaseInstallItemVendor);
             }
         }
 
@@ -880,7 +880,7 @@ namespace Artisan.UI.Tables
             if (item.Data.RowId == 0)
                 return;
 
-            if (!ImGui.Selectable("Search for Item"))
+            if (!ImGui.Selectable(ListsStrings.SearchForItem))
                 return;
 
             try
@@ -906,7 +906,7 @@ namespace Artisan.UI.Tables
 
             if (GatherChill.IsBusy())
             {
-                if (ImGui.Selectable("Stop Gather & Chill"))
+                if (ImGui.Selectable(ListsStrings.StopGatherChill))
                 {
                     try
                     {
@@ -918,17 +918,17 @@ namespace Artisan.UI.Tables
                     }
                 }
             }
-            else if (ImGui.Selectable("Gather with Gather & Chill"))
+            else if (ImGui.Selectable(ListsStrings.GatherWithGatherChill))
             {
                 try
                 {
                     if (GatherChill.GatherItem(item.Data.RowId, amount))
                     {
-                        Notify.Success($"Gathering {amount}x {item.Data.Name} with Gather & Chill.");
+                        Notify.Success(string.Format(ListsStrings.GatheringXXXWithGatherChill, amount, item.Data.Name));
                         GatherChill.OpenOverlay();
                     }
                     else
-                        Notify.Error($"Gather & Chill could not start gathering {item.Data.Name}.");
+                        Notify.Error(string.Format(ListsStrings.GatherChillCouldNotStartGatheringX, item.Data.Name));
                 }
                 catch (Exception e)
                 {
@@ -936,18 +936,18 @@ namespace Artisan.UI.Tables
                 }
             }
 
-            if (!ImGui.Selectable("Add to Gather & Chill List"))
+            if (!ImGui.Selectable(ListsStrings.AddToGatherChillList))
                 return;
 
             try
             {
                 if (GatherChill.AddToGatherList([(item.Data.RowId, amount)]) > 0)
                 {
-                    Notify.Success($"Added {amount}x {item.Data.Name} to Gather & Chill.");
+                    Notify.Success(string.Format(ListsStrings.AddedXXXToGatherChill, amount, item.Data.Name));
                     GatherChill.OpenWindow();
                 }
                 else
-                    Notify.Error($"Gather & Chill could not add {item.Data.Name}.");
+                    Notify.Error(string.Format(ListsStrings.GatherChillCouldNotAddX, item.Data.Name));
             }
             catch (Exception e)
             {
@@ -962,7 +962,7 @@ namespace Artisan.UI.Tables
 
             if (GatherBuddy)
             {
-                if (!ImGui.Selectable("Gather with Gatherbuddy"))
+                if (!ImGui.Selectable(ListsStrings.GatherWithGatherbuddy))
                     return;
 
                 try
@@ -979,7 +979,7 @@ namespace Artisan.UI.Tables
             }
             else
             {
-                ImGui.TextDisabled("Gather with Gatherbuddy (Please install Gatherbuddy)");
+                ImGui.TextDisabled(ListsStrings.GatherWithGatherbuddyPleaseInstallGatherbuddy);
             }
         }
 
@@ -993,7 +993,7 @@ namespace Artisan.UI.Tables
 
             if (Feesh.IsBusy())
             {
-                if (!ImGui.Selectable("Stop Feesh"))
+                if (!ImGui.Selectable(ListsStrings.StopFeesh))
                     return;
 
                 try
@@ -1009,7 +1009,7 @@ namespace Artisan.UI.Tables
                 return;
             }
 
-            if (!ImGui.Selectable("Catch with Feesh"))
+            if (!ImGui.Selectable(ListsStrings.CatchWithFeesh))
                 return;
 
             var amount = Math.Max(1, item.Remaining);
@@ -1017,9 +1017,9 @@ namespace Artisan.UI.Tables
             try
             {
                 if (Feesh.Catch(item.Data.RowId, amount))
-                    Notify.Success($"Catching {amount}x {item.Data.Name} with Feesh.");
+                    Notify.Success(string.Format(ListsStrings.CatchingXXXWithFeesh, amount, item.Data.Name));
                 else
-                    Notify.Error($"Feesh could not start catching {item.Data.Name}. Its log says why.");
+                    Notify.Error(string.Format(ListsStrings.FeeshCouldNotStartCatchingXIts, item.Data.Name));
             }
             catch (Exception e)
             {

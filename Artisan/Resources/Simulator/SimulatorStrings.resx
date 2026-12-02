@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AssumeNormalConditionOnly" xml:space="preserve">
+    <value>Assume Normal Condition only</value>
+  </data>
+  <data name="AverageQualityX" xml:space="preserve">
+    <value>Average quality: {0}%</value>
+  </data>
+  <data name="AverageYieldX" xml:space="preserve">
+    <value>Average yield: {0:f3}</value>
+  </data>
+  <data name="Breakpoint1Success" xml:space="preserve">
+    <value>Breakpoint 1 success</value>
+  </data>
+  <data name="Breakpoint2Success" xml:space="preserve">
+    <value>Breakpoint 2 success</value>
+  </data>
+  <data name="Breakpoint3Success" xml:space="preserve">
+    <value>Breakpoint 3 success</value>
+  </data>
+  <data name="CannotUseX" xml:space="preserve">
+    <value>Cannot use {0}.</value>
+  </data>
+  <data name="ConditionXX" xml:space="preserve">
+    <value>Condition: {0} -&gt; {1}</value>
+  </data>
+  <data name="ControlXXX" xml:space="preserve">
+    <value>Control: {0} ({1} + {2})</value>
+  </data>
+  <data name="CPXXX" xml:space="preserve">
+    <value>CP: {0} / {1} ({2}%)</value>
+  </data>
+  <data name="CPXXX2" xml:space="preserve">
+    <value>CP: {0} ({1} + {2})</value>
+  </data>
+  <data name="CrafterStats" xml:space="preserve">
+    <value>Crafter Stats</value>
+  </data>
+  <data name="CraftsmanshipXXX" xml:space="preserve">
+    <value>Craftsmanship: {0} ({1} + {2})</value>
+  </data>
+  <data name="ExportAsMacro" xml:space="preserve">
+    <value>Export As Macro</value>
+  </data>
+  <data name="FailureDueToDurabilityRunningOut" xml:space="preserve">
+    <value>Failure due to durability running out</value>
+  </data>
+  <data name="FailureDueToLackOfQuality" xml:space="preserve">
+    <value>Failure due to lack of quality</value>
+  </data>
+  <data name="Gearset" xml:space="preserve">
+    <value>Gearset</value>
+  </data>
+  <data name="GearsetNameAndItemLevel" xml:space="preserve">
+    <value>{0} (ilvl {1})</value>
+  </data>
+  <data name="GenerateSolution" xml:space="preserve">
+    <value>Generate Solution</value>
+  </data>
+  <data name="GeneratingSolutionPleaseWait" xml:space="preserve">
+    <value>Generating solution, please wait.</value>
+  </data>
+  <data name="GUISim" xml:space="preserve">
+    <value>GUI Sim</value>
+  </data>
+  <data name="HQ" xml:space="preserve">
+    <value>HQ</value>
+  </data>
+  <data name="IngredientLayouts" xml:space="preserve">
+    <value>Ingredient Layouts</value>
+  </data>
+  <data name="InThisSimulatorYouCanTestOut" xml:space="preserve">
+    <value>In this simulator, you can test out different solvers against recipes and analyze how well they perform. You can set your HQ ingredient layouts, set consumables and even which gearset to use. The simulator can be configured to randomize conditions or use "Normal" condition only, so actual execution mileage may vary.</value>
+  </data>
+  <data name="ManipulationUnlockedX" xml:space="preserve">
+    <value>Manipulation Unlocked: {0}</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manual...</value>
+  </data>
+  <data name="ManualMode" xml:space="preserve">
+    <value>Manual Mode</value>
+  </data>
+  <data name="MassSimMode" xml:space="preserve">
+    <value>Mass Sim Mode</value>
+  </data>
+  <data name="MasterRecipe" xml:space="preserve">
+    <value>Master Recipe</value>
+  </data>
+  <data name="Material" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="MaxQuality" xml:space="preserve">
+    <value>Max quality</value>
+  </data>
+  <data name="NormalRecipe" xml:space="preserve">
+    <value>Normal Recipe</value>
+  </data>
+  <data name="NQ" xml:space="preserve">
+    <value>NQ</value>
+  </data>
+  <data name="NumIterations" xml:space="preserve">
+    <value>Num iterations</value>
+  </data>
+  <data name="PleaseAddAGearsetForX" xml:space="preserve">
+    <value>Please add a gearset for {0}</value>
+  </data>
+  <data name="PleaseHaveAGearsetSelectedFromAbove" xml:space="preserve">
+    <value>Please have a gearset selected from above to use this feature.</value>
+  </data>
+  <data name="PleaseProvideANameForTheMacro" xml:space="preserve">
+    <value>Please provide a name for the macro</value>
+  </data>
+  <data name="PleaseSelectARecipeToUseSimulator" xml:space="preserve">
+    <value>Please select a recipe to use simulator</value>
+  </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>Please wait...</value>
+  </data>
+  <data name="PreconfiguredMode" xml:space="preserve">
+    <value>Preconfigured Mode</value>
+  </data>
+  <data name="QualityIQX" xml:space="preserve">
+    <value>Quality (IQ: {0})</value>
+  </data>
+  <data name="RefreshStats" xml:space="preserve">
+    <value>Refresh stats</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>Restart!</value>
+  </data>
+  <data name="RestartAndSolve" xml:space="preserve">
+    <value>Restart and solve</value>
+  </data>
+  <data name="RestartAndSolveUntil" xml:space="preserve">
+    <value>Restart and solve until...</value>
+  </data>
+  <data name="RestartWithSeed" xml:space="preserve">
+    <value>Restart with seed:</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>Run!</value>
+  </data>
+  <data name="RunSimulatedSolver" xml:space="preserve">
+    <value>Run Simulated Solver</value>
+  </data>
+  <data name="SelectFood" xml:space="preserve">
+    <value>Select Food</value>
+  </data>
+  <data name="SelectGearset" xml:space="preserve">
+    <value>Select Gearset</value>
+  </data>
+  <data name="SelectMedicine" xml:space="preserve">
+    <value>Select Medicine</value>
+  </data>
+  <data name="SelectSolver" xml:space="preserve">
+    <value>Select Solver</value>
+  </data>
+  <data name="SimulatorResultX" xml:space="preserve">
+    <value>Simulator Result - {0}</value>
+  </data>
+  <data name="SolveAll" xml:space="preserve">
+    <value>Solve all</value>
+  </data>
+  <data name="SolveNext" xml:space="preserve">
+    <value>Solve next</value>
+  </data>
+  <data name="SolverError" xml:space="preserve">
+    <value>Solver error</value>
+  </data>
+  <data name="SpecialistX" xml:space="preserve">
+    <value>Specialist: {0}</value>
+  </data>
+  <data name="SplendorousCosmicToolX" xml:space="preserve">
+    <value>Splendorous/Cosmic Tool: {0}</value>
+  </data>
+  <data name="StartingQualityPercent" xml:space="preserve">
+    <value>Starting quality percent</value>
+  </data>
+  <data name="StartingQualityXXXHQChance" xml:space="preserve">
+    <value>Starting Quality: {0} / {1} ({2}% HQ chance, {3}% quality)</value>
+  </data>
+  <data name="StatusXSuggestionXX" xml:space="preserve">
+    <value>Status: {0}, Suggestion: {1} ({2})</value>
+  </data>
+  <data name="StopRunning" xml:space="preserve">
+    <value>Stop Running</value>
+  </data>
+  <data name="SuccessSomeQuality" xml:space="preserve">
+    <value>Success, some quality</value>
+  </data>
+  <data name="SwitchToCustomStatMode" xml:space="preserve">
+    <value>Switch to Custom Stat Mode</value>
+  </data>
+  <data name="SwitchToGearsetMode" xml:space="preserve">
+    <value>Switch to Gearset Mode</value>
+  </data>
+  <data name="ThisWillAlsoAutomaticallyAssignTheMacro" xml:space="preserve">
+    <value>This will also automatically assign the macro to this recipe.</value>
+  </data>
+  <data name="TransitionProbabilityToX" xml:space="preserve">
+    <value>Transition probability to {0}</value>
+  </data>
+  <data name="WarningDetectedMateriaDifference" xml:space="preserve">
+    <value>Warning: Detected Materia difference. Please update gearset</value>
+  </data>
+  <data name="XHasFailed" xml:space="preserve">
+    <value>{0} has failed</value>
+  </data>
+  <data name="XXCP" xml:space="preserve">
+    <value>{0} - {1} CP</value>
+  </data>
+  <data name="XXCpXDur" xml:space="preserve">
+    <value>{0} ({1}cp, {2}dur)</value>
+  </data>
+</root>

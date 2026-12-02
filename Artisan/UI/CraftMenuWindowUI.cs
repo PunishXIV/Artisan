@@ -35,7 +35,7 @@ namespace Artisan.UI
             TitleBarButtons.Add(new()
             {
                 Icon = FontAwesomeIcon.Cog,
-                ShowTooltip = () => ImGui.SetTooltip("Open Config"),
+                ShowTooltip = () => ImGui.SetTooltip(CommonStrings.OpenConfig),
                 Click = (x) => P.PluginUi.IsOpen = true,
             });
         }
@@ -102,7 +102,7 @@ namespace Artisan.UI
                 if (foundRecipe == null && expertRecipe)
                     changed = true;
 
-                if (ImGui.Checkbox("Automatic Action Execution Mode", ref autoMode))
+                if (ImGui.Checkbox(CraftingStrings.AutomaticActionExecutionMode, ref autoMode))
                 {
                     P.Config.AutoMode = autoMode;
                     P.Config.Save();
@@ -116,7 +116,7 @@ namespace Artisan.UI
                     ImGui.BeginDisabled();
                 }
 
-                if (ImGui.Checkbox("Endurance Mode Toggle", ref enable))
+                if (ImGui.Checkbox(CraftingStrings.EnduranceModeToggle, ref enable))
                 {
                     Endurance.ToggleEndurance(enable);
                 }
@@ -124,7 +124,7 @@ namespace Artisan.UI
                 if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID) && !Endurance.Enable)
                 {
                     ImGui.EndDisabled();
-                    ImGuiEx.Text(ImGuiColors.DalamudYellow, $"Missing Ingredients:\r\n- {string.Join("\r\n- ", PreCrafting.MissingIngredients(recipe))}");
+                    ImGuiEx.Text(ImGuiColors.DalamudYellow, string.Format(CraftingStrings.MissingIngredientsList, string.Join("\r\n- ", PreCrafting.MissingIngredients(recipe))));
                 }
 
                 ExpertProfile profile = CraftingProcessor.GetExpertProfileForRecipe(config);
@@ -137,7 +137,7 @@ namespace Artisan.UI
 
                     if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert"))
                     {
-                        ImGui.TextWrapped("These settings are overridden by your current expert profile.\r\nDisable that option to set it for each recipe.");
+                        ImGui.TextWrapped(CraftingStrings.TheseSettingsAreOverriddenByYourCurrent);
                         ImGui.BeginDisabled();
                     }
 
@@ -159,9 +159,9 @@ namespace Artisan.UI
                     if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert")) ImGui.EndDisabled();
                     var mmNote = "To change Raphael solver usage, go to Settings > Raphael Solver Settings.";
                     if (SolverIs(config, "expert"))
-                        ImGuiComponents.HelpMarker($"This setting only applies to the expert solver.\r\n{mmNote}");
+                        ImGuiComponents.HelpMarker(string.Format(CraftingStrings.ThisSettingOnlyAppliesToTheExpert, mmNote));
                     if (SolverIs(config, "standard"))
-                        ImGuiComponents.HelpMarker($"This will switch the Standard Recipe Solver over to the Expert Solver for the duration of the buff.\r\n{mmNote}");
+                        ImGuiComponents.HelpMarker(string.Format(CraftingStrings.ThisWillSwitchTheStandardRecipeSolver, mmNote));
 
                     if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert")) ImGui.BeginDisabled();
 
@@ -186,10 +186,10 @@ namespace Artisan.UI
                                 ImGui.EndCombo();
                             }
                             ImGui.SameLine(0.0f, 4.0f);
-                            ExpertSettingsUI.DrawIconText("[ex] When to start");
+                            ExpertSettingsUI.DrawIconText(CraftingStrings.ExWhenToStart);
                         }
                         else
-                            ImGui.Text("Use after this many steps:");
+                            ImGui.Text(CraftingStrings.UseAfterThisManySteps);
 
                         if ((SolverIs(config, "expert") && useMMWhen == MMSet.Steps) || SolverIs(config, "standard"))
                         {
@@ -210,7 +210,7 @@ namespace Artisan.UI
                             if (SolverIs(config, "expert"))
                             {
                                 ImGui.SameLine(0.0f, 4.0f);
-                                ExpertSettingsUI.DrawIconText("[ex] Number of steps");
+                                ExpertSettingsUI.DrawIconText(CraftingStrings.ExNumberOfSteps);
                             }
                         }
                     }
@@ -227,10 +227,10 @@ namespace Artisan.UI
                         ImGui.PushItemWidth(100);
                         if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert"))
                         {
-                            ImGui.TextWrapped("This setting is overridden by your current expert profile.\r\nDisable that option to set it for each recipe.");
+                            ImGui.TextWrapped(CraftingStrings.ThisSettingIsOverriddenByYourCurrent);
                             ImGui.BeginDisabled();
                         }
-                        if (ExpertSettingsUI.SliderIntWithIcons("MaxSteadyUses", ref maxSteady, 0, 2, "[ex] Max [s!SteadyHand] uses"))
+                        if (ExpertSettingsUI.SliderIntWithIcons("MaxSteadyUses", ref maxSteady, 0, 2, CraftingStrings.ExMaxSSteadyHandUses))
                         {
                             if (expCfg.OverrideCosmicRecipeSettings)
                                 expCfg.MaxSteadyUses = maxSteady;
@@ -239,11 +239,11 @@ namespace Artisan.UI
                             changed = true;
                         }
                         if (expCfg.OverrideCosmicRecipeSettings) ImGui.EndDisabled();
-                        ImGuiComponents.HelpMarker($"This setting only applies to the expert solver.\r\nTo change Raphael solver usage, go to Settings > Raphael Solver Settings.");
+                        ImGuiComponents.HelpMarker(CraftingStrings.ThisSettingOnlyAppliesToTheExpert2);
                     }
                     else if (config.SolverIsRaph || config.SolverIsStandard)
                     {
-                        ImGui.TextWrapped($"This mission supports {Skills.SteadyHand.NameOfAction()}. To configure its usage for the Raphael solver, go to Settings > Raphael Solver Settings.");
+                        ImGui.TextWrapped(string.Format(CraftingStrings.ThisMissionSupportsXToConfigureIts, Skills.SteadyHand.NameOfAction()));
                     }
                 }
 
@@ -251,7 +251,7 @@ namespace Artisan.UI
 
                 if (SimpleTweaks.IsFocusTweakEnabled())
                 {
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudRed, $@"Warning: You have the ""Auto Focus Recipe Search"" SimpleTweak enabled. This is highly incompatible with Artisan and is recommended to disable it.");
+                    ImGuiEx.TextWrapped(ImGuiColors.DalamudRed, string.Format(CraftingStrings.WarningYouHaveTheAutoFocusRecipe));
                 }
 
                 if (Endurance.RecipeID == 0)

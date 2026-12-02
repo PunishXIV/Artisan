@@ -104,8 +104,8 @@ namespace Artisan.RawInformation
             ImGui.Begin($"###SliderQuality", ImGuiWindowFlags.NoScrollbar
                 | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoNavFocus
                 | ImGuiWindowFlags.AlwaysUseWindowPadding | ImGuiWindowFlags.NoTitleBar);
-            var textSize = ImGui.CalcTextSize("Simulated Starting Quality");
-            ImGui.TextUnformatted($"Simulated Starting Quality");
+            var textSize = ImGui.CalcTextSize(CraftingStrings.SimulatedStartingQuality);
+            ImGui.TextUnformatted(CraftingStrings.SimulatedStartingQuality);
             ImGui.PushItemWidth(textSize.Length());
             if (ImGui.SliderInt("", ref currentSimulated, 0, (int)maxFactor))
             {

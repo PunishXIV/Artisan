@@ -59,7 +59,7 @@ internal static class CraftingListContextMenu
         if (P.Config.HideContextMenus) return;
         if (!LuminaSheets.RecipeSheet.Values.TryGetFirst(x => x.ItemResult.RowId == ItemId, out var recipe)) return;
 
-        if (ImGui.Selectable($"Open Recipe Log"))
+        if (ImGui.Selectable(ListsStrings.OpenRecipeLog))
         {
             CraftingListFunctions.OpenRecipeByID(recipe.RowId);
         }

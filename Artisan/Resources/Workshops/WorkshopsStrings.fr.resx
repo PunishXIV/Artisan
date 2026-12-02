@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CreateCraftingListForThisPart" xml:space="preserve">
+    <value>Créer une liste de fabrication pour cette pièce</value>
+  </data>
+  <data name="CreateCraftingListForThisPartIncluding" xml:space="preserve">
+    <value>Créer une liste de fabrication pour cette pièce (pré-fabrications incluses)</value>
+  </data>
+  <data name="CreateCraftingListForThisPhase" xml:space="preserve">
+    <value>Créer une liste de fabrication pour cette phase</value>
+  </data>
+  <data name="CreateCraftingListForThisPhaseIncluding" xml:space="preserve">
+    <value>Créer une liste de fabrication pour cette phase (pré-fabrications incluses)</value>
+  </data>
+  <data name="CreateCraftingListForThisProject" xml:space="preserve">
+    <value>Créer une liste de fabrication pour ce projet</value>
+  </data>
+  <data name="CreateCraftingListForThisProjectIncluding" xml:space="preserve">
+    <value>Créer une liste de fabrication pour ce projet (pré-fabrications incluses)</value>
+  </data>
+  <data name="CreatingListPleaseWait" xml:space="preserve">
+    <value>Création de la liste. Veuillez patienter.</value>
+  </data>
+  <data name="InThisTabYouCanBrowseAll" xml:space="preserve">
+    <value>Dans cet onglet, vous pouvez parcourir tous les projets d'atelier de compagnie du jeu. Il est divisé en 3 sections principales. La première est un aperçu du projet complet. La deuxième détaille chacune des pièces. La dernière présente chacune des phases. Dans chaque section, vous pouvez cliquer sur un bouton pour créer une liste de fabrication contenant tout ce qu'il vous faut fabriquer pour cette section.</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>Objet</value>
+  </data>
+  <data name="NumberOfParts" xml:space="preserve">
+    <value>Nombre de pièces :</value>
+  </data>
+  <data name="NumberOfPhases" xml:space="preserve">
+    <value>Nombre de phases :</value>
+  </data>
+  <data name="NumberOfTimes2" xml:space="preserve">
+    <value>Nombre de fois</value>
+  </data>
+  <data name="PartType" xml:space="preserve">
+    <value>Type de pièce :</value>
+  </data>
+  <data name="ProjectInformation" xml:space="preserve">
+    <value>Informations sur le projet</value>
+  </data>
+  <data name="ProjectParts" xml:space="preserve">
+    <value>Pièces du projet</value>
+  </data>
+  <data name="ProjectPhases" xml:space="preserve">
+    <value>Phases du projet</value>
+  </data>
+  <data name="SelectedProject" xml:space="preserve">
+    <value>Projet sélectionné :</value>
+  </data>
+  <data name="SetQuantity" xml:space="preserve">
+    <value>Quantité par lot</value>
+  </data>
+  <data name="SetsRequired" xml:space="preserve">
+    <value>Lots requis</value>
+  </data>
+  <data name="TotalNumberOfPhases" xml:space="preserve">
+    <value>Nombre total de phases :</value>
+  </data>
+  <data name="TotalRequired" xml:space="preserve">
+    <value>Total requis</value>
+  </data>
+  <data name="XPhaseX" xml:space="preserve">
+    <value>{0} - Phase {1}</value>
+  </data>
+</root>

@@ -146,7 +146,7 @@ public class RecipeConfig
     public bool DrawFood(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Food Usage:");
+        ImGuiEx.TextV(SolversStrings.FoodUsage);
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         else ImGui.PushItemWidth(GetLargestName());
@@ -154,14 +154,14 @@ public class RecipeConfig
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"{P.Config.DefaultConsumables.FoodName} (Default)"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XDefault, P.Config.DefaultConsumables.FoodName)))
                 {
                     requiredFood = Default;
                     requiredFoodHQ = false;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(SolversStrings.Disable))
             {
                 requiredFood = Disabled;
                 requiredFoodHQ = false;
@@ -169,7 +169,7 @@ public class RecipeConfig
             }
             foreach (var x in ConsumableChecker.GetFood(true))
             {
-                if (ImGui.Selectable($"{x.Name} (Qty: {ConsumableChecker.NumberOfConsumable(x.Id, false)})"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XQtyX, x.Name, ConsumableChecker.NumberOfConsumable(x.Id, false))))
                 {
                     requiredFood = x.Id;
                     requiredFoodHQ = false;
@@ -178,7 +178,7 @@ public class RecipeConfig
             }
             foreach (var x in ConsumableChecker.GetFood(true, true))
             {
-                if (ImGui.Selectable($" {x.Name} (Qty: {ConsumableChecker.NumberOfConsumable(x.Id, true)})"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XQtyX2, x.Name, ConsumableChecker.NumberOfConsumable(x.Id, true))))
                 {
                     requiredFood = x.Id;
                     requiredFoodHQ = true;
@@ -193,7 +193,7 @@ public class RecipeConfig
     public bool DrawPotion(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Medicine Usage:");
+        ImGuiEx.TextV(SolversStrings.MedicineUsage);
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         else ImGui.PushItemWidth(GetLargestName());
@@ -201,14 +201,14 @@ public class RecipeConfig
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"{P.Config.DefaultConsumables.PotionName} (Default)"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XDefault, P.Config.DefaultConsumables.PotionName)))
                 {
                     requiredPotion = Default;
                     requiredPotionHQ = false;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(SolversStrings.Disable))
             {
                 requiredPotion = Disabled;
                 requiredPotionHQ = false;
@@ -216,7 +216,7 @@ public class RecipeConfig
             }
             foreach (var x in ConsumableChecker.GetPots(true))
             {
-                if (ImGui.Selectable($"{x.Name} (Qty: {ConsumableChecker.NumberOfConsumable(x.Id, false)})"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XQtyX, x.Name, ConsumableChecker.NumberOfConsumable(x.Id, false))))
                 {
                     requiredPotion = x.Id;
                     requiredPotionHQ = false;
@@ -225,7 +225,7 @@ public class RecipeConfig
             }
             foreach (var x in ConsumableChecker.GetPots(true, true))
             {
-                if (ImGui.Selectable($" {x.Name} (Qty: {ConsumableChecker.NumberOfConsumable(x.Id, true)})"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XQtyX2, x.Name, ConsumableChecker.NumberOfConsumable(x.Id, true))))
                 {
                     requiredPotion = x.Id;
                     requiredPotionHQ = true;
@@ -240,7 +240,7 @@ public class RecipeConfig
     public bool DrawManual(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Manual Usage:");
+        ImGuiEx.TextV(SolversStrings.ManualUsage);
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         else ImGui.PushItemWidth(GetLargestName());
@@ -248,20 +248,20 @@ public class RecipeConfig
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"{P.Config.DefaultConsumables.ManualName} (Default)"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XDefault, P.Config.DefaultConsumables.ManualName)))
                 {
                     requiredManual = Default;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(SolversStrings.Disable))
             {
                 requiredManual = Disabled;
                 changed = true;
             }
             foreach (var x in ConsumableChecker.GetManuals(true))
             {
-                if (ImGui.Selectable($"{x.Name} (Qty: {ConsumableChecker.NumberOfConsumable(x.Id, false)})"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XQtyX, x.Name, ConsumableChecker.NumberOfConsumable(x.Id, false))))
                 {
                     requiredManual = x.Id;
                     changed = true;
@@ -275,7 +275,7 @@ public class RecipeConfig
     public bool DrawSquadronManual(bool hasButton = false)
     {
         bool changed = false;
-        ImGuiEx.TextV("Squadron Manual:");
+        ImGuiEx.TextV(SolversStrings.SquadronManual);
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
         else ImGui.PushItemWidth(GetLargestName());
@@ -283,20 +283,20 @@ public class RecipeConfig
         {
             if (this != P.Config.DefaultConsumables)
             {
-                if (ImGui.Selectable($"{P.Config.DefaultConsumables.SquadronManualName} (Default)"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XDefault, P.Config.DefaultConsumables.SquadronManualName)))
                 {
                     requiredSquadronManual = Default;
                     changed = true;
                 }
             }
-            if (ImGui.Selectable("Disable"))
+            if (ImGui.Selectable(SolversStrings.Disable))
             {
                 requiredSquadronManual = Disabled;
                 changed = true;
             }
             foreach (var x in ConsumableChecker.GetSquadronManuals(true))
             {
-                if (ImGui.Selectable($"{x.Name} (Qty: {ConsumableChecker.NumberOfConsumable(x.Id, false)})"))
+                if (ImGui.Selectable(string.Format(SolversStrings.XQtyX, x.Name, ConsumableChecker.NumberOfConsumable(x.Id, false))))
                 {
                     requiredSquadronManual = x.Id;
                     changed = true;
@@ -335,9 +335,9 @@ public class RecipeConfig
         }
         if (string.IsNullOrEmpty(solver.Name))
         {
-            ImGuiEx.Text(ImGuiColors.DalamudRed, "Unable to select default solver. Please select from dropdown.");
+            ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.UnableToSelectDefaultSolverPleaseSelect);
         }
-        ImGuiEx.TextV($"Solver:");
+        ImGuiEx.TextV(SolversStrings.Solver);
         ImGui.SameLine(130f.Scale());
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
 
@@ -348,7 +348,7 @@ public class RecipeConfig
                 if (opt == default) continue;
                 if (opt.UnsupportedReason.Length > 0)
                 {
-                    ImGui.Text($"{opt.Name} is unsupported - {opt.UnsupportedReason}");
+                    ImGui.Text(string.Format(SolversStrings.XIsUnsupportedX, opt.Name, opt.UnsupportedReason));
                 }
                 else
                 {
@@ -377,13 +377,13 @@ public class RecipeConfig
             var expertProfile = CraftingProcessor.GetExpertProfileForRecipe(this);
             if (string.IsNullOrEmpty(expertProfile.Name))
             {
-                ImGuiEx.Text(ImGuiColors.DalamudRed, "Unable to select an expert solver profile. Please select from dropdown.");
+                ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.UnableToSelectAnExpertSolverProfile);
             }
 
-            ImGuiEx.TextV($"Expert Profile:");
+            ImGuiEx.TextV(SolversStrings.ExpertProfile);
             ImGui.SameLine();
 
-            ImGuiEx.IconWithTooltip(new Vector4(0.5f, 0.5f, 0.5f, 1f), FontAwesomeIcon.PencilAlt, "Add or edit expert solver profiles");
+            ImGuiEx.IconWithTooltip(new Vector4(0.5f, 0.5f, 0.5f, 1f), FontAwesomeIcon.PencilAlt, SolversStrings.AddOrEditExpertSolverProfiles);
             if (ImGui.IsItemHovered())
             {
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
@@ -417,20 +417,20 @@ public class RecipeConfig
     {
         if (craft.StatLevel >= 65 && !craft.UnlockedManipulation)
         {
-            ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, "You can now go unlock Manipulation for this job.");
-            ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, "It is highly recommended to do so as it will make crafting much easier.");
+            ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.YouCanNowGoUnlockManipulationFor);
+            ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.ItIsHighlyRecommendedToDoSo);
         }
         if (!Crafting.EnoughDelinsForCraft(this, craft, out var req))
         {
-            ImGuiEx.TextCentered(ImGuiColors.DalamudRed, $"You do not have enough {Svc.Data.GetExcelSheet<Item>().GetRow(28724).Name} for this solver ({req} required).");
+            ImGuiEx.TextCentered(ImGuiColors.DalamudRed, string.Format(SolversStrings.YouDoNotHaveEnoughXFor, Svc.Data.GetExcelSheet<Item>().GetRow(28724).Name, req));
             if (this.CurrentSolverType.Contains("Raphael"))
             {
-                ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, $"An alternative solution will be used/generated when you start crafting.");
+                ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.AnAlternativeSolutionWillBeUsedGenerated);
             }
         }
 
         if (ConsumableChecker.SkippingConsumablesByConfig(craft.Recipe))
-            ImGuiEx.Text(ImGuiColors.DalamudRed, "Consumables will not be used due to level difference setting.");
+            ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.ConsumablesWillNotBeUsedDueTo);
     }
 
     public unsafe void DrawSimulator(CraftState craft)
@@ -445,15 +445,15 @@ public class RecipeConfig
             if (solver.Name != "Expert Recipe Solver")
             {
                 if (craft.MissionHasMaterialMiracle && solver.Name == "Standard Recipe Solver" && P.Config.StandardMMUses > 0)
-                    ImGuiEx.TextCentered($"Material Miracle will give inconsistent simulator results.");
+                    ImGuiEx.TextCentered(SolversStrings.MaterialMiracleWillGiveInconsistentSimulator);
                 else
                     if (solver.Name == "Raphael Recipe Solver" && !RaphaelCache.HasSolution(craft, out _))
-                        ImGuiEx.TextCentered($"Unable to generate a simulator without a Raphael solution generated.");
+                        ImGuiEx.TextCentered(SolversStrings.UnableToGenerateASimulatorWithoutA);
                     else
                         ImGuiEx.TextCentered(hintColor, $"[{solver.Name.Split(' ')[0].Trim(":")}] {solverHint}");
             }
             else
-                ImGuiEx.TextCentered($"[Expert] Please run this recipe in the simulator for results.");
+                ImGuiEx.TextCentered(SolversStrings.ExpertPleaseRunThisRecipeInThe);
 
             if (ImGui.IsItemClicked())
             {
@@ -496,7 +496,7 @@ public class RecipeConfig
 
             if (ImGui.IsItemHovered())
             {
-                ImGuiEx.Tooltip($"Click to open in simulator");
+                ImGuiEx.Tooltip(SolversStrings.ClickToOpenInSimulator);
             }
 
 

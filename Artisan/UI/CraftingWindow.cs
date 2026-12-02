@@ -49,7 +49,7 @@ namespace Artisan.UI
             this.TitleBarButtons.Add(new()
             {
                 Icon = FontAwesomeIcon.Cog,
-                ShowTooltip = () => ImGuiEx.SetTooltip("Open Config"),
+                ShowTooltip = () => ImGuiEx.SetTooltip(CommonStrings.OpenConfig),
                 Click = (x) => P.PluginUi.IsOpen = true,
             });
 
@@ -107,8 +107,8 @@ namespace Artisan.UI
             {
                 if (RaphaelCache.InProgressAny())
                 {
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, "Raphael is generating. Please wait...");
-                    if (ImGui.Button("Emergency Cancel Button"))
+                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, CraftingStrings.RaphaelIsGeneratingPleaseWait);
+                    if (ImGui.Button(CraftingStrings.EmergencyCancelButton))
                     {
                         foreach (var t in RaphaelCache.Tasks)
                         {
@@ -132,11 +132,11 @@ namespace Artisan.UI
                 if (Crafting.CurCraft != null && !Crafting.CurCraft.CraftExpert && Crafting.CurRecipe?.SecretRecipeBook.RowId > 0 && Crafting.CurCraft?.CraftLevel == Crafting.CurCraft?.StatLevel && !CraftingProcessor.ActiveSolver.IsType<MacroSolver>())
                 {
                     ImGui.Dummy(new System.Numerics.Vector2(12f));
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, "This is a current level master recipe. Your success rate may vary so it is recommended to use an Artisan macro or manually solve this.");
+                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, CraftingStrings.ThisIsACurrentLevelMasterRecipe);
                 }
 
                 bool autoMode = P.Config.AutoMode;
-                if (ImGui.Checkbox("Auto Action Mode", ref autoMode))
+                if (ImGui.Checkbox(CommonStrings.AutoActionMode, ref autoMode))
                 {
                     P.Config.AutoMode = autoMode;
                     P.Config.Save();
@@ -145,7 +145,7 @@ namespace Artisan.UI
                 if (autoMode && !P.Config.ReplicateMacroDelay)
                 {
                     ImGui.PushItemWidth(200);
-                    ImGui.SliderInt("Set delay (ms)", ref _delay, 0, 1000);
+                    ImGui.SliderInt(CraftingStrings.SetDelayMs, ref _delay, 0, 1000);
                     if (ImGui.IsItemDeactivatedAfterEdit())
                     {
                         if (_delay < 0) _delay = 0;
@@ -158,7 +158,7 @@ namespace Artisan.UI
 
                 if (Endurance.RecipeID != 0 && !CraftingListUI.Processing && Endurance.Enable)
                 {
-                    if (ImGui.Button("Disable Endurance"))
+                    if (ImGui.Button(CraftingStrings.DisableEndurance))
                     {
                         Endurance.ToggleEndurance(false);
                         P.TM.Abort();
@@ -168,7 +168,7 @@ namespace Artisan.UI
                 }
 
                 if (!Endurance.Enable && Crafting.IsTrial)
-                    ImGui.Checkbox("Trial Craft Repeat", ref RepeatTrial);
+                    ImGui.Checkbox(CraftingStrings.TrialCraftRepeat, ref RepeatTrial);
 
                 if (CraftingProcessor.ActiveSolver)
                 {
@@ -179,18 +179,18 @@ namespace Artisan.UI
                 }
 
                 if (P.Config.CraftingX && Endurance.Enable)
-                    ImGui.Text($"Remaining Crafts: {P.Config.CraftX}");
+                    ImGui.Text(string.Format(CraftingStrings.RemainingCraftsX, P.Config.CraftX));
 
                 if (_estimatedCraftEnd != default)
                 {
                     var diff = _estimatedCraftEnd - DateTime.Now;
                     string duration = string.Format("{0:D2}h {1:D2}m {2:D2}s", diff.Hours, diff.Minutes, diff.Seconds);
-                    ImGui.Text($"Approximate Remaining Duration: {duration}");
+                    ImGui.Text(string.Format(CommonStrings.ApproximateRemainingDurationX, duration));
                 }
 
                 if (!P.Config.AutoMode)
                 {
-                    ImGui.Text("Semi-Manual Mode");
+                    ImGui.Text(CraftingStrings.SemiManualMode);
 
                     var action = CraftingProcessor.NextRec.Action;
                     using var disable = ImRaii.Disabled(action == Skills.None);
@@ -199,7 +199,7 @@ namespace Artisan.UI
                     {
                         if (_doNextCounter <= 0)
                         {
-                            if (ImGui.Button($"Do Next {P.Config.DoNextXAmount} Actions"))
+                            if (ImGui.Button(string.Format(CraftingStrings.DoNextXActions, P.Config.DoNextXAmount)))
                             {
                                 _doNextCounter = P.Config.DoNextXAmount;
                                 _doNextTotal = P.Config.DoNextXAmount;
@@ -208,7 +208,7 @@ namespace Artisan.UI
                         }
                         else
                         {
-                            if (ImGui.Button($"Cancel Queue"))
+                            if (ImGui.Button(CraftingStrings.CancelQueue))
                             {
                                 _doNextCounter = 0;
                                 _doNextTotal = 0;
@@ -218,17 +218,17 @@ namespace Artisan.UI
                         if (_doNextCounter > 0) 
                         {
                             var remaining = _doNextTotal - _doNextCounter;
-                            ImGuiEx.Text($"Processing action {remaining}/{_doNextTotal}");
+                            ImGuiEx.Text(string.Format(CraftingStrings.ProcessingActionXX, remaining, _doNextTotal));
                         }
                     }
                     else
                     {
-                        if (ImGui.Button("Execute recommended action"))
+                        if (ImGui.Button(CraftingStrings.ExecuteRecommendedAction))
                         {
                             ActionManagerEx.UseSkill(action);
                         }
                     }
-                    if (ImGui.Button("Fetch Recommendation"))
+                    if (ImGui.Button(CraftingStrings.FetchRecommendation))
                     {
                         ShowRecommendation(action);
                     }
@@ -242,7 +242,7 @@ namespace Artisan.UI
             if (!P.Config.DisableToasts)
             {
                 QuestToastOptions options = new() { IconId = action.IconOfAction(CharacterInfo.JobID) };
-                Svc.Toasts.ShowQuest($"Use {action.NameOfAction()}", options);
+                Svc.Toasts.ShowQuest(string.Format(CraftingStrings.UseX, action.NameOfAction()), options);
             }
         }
 

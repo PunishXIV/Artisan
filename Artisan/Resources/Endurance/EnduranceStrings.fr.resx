@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CraftingModeDisabledTooManyErrors" xml:space="preserve">
+    <value>Le mode de fabrication actuel a été désactivé en raison d'un trop grand nombre d'erreurs successives.</value>
+  </data>
+  <data name="CraftingModePausedTooManyErrors" xml:space="preserve">
+    <value>Le mode de fabrication actuel a été mis en pause en raison d'un trop grand nombre d'erreurs successives.</value>
+  </data>
+  <data name="CraftOnlyXTimes" xml:space="preserve">
+    <value>Fabriquer seulement X fois</value>
+  </data>
+  <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
+    <value>Désactiver le mode Endurance après la fabrication d'un objet NQ</value>
+  </data>
+  <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
+    <value>Désactiver le mode Endurance après une fabrication échouée</value>
+  </data>
+  <data name="EnableEnduranceMode" xml:space="preserve">
+    <value>Activer le mode Endurance</value>
+  </data>
+  <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
+    <value>Endurance s'est arrêté car la réparation est impossible.</value>
+  </data>
+  <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
+    <value>Le mode Endurance est la façon dont Artisan répète la même fabrication encore et encore, soit un certain nombre de fois, soit jusqu'à épuisement des matériaux. Il peut réparer automatiquement votre équipement dès qu'une pièce passe sous un certain pourcentage, utiliser des repas/médicaments/manuels d'expérience et matérialiser l'équipement en symbiose. Veuillez noter que ces paramètres sont indépendants de ceux des listes de fabrication et ne servent qu'à fabriquer un même objet de façon répétée.</value>
+  </data>
+  <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
+    <value>Quitter la posture de fabrication une fois terminé</value>
+  </data>
+  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Repas introuvable. Désactivation d'Endurance.</value>
+  </data>
+  <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
+    <value>J'ai reçu un bon nombre de messages au sujet d'un mode Endurance "bogué" qui ne définit plus les ingrédients. Depuis la mise à jour précédente, l'ancien fonctionnement d'Endurance a été déplacé vers un nouveau paramètre.</value>
+  </data>
+  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
+    <value>Pour commencer à fabriquer en mode Endurance, vous devez d'abord sélectionner la recette dans le menu de fabrication.
+Le mode Endurance répète automatiquement la recette sélectionnée, comme la fabrication automatique, mais en tenant compte au préalable des bonus de repas et de médicament.</value>
+  </data>
+  <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
+    <value>La liste a été mise en pause car la réparation est impossible.</value>
+  </data>
+  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Manuel introuvable. Désactivation d'Endurance.</value>
+  </data>
+  <data name="MaxQuantityMode" xml:space="preserve">
+    <value>Mode quantité maximale</value>
+  </data>
+  <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
+    <value>Aucune recette n'a été définie pour le mode Endurance. Désactivation du mode Endurance.</value>
+  </data>
+  <data name="NoRecipeSelected" xml:space="preserve">
+    <value>Aucune recette sélectionnée</value>
+  </data>
+  <data name="NumberOfTimes" xml:space="preserve">
+    <value>Nombre de fois :</value>
+  </data>
+  <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
+    <value>Veuillez activer le mode quantité maximale ou définir vos ingrédients avant de commencer.</value>
+  </data>
+  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Médicament introuvable. Désactivation d'Endurance.</value>
+  </data>
+  <data name="ProcessingList" xml:space="preserve">
+    <value>Traitement de la liste...</value>
+  </data>
+  <data name="RecipeNameAndJob" xml:space="preserve">
+    <value>Recette : {0} {1}</value>
+  </data>
+  <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
+    <value>Une erreur s'est produite alors qu'un autre plugin tentait de contrôler Artisan. Désactivation d'Endurance.</value>
+  </data>
+  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Manuel militaire introuvable. Désactivation d'Endurance.</value>
+  </data>
+  <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
+    <value>Ce changement a été fait pour rétablir le comportement d'origine du mode Endurance. Si la répartition de vos ingrédients vous importe peu, veillez à activer le mode quantité maximale.</value>
+  </data>
+  <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
+    <value>Impossible de démarrer la fabrication. Désactivation d'Endurance.</value>
+  </data>
+  <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
+    <value>Utiliser la synthèse rapide si possible</value>
+  </data>
+  <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
+    <value>Définit les ingrédients pour vous afin de maximiser le nombre de fabrications possibles.</value>
+  </data>
+  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
+    <value>Vous ne pouvez pas démarrer Endurance car vous ne possédez pas les ingrédients pour fabriquer cette recette.</value>
+  </data>
+  <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
+    <value>Vous avez fabriqué un objet non HQ. Désactivation d'Endurance.</value>
+  </data>
+  <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
+    <value>Vous avez raté une fabrication. Désactivation d'Endurance.</value>
+  </data>
+  <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
+    <value>Vous avez annulé une fabrication. Désactivation d'Endurance.</value>
+  </data>
+</root>

@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackloadProgress2" xml:space="preserve">
+    <value>Fortschritt ans Ende legen</value>
+  </data>
+  <data name="Control" xml:space="preserve">
+    <value>Kontrolle</value>
+  </data>
+  <data name="CraftLevel" xml:space="preserve">
+    <value>Rezeptstufe</value>
+  </data>
+  <data name="Craftsmanship" xml:space="preserve">
+    <value>Kunstfertigkeit</value>
+  </data>
+  <data name="CurrentlySavedMacrosX" xml:space="preserve">
+    <value>Aktuell gespeicherte Makros: {0}</value>
+  </data>
+  <data name="DeleteEntireCache" xml:space="preserve">
+    <value>Gesamten Cache löschen</value>
+  </data>
+  <data name="DeleteXFilteredMacroX" xml:space="preserve">
+    <value>{0}Makro{1} (gefiltert) löschen</value>
+  </data>
+  <data name="EnsureReliability" xml:space="preserve">
+    <value>Zuverlässigkeit sicherstellen</value>
+  </data>
+  <data name="Expert" xml:space="preserve">
+    <value>Experte</value>
+  </data>
+  <data name="HeartSoul" xml:space="preserve">
+    <value>Mit Leib und Seele</value>
+  </data>
+  <data name="InitialQuality" xml:space="preserve">
+    <value>Startqualität</value>
+  </data>
+  <data name="MacroStepCount" xml:space="preserve">
+    <value>Anzahl der Makroschritte</value>
+  </data>
+  <data name="Manipulation" xml:space="preserve">
+    <value>Manipulation</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>Qualität</value>
+  </data>
+  <data name="QuickInnovation" xml:space="preserve">
+    <value>Spontane Innovation</value>
+  </data>
+  <data name="Specialist" xml:space="preserve">
+    <value>Spezialist</value>
+  </data>
+  <data name="StatLevel" xml:space="preserve">
+    <value>Stufe der Werte</value>
+  </data>
+  <data name="SteadyHand" xml:space="preserve">
+    <value>Ruhige Hand</value>
+  </data>
+  <data name="ThisTabShowsAllOfTheCurrently" xml:space="preserve">
+    <value>Dieser Tab zeigt alle derzeit gespeicherten, von Raphael generierten Makros des aktuell eingeloggten Charakters.</value>
+  </data>
+</root>

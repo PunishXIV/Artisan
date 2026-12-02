@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanAlsoHasTheAbilityToCreate" xml:space="preserve">
+    <value>Artisan also has the ability to create a list of items and have it start crafting each of them, one after another, automatically. Crafting lists have a lot of powerful tools to streamline the process of going from materials to final products. It also supports importing and exporting to Teamcraft.</value>
+  </data>
+  <data name="ArtisanByDefaultWillProvideYouWith" xml:space="preserve">
+    <value>Artisan by default will provide you with suggestions on what your next crafting step should be. This solver is not perfect however and it is definitely not a substitute for having appropriate gear. You do not need to do anything to enable this behaviour other than have Artisan enabled. 
+
+If you are trying to tackle a craft that the default solver cannot craft, Artisan allows you to build macros which can be used as the suggestions instead of the default solver. Artisan macros have the benefit of not being restricted in length, can fire off as fast as the game allows and also allows some additional options to tweak on the fly.</value>
+  </data>
+  <data name="ArtisanFeaturesAnAutomaticActionExecutionMode" xml:space="preserve">
+    <value>Artisan features an "Automatic Action Execution Mode" which merely takes the suggestions provided to it and performs the action on your behalf. By default, this will fire as fast as the game allows, which is faster than normal macros. You are not bypassing any sort of game restrictions doing this, however you can set a delay should you choose to. Enabling this has nothing to do with the suggestion making process Artisan uses by default.</value>
+  </data>
+  <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
+    <value>Artisan has a mode titled "Endurance Mode" which is basically a fancier way of saying "Auto-repeat mode" which will continually try to craft the same item for you. Endurance Mode works by selecting a recipe from the in-game crafting log and enabling the feature. Your character will then attempt to keep crafting that item as many times as you have materials for it. 
+
+The other features should hopefully be self-explanatory as Endurance Mode can also manage the usage of your food, potions, manuals, repairs and materia extraction between crafts. The repair feature only supports repairing with dark matter and does not support repair NPCs.</value>
+  </data>
+  <data name="ArtisanOverview" xml:space="preserve">
+    <value>Artisan - Overview</value>
+  </data>
+  <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
+    <value>Before you get started with Artisan, we should go over a few things about how the plugin works. Artisan is simple to use once you understand a few key factors.</value>
+  </data>
+  <data name="ByClickingTheExecuteRecommendedActionButton" xml:space="preserve">
+    <value>By clicking the "Execute recommended action" button, you are instructing the plugin to perform the suggestion it has recommended. This considered semi-manual as you still have to click each action, but you don't have to worry about finding them on your hotbars. "Full-Manual" mode is performed by pressing the buttons on your hotbar as normal. You are provided with an aid by default as Artisan will highlight the action on your hotbar if it is slotted. (This can be disabled in the settings)</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe" xml:space="preserve">
+    <value>Click here to be taken to the Macro menu.</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
+    <value>Click here to be taken to the Endurance menu.</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
+    <value>Click here to be taken to the Crafting List menu.</value>
+  </data>
+  <data name="CraftingModes" xml:space="preserve">
+    <value>Crafting Modes</value>
+  </data>
+  <data name="DiscordServer" xml:space="preserve">
+    <value>Discord server.</value>
+  </data>
+  <data name="GithubPage" xml:space="preserve">
+    <value>Github page.</value>
+  </data>
+  <data name="GotQuestions" xml:space="preserve">
+    <value>Got Questions?</value>
+  </data>
+  <data name="IfYouDoNotHaveTheAutomatic" xml:space="preserve">
+    <value>If you do not have the automatic mode enabled, you will have access to 2 more modes. "Semi-Manual Mode" and "Full Manual". "Semi-Manual Mode" will appear in a small pop-up window when you start crafting.</value>
+  </data>
+  <data name="IfYouHaveQuestionsAboutThingsNot" xml:space="preserve">
+    <value>If you have questions about things not outlined here, you can drop a question in our</value>
+  </data>
+  <data name="IWouldFirstLikeToThankYou" xml:space="preserve">
+    <value>I would first like to thank you for downloading my little crafting plugin. I have been working on Artisan consistently since June 2022 and it's my magnum opus of a plugin.</value>
+  </data>
+  <data name="OnceYouHaveCreatedAMacroYou" xml:space="preserve">
+    <value>Once you have created a macro, you will have to assign it to a recipe. This is easily accomplished by using the Recipe Window dropdown. By default, this is attached to the top right of the in-game crafting log window but can be unattached in the settings.</value>
+  </data>
+  <data name="SelectAMacroYouHaveCreatedFrom" xml:space="preserve">
+    <value>Select a macro you have created from the dropdown box. When you go to craft this item, the suggestions will be replaced by the contents of your macro.</value>
+  </data>
+  <data name="SolversMacros" xml:space="preserve">
+    <value>Solvers/Macros</value>
+  </data>
+  <data name="YouCanAlsoRaiseIssuesOnOur" xml:space="preserve">
+    <value>You can also raise issues on our</value>
+  </data>
+</root>

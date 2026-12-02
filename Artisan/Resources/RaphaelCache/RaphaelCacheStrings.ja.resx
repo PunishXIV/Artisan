@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="BackloadProgress2" xml:space="preserve">
+    <value>工数を後回し</value>
+  </data>
+  <data name="Control" xml:space="preserve">
+    <value>加工精度</value>
+  </data>
+  <data name="CraftLevel" xml:space="preserve">
+    <value>レシピレベル</value>
+  </data>
+  <data name="Craftsmanship" xml:space="preserve">
+    <value>作業精度</value>
+  </data>
+  <data name="CurrentlySavedMacrosX" xml:space="preserve">
+    <value>現在保存されているマクロ: {0}</value>
+  </data>
+  <data name="DeleteEntireCache" xml:space="preserve">
+    <value>キャッシュをすべて削除</value>
+  </data>
+  <data name="DeleteXFilteredMacroX" xml:space="preserve">
+    <value>フィルター中のマクロ {0}を削除</value>
+  </data>
+  <data name="EnsureReliability" xml:space="preserve">
+    <value>確実性を保証</value>
+  </data>
+  <data name="Expert" xml:space="preserve">
+    <value>高難易度</value>
+  </data>
+  <data name="HeartSoul" xml:space="preserve">
+    <value>一心不乱</value>
+  </data>
+  <data name="InitialQuality" xml:space="preserve">
+    <value>初期品質</value>
+  </data>
+  <data name="MacroStepCount" xml:space="preserve">
+    <value>マクロの手数</value>
+  </data>
+  <data name="Manipulation" xml:space="preserve">
+    <value>マニピュレーション</value>
+  </data>
+  <data name="Quality" xml:space="preserve">
+    <value>品質</value>
+  </data>
+  <data name="QuickInnovation" xml:space="preserve">
+    <value>クイックイノベーション</value>
+  </data>
+  <data name="Specialist" xml:space="preserve">
+    <value>マイスター</value>
+  </data>
+  <data name="StatLevel" xml:space="preserve">
+    <value>ステータスレベル</value>
+  </data>
+  <data name="SteadyHand" xml:space="preserve">
+    <value>ステディハンド</value>
+  </data>
+  <data name="ThisTabShowsAllOfTheCurrently" xml:space="preserve">
+    <value>このタブには、現在ログイン中のキャラクターに保存されている、Raphaelが生成したマクロがすべて表示されます。</value>
+  </data>
+</root>

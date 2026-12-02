@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
+    <value>Experten-Solver-Profile hinzufügen oder bearbeiten</value>
+  </data>
+  <data name="AllowBackloadX" xml:space="preserve">
+    <value>"{0} ans Ende legen" erlauben</value>
+  </data>
+  <data name="AllowEnsure100Reliability" xml:space="preserve">
+    <value>"100% Zuverlässigkeit sicherstellen" erlauben</value>
+  </data>
+  <data name="AllowSHeartAndSoul" xml:space="preserve">
+    <value>[s!HeartAndSoul] erlauben</value>
+  </data>
+  <data name="AllowSpecialistActionsWhenAvailable" xml:space="preserve">
+    <value>Spezialistenkommandos erlauben, wenn verfügbar</value>
+  </data>
+  <data name="AllowSQuickInnovation" xml:space="preserve">
+    <value>[s!QuickInnovation] erlauben</value>
+  </data>
+  <data name="AnAlternativeSolutionWillBeUsedGenerated" xml:space="preserve">
+    <value>Beim Start der Herstellung wird eine alternative Lösung verwendet bzw. generiert.</value>
+  </data>
+  <data name="ApplyToAllValidCrafts" xml:space="preserve">
+    <value>Auf alle gültigen Rezepte anwenden</value>
+  </data>
+  <data name="AutomaticallyGenerateARaphaelMacroIfA" xml:space="preserve">
+    <value>Automatisch ein Raphael-Makro generieren, wenn noch kein gültiges erstellt wurde</value>
+  </data>
+  <data name="AutomaticallyGenerateOnExpertRecipes" xml:space="preserve">
+    <value>Bei Expertenrezepten automatisch generieren</value>
+  </data>
+  <data name="AutomaticallySwitchToTheRaphaelMacroOnce" xml:space="preserve">
+    <value>Automatisch zum Raphael-Makro wechseln, sobald eines erstellt wurde</value>
+  </data>
+  <data name="AutomaticUsage" xml:space="preserve">
+    <value>Automatische Verwendung</value>
+  </data>
+  <data name="BackloadProgress" xml:space="preserve">
+    <value>Fortschritt ans Ende legen</value>
+  </data>
+  <data name="ByDefaultTheRaphaelGeneratorUsesEverything" xml:space="preserve">
+    <value>Standardmäßig nutzt der Raphael-Generator alles, was er kann (Einstellung = 0). Auf schwächeren Rechnern musst du die CPU-Nutzung aber eventuell auf Kosten der Geschwindigkeit reduzieren.</value>
+  </data>
+  <data name="ClearRaphaelMacroCacheCurrentlyXStored" xml:space="preserve">
+    <value>Raphael-Makro-Cache leeren (derzeit {0} gespeichert)</value>
+  </data>
+  <data name="ClickToOpenInSimulator" xml:space="preserve">
+    <value>Klicken, um im Simulator zu öffnen</value>
+  </data>
+  <data name="CompilationOutputX" xml:space="preserve">
+    <value>Kompilierungsausgabe:
+{0}</value>
+  </data>
+  <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
+    <value>Verbrauchsgegenstände werden aufgrund der Einstellung zum Stufenunterschied nicht verwendet.</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Deaktivieren</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog" xml:space="preserve">
+    <value>Aktiviert ein Kontrollkästchen im Mini-Menü des Handwerker-Notizbuchs. Mit dieser Einstellung wird versucht, eine Lösung zu finden, die für jede Abfolge von Zuständen pro Schritt funktioniert.</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog2" xml:space="preserve">
+    <value>Aktiviert ein Kontrollkästchen im Mini-Menü des Handwerker-Notizbuchs. Diese Einstellung stellt sicher, dass {0} abgeschlossen ist, bevor mit {1} begonnen wird. Nützlich für einfache Expertenrezepte, bei denen der Zustand Formbar sonst zu einem vorzeitigen Abschluss führen könnte.</value>
+  </data>
+  <data name="EnablesCheckboxesOnTheCraftingLogMini" xml:space="preserve">
+    <value>Aktiviert Kontrollkästchen im Mini-Menü des Handwerker-Notizbuchs, mit denen der Solver {0} und {1} verwenden darf.</value>
+  </data>
+  <data name="Ensure100Reliability" xml:space="preserve">
+    <value>100% Zuverlässigkeit sicherstellen</value>
+  </data>
+  <data name="Ensure100ReliabilityIsEnabledWhichIs" xml:space="preserve">
+    <value>"100% Zuverlässigkeit sicherstellen" ist aktiviert, was sehr CPU- und RAM-intensiv ist.
+Daher gibt es bei Problemen keinen Support.</value>
+  </data>
+  <data name="EnsuringReliabilityMayNotAlwaysWorkAnd" xml:space="preserve">
+    <value>Das Sicherstellen der Zuverlässigkeit funktioniert nicht immer und ist sehr CPU- und RAM-intensiv. Mindestens 16 GB freier RAM werden empfohlen. WENN DU DAS AKTIVIERT HAST, GIBT ES KEINEN SUPPORT</value>
+  </data>
+  <data name="ExpertPleaseRunThisRecipeInThe" xml:space="preserve">
+    <value>[Experte] Bitte führe dieses Rezept im Simulator aus, um Ergebnisse zu erhalten.</value>
+  </data>
+  <data name="ExpertProfile" xml:space="preserve">
+    <value>Expertenprofil:</value>
+  </data>
+  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
+    <value>{0} konnte nicht kompiliert werden, Details siehe Log.</value>
+  </data>
+  <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
+    <value>Auf einen anderen Solver ausweichen, wenn Raphael gesperrt ist.</value>
+  </data>
+  <data name="FindASolutionThatFinishesQualityBefore" xml:space="preserve">
+    <value>Sucht eine Lösung, die die Qualität abschließt, bevor mit dem Fortschritt begonnen wird. Nützlich für einfache Expertenrezepte, bei denen der Zustand Formbar sonst zu einem vorzeitigen Abschluss führen könnte.</value>
+  </data>
+  <data name="FoodUsage" xml:space="preserve">
+    <value>Gericht:</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>Wird generiert...</value>
+  </data>
+  <data name="IfASolutionTakesLongerThanThis" xml:space="preserve">
+    <value>Wenn die Generierung einer Lösung länger als diese Anzahl Minuten dauert, wird die Makro-Generierung abgebrochen.</value>
+  </data>
+  <data name="ImportantNotesAnyRecipesOpenedWithArtisan" xml:space="preserve">
+    <value>Wichtige Hinweise:
+
+• Alle Rezepte, die vor dem Ändern dieser Einstellung mit Artisan geöffnet wurden, verwenden weiterhin ihre aktuellen Solver.
+• Wenn du diese Einstellung deaktivierst, bleiben alle Rezepte, die auf Raphael eingestellt waren, so, bis sie geändert werden.
+• Ist diese Einstellung deaktiviert, wird der Standard-Solver als Standardsolver verwendet.</value>
+  </data>
+  <data name="ItIsHighlyRecommendedToDoSo" xml:space="preserve">
+    <value>Dies wird dringend empfohlen, da es die Herstellung deutlich erleichtert.</value>
+  </data>
+  <data name="MacroGeneration" xml:space="preserve">
+    <value>Makro-Generierung</value>
+  </data>
+  <data name="MacroGenerationTimeoutMinutes" xml:space="preserve">
+    <value>Zeitlimit für Makro-Generierung (Minuten)</value>
+  </data>
+  <data name="ManualUsage" xml:space="preserve">
+    <value>Leitfaden:</value>
+  </data>
+  <data name="MaterialMiracleWillGiveInconsistentSimulator" xml:space="preserve">
+    <value>Wundermaterial führt zu uneinheitlichen Simulatorergebnissen.</value>
+  </data>
+  <data name="MaximumThreads0ForAll" xml:space="preserve">
+    <value>Maximale Threads (0 für alle)</value>
+  </data>
+  <data name="MedicineUsage" xml:space="preserve">
+    <value>Arznei:</value>
+  </data>
+  <data name="NewScriptPath" xml:space="preserve">
+    <value>Neuer Skriptpfad</value>
+  </data>
+  <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
+    <value>Keine Raphael-Lösung generiert</value>
+  </data>
+  <data name="OverwriteCraftsThatAlreadyHaveAMacro" xml:space="preserve">
+    <value>Rezepte überschreiben, denen bereits ein Makro zugewiesen ist</value>
+  </data>
+  <data name="Performance" xml:space="preserve">
+    <value>Leistung</value>
+  </data>
+  <data name="RaphaelHasTimedOutOrCancelledBefore" xml:space="preserve">
+    <value>Raphael hat das Zeitlimit überschritten oder wurde abgebrochen, bevor eine Lösung generiert werden konnte. Die Herstellung wird nicht gestartet, bitte starte diese Herstellung neu.</value>
+  </data>
+  <data name="RaphaelSettingsCanAffectYourPerformanceAnd" xml:space="preserve">
+    <value>Die Raphael-Einstellungen können sich während der Makro-Generierung auf deine Leistung und den Arbeitsspeicherverbrauch auswirken.
+Wenn du wenig RAM hast, ändere diese Einstellungen möglichst nicht. Mindestens 2 GB freier RAM werden empfohlen.</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe" xml:space="preserve">
+    <value>Raphael konnte dieses Rezept nicht lösen. Du hast Manipulation noch nicht freigeschaltet. Erledige deine Jobaufträge und versuche es dann erneut.</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
+    <value>Raphael konnte dieses Rezept nicht lösen, vermutlich wegen unzureichender Werte.</value>
+  </data>
+  <data name="RecompileX" xml:space="preserve">
+    <value>Neu kompilieren: {0}</value>
+  </data>
+  <data name="Solver" xml:space="preserve">
+    <value>Solver:</value>
+  </data>
+  <data name="SpecialistActionsAreEnabledThisCanSlow" xml:space="preserve">
+    <value>Spezialistenkommandos sind aktiviert. Das kann den Solver stark verlangsamen.</value>
+  </data>
+  <data name="SquadronManual" xml:space="preserve">
+    <value>Staffel-Leitfaden:</value>
+  </data>
+  <data name="TheGeneratedMacroWillRequireOneCrafters" xml:space="preserve">
+    <value>Das generierte Makro benötigt pro Herstellung eine Handwerker-Abhandlung.</value>
+  </data>
+  <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
+    <value>Der Raphael-Solver verwendet je nach Schwierigkeit des Rezepts BIS ZU so viele Aufladungen.</value>
+  </data>
+  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
+    <value>Dies ist eine sehr fortgeschrittene Funktion für Nutzer, die mit C# ihre eigenen dynamischen Solver erstellen möchten. Bitte sieh dir den Quellcode auf Github und dort den Ordner Demoscripts für ein Beispiel an. Für das Erlernen von C# zu diesem Zweck gibt es keinen Support.</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
+    <value>Diese Einstellung gilt nur für Rezepte der Kosmo-Erkundung bei Missionen mit [s!SteadyHand].</value>
+  </data>
+  <data name="ThisWillPreventRaphaelFromBeingUsed" xml:space="preserve">
+    <value>Dadurch wird verhindert, dass Raphael verwendet wird, wenn er gerade gesperrt ist; stattdessen wird automatisch ein anderer Solver festgelegt.</value>
+  </data>
+  <data name="TryToFindASolutionThatWorks" xml:space="preserve">
+    <value>Versucht, eine Lösung zu finden, die für jede Abfolge von Zuständen pro Schritt funktioniert. EXTREM RAM- UND CPU-INTENSIV. WENN DU DAS AKTIVIERT HAST, GIBT ES KEINEN SUPPORT</value>
+  </data>
+  <data name="UnableToGenerateASimulatorWithoutA" xml:space="preserve">
+    <value>Ohne generierte Raphael-Lösung kann kein Simulator erzeugt werden.</value>
+  </data>
+  <data name="UnableToSelectAnExpertSolverProfile" xml:space="preserve">
+    <value>Es konnte kein Experten-Solver-Profil ausgewählt werden. Bitte wähle eines im Dropdown-Menü aus.</value>
+  </data>
+  <data name="UnableToSelectDefaultSolverPleaseSelect" xml:space="preserve">
+    <value>Der Standardsolver konnte nicht ausgewählt werden. Bitte wähle einen im Dropdown-Menü aus.</value>
+  </data>
+  <data name="UnableToUseXX" xml:space="preserve">
+    <value>{0} kann nicht verwendet werden: {1}</value>
+  </data>
+  <data name="UseRaphaelAsDefaultSolver" xml:space="preserve">
+    <value>Raphael als Standardsolver verwenden</value>
+  </data>
+  <data name="XDefault" xml:space="preserve">
+    <value>{0} (Standard)</value>
+  </data>
+  <data name="XIsUnsupportedX" xml:space="preserve">
+    <value>{0} wird nicht unterstützt - {1}</value>
+  </data>
+  <data name="XQtyX" xml:space="preserve">
+    <value>{0} (Anz.: {1})</value>
+  </data>
+  <data name="XQtyX2" xml:space="preserve">
+    <value>{0} (Anz.: {1})</value>
+  </data>
+  <data name="XRaphaelSolution" xml:space="preserve">
+    <value>{0}: Raphael-Lösung</value>
+  </data>
+  <data name="YouCanNowGoUnlockManipulationFor" xml:space="preserve">
+    <value>Du kannst Manipulation für diesen Job jetzt freischalten.</value>
+  </data>
+  <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
+    <value>Du hast nicht genug {0} für diesen Solver ({1} benötigt).</value>
+  </data>
+</root>

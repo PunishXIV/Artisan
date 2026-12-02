@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionUsage" xml:space="preserve">
+    <value>Utilisation des actions</value>
+  </data>
+  <data name="AddNewItemsToListsThisMany" xml:space="preserve">
+    <value>Ajouter les nouveaux objets aux listes ce nombre de fois depuis le menu contextuel</value>
+  </data>
+  <data name="ArtisanWillRequireTheConfiguredFoodManual" xml:space="preserve">
+    <value>Artisan exigera le repas, le manuel et le médicament configurés et refusera de fabriquer s'ils sont introuvables.</value>
+  </data>
+  <data name="ArtisanWindows" xml:space="preserve">
+    <value>Fenêtres d'Artisan</value>
+  </data>
+  <data name="AutomaticActionExecutionMode2" xml:space="preserve">
+    <value>Mode d'exécution automatique des actions</value>
+  </data>
+  <data name="AutomaticallyAdjustAllSubCraftsAfterChanging" xml:space="preserve">
+    <value>Ajuster automatiquement toutes les sous-fabrications après un changement de quantités</value>
+  </data>
+  <data name="AutomaticallyExtractMateriaFromSpiritbonded" xml:space="preserve">
+    <value>Matérialiser automatiquement l'équipement en symbiose</value>
+  </data>
+  <data name="AutomaticallyRepairGear" xml:space="preserve">
+    <value>Réparer automatiquement l'équipement</value>
+  </data>
+  <data name="AutomaticallyUseEachRecommendedActionInsteadOf" xml:space="preserve">
+    <value>Utiliser automatiquement chaque action recommandée au lieu de la mettre en surbrillance.</value>
+  </data>
+  <data name="Automation" xml:space="preserve">
+    <value>Automatisation</value>
+  </data>
+  <data name="CExcellent" xml:space="preserve">
+    <value>[c!Excellent]</value>
+  </data>
+  <data name="CGood" xml:space="preserve">
+    <value>[c!Good]</value>
+  </data>
+  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
+    <value>Les paramètres de colonnes ne prendront effet que si vous avez déjà consulté le tableau des ingrédients d'une liste.</value>
+  </data>
+  <data name="Consumables" xml:space="preserve">
+    <value>Consommables</value>
+  </data>
+  <data name="DefaultConsumables" xml:space="preserve">
+    <value>Consommables par défaut</value>
+  </data>
+  <data name="DefaultEnableColourValidation" xml:space="preserve">
+    <value>Par défaut : activer la "Validation par couleur"</value>
+  </data>
+  <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
+    <value>Par défaut : activer "N'afficher que les fabrications HQ"</value>
+  </data>
+  <data name="DefaultHideCategoryColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Catégorie"</value>
+  </data>
+  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Zone de récolte"</value>
+  </data>
+  <data name="DefaultHideIDColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "ID"</value>
+  </data>
+  <data name="DefaultHideInventoryColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Inventaire"</value>
+  </data>
+  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Nombre fabricable"</value>
+  </data>
+  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Restant nécessaire"</value>
+  </data>
+  <data name="DefaultHideRetainersColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Servants"</value>
+  </data>
+  <data name="DefaultHideSourcesColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Sources"</value>
+  </data>
+  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
+    <value>Par défaut : masquer la colonne "Utilisé pour fabriquer"</value>
+  </data>
+  <data name="DelayBeforeResumingSeconds" xml:space="preserve">
+    <value>Délai avant la reprise (secondes)</value>
+  </data>
+  <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
+    <value>Délai entre les fabrications de liste (secondes)</value>
+  </data>
+  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
+    <value>Désactiver l'intégration d'Allagan Tools aux listes de fabrication</value>
+  </data>
+  <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
+    <value>Désactiver l'équipement automatique des objets requis pour les recettes spéciales</value>
+  </data>
+  <data name="DisableContextMenuOptions" xml:space="preserve">
+    <value>Désactiver les options du menu contextuel</value>
+  </data>
+  <data name="DisableCustomTheme" xml:space="preserve">
+    <value>Désactiver le thème personnalisé</value>
+  </data>
+  <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
+    <value>Désactiver Endurance et mettre les listes en pause lorsque l'outil de mission est prêt</value>
+  </data>
+  <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
+    <value>Désactiver Endurance si la réparation est impossible</value>
+  </data>
+  <data name="DisableHighlightingBox" xml:space="preserve">
+    <value>Désactiver le cadre de surbrillance</value>
+  </data>
+  <data name="DisableRecommendationToasts" xml:space="preserve">
+    <value>Désactiver les notifications de recommandation</value>
+  </data>
+  <data name="DockMiniMenuPositionToCraftingLog" xml:space="preserve">
+    <value>Ancrer la position du mini-menu au carnet d'artisanat</value>
+  </data>
+  <data name="DontUseConsumablesWhenLevelDifferenceWith" xml:space="preserve">
+    <value>Ne pas utiliser de consommables lorsque l'écart de niveau avec la recette est supérieur à</value>
+  </data>
+  <data name="Durability" xml:space="preserve">
+    <value>solidité</value>
+  </data>
+  <data name="EnableHoverPreviewInManualMode" xml:space="preserve">
+    <value>Activer l'aperçu au survol en mode manuel</value>
+  </data>
+  <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
+    <value>Endurance est ce qui continue à fabriquer le même objet après l'avoir terminé une fois, c.-à-d. "Fabriquer X fois".</value>
+  </data>
+  <data name="EnforceConsumables" xml:space="preserve">
+    <value>Imposer les consommables</value>
+  </data>
+  <data name="ExamplesIncludeTheIxalSocietyQuestAnd" xml:space="preserve">
+    <value>Par exemple les quêtes tribales ixali et les recettes d'outils reliques d'Endwalker.</value>
+  </data>
+  <data name="ExecutionDelayMs" xml:space="preserve">
+    <value>Délai d'exécution (ms)</value>
+  </data>
+  <data name="ExpandedCraftingLogSearchBar" xml:space="preserve">
+    <value>Barre de recherche étendue du carnet d'artisanat</value>
+  </data>
+  <data name="ExpandsTheSearchBarInTheCrafting" xml:space="preserve">
+    <value>Étend la barre de recherche du carnet d'artisanat avec des résultats instantanés. Cliquez sur un résultat pour l'ouvrir dans le carnet d'artisanat.</value>
+  </data>
+  <data name="ExpertRecipeSolverSettings" xml:space="preserve">
+    <value>Paramètres du solveur de recettes avancées</value>
+  </data>
+  <data name="FetchPricesFromUniversalis" xml:space="preserve">
+    <value>Récupérer les prix depuis Universalis</value>
+  </data>
+  <data name="ForceSTricksOfTradeWhenXIs" xml:space="preserve">
+    <value>Forcer [s!TricksOfTrade] lorsque {0} est :</value>
+  </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>Paramètres généraux</value>
+  </data>
+  <data name="HereYouCanChangeSomeSettingsArtisan" xml:space="preserve">
+    <value>Vous pouvez modifier ici certains paramètres utilisés par Artisan. Certains peuvent aussi être basculés pendant une fabrication.</value>
+  </data>
+  <data name="HideActionTooltipsInManualMode" xml:space="preserve">
+    <value>Masquer les infobulles d'action en mode manuel</value>
+  </data>
+  <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
+    <value>Masquer les résultats du simulateur dans le mini-menu</value>
+  </data>
+  <data name="HideQuestHelper" xml:space="preserve">
+    <value>Masquer l'assistant de quête</value>
+  </data>
+  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
+    <value>Si désactivé, chaque fabrication commencera par [s!MuscleMemory].</value>
+  </data>
+  <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
+    <value>Si activé, vous devrez cliquer sur un bouton pour chaque objet afin de récupérer son prix.</value>
+  </data>
+  <data name="IfNotDisabledTheQuestHelperIs" xml:space="preserve">
+    <value>S'il n'est pas désactivé, l'assistant de quête est une petite fenêtre capable d'ouvrir le carnet d'artisanat sur une recette précise, de dire une phrase précise avec /say ou d'exécuter une emote précise pour les quêtes qui l'exigent. Il n'apparaît que pendant ces quêtes.</value>
+  </data>
+  <data name="IfTheCurrentJobIsASpecialist" xml:space="preserve">
+    <value>Si le job actuel est spécialiste, cela consommera des esquisses d'artisan.</value>
+  </data>
+  <data name="IngredientTableSettings" xml:space="preserve">
+    <value>Paramètres du tableau des ingrédients</value>
+  </data>
+  <data name="InOrderToUseArtisansManualRecommendation" xml:space="preserve">
+    <value>Pour utiliser la mise en surbrillance des recommandations manuelles d'Artisan, veuillez placer chaque action d'artisanat débloquée dans une barre de raccourcis visible.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="LanguageAutomatic" xml:space="preserve">
+    <value>Automatique (suivre Dalamud)</value>
+  </data>
+  <data name="LanguageHelp" xml:space="preserve">
+    <value>Change la langue des textes propres à Artisan. Les noms d'objets, d'actions et de recettes suivent toujours votre client de jeu.</value>
+  </data>
+  <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
+    <value>Verrouiller la position actuelle du mini-menu</value>
+  </data>
+  <data name="MacroSettings" xml:space="preserve">
+    <value>Paramètres des macros</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="MaxSMaterialMiracleUsesPerCraft" xml:space="preserve">
+    <value>Utilisations max. de [s!MaterialMiracle] par fabrication</value>
+  </data>
+  <data name="MaxXForNonCollectableRecipes" xml:space="preserve">
+    <value>{0} max. pour les recettes non collectionnables :</value>
+  </data>
+  <data name="Misc" xml:space="preserve">
+    <value>Divers</value>
+  </data>
+  <data name="N1St" xml:space="preserve">
+    <value>1er</value>
+  </data>
+  <data name="N2Nd" xml:space="preserve">
+    <value>2e</value>
+  </data>
+  <data name="N3Rd" xml:space="preserve">
+    <value>3e</value>
+  </data>
+  <data name="NativeUIReplacements" xml:space="preserve">
+    <value>Remplacements de l'interface native</value>
+  </data>
+  <data name="NumberOfActionsToQueueUp" xml:space="preserve">
+    <value>Nombre d'actions à mettre en file d'attente</value>
+  </data>
+  <data name="OnceQualityHasReachedThisPercentageThe" xml:space="preserve">
+    <value>Une fois que la qualité a atteint ce pourcentage, le solveur standard se concentre sur la progression.</value>
+  </data>
+  <data name="OnlyAppliesIfTheMacroDoesntFinish" xml:space="preserve">
+    <value>Ne s'applique que si la macro ne termine pas la recette. Artisan utilisera le solveur standard ou expert selon la recette.</value>
+  </data>
+  <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
+    <value>Ne récupérer les prix que sur demande</value>
+  </data>
+  <data name="OtherPlugins" xml:space="preserve">
+    <value>Autres plugins</value>
+  </data>
+  <data name="PauseListsIfUnableToRepair" xml:space="preserve">
+    <value>Mettre les listes en pause si la réparation est impossible</value>
+  </data>
+  <data name="PlaySoundAfterFinishingAList" xml:space="preserve">
+    <value>Jouer un son à la fin d'une liste</value>
+  </data>
+  <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
+    <value>Jouer un son à la fin d'Endurance</value>
+  </data>
+  <data name="PlaySoundOnErrors" xml:space="preserve">
+    <value>Jouer un son en cas d'erreur</value>
+  </data>
+  <data name="PreventArtisanFromAutoSolvingAfterMacro" xml:space="preserve">
+    <value>Empêcher Artisan de résoudre automatiquement après la macro</value>
+  </data>
+  <data name="PrioritizeNPCRepairsOverSelfRepairs" xml:space="preserve">
+    <value>Privilégier les réparations par PNJ plutôt que par soi-même</value>
+  </data>
+  <data name="ReducingThisCanHelpSaveCP" xml:space="preserve">
+    <value>Réduire cette valeur peut aider à économiser des PS.</value>
+  </data>
+  <data name="RepairAt" xml:space="preserve">
+    <value>Réparer à :</value>
+  </data>
+  <data name="Repairs" xml:space="preserve">
+    <value>Réparations</value>
+  </data>
+  <data name="ReplacesTheButtonWhenNotUsingAuto" xml:space="preserve">
+    <value>Lorsque le mode d'action automatique n'est pas utilisé, remplace le bouton d'exécution de la prochaine action par un bouton qui met en file d'attente un nombre défini d'actions, à la manière des macros.</value>
+  </data>
+  <data name="ReplicateMacroDelay" xml:space="preserve">
+    <value>Reproduire le délai des macros</value>
+  </data>
+  <data name="ResetAllCosmicExplorationRecipeConfigs" xml:space="preserve">
+    <value>Réinitialiser toutes les configurations de recettes d'exploration cosmique</value>
+  </data>
+  <data name="ResetMiniMenuPosition" xml:space="preserve">
+    <value>Réinitialiser la position du mini-menu</value>
+  </data>
+  <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
+    <value>Réinitialiser "Nombre de fois à ajouter" après l'ajout à la liste</value>
+  </data>
+  <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
+    <value>Reprendre Endurance et les listes une fois terminé</value>
+  </data>
+  <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
+    <value>[s!CarefulObservation] sera utilisé chaque fois que le solveur utiliserait [s!Observe].</value>
+  </data>
+  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
+    <value>Paramètres du solveur de scripts (actuellement désactivé)</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
+    <value>Définir les nouveaux objets ajoutés à la liste en synthèse rapide</value>
+  </data>
+  <data name="SetsTheScaleOfTheActionImages" xml:space="preserve">
+    <value>Définit l'échelle des images d'action dans le simulateur.</value>
+  </data>
+  <data name="SetThisToXToDisableX" xml:space="preserve">
+    <value>Réglez sur {0} pour désactiver.
+{1}</value>
+  </data>
+  <data name="SHeartAndSoulWillBeUsedForAn" xml:space="preserve">
+    <value>[s!HeartAndSoul] sera utilisé pour un [s!PreciseTouch] précoce.</value>
+  </data>
+  <data name="ShowLevelingCategoryCompletionInCraftingLog" xml:space="preserve">
+    <value>Afficher l'achèvement des catégories de niveau dans le carnet d'artisanat</value>
+  </data>
+  <data name="ShowOtherCategoriesCompletionInCraftingLog" xml:space="preserve">
+    <value>Afficher l'achèvement des autres catégories dans le carnet d'artisanat</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesIn" xml:space="preserve">
+    <value>Affiche le total des recettes terminées dans chaque catégorie de niveau, ou une coche si toutes sont terminées.</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesOr" xml:space="preserve">
+    <value>Affiche le total des recettes terminées (ou une coche si tout est terminé) pour les catégories de logement et les ornements. Ces catégories disposent de coches d'achèvement dans l'interface native, mais ne sont pas directement liées à des hauts faits.</value>
+  </data>
+  <data name="SimulatorActionImageSize" xml:space="preserve">
+    <value>Taille des images d'action du simulateur</value>
+  </data>
+  <data name="SimulatorUI" xml:space="preserve">
+    <value>Interface du simulateur</value>
+  </data>
+  <data name="SkipCraftingItemsYouAlreadyHaveEnough" xml:space="preserve">
+    <value>Ne pas fabriquer les objets que vous possédez déjà en quantité suffisante</value>
+  </data>
+  <data name="SkipMacroStepIfUnableToUse" xml:space="preserve">
+    <value>Passer l'étape de la macro si l'action ne peut pas être utilisée</value>
+  </data>
+  <data name="Sounds" xml:space="preserve">
+    <value>Sons</value>
+  </data>
+  <data name="StandardRecipeSolverSettings" xml:space="preserve">
+    <value>Paramètres du solveur de recettes standard</value>
+  </data>
+  <data name="StartCraftsWithSReflect" xml:space="preserve">
+    <value>Commencer les fabrications par [s!Reflect]</value>
+  </data>
+  <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
+    <value>[s!TricksOfTrade] sera utilisé dans tous les cas lorsque c'est optimal.</value>
+  </data>
+  <data name="ThemeCopiedToClipboard" xml:space="preserve">
+    <value>Thème copié dans le presse-papiers</value>
+  </data>
+  <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
+    <value>Ce sont les options ajoutées par Artisan lorsque vous faites un clic droit ou appuyez sur carré sur une recette ou un objet.</value>
+  </data>
+  <data name="TheseAreThePopUpsWheneverA" xml:space="preserve">
+    <value>Ce sont les fenêtres qui apparaissent chaque fois qu'une nouvelle action est recommandée.</value>
+  </data>
+  <data name="TheseOptionsMakeTheSolverPrioritizeS" xml:space="preserve">
+    <value>Ces options font que le solveur privilégie [s!TricksOfTrade] avec le {0} correspondant.</value>
+  </data>
+  <data name="TheseSettingsApplyToArtisansSimulatorTab" xml:space="preserve">
+    <value>Ces paramètres s'appliquent à l'onglet "Simulateur" d'Artisan.</value>
+  </data>
+  <data name="TheseSettingsWillAutomaticallyBeAppliedWhen" xml:space="preserve">
+    <value>Ces paramètres seront appliqués automatiquement lors de la création d'une liste de fabrication.</value>
+  </data>
+  <data name="TheSolverWillStopGoingForX" xml:space="preserve">
+    <value>Le solveur cessera de viser {0} dès qu'un objet collectionnable aura atteint ce palier. Les paliers précis varient selon la recette.</value>
+  </data>
+  <data name="ThisIsOnlyInvokedWhenSPreciseTouch" xml:space="preserve">
+    <value>Cela n'intervient que lorsque [s!PreciseTouch] ou [s!IntensiveSynthesis] serait utilisé.</value>
+  </data>
+  <data name="ThisIsTheBoxThatHighlightsThe" xml:space="preserve">
+    <value>Il s'agit du cadre qui met en surbrillance les actions dans vos barres de raccourcis pour le jeu manuel.</value>
+  </data>
+  <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
+    <value>Ce paramètre retarde chaque action automatique comme si vous utilisiez une macro du jeu avec &lt;wait.2&gt; ou &lt;wait.3&gt;. Lorsqu'il est désactivé, vous pouvez définir manuellement le temps d'attente d'Artisan après chaque action.</value>
+  </data>
+  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
+    <value>Cela tend à être plus avantageux pour les recettes à faible solidité.</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
+    <value>Cela fera basculer le solveur standard vers le solveur expert pendant la durée du bonus. Miracle de la matière est un bonus à durée limitée, et non un bonus permanent avec des cumuls ; lors de la simulation de recettes avec le solveur standard, la durée du bonus est estimée d'après la longueur de l'animation de chaque action.</value>
+  </data>
+  <data name="UISettings" xml:space="preserve">
+    <value>Paramètres de l'interface</value>
+  </data>
+  <data name="UseAfterThisManySteps2" xml:space="preserve">
+    <value>Utiliser après ce nombre d'étapes</value>
+  </data>
+  <data name="UseConsumablesForQuickSynthCrafts" xml:space="preserve">
+    <value>Utiliser des consommables pour les synthèses rapides</value>
+  </data>
+  <data name="UseConsumablesForTrialCrafts" xml:space="preserve">
+    <value>Utiliser des consommables pour les synthèses d'essai</value>
+  </data>
+  <data name="UseQueueNextXButtonInsteadOf" xml:space="preserve">
+    <value>Utiliser le bouton "Mettre en file les X suivantes" au lieu du bouton "Exécuter l'action recommandée"</value>
+  </data>
+  <data name="UseSpecialistActions" xml:space="preserve">
+    <value>Utiliser les actions de spécialiste</value>
+  </data>
+  <data name="UseSPreparatoryTouchAtOrBelowThis" xml:space="preserve">
+    <value>Utiliser [s!PreparatoryTouch] à ce nombre de cumuls de {0} ou moins :</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="WhenRepairingIfARepairNPCIs" xml:space="preserve">
+    <value>Lors d'une réparation, si un PNJ réparateur se trouve à proximité, la réparation sera tentée auprès de lui plutôt que par vous-même. La réparation par vous-même sera tout de même tentée si aucun PNJ n'est trouvé et que vous avez les niveaux requis.</value>
+  </data>
+  <data name="XBreakpointForCollectables" xml:space="preserve">
+    <value>Palier de {0} pour les objets collectionnables :</value>
+  </data>
+</root>

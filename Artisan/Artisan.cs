@@ -62,6 +62,7 @@ public unsafe class Artisan : IDalamudPlugin
 
         LuminaSheets.Init();
         P.Config = Configuration.Load();
+        Localization.Init();
         //P.Config.ScriptSolverConfig.Init();
 
         TM = new();
@@ -252,6 +253,7 @@ public unsafe class Artisan : IDalamudPlugin
     public void Dispose()
     {
         PluginUi.Dispose();
+        Localization.Dispose();
 
         Svc.Commands.RemoveHandler(commandName);
         Svc.PluginInterface.UiBuilder.OpenConfigUi -= DrawConfigUI;
@@ -337,19 +339,19 @@ public unsafe class Artisan : IDalamudPlugin
                         }
                         else
                         {
-                            DuoLog.Error("List ID does not exist.");
+                            DuoLog.Error(CraftingStrings.ListIDDoesNotExist);
                             return;
                         }
                     }
                     else
                     {
-                        DuoLog.Error("Unable to parse ID as a number.");
+                        DuoLog.Error(CraftingStrings.UnableToParseIDAsANumber);
                         return;
                     }
                 }
                 else
                 {
-                    DuoLog.Error("Unable to open list whilst processing.");
+                    DuoLog.Error(CraftingStrings.UnableToOpenListWhilstProcessing);
                     return;
                 }
             }
@@ -368,19 +370,19 @@ public unsafe class Artisan : IDalamudPlugin
                         }
                         else
                         {
-                            DuoLog.Error("Macro ID does not exist.");
+                            DuoLog.Error(CraftingStrings.MacroIDDoesNotExist);
                             return;
                         }
                     }
                     else
                     {
-                        DuoLog.Error("Unable to parse ID as a number.");
+                        DuoLog.Error(CraftingStrings.UnableToParseIDAsANumber);
                         return;
                     }
                 }
                 else
                 {
-                    DuoLog.Error("Unable to open edit macros whilst crafting.");
+                    DuoLog.Error(CraftingStrings.UnableToOpenEditMacrosWhilstCrafting);
                     return;
                 }
             }
@@ -391,17 +393,17 @@ public unsafe class Artisan : IDalamudPlugin
                 {
                     if (CraftingListUI.Processing)
                     {
-                        DuoLog.Error("Cannot start endurance whilst processing a list.");
+                        DuoLog.Error(CraftingStrings.CannotStartEnduranceWhilstProcessingAList);
                         return;
                     }
                     if (Endurance.RecipeID == 0)
                     {
-                        DuoLog.Error("Cannot start endurance without setting a recipe.");
+                        DuoLog.Error(CraftingStrings.CannotStartEnduranceWithoutSettingARecipe);
                         return;
                     }
                     if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID))
                     {
-                        DuoLog.Error("Cannot start endurance as you do not possess all ingredients for your recipe in your inventory.");
+                        DuoLog.Error(CraftingStrings.CannotStartEnduranceAsYouDoNot);
                         return;
                     }
 
@@ -416,7 +418,7 @@ public unsafe class Artisan : IDalamudPlugin
                 {
                     if (!Endurance.Enable)
                     {
-                        DuoLog.Error("Endurance is not running so cannot be stopped.");
+                        DuoLog.Error(CraftingStrings.EnduranceIsNotRunningSoCannotBe);
                         return;
                     }
                     if (Endurance.Enable)

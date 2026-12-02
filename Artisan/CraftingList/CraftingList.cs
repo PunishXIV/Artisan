@@ -357,7 +357,7 @@ namespace Artisan.CraftingLists
                 int numMats = !selectedList.SkipLiteral && Materials.TryGetValue(recipe.ItemResult.RowId, out var listMats) ? listMats : selectedList.ExpandedList.Count(x => LuminaSheets.RecipeSheet[x].ItemResult.RowId == ItemId) * recipe.AmountResult;
                 if (numMats <= CraftingListUI.NumberOfIngredient(recipe.ItemResult.RowId))
                 {
-                    DuoLog.Information($"Skipping {recipe.ItemResult.Value.Name.ToDalamudString()} due to having enough in inventory [Skip Items you already have enough of]");
+                    DuoLog.Information(string.Format(ListsStrings.SkippingXDueToHavingEnoughIn, recipe.ItemResult.Value.Name.ToDalamudString()));
 
                     var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                     while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
@@ -374,7 +374,7 @@ namespace Artisan.CraftingLists
 
             if (!HasItemsForRecipe(CraftingListUI.CurrentProcessedItem) && (preparing || !isCrafting))
             {
-                DuoLog.Error($"Insufficient materials for {recipe.ItemResult.Value.Name}. Moving on.");
+                DuoLog.Error(string.Format(ListsStrings.InsufficientMaterialsForXMovingOn, recipe.ItemResult.Value.Name));
                 var currentRecipe = selectedList.ExpandedList[CurrentIndex];
 
                 while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
@@ -407,7 +407,7 @@ namespace Artisan.CraftingLists
 
             if (Svc.Objects.LocalPlayer.Level < recipe.RecipeLevelTable.Value.ClassJobLevel - 5 && Svc.Objects.LocalPlayer.ClassJob.RowId == recipe.CraftType.Value.RowId + 8 && !isCrafting && !preparing)
             {
-                DuoLog.Error($"Insufficient level for {recipe.ItemResult.Value.Name}. Moving on.");
+                DuoLog.Error(string.Format(ListsStrings.InsufficientLevelForXMovingOn, recipe.ItemResult.Value.Name));
                 var currentRecipe = selectedList.ExpandedList[CurrentIndex];
 
                 while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
@@ -496,7 +496,7 @@ namespace Artisan.CraftingLists
                         }
                         else
                         {
-                            DuoLog.Error($"For some reason tried to quick synth 0 of {recipe.ItemResult.Value.Name}. Skipping.");
+                            DuoLog.Error(string.Format(ListsStrings.ForSomeReasonTriedToQuickSynth, recipe.ItemResult.Value.Name));
                             var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                             while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                             {

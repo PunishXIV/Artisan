@@ -399,7 +399,7 @@ namespace Artisan
 
             craftingList.SetID();
             craftingList.Save(true);
-            Notify.Success("Crafting List Created");
+            Notify.Success(CraftingStrings.CraftingListCreated);
         }
 
         internal static unsafe void CreateWorkshopPhaseList(AtkUnitBase* addonPtr, bool includePrecrafts)
@@ -423,7 +423,7 @@ namespace Artisan
             var part = matchingPart.Value;
             var phase = part.CompanyCraftProcess[phaseNum - 1];
             FCWorkshopUI.CreatePhaseList(phase.Value!, part.CompanyCraftType.Value.Name.GetText(), phaseNum, includePrecrafts, null, project);
-            Notify.Success("FC Workshop List Created");
+            Notify.Success(CommonStrings.FCWorkshopListCreated);
         }
 
         public override void PreDraw()
@@ -544,7 +544,7 @@ namespace Artisan
             using (ImRaii.PushFont(ImGui.GetFont()))
             {
                 ImGui.AlignTextToFramePadding();
-                ImGui.Text("Craft X Times:");
+                ImGui.Text(CraftingStrings.CraftXTimes);
                 ImGui.SameLine();
                 ImGui.PushItemWidth(110f * scale.X);
                 if (ImGui.InputInt($"###TimesRepeat{node->NodeId}", ref P.Config.CraftX, step: 1, stepFast: 1))
@@ -559,7 +559,7 @@ namespace Artisan
                 ImGui.SameLine();
                 if (P.Config.CraftX > 0)
                 {
-                    if (ImGui.Button($"Craft {P.Config.CraftX}"))
+                    if (ImGui.Button(string.Format(CraftingStrings.CraftX, P.Config.CraftX)))
                     {
                         P.Config.CraftingX = true;
                         Endurance.ToggleEndurance(true);
@@ -567,7 +567,7 @@ namespace Artisan
                 }
                 else
                 {
-                    if (ImGui.Button($"Craft All ({craftableCount})"))
+                    if (ImGui.Button(string.Format(CraftingStrings.CraftAllX, craftableCount)))
                     {
                         P.Config.CraftX = craftableCount;
                         P.Config.CraftingX = true;

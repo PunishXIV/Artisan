@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CraftingModeDisabledTooManyErrors" xml:space="preserve">
+    <value>Der aktuelle Herstellungsmodus wurde wegen zu vieler aufeinanderfolgender Fehler deaktiviert.</value>
+  </data>
+  <data name="CraftingModePausedTooManyErrors" xml:space="preserve">
+    <value>Der aktuelle Herstellungsmodus wurde wegen zu vieler aufeinanderfolgender Fehler pausiert.</value>
+  </data>
+  <data name="CraftOnlyXTimes" xml:space="preserve">
+    <value>Nur X-mal herstellen</value>
+  </data>
+  <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
+    <value>Ausdauermodus deaktivieren, wenn ein NQ-Gegenstand hergestellt wurde</value>
+  </data>
+  <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
+    <value>Ausdauermodus bei fehlgeschlagener Herstellung deaktivieren</value>
+  </data>
+  <data name="EnableEnduranceMode" xml:space="preserve">
+    <value>Ausdauermodus aktivieren</value>
+  </data>
+  <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
+    <value>Ausdauer wurde angehalten, da keine Reparatur möglich war.</value>
+  </data>
+  <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
+    <value>Der Ausdauermodus ist Artisans Methode, dieselbe Herstellung immer wieder zu wiederholen - entweder eine bestimmte Anzahl von Malen oder bis dir die Materialien ausgehen. Er kann deine Ausrüstung automatisch reparieren, sobald ein Teil unter einen bestimmten Prozentsatz fällt, Gerichte/Arzneien/EXP-Leitfäden verwenden und Materia aus gebundener Ausrüstung extrahieren. Bitte beachte, dass diese Einstellungen unabhängig von den Einstellungen der Herstellungslisten sind und nur dafür gedacht sind, einen einzelnen Gegenstand wiederholt herzustellen.</value>
+  </data>
+  <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
+    <value>Herstellungshaltung nach Abschluss verlassen</value>
+  </data>
+  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Gericht nicht gefunden. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
+    <value>Ich habe ziemlich viele Nachrichten über einen "fehlerhaften" Ausdauermodus erhalten, der keine Zutaten mehr festlegt. Seit dem letzten Update wurde das alte Verhalten von Ausdauer in eine neue Einstellung verschoben.</value>
+  </data>
+  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
+    <value>Um die Herstellung im Ausdauermodus zu beginnen, solltest du zuerst das Rezept im Herstellungsmenü auswählen.
+Der Ausdauermodus wiederholt das ausgewählte Rezept automatisch, ähnlich wie die automatische Herstellung, berücksichtigt dabei aber vorher Gericht- und Arznei-Buffs.</value>
+  </data>
+  <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
+    <value>Die Liste wurde pausiert, da keine Reparatur möglich war.</value>
+  </data>
+  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Leitfaden nicht gefunden. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="MaxQuantityMode" xml:space="preserve">
+    <value>Maximalmengen-Modus</value>
+  </data>
+  <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
+    <value>Für den Ausdauermodus wurde kein Rezept festgelegt. Der Ausdauermodus wird deaktiviert.</value>
+  </data>
+  <data name="NoRecipeSelected" xml:space="preserve">
+    <value>Kein Rezept ausgewählt</value>
+  </data>
+  <data name="NumberOfTimes" xml:space="preserve">
+    <value>Anzahl:</value>
+  </data>
+  <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
+    <value>Bitte aktiviere den Maximalmengen-Modus oder lege vor dem Start deine Zutaten fest.</value>
+  </data>
+  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Arznei nicht gefunden. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="ProcessingList" xml:space="preserve">
+    <value>Liste wird verarbeitet...</value>
+  </data>
+  <data name="RecipeNameAndJob" xml:space="preserve">
+    <value>Rezept: {0} {1}</value>
+  </data>
+  <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
+    <value>Etwas ist schiefgelaufen, als ein anderes Plugin versucht hat, Artisan zu steuern. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>Staffel-Leitfaden nicht gefunden. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
+    <value>Diese Änderung wurde vorgenommen, um das ganz ursprüngliche Verhalten des Ausdauermodus wiederherzustellen. Wenn dir dein Zutatenverhältnis egal ist, aktiviere bitte den Maximalmengen-Modus.</value>
+  </data>
+  <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
+    <value>Herstellung kann nicht gestartet werden. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
+    <value>Eilsynthese verwenden, wo möglich</value>
+  </data>
+  <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
+    <value>Legt die Zutaten für dich fest, um die Anzahl möglicher Herstellungen zu maximieren.</value>
+  </data>
+  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
+    <value>Du kannst Ausdauer nicht starten, da du nicht die Zutaten für dieses Rezept besitzt.</value>
+  </data>
+  <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
+    <value>Du hast einen Nicht-HQ-Gegenstand hergestellt. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
+    <value>Eine Herstellung ist fehlgeschlagen. Ausdauer wird deaktiviert.</value>
+  </data>
+  <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
+    <value>Du hast eine Herstellung abgebrochen. Ausdauer wird deaktiviert.</value>
+  </data>
+</root>

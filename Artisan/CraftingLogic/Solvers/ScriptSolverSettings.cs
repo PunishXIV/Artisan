@@ -64,7 +64,7 @@ public class ScriptSolverSettings
     {
         try
         {
-            ImGui.TextWrapped($"This is a very advanced feature, aimed at users wishing to create their own dynamic solvers using C#. Please visit the github source code and view the Demoscripts folder for an example. No support will be given as to learning C# to do this.");
+            ImGui.TextWrapped(SolversStrings.ThisIsAVeryAdvancedFeatureAimed);
             ImGui.Separator();
             Script? toDel = null;
             foreach (var s in Scripts)
@@ -76,26 +76,26 @@ public class ScriptSolverSettings
                 using (ImRaii.Disabled(state == CompilationState.InProgress))
                 {
                     // TODO: show icon depending on state...
-                    if (ImGui.Button($"Recompile: {state}", new(100, 0)))
+                    if (ImGui.Button(string.Format(SolversStrings.RecompileX, state), new(100, 0)))
                         _compiler.Recompile(s);
                     if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                     {
                         ImGui.BeginTooltip();
-                        ImGui.TextUnformatted($"Compilation output:\n{s.CompilationOutput()}");
+                        ImGui.TextUnformatted(string.Format(SolversStrings.CompilationOutputX, s.CompilationOutput()));
                         ImGui.EndTooltip();
                     }
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Button("Delete"))
+                if (ImGui.Button(SolversStrings.Delete))
                     toDel = s;
                 ImGui.SameLine();
                 ImGui.TextUnformatted($"[{s.ID}] {s.SourcePath}");
             }
 
-            ImGui.InputText("New script path", ref _newPath, 256);
+            ImGui.InputText(SolversStrings.NewScriptPath, ref _newPath, 256);
             ImGui.SameLine();
-            if (ImGui.Button("Add") && _newPath.Length > 0 && !Scripts.Any(s => s.SourcePath == _newPath))
+            if (ImGui.Button(SolversStrings.Add) && _newPath.Length > 0 && !Scripts.Any(s => s.SourcePath == _newPath))
             {
                 AddNewScript(new(_newPath));
                 _newPath = "";

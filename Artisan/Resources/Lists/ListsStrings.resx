@@ -1,0 +1,596 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbortCollectingFromRetainer" xml:space="preserve">
+    <value>Abort Collecting From Retainer</value>
+  </data>
+  <data name="AddAllVisible" xml:space="preserve">
+    <value>Add all visible</value>
+  </data>
+  <data name="AddAllVisibleWithSubCrafts" xml:space="preserve">
+    <value>Add all visible (with sub-crafts)</value>
+  </data>
+  <data name="AddedXXXToGatherChill" xml:space="preserve">
+    <value>Added {0}x {1} to Gather &amp; Chill.</value>
+  </data>
+  <data name="AddToGatherChillList" xml:space="preserve">
+    <value>Add to Gather &amp; Chill List</value>
+  </data>
+  <data name="AddToList" xml:space="preserve">
+    <value>Add to List</value>
+  </data>
+  <data name="AddToListWithAllSubCrafts" xml:space="preserve">
+    <value>Add to List (with all sub-crafts)</value>
+  </data>
+  <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
+    <value>Adjust all sub-crafts after changing quantities</value>
+  </data>
+  <data name="AdjustQuantity" xml:space="preserve">
+    <value>Adjust Quantity</value>
+  </data>
+  <data name="AllItemsCopiedFromXToX" xml:space="preserve">
+    <value>All items copied from {0} to {1}.</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>Apply To all</value>
+  </data>
+  <data name="ApplyToAll2" xml:space="preserve">
+    <value>Apply to all</value>
+  </data>
+  <data name="ApproximateListTimeX" xml:space="preserve">
+    <value>Approximate List Time: {0}</value>
+  </data>
+  <data name="AssumeMaxStartingQualityForSimulator" xml:space="preserve">
+    <value>Assume Max Starting Quality (for simulator)</value>
+  </data>
+  <data name="BeginCraftingList" xml:space="preserve">
+    <value>Begin Crafting List</value>
+  </data>
+  <data name="BuildingCraftableItemsListXX" xml:space="preserve">
+    <value>Building Craftable Items List: {0}/{1}</value>
+  </data>
+  <data name="BuildingRetainerCacheXX" xml:space="preserve">
+    <value>Building Retainer Cache: {0}/{1}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="CatchingXXXWithFeesh" xml:space="preserve">
+    <value>Catching {0}x {1} with Feesh.</value>
+  </data>
+  <data name="CatchWithFeesh" xml:space="preserve">
+    <value>Catch with Feesh</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Clear Filters</value>
+  </data>
+  <data name="ClickingAndDraggingOnTheSpaceOn" xml:space="preserve">
+    <value>Clicking and dragging on the space on the headers between columns (as shown by it lighting up) allows you to re-order the columns.</value>
+  </data>
+  <data name="ClickToTravelToX" xml:space="preserve">
+    <value>Click to travel to {0}.</value>
+  </data>
+  <data name="ClipboardIsEmpty" xml:space="preserve">
+    <value>Clipboard is empty.</value>
+  </data>
+  <data name="CloseHelp" xml:space="preserve">
+    <value>Close Help</value>
+  </data>
+  <data name="CombinationOfInventoryCraftableHasAllRequired" xml:space="preserve">
+    <value> - Combination of Inventory &amp; Craftable has all required items.</value>
+  </data>
+  <data name="CombinationOfRetainerInventoryHasAllRequired" xml:space="preserve">
+    <value> - Combination of Retainer &amp; Inventory has all required items</value>
+  </data>
+  <data name="CopyFromOtherList" xml:space="preserve">
+    <value>Copy From Other List</value>
+  </data>
+  <data name="CopyItems" xml:space="preserve">
+    <value>Copy Items</value>
+  </data>
+  <data name="Crafted" xml:space="preserve">
+    <value>Crafted</value>
+  </data>
+  <data name="CraftedByX" xml:space="preserve">
+    <value>Crafted by: {0}</value>
+  </data>
+  <data name="CraftingListsAreAFantasticWayTo" xml:space="preserve">
+    <value>Crafting lists are a fantastic way to queue up different crafts and have them craft one-by-one. Create a list by importing from Teamcraft using the button at the bottom, or click the '+' icon and give your list a name. You can also right click an item from the game's recipe menu to either add it to a new list if one is not selected, or to create a new list with it as the first item if a list is not selected.</value>
+  </data>
+  <data name="CraftingX" xml:space="preserve">
+    <value>Crafting: {0}</value>
+  </data>
+  <data name="CurrentItemProgressXX" xml:space="preserve">
+    <value>Current Item Progress: {0} / {1}</value>
+  </data>
+  <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
+    <value>Currently fetching. Please wait.</value>
+  </data>
+  <data name="DifficultyXDurabilityXQualityX" xml:space="preserve">
+    <value>Difficulty: {0} | Durability: {1} | Quality: {2}</value>
+  </data>
+  <data name="DontSeeAnyItemsCheckTheTable" xml:space="preserve">
+    <value>Don't see any items? Check the table headers for a red heading. This indicates this column is being filtered on. Right clicking the header will clear the filter.</value>
+  </data>
+  <data name="EnableColourValidation" xml:space="preserve">
+    <value>Enable Colour Validation</value>
+  </data>
+  <data name="ExportList" xml:space="preserve">
+    <value>Export List</value>
+  </data>
+  <data name="ExportRemainingIngredientsAsPlainText" xml:space="preserve">
+    <value>Export Remaining Ingredients as Plain Text</value>
+  </data>
+  <data name="ExportRequiredIngredientsAsPlainText" xml:space="preserve">
+    <value>Export Required Ingredients as Plain Text</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingItsLog" xml:space="preserve">
+    <value>Feesh could not start catching. Its log says why.</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingXIts" xml:space="preserve">
+    <value>Feesh could not start catching {0}. Its log says why.</value>
+  </data>
+  <data name="FeeshIsCatchingXFish" xml:space="preserve">
+    <value>Feesh is catching {0} fish.</value>
+  </data>
+  <data name="FetchFromRetainer" xml:space="preserve">
+    <value>Fetch From Retainer</value>
+  </data>
+  <data name="FetchFromRetainerPleaseStandByA" xml:space="preserve">
+    <value>Fetch From Retainer (please stand by a bell)</value>
+  </data>
+  <data name="FetchPrices" xml:space="preserve">
+    <value>Fetch Prices</value>
+  </data>
+  <data name="FinalItems" xml:space="preserve">
+    <value>Final Items</value>
+  </data>
+  <data name="ForSomeReasonTriedToQuickSynth" xml:space="preserve">
+    <value>For some reason tried to quick synth 0 of {0}. Skipping.</value>
+  </data>
+  <data name="GatherChillCouldNotAddX" xml:space="preserve">
+    <value>Gather &amp; Chill could not add {0}.</value>
+  </data>
+  <data name="GatherChillCouldNotStartGatheringX" xml:space="preserve">
+    <value>Gather &amp; Chill could not start gathering {0}.</value>
+  </data>
+  <data name="Gathered" xml:space="preserve">
+    <value>Gathered</value>
+  </data>
+  <data name="GatheredZone" xml:space="preserve">
+    <value>Gathered Zone</value>
+  </data>
+  <data name="GatheringXXXWithGatherChill" xml:space="preserve">
+    <value>Gathering {0}x {1} with Gather &amp; Chill.</value>
+  </data>
+  <data name="GatherWithGatherbuddy" xml:space="preserve">
+    <value>Gather with Gatherbuddy</value>
+  </data>
+  <data name="GatherWithGatherbuddyPleaseInstallGatherbuddy" xml:space="preserve">
+    <value>Gather with Gatherbuddy (Please install Gatherbuddy)</value>
+  </data>
+  <data name="GatherWithGatherChill" xml:space="preserve">
+    <value>Gather with Gather &amp; Chill</value>
+  </data>
+  <data name="GuideToImportingListsStep1Open" xml:space="preserve">
+    <value>Guide to importing lists.
+
+Step 1. Open a list on Teamcraft with the items you wish to craft.
+
+Step 2. Find the pre crafts section and click the "Copy as Text" button.
+
+Step 3. Paste into the Pre-Craft Items box in this window.
+
+Step 4. Repeat Step 2 &amp; 3 but for the final items section.
+
+Step 5. Give your list a name and click import.</value>
+  </data>
+  <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
+    <value>Has Feesh catch all remaining fish. They are kept safe from Feesh's bag cleaning until this list is finished or deleted.</value>
+  </data>
+  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
+    <value>Hold shift to change from remaining to required.</value>
+  </data>
+  <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
+    <value>For ingredients that can be crafted, this will only show inventory and retainer counts that are HQ.</value>
+  </data>
+  <data name="HQCountsInventoryOnlyHelp" xml:space="preserve">
+    <value>For ingredients that can be crafted, this will only show inventory counts that are HQ.</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="ImportAsQuickSynth" xml:space="preserve">
+    <value>Import as Quick Synth</value>
+  </data>
+  <data name="ImportListFromClipboardArtisanExport" xml:space="preserve">
+    <value>Import List From Clipboard (Artisan Export)</value>
+  </data>
+  <data name="IncludeRetainers" xml:space="preserve">
+    <value>Include Retainers</value>
+  </data>
+  <data name="Ingredient" xml:space="preserve">
+    <value>Ingredient</value>
+  </data>
+  <data name="Ingredients" xml:space="preserve">
+    <value>Ingredients</value>
+  </data>
+  <data name="IngredientTableIsStillPopulatingPleaseWait" xml:space="preserve">
+    <value>Ingredient table is still populating. Please wait.</value>
+  </data>
+  <data name="InsufficientLevelForXMovingOn" xml:space="preserve">
+    <value>Insufficient level for {0}. Moving on.</value>
+  </data>
+  <data name="InsufficientMaterialsForXMovingOn" xml:space="preserve">
+    <value>Insufficient materials for {0}. Moving on.</value>
+  </data>
+  <data name="InvalidImportString" xml:space="preserve">
+    <value>Invalid import string.</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>Item Name</value>
+  </data>
+  <data name="ItemVendorLookup" xml:space="preserve">
+    <value>Item Vendor Lookup</value>
+  </data>
+  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
+    <value>Item Vendor Lookup (Please install Item Vendor Location)</value>
+  </data>
+  <data name="LeftClickAListToOpenThe" xml:space="preserve">
+    <value>Left click a list to open the editor. Right click a list to select it without opening the editor.</value>
+  </data>
+  <data name="LegendInventoryHasAllOrNotRequired" xml:space="preserve">
+    <value> - Inventory has all required items or is not required due to owning crafted materials using this ingredient</value>
+  </data>
+  <data name="LegendInventoryHasAllRequiredItems" xml:space="preserve">
+    <value> - Inventory has all required items</value>
+  </data>
+  <data name="LinkCopiedToClipboard" xml:space="preserve">
+    <value>Link copied to clipboard</value>
+  </data>
+  <data name="ListExportedToClipboard" xml:space="preserve">
+    <value>List exported to clipboard.</value>
+  </data>
+  <data name="MarketBoardLookup" xml:space="preserve">
+    <value>Market Board Lookup</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>Method</value>
+  </data>
+  <data name="MonsterLootLookup" xml:space="preserve">
+    <value>Monster Loot Lookup</value>
+  </data>
+  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
+    <value>Monster Loot Lookup (Please install Monster Loot Hunter)</value>
+  </data>
+  <data name="NameCopiedToClipboard" xml:space="preserve">
+    <value>Name copied to clipboard</value>
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>Need Help?</value>
+  </data>
+  <data name="NoItemsRemainingToBeCopied" xml:space="preserve">
+    <value>No items remaining to be copied.</value>
+  </data>
+  <data name="NoItemsRequiredToBeCopied" xml:space="preserve">
+    <value>No items required to be copied.</value>
+  </data>
+  <data name="NoNeedToBuy" xml:space="preserve">
+    <value>No need to buy</value>
+  </data>
+  <data name="NoRemainingFishThatFeeshCanCatch" xml:space="preserve">
+    <value>No remaining fish that Feesh can catch.</value>
+  </data>
+  <data name="NoRemainingItemsThatGatherChillCan" xml:space="preserve">
+    <value>No remaining items that Gather &amp; Chill can gather.</value>
+  </data>
+  <data name="NowProcessingX" xml:space="preserve">
+    <value>Now Processing: {0}</value>
+  </data>
+  <data name="NumberCraftable" xml:space="preserve">
+    <value>Number Craftable</value>
+  </data>
+  <data name="NumberOfTimesToAdd" xml:space="preserve">
+    <value>Number of times to add</value>
+  </data>
+  <data name="OnlyRestockNonCraftedItems" xml:space="preserve">
+    <value>Only Restock Non-Crafted Items</value>
+  </data>
+  <data name="OnlyShowHQCrafts" xml:space="preserve">
+    <value>Only show HQ crafts</value>
+  </data>
+  <data name="OpenRecipeLog" xml:space="preserve">
+    <value>Open Recipe Log</value>
+  </data>
+  <data name="OptimalWorldForBuying" xml:space="preserve">
+    <value>Optimal World For Buying</value>
+  </data>
+  <data name="OverallListProgressXX" xml:space="preserve">
+    <value>Overall List Progress: {0} / {1}</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="PleaseAddItemsToYourListTo" xml:space="preserve">
+    <value>Please add items to your list to populate the ingredients tab.</value>
+  </data>
+  <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>Please enable Allagan Tools for retainer features.</value>
+  </data>
+  <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>Please install Allagan Tools for retainer features.</value>
+  </data>
+  <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
+    <value>Please run this recipe in the simulator for results.</value>
+  </data>
+  <data name="PreCraftItems" xml:space="preserve">
+    <value>Pre-craft Items</value>
+  </data>
+  <data name="PremadeLists" xml:space="preserve">
+    <value>Premade Lists</value>
+  </data>
+  <data name="QuantityForSaleAllWorlds" xml:space="preserve">
+    <value>Quantity For Sale (All Worlds)</value>
+  </data>
+  <data name="QuickSynthAppliedToAllListItems" xml:space="preserve">
+    <value>Quick Synth applied to all list items.</value>
+  </data>
+  <data name="QuickSynthesisThisItem" xml:space="preserve">
+    <value>Quick Synthesis this item</value>
+  </data>
+  <data name="RawIngredients" xml:space="preserve">
+    <value>Raw Ingredients</value>
+  </data>
+  <data name="RawIngredientsRequired" xml:space="preserve">
+    <value>Raw Ingredients Required</value>
+  </data>
+  <data name="RecipeInformation" xml:space="preserve">
+    <value>Recipe Information</value>
+  </data>
+  <data name="Recipes" xml:space="preserve">
+    <value>Recipes</value>
+  </data>
+  <data name="REFRESHINGLISTQUANTITIES" xml:space="preserve">
+    <value>REFRESHING LIST QUANTITIES</value>
+  </data>
+  <data name="RemainingItemsCopiedToClipboard" xml:space="preserve">
+    <value>Remaining items copied to clipboard.</value>
+  </data>
+  <data name="RemainingNeeded" xml:space="preserve">
+    <value>Remaining Needed</value>
+  </data>
+  <data name="ReplacesGatherChillsGatherListWithAll" xml:space="preserve">
+    <value>Replaces Gather &amp; Chill's gather list with all remaining gatherable ingredients.</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Required</value>
+  </data>
+  <data name="RequiredItemsCopiedToClipboard" xml:space="preserve">
+    <value>Required items copied to clipboard.</value>
+  </data>
+  <data name="Requirements" xml:space="preserve">
+    <value>Requirements:</value>
+  </data>
+  <data name="RestockFromRetainers" xml:space="preserve">
+    <value>Restock From Retainers</value>
+  </data>
+  <data name="RestockInventoryFromRetainers" xml:space="preserve">
+    <value>Restock Inventory From Retainers</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="RightClickingOnAHeaderWillAllow" xml:space="preserve">
+    <value>Right clicking on a header will allow you to show/hide different columns or resize columns.</value>
+  </data>
+  <data name="RightClickingOnAnIngredientNameOpens" xml:space="preserve">
+    <value>Right clicking on an ingredient name opens a context menu with further options.</value>
+  </data>
+  <data name="RightClickToEnableThisRecipe" xml:space="preserve">
+    <value>Right click to enable this recipe.</value>
+  </data>
+  <data name="RightClickToSkipThisRecipe" xml:space="preserve">
+    <value>Right click to skip this recipe.</value>
+  </data>
+  <data name="SearchForItem" xml:space="preserve">
+    <value>Search for Item</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>Select List</value>
+  </data>
+  <data name="SendRemainingToFeesh" xml:space="preserve">
+    <value>Send Remaining to Feesh</value>
+  </data>
+  <data name="SendRemainingToGatherChill" xml:space="preserve">
+    <value>Send Remaining to Gather &amp; Chill</value>
+  </data>
+  <data name="SentXItemsToGatherChill" xml:space="preserve">
+    <value>Sent {0} items to Gather &amp; Chill.</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs" xml:space="preserve">
+    <value>Set new items added to list as quick synth</value>
+  </data>
+  <data name="ShowIngredientsUsedForThis" xml:space="preserve">
+    <value>Show ingredients used for this</value>
+  </data>
+  <data name="ShowOnlyRecipesYouHaveMaterialsFor" xml:space="preserve">
+    <value>Show only recipes you have materials for (toggle to refresh)</value>
+  </data>
+  <data name="ShowsTheCraftingRequirementsProgressNeededTo" xml:space="preserve">
+    <value>Shows the crafting requirements: Progress needed to complete the craft, how much Durability the recipe has, and Quality target required to reach the highest Quality level (In case of a Collectible). Use this information to select an appropriate macro, if desired.</value>
+  </data>
+  <data name="SkipCraftingUnnecessaryMaterials" xml:space="preserve">
+    <value>Skip Crafting Unnecessary Materials</value>
+  </data>
+  <data name="SkippingXDueToHavingEnoughIn" xml:space="preserve">
+    <value>Skipping {0} due to having enough in inventory [Skip Items you already have enough of]</value>
+  </data>
+  <data name="SkipUpToListAmount" xml:space="preserve">
+    <value>Skip Up To List Amount</value>
+  </data>
+  <data name="SomethingWentWrongCreatingTheTableTry" xml:space="preserve">
+    <value>Something went wrong creating the table. Try again?</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="StartCraftingList" xml:space="preserve">
+    <value>Start Crafting List</value>
+  </data>
+  <data name="StopFeesh" xml:space="preserve">
+    <value>Stop Feesh</value>
+  </data>
+  <data name="StopGatherChill" xml:space="preserve">
+    <value>Stop Gather &amp; Chill</value>
+  </data>
+  <data name="SwitchCraftedJob" xml:space="preserve">
+    <value>Switch crafted job</value>
+  </data>
+  <data name="TheImportedListHasNoItemsPlease" xml:space="preserve">
+    <value>The imported list has no items. Please check your import and try again.</value>
+  </data>
+  <data name="TheseItemsWillTryToBeAdded" xml:space="preserve">
+    <value>These items will try to be added as quick synth due to the default setting being enabled.</value>
+  </data>
+  <data name="ThisHasBeenReworkedHavingThisEnabled" xml:space="preserve">
+    <value>This has been reworked! Having this enabled will adjust all quantities in your list rather than just removing unrequired crafts. It will now also add more crafts where required. It will also sort the list afterwards to make sure it's crafting in the right order in case you have removed items.
+
+Quick disclaimer: This will treat whatever item you have selected as a "Final Craft" and only adjust sub-crafts required for that item, and not anything this item may be used for e.g changing lumber won't update crafts that use that lumber.</value>
+  </data>
+  <data name="ThisIngredientsTableShowsYouEverythingNeeded" xml:space="preserve">
+    <value>This ingredients table shows you everything needed to craft the items on your list. The basic functionality of the table shows you information such as how many of an ingredient is in your inventory, sources of an ingredient, if it has a zone it can be gathered in etc.</value>
+  </data>
+  <data name="ThisItemCannotBeQuickSynthed" xml:space="preserve">
+    <value>This item cannot be quick synthed.</value>
+  </data>
+  <data name="ThisWillCopy" xml:space="preserve">
+    <value>This will copy:</value>
+  </data>
+  <data name="ThisWillSortYourListByRecipe" xml:space="preserve">
+    <value>This will sort your list by recipe depth, then difficulty. Recipe depth is defined by how many of the ingredients depend on other recipes on the list.
+
+For example: {0} requires {1}, which in turn requires {2}, giving this recipe a depth of 3 if all these items are on the list.
+Items that do not have other recipe dependencies have a depth of 1, so go to the top of the list, e.g {3}
+
+Finally, this is sorted by the in-game difficulty of the crafts, hopefully grouping together similar crafts.</value>
+  </data>
+  <data name="ThisWillToggleAllItemsInThis" xml:space="preserve">
+    <value>This will toggle all items in this list between being skipped and being enabled.</value>
+  </data>
+  <data name="TipFilterOnRemainingNeededAndSources" xml:space="preserve">
+    <value>Tip: Filter on "Remaining Needed" and "Sources" when gathering to help filter on items missing, along with sorting by gathered zone
+to help reduce travel times.</value>
+  </data>
+  <data name="Toggle" xml:space="preserve">
+    <value>Toggle</value>
+  </data>
+  <data name="UsedInX" xml:space="preserve">
+    <value>Used in:
+{0}</value>
+  </data>
+  <data name="UsedToCraft" xml:space="preserve">
+    <value>Used to Craft</value>
+  </data>
+  <data name="UserLists" xml:space="preserve">
+    <value>User Lists</value>
+  </data>
+  <data name="WillContinueToCraftMaterialsWhilstYour" xml:space="preserve">
+    <value>Will continue to craft materials whilst your inventory has less of a material up to the amount the list would craft if starting from zero.
+
+[Recipe Amount Result] x [Number of Crafts] is less than [Inventory Amount].
+
+Use this when crafting materials for items not on your list (eg FC workshop projects)
+
+This will also adjust the ingredient table's remaining column and colour validation to exclude checking for crafted items the ingredient may be used in.</value>
+  </data>
+  <data name="WillSkipCraftingAnyUnnecessaryMaterials" xml:space="preserve">
+    <value>Will skip crafting any unnecessary materials required for your list.</value>
+  </data>
+  <data name="YouCanClickOnTheColumnHeaders" xml:space="preserve">
+    <value>You can click on the column headers to filter the results, either through typing or on a pre-determined filter.</value>
+  </data>
+  <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
+    <value>You can extend the functionality of the table by installing the following plugins:
+- Allagan Tools (Enables all retainer features)
+- Item Vendor Lookup
+- Gatherbuddy
+- Gather &amp; Chill (Gather items or add them to its gather list)
+- WahTools (Catch fish with Feesh)
+- Monster Loot Hunter</value>
+  </data>
+  <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
+    <value>You do not have quick synth consumables enabled. Turn this on?</value>
+  </data>
+  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
+    <value>You have turned off Allagan Tools integration.</value>
+  </data>
+</root>

@@ -189,8 +189,8 @@ namespace Artisan.Autocraft
                 {
                     if (Endurance.Enable)
                     {
-                        Svc.Toasts.ShowError("Food not found. Disabling Endurance.");
-                        DuoLog.Error("Food not found. Disabling Endurance.");
+                        Svc.Toasts.ShowError(EnduranceStrings.FoodNotFoundDisablingEndurance);
+                        DuoLog.Error(EnduranceStrings.FoodNotFoundDisablingEndurance);
                         Endurance.ToggleEndurance(false);
                     }
                     fooded = !P.Config.AbortIfNoFoodPot;
@@ -208,8 +208,8 @@ namespace Artisan.Autocraft
                 {
                     if (Endurance.Enable)
                     {
-                        Svc.Toasts.ShowError("Potion not found. Disabling Endurance.");
-                        DuoLog.Error("Potion not found. Disabling Endurance.");
+                        Svc.Toasts.ShowError(EnduranceStrings.PotionNotFoundDisablingEndurance);
+                        DuoLog.Error(EnduranceStrings.PotionNotFoundDisablingEndurance);
                         Endurance.ToggleEndurance(false);
                     }
                     potted = !P.Config.AbortIfNoFoodPot;
@@ -227,8 +227,8 @@ namespace Artisan.Autocraft
                 {
                     if (Endurance.Enable)
                     {
-                        Svc.Toasts.ShowError("Manual not found. Disabling Endurance.");
-                        DuoLog.Error("Manual not found. Disabling Endurance.");
+                        Svc.Toasts.ShowError(EnduranceStrings.ManualNotFoundDisablingEndurance);
+                        DuoLog.Error(EnduranceStrings.ManualNotFoundDisablingEndurance);
                         Endurance.ToggleEndurance(false);
                     }
                     manualed = !P.Config.AbortIfNoFoodPot;
@@ -246,8 +246,8 @@ namespace Artisan.Autocraft
                 {
                     if (Endurance.Enable)
                     {
-                        Svc.Toasts.ShowError("Squadron Manual not found. Disabling Endurance.");
-                        DuoLog.Error("Squadron Manual not found. Disabling Endurance.");
+                        Svc.Toasts.ShowError(EnduranceStrings.SquadronManualNotFoundDisablingEndurance);
+                        DuoLog.Error(EnduranceStrings.SquadronManualNotFoundDisablingEndurance);
                         Endurance.ToggleEndurance(false);
                     }
                     squadronManualed = !P.Config.AbortIfNoFoodPot;

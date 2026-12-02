@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CraftingModeDisabledTooManyErrors" xml:space="preserve">
+    <value>エラーが連続して多発したため、現在の製作モードを無効にしました。</value>
+  </data>
+  <data name="CraftingModePausedTooManyErrors" xml:space="preserve">
+    <value>エラーが連続して多発したため、現在の製作モードを一時停止しました。</value>
+  </data>
+  <data name="CraftOnlyXTimes" xml:space="preserve">
+    <value>X回だけ製作する</value>
+  </data>
+  <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
+    <value>NQアイテムを製作したらエンデュランスモードを無効にする</value>
+  </data>
+  <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
+    <value>製作に失敗したらエンデュランスモードを無効にする</value>
+  </data>
+  <data name="EnableEnduranceMode" xml:space="preserve">
+    <value>エンデュランスモードを有効にする</value>
+  </data>
+  <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
+    <value>修理できないため、エンデュランスを停止しました。</value>
+  </data>
+  <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
+    <value>エンデュランスモードは、同じ製作を指定回数、または素材がなくなるまで何度も繰り返すためのArtisanの機能です。装備が一定の割合を下回ったときの自動修理、食事・薬品・経験値マニュアルの使用、錬精によるマテリア精製にすべて対応しています。これらの設定は製作リストの設定とは独立しており、1つのアイテムを繰り返し製作するためだけのものである点にご注意ください。</value>
+  </data>
+  <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
+    <value>完了後に製作姿勢を解除する</value>
+  </data>
+  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
+    <value>食事が見つかりません。エンデュランスを無効にします。</value>
+  </data>
+  <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
+    <value>エンデュランスモードが素材を設定しなくなったという「不具合」について、かなり多くのメッセージをいただいています。前回のアップデートで、エンデュランスの従来の機能は新しい設定に移動しました。</value>
+  </data>
+  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
+    <value>エンデュランスモードでの製作を開始するには、まず製作メニューでレシピを選択してください。
+エンデュランスモードは、自動製作と同様に選択したレシピを自動で繰り返しますが、その前に食事・薬品のバフを考慮します。</value>
+  </data>
+  <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
+    <value>修理できないため、リストを一時停止しました。</value>
+  </data>
+  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>マニュアルが見つかりません。エンデュランスを無効にします。</value>
+  </data>
+  <data name="MaxQuantityMode" xml:space="preserve">
+    <value>最大数量モード</value>
+  </data>
+  <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
+    <value>エンデュランスモードのレシピが設定されていません。エンデュランスモードを無効にします。</value>
+  </data>
+  <data name="NoRecipeSelected" xml:space="preserve">
+    <value>レシピが選択されていません</value>
+  </data>
+  <data name="NumberOfTimes" xml:space="preserve">
+    <value>回数:</value>
+  </data>
+  <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
+    <value>開始する前に、最大数量モードを有効にするか、素材を設定してください。</value>
+  </data>
+  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
+    <value>薬品が見つかりません。エンデュランスを無効にします。</value>
+  </data>
+  <data name="ProcessingList" xml:space="preserve">
+    <value>リストを処理中...</value>
+  </data>
+  <data name="RecipeNameAndJob" xml:space="preserve">
+    <value>レシピ: {0} {1}</value>
+  </data>
+  <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
+    <value>別のプラグインがArtisanを操作しようとした際に問題が発生しました。エンデュランスを無効にします。</value>
+  </data>
+  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>軍用マニュアルが見つかりません。エンデュランスを無効にします。</value>
+  </data>
+  <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
+    <value>この変更は、エンデュランスモードの本来の動作に戻すために行われました。素材の比率を気にしない場合は、必ず最大数量モードを有効にしてください。</value>
+  </data>
+  <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
+    <value>製作を開始できません。エンデュランスを無効にします。</value>
+  </data>
+  <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
+    <value>可能な場合は簡易製作を使用する</value>
+  </data>
+  <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
+    <value>製作可能な回数が最大になるように、素材を自動で設定します。</value>
+  </data>
+  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
+    <value>このレシピの製作に必要な素材を所持していないため、エンデュランスを開始できません。</value>
+  </data>
+  <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
+    <value>HQではないアイテムを製作しました。エンデュランスを無効にします。</value>
+  </data>
+  <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
+    <value>製作に失敗しました。エンデュランスを無効にします。</value>
+  </data>
+  <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
+    <value>製作を中止しました。エンデュランスを無効にします。</value>
+  </data>
+</root>

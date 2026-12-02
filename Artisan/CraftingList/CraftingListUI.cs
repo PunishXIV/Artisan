@@ -39,11 +39,10 @@ namespace Artisan.CraftingLists
         {
             try
             {
-                ImGui.TextWrapped($"Crafting lists are a fantastic way to queue up different crafts and have them craft one-by-one. Create a list by importing from Teamcraft using the button at the bottom, or click the '+' icon and give your list a name." +
-                                  $" You can also right click an item from the game's recipe menu to either add it to a new list if one is not selected, or to create a new list with it as the first item if a list is not selected.");
+                ImGui.TextWrapped(string.Format(ListsStrings.CraftingListsAreAFantasticWayTo));
 
                 ImGui.Dummy(new Vector2(0, 14f));
-                ImGui.TextWrapped("Left click a list to open the editor. Right click a list to select it without opening the editor.");
+                ImGui.TextWrapped(ListsStrings.LeftClickAListToOpenThe);
 
                 ImGui.Separator();
 
@@ -60,12 +59,12 @@ namespace Artisan.CraftingLists
 
             if (ImGui.BeginTabBar("##ListsTabBar"))
             {
-                if (ImGui.BeginTabItem("User Lists"))
+                if (ImGui.BeginTabItem(ListsStrings.UserLists))
                 {
                     UserListsUI.Draw(ImGui.GetContentRegionAvail().X);
                     ImGui.EndTabItem();
                 }
-                if (ImGui.BeginTabItem("Premade Lists"))
+                if (ImGui.BeginTabItem(ListsStrings.PremadeLists))
                 {
                     try
                     {
@@ -84,7 +83,7 @@ namespace Artisan.CraftingLists
                 if (Endurance.Enable || Processing)
                     ImGui.BeginDisabled();
 
-                if (ImGui.Button("Start Crafting List", new Vector2(ImGui.GetContentRegionAvail().X, 30)))
+                if (ImGui.Button(ListsStrings.StartCraftingList, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
                 {
                     StartList();
                 }
@@ -93,7 +92,7 @@ namespace Artisan.CraftingLists
                 {
                     if (RetainerInfo.TM.IsBusy)
                     {
-                        if (ImGui.Button("Abort Collecting From Retainer", new Vector2(ImGui.GetContentRegionAvail().X, 30)))
+                        if (ImGui.Button(ListsStrings.AbortCollectingFromRetainer, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
                         {
                             RetainerInfo.TM.Abort();
                         }
@@ -103,7 +102,7 @@ namespace Artisan.CraftingLists
                         bool disable = !Player.Available ? false : RetainerInfo.GetReachableRetainerBell() == null;
                         using (ImRaii.Disabled(disable))
                         {
-                            if (ImGui.Button("Restock Inventory From Retainers", new Vector2(ImGui.GetContentRegionAvail().X, 30)))
+                            if (ImGui.Button(ListsStrings.RestockInventoryFromRetainers, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
                             {
                                 Task.Run(() => RetainerInfo.RestockFromRetainers(selectedList));
                             }
@@ -113,10 +112,10 @@ namespace Artisan.CraftingLists
                 else
                 {
                     if (!RetainerInfo.AToolsInstalled)
-                        ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, $"Please install Allagan Tools for retainer features.");
+                        ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, ListsStrings.PleaseInstallAllaganToolsForRetainerFeatures);
 
                     if (RetainerInfo.AToolsInstalled && !RetainerInfo.AToolsEnabled)
-                        ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, $"Please enable Allagan Tools for retainer features.");
+                        ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, ListsStrings.PleaseEnableAllaganToolsForRetainerFeatures);
                 }
 
 
@@ -124,7 +123,7 @@ namespace Artisan.CraftingLists
                     ImGui.EndDisabled();
             }
 
-            if (ImGui.Button("Import List From Clipboard (Artisan Export)", new Vector2(ImGui.GetContentRegionAvail().X, 30)))
+            if (ImGui.Button(ListsStrings.ImportListFromClipboardArtisanExport, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
             {
                 try
                 {
@@ -139,12 +138,12 @@ namespace Artisan.CraftingLists
                         }
                         else
                         {
-                            Notify.Error("Invalid import string.");
+                            Notify.Error(ListsStrings.InvalidImportString);
                         }
                     }
                     else
                     {
-                        Notify.Error("Clipboard is empty.");
+                        Notify.Error(ListsStrings.ClipboardIsEmpty);
                     }
                 }
                 catch (Exception ex)

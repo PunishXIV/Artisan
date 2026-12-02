@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>Über</value>
+  </data>
+  <data name="ApproximateRemainingDurationX" xml:space="preserve">
+    <value>Ungefähre Restdauer: {0}</value>
+  </data>
+  <data name="AutoActionMode" xml:space="preserve">
+    <value>Automatischer Aktionsmodus</value>
+  </data>
+  <data name="AutomaticallyExtractMateria" xml:space="preserve">
+    <value>Materia automatisch extrahieren</value>
+  </data>
+  <data name="AutomaticRepairs" xml:space="preserve">
+    <value>Automatische Reparaturen</value>
+  </data>
+  <data name="CancelRaphaelGeneration" xml:space="preserve">
+    <value>Raphael-Generierung abbrechen</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="CosmicExploration" xml:space="preserve">
+    <value>Kosmo-Erkundung</value>
+  </data>
+  <data name="CP" xml:space="preserve">
+    <value>HP</value>
+  </data>
+  <data name="CraftingInProgressMacroSettingsWillBe" xml:space="preserve">
+    <value>Herstellung läuft. Die Makro-Einstellungen sind erst wieder verfügbar, wenn du die Herstellung beendest.</value>
+  </data>
+  <data name="CraftingLists" xml:space="preserve">
+    <value>Herstellungslisten</value>
+  </data>
+  <data name="DEBUG" xml:space="preserve">
+    <value>DEBUG</value>
+  </data>
+  <data name="Durability2" xml:space="preserve">
+    <value>Belastbarkeit</value>
+  </data>
+  <data name="Endurance" xml:space="preserve">
+    <value>Ausdauer</value>
+  </data>
+  <data name="ExpertProfiles" xml:space="preserve">
+    <value>Expertenprofile</value>
+  </data>
+  <data name="ExpertRecipe" xml:space="preserve">
+    <value>Expertenrezept</value>
+  </data>
+  <data name="FCWorkshopListCreated" xml:space="preserve">
+    <value>Liste für die Gesellschaftswerkstätte erstellt</value>
+  </data>
+  <data name="FCWorkshops" xml:space="preserve">
+    <value>Gesellschaftswerkstätten</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="IfEnabledArtisanWillAutomaticallyRepairYour" xml:space="preserve">
+    <value>Wenn aktiviert, repariert Artisan deine Ausrüstung automatisch, sobald ein Teil den eingestellten Reparatur-Schwellenwert erreicht.
+
+Der niedrigste Ausrüstungszustand beträgt derzeit {0}% und die Reparatur bei einem Händler kostet {1} Gil.
+
+Ist eine Reparatur mit Dunkelmaterie nicht möglich, wird ein Reparatur-NPC in der Nähe gesucht.</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Inventar</value>
+  </data>
+  <data name="ListBuilder" xml:space="preserve">
+    <value>Listen-Generator</value>
+  </data>
+  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
+    <value>Hör mal, Kumpel, du bist auf Dalamud Staging. Es ist gut möglich, dass alle Probleme, auf die du stößt, an Dalamuds Testversion liegen und nicht an Artisan. Ich entwickle dieses Plugin nicht für Staging, also erwarte keine Korrekturen, solange das Problem nicht auch in der Release-Version von Dalamud auftritt.</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>Listenname</value>
+  </data>
+  <data name="ListSettings" xml:space="preserve">
+    <value>Listeneinstellungen</value>
+  </data>
+  <data name="MacroName" xml:space="preserve">
+    <value>Makroname</value>
+  </data>
+  <data name="Macros" xml:space="preserve">
+    <value>Makros</value>
+  </data>
+  <data name="MaxSSteadyHandUsesPerCraft" xml:space="preserve">
+    <value>Max. Einsätze von [s!SteadyHand] pro Herstellung</value>
+  </data>
+  <data name="OpenConfig" xml:space="preserve">
+    <value>Konfiguration öffnen</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="RaphaelCache" xml:space="preserve">
+    <value>Raphael-Cache</value>
+  </data>
+  <data name="RaphaelSolverSettings" xml:space="preserve">
+    <value>Einstellungen des Raphael-Solvers</value>
+  </data>
+  <data name="RecipeAssigner" xml:space="preserve">
+    <value>Rezeptzuweisung</value>
+  </data>
+  <data name="Retainers" xml:space="preserve">
+    <value>Gehilfen</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Suchen</value>
+  </data>
+  <data name="SelectRecipe" xml:space="preserve">
+    <value>Rezept auswählen</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>Simulator</value>
+  </data>
+  <data name="ThisCharacterHasNotUnlockedMateriaExtraction" xml:space="preserve">
+    <value>Dieser Charakter hat die Materia-Extraktion noch nicht freigeschaltet. Diese Einstellung wird ignoriert.</value>
+  </data>
+  <data name="WillAutomaticallyExtractMateriaFromAnyEquipped" xml:space="preserve">
+    <value>Extrahiert automatisch Materia aus angelegter Ausrüstung, sobald deren Bindung 100% erreicht hat</value>
+  </data>
+  <data name="XIDX" xml:space="preserve">
+    <value>{0} (ID: {1})</value>
+  </data>
+  <data name="YouAreThe69ThPersonTo" xml:space="preserve">
+    <value>Du bist die 69. Person, die dieses Geheimnis gefunden hat. Nice!</value>
+  </data>
+</root>

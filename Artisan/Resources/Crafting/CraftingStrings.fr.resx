@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanHasBeenRequestedToRestartBy" xml:space="preserve">
+    <value>Un plugin externe a demandé le redémarrage d'Artisan.</value>
+  </data>
+  <data name="ArtisanHasBeenRequestedToStopBy" xml:space="preserve">
+    <value>Un plugin externe a demandé l'arrêt d'Artisan.</value>
+  </data>
+  <data name="ArtisanHasFailedToInitialiseAMemory" xml:space="preserve">
+    <value>Artisan n'a pas pu initialiser un hook mémoire à cause d'un bogue dans une bibliothèque tierce. Certaines fonctionnalités risquent de ne pas fonctionner correctement. Veuillez redémarrer votre jeu pour tenter de résoudre le problème.</value>
+  </data>
+  <data name="AutomaticActionExecutionMode" xml:space="preserve">
+    <value>Mode d'exécution automatique des actions</value>
+  </data>
+  <data name="ButtonAddedByArtisan" xml:space="preserve">
+    <value>Bouton ajouté par Artisan.</value>
+  </data>
+  <data name="CancelQueue" xml:space="preserve">
+    <value>Annuler la file d'attente</value>
+  </data>
+  <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
+    <value>Impossible de démarrer Endurance car vous ne possédez pas tous les ingrédients de votre recette dans votre inventaire.</value>
+  </data>
+  <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
+    <value>Impossible de démarrer Endurance pendant le traitement d'une liste.</value>
+  </data>
+  <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
+    <value>Impossible de démarrer Endurance sans définir de recette.</value>
+  </data>
+  <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
+    <value>Impossible de fabriquer {0} : les consommables requis ne sont pas actifs et il manque {1}</value>
+  </data>
+  <data name="CantCraftXRequiredItemXNot" xml:space="preserve">
+    <value>Impossible de fabriquer {0} : l'objet requis {1} n'est pas équipé</value>
+  </data>
+  <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
+    <value>Impossible de fabriquer {0} : mauvaise classe, {1} requis</value>
+  </data>
+  <data name="CraftAllX" xml:space="preserve">
+    <value>Tout fabriquer ({0})</value>
+  </data>
+  <data name="CraftingListCreated" xml:space="preserve">
+    <value>Liste de fabrication créée</value>
+  </data>
+  <data name="CraftX" xml:space="preserve">
+    <value>Fabriquer {0}</value>
+  </data>
+  <data name="CraftXTimes" xml:space="preserve">
+    <value>Fabriquer X fois :</value>
+  </data>
+  <data name="DisableEndurance" xml:space="preserve">
+    <value>Désactiver Endurance</value>
+  </data>
+  <data name="DoNextXActions" xml:space="preserve">
+    <value>Exécuter les {0} prochaines actions</value>
+  </data>
+  <data name="EmergencyCancelButton" xml:space="preserve">
+    <value>Bouton d'annulation d'urgence</value>
+  </data>
+  <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
+    <value>Endurance n'est pas en cours d'exécution et ne peut donc pas être arrêté.</value>
+  </data>
+  <data name="EnduranceModeToggle" xml:space="preserve">
+    <value>Activer/désactiver le mode Endurance</value>
+  </data>
+  <data name="ExecuteRecommendedAction" xml:space="preserve">
+    <value>Exécuter l'action recommandée</value>
+  </data>
+  <data name="ExMaxSSteadyHandUses" xml:space="preserve">
+    <value>[ex] Utilisations max. de [s!SteadyHand]</value>
+  </data>
+  <data name="ExNumberOfSteps" xml:space="preserve">
+    <value>[ex] Nombre d'étapes</value>
+  </data>
+  <data name="ExWhenToStart" xml:space="preserve">
+    <value>[ex] Quand commencer</value>
+  </data>
+  <data name="FailedToFindGearsetForX" xml:space="preserve">
+    <value>Impossible de trouver une tenue pour {0}</value>
+  </data>
+  <data name="FailedToFindItemXIDX" xml:space="preserve">
+    <value>Impossible de trouver l'objet {0} (ID : {1}) dans l'inventaire</value>
+  </data>
+  <data name="FeeshCaughtAllTheFish" xml:space="preserve">
+    <value>Feesh a pêché tous les poissons.</value>
+  </data>
+  <data name="FeeshStoppedBeforeCatchingAllTheFish" xml:space="preserve">
+    <value>Feesh s'est arrêté avant d'avoir pêché tous les poissons.</value>
+  </data>
+  <data name="FetchRecommendation" xml:space="preserve">
+    <value>Obtenir une recommandation</value>
+  </data>
+  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
+    <value>Le tweak "Improved Crafting Log" est désactivé pendant l'utilisation d'Artisan.</value>
+  </data>
+  <data name="ListIDDoesNotExist" xml:space="preserve">
+    <value>L'ID de liste n'existe pas.</value>
+  </data>
+  <data name="MacroIDDoesNotExist" xml:space="preserve">
+    <value>L'ID de macro n'existe pas.</value>
+  </data>
+  <data name="MissingIngredientsList" xml:space="preserve">
+    <value>Ingrédients manquants :
+- {0}</value>
+  </data>
+  <data name="NativeCraftAllCount" xml:space="preserve">
+    <value>Tout fabriquer ({0})</value>
+  </data>
+  <data name="NativeCraftCount" xml:space="preserve">
+    <value>Fabriquer {0}</value>
+  </data>
+  <data name="NativeCreateCraftingList" xml:space="preserve">
+    <value>Créer une liste de fabrication</value>
+  </data>
+  <data name="NativeCreateListForPhase" xml:space="preserve">
+    <value>Créer une liste de fabrication pour cette phase</value>
+  </data>
+  <data name="NativeCreateListForPhaseWithPrecrafts" xml:space="preserve">
+    <value>Créer une liste de fabrication pour cette phase (pré-fabrications incluses)</value>
+  </data>
+  <data name="NativeCrystal1Restock" xml:space="preserve">
+    <value>Réappro. cristal 1 : {0}</value>
+  </data>
+  <data name="NativeCrystal2Restock" xml:space="preserve">
+    <value>Réappro. cristal 2 : {0}</value>
+  </data>
+  <data name="NativeIngredientRestock" xml:space="preserve">
+    <value>Réappro. : {0}</value>
+  </data>
+  <data name="NativeInstallAllaganTools" xml:space="preserve">
+    <value>Veuillez installer et activer Allagan Tools pour les fonctions de réapprovisionnement via les servants.</value>
+  </data>
+  <data name="NativeRestock" xml:space="preserve">
+    <value>Réapprovisionner</value>
+  </data>
+  <data name="NativeRestockCount" xml:space="preserve">
+    <value>Réapprovisionner {0}</value>
+  </data>
+  <data name="NativeRestockSummary" xml:space="preserve">
+    <value>Réappro. : {0} (hors cristaux : {1})</value>
+  </data>
+  <data name="NativeStarOnlySuffix" xml:space="preserve">
+    <value>(étoile uniquement)</value>
+  </data>
+  <data name="NativeWithSubcraftsSuffix" xml:space="preserve">
+    <value>(avec sous-fabrications)</value>
+  </data>
+  <data name="NotAllIngredientsForXFoundMissing" xml:space="preserve">
+    <value>Tous les ingrédients pour {0} n'ont pas été trouvés.
+Manquant : {1}</value>
+  </data>
+  <data name="NotEnoughStockForXInRetainers" xml:space="preserve">
+    <value>Stock insuffisant de {0} chez les servants.
+Requis : {1}, disponible : {2}. La quantité disponible sera retirée.</value>
+  </data>
+  <data name="ProcessingActionXX" xml:space="preserve">
+    <value>Exécution de l'action {0}/{1}</value>
+  </data>
+  <data name="QuestHelperClickToOpenRecipe" xml:space="preserve">
+    <value>Assistant de quête (cliquer pour ouvrir la recette)</value>
+  </data>
+  <data name="QuestHelperClickToSay" xml:space="preserve">
+    <value>Assistant de quête (cliquer pour dire)</value>
+  </data>
+  <data name="QuestHelperClickToTargetAndEmote" xml:space="preserve">
+    <value>Assistant de quête (cliquer pour cibler et faire l'emote)</value>
+  </data>
+  <data name="RaphaelCLINotFoundPleaseCheckYour" xml:space="preserve">
+    <value>Raphael CLI introuvable. Veuillez vérifier votre antivirus, vous assurer que 'raphael-cli.bin' figure dans la liste blanche et réinstaller Artisan. La fabrication ne démarrera pas.</value>
+  </data>
+  <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
+    <value>Raphael est en cours de génération. Veuillez patienter...</value>
+  </data>
+  <data name="RemainingCraftsX" xml:space="preserve">
+    <value>Fabrications restantes : {0}</value>
+  </data>
+  <data name="RetainerRestockAbortedX" xml:space="preserve">
+    <value>Réapprovisionnement via les servants interrompu : {0}</value>
+  </data>
+  <data name="SayX" xml:space="preserve">
+    <value>Dire "{0}"</value>
+  </data>
+  <data name="SemiManualMode" xml:space="preserve">
+    <value>Mode semi-manuel</value>
+  </data>
+  <data name="SetDelayMs" xml:space="preserve">
+    <value>Définir le délai (ms)</value>
+  </data>
+  <data name="SimulatedStartingQuality" xml:space="preserve">
+    <value>Qualité initiale simulée</value>
+  </data>
+  <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
+    <value>La recette est null pour une raison inconnue. Veuillez le signaler sur le Discord.</value>
+  </data>
+  <data name="TargetXAndDoX" xml:space="preserve">
+    <value>Cibler {0} et faire {1}</value>
+  </data>
+  <data name="TheseSettingsAreOverriddenByYourCurrent" xml:space="preserve">
+    <value>Ces paramètres sont remplacés par votre profil d'expert actuel.
+Désactivez cette option pour les définir pour chaque recette.</value>
+  </data>
+  <data name="ThisIsACurrentLevelMasterRecipe" xml:space="preserve">
+    <value>Il s'agit d'une recette experte du niveau actuel. Votre taux de réussite peut varier, il est donc recommandé d'utiliser une macro Artisan ou de la résoudre manuellement.</value>
+  </data>
+  <data name="ThisMissionSupportsXToConfigureIts" xml:space="preserve">
+    <value>Cette mission prend en charge {0}. Pour configurer son utilisation par le solveur Raphael, allez dans Paramètres &gt; Paramètres du solveur Raphael.</value>
+  </data>
+  <data name="ThisSettingIsOverriddenByYourCurrent" xml:space="preserve">
+    <value>Ce paramètre est remplacé par votre profil d'expert actuel.
+Désactivez cette option pour le définir pour chaque recette.</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToTheExpert" xml:space="preserve">
+    <value>Ce paramètre ne s'applique qu'au solveur expert.
+{0}</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToTheExpert2" xml:space="preserve">
+    <value>Ce paramètre ne s'applique qu'au solveur expert.
+Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; Paramètres du solveur Raphael.</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardRecipeSolver" xml:space="preserve">
+    <value>Cela fera basculer le solveur de recettes standard vers le solveur expert pendant la durée du bonus.
+{0}</value>
+  </data>
+  <data name="TrialCraftRepeat" xml:space="preserve">
+    <value>Répéter la synthèse d'essai</value>
+  </data>
+  <data name="UnableToOpenEditMacrosWhilstCrafting" xml:space="preserve">
+    <value>Impossible d'ouvrir l'édition des macros pendant la fabrication.</value>
+  </data>
+  <data name="UnableToOpenListWhilstProcessing" xml:space="preserve">
+    <value>Impossible d'ouvrir la liste pendant le traitement.</value>
+  </data>
+  <data name="UnableToParseIDAsANumber" xml:space="preserve">
+    <value>Impossible d'interpréter l'ID comme un nombre.</value>
+  </data>
+  <data name="UnableToRestockFromRetainersAnotherRetainer" xml:space="preserve">
+    <value>Réapprovisionnement via les servants impossible : une autre tâche de servant est encore en cours.</value>
+  </data>
+  <data name="UnableToRestockFromRetainersNoSummoning" xml:space="preserve">
+    <value>Réapprovisionnement via les servants impossible : aucune sonnette à portée.</value>
+  </data>
+  <data name="UnableToSetSpecifiedIngredientsProperlyDue" xml:space="preserve">
+    <value>Impossible de définir correctement les ingrédients spécifiés en raison de matériaux insuffisants.</value>
+  </data>
+  <data name="UnableToSwitchGearsets" xml:space="preserve">
+    <value>Impossible de changer de tenue.</value>
+  </data>
+  <data name="UseAfterThisManySteps" xml:space="preserve">
+    <value>Utiliser après ce nombre d'étapes :</value>
+  </data>
+  <data name="UseX" xml:space="preserve">
+    <value>Utiliser {0}</value>
+  </data>
+  <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
+    <value>Attention : le SimpleTweak "Auto Focus Recipe Search" est activé. Il est fortement incompatible avec Artisan et il est recommandé de le désactiver.</value>
+  </data>
+</root>

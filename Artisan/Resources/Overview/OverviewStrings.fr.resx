@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanAlsoHasTheAbilityToCreate" xml:space="preserve">
+    <value>Artisan peut également créer une liste d'objets et les fabriquer automatiquement les uns après les autres. Les listes de fabrication disposent de nombreux outils puissants pour simplifier le passage des matériaux aux produits finis. L'import et l'export vers Teamcraft sont également pris en charge.</value>
+  </data>
+  <data name="ArtisanByDefaultWillProvideYouWith" xml:space="preserve">
+    <value>Par défaut, Artisan vous suggère quelle devrait être votre prochaine étape de fabrication. Ce solveur n'est toutefois pas parfait et ne remplace en aucun cas un équipement adapté. Vous n'avez rien à faire pour activer ce comportement, si ce n'est avoir Artisan activé. 
+
+Si vous vous attaquez à une recette que le solveur par défaut ne parvient pas à réaliser, Artisan vous permet de créer des macros qui serviront de suggestions à la place du solveur par défaut. Les macros d'Artisan ont l'avantage de ne pas être limitées en longueur, de s'exécuter aussi vite que le jeu le permet et d'offrir des options supplémentaires à ajuster à la volée.</value>
+  </data>
+  <data name="ArtisanFeaturesAnAutomaticActionExecutionMode" xml:space="preserve">
+    <value>Artisan propose un "Mode d'exécution automatique des actions" qui se contente de prendre les suggestions fournies et d'exécuter l'action à votre place. Par défaut, cela se fait aussi vite que le jeu le permet, ce qui est plus rapide que les macros normales. Vous ne contournez aucune restriction du jeu en faisant cela, mais vous pouvez définir un délai si vous le souhaitez. L'activation de ce mode n'a aucun rapport avec la façon dont Artisan élabore ses suggestions par défaut.</value>
+  </data>
+  <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
+    <value>Artisan dispose d'un mode intitulé "Mode Endurance", ce qui est en gros une façon plus élégante de dire "mode de répétition automatique" : il essaiera continuellement de fabriquer le même objet pour vous. Le mode Endurance fonctionne en sélectionnant une recette dans le carnet d'artisanat du jeu puis en activant la fonction. Votre personnage tentera alors de fabriquer cet objet autant de fois que vos matériaux le permettent. 
+
+Les autres fonctions devraient être assez explicites, car le mode Endurance peut aussi gérer l'utilisation de vos repas, médicaments et manuels, les réparations et la matérialisation entre les fabrications. La fonction de réparation ne prend en charge que la réparation avec de la matière sombre et pas les PNJ réparateurs.</value>
+  </data>
+  <data name="ArtisanOverview" xml:space="preserve">
+    <value>Artisan - Aperçu</value>
+  </data>
+  <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
+    <value>Avant de commencer avec Artisan, passons en revue quelques points sur le fonctionnement du plugin. Artisan est simple à utiliser une fois que vous avez compris quelques éléments clés.</value>
+  </data>
+  <data name="ByClickingTheExecuteRecommendedActionButton" xml:space="preserve">
+    <value>En cliquant sur le bouton "Exécuter l'action recommandée", vous demandez au plugin d'effectuer la suggestion qu'il a recommandée. Cela est considéré comme semi-manuel, car vous devez toujours cliquer pour chaque action, mais vous n'avez pas à vous soucier de les trouver dans vos barres de raccourcis. Le mode "entièrement manuel" consiste à appuyer sur les boutons de votre barre de raccourcis comme d'habitude. Une aide vous est fournie par défaut : Artisan met en surbrillance l'action dans votre barre de raccourcis si elle y est placée. (Cela peut être désactivé dans les paramètres)</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe" xml:space="preserve">
+    <value>Cliquez ici pour accéder au menu des macros.</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
+    <value>Cliquez ici pour accéder au menu Endurance.</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
+    <value>Cliquez ici pour accéder au menu des listes de fabrication.</value>
+  </data>
+  <data name="CraftingModes" xml:space="preserve">
+    <value>Modes de fabrication</value>
+  </data>
+  <data name="DiscordServer" xml:space="preserve">
+    <value>serveur Discord.</value>
+  </data>
+  <data name="GithubPage" xml:space="preserve">
+    <value>page Github.</value>
+  </data>
+  <data name="GotQuestions" xml:space="preserve">
+    <value>Des questions ?</value>
+  </data>
+  <data name="IfYouDoNotHaveTheAutomatic" xml:space="preserve">
+    <value>Si le mode automatique n'est pas activé, vous aurez accès à 2 modes supplémentaires : le "Mode semi-manuel" et le mode "Entièrement manuel". Le "Mode semi-manuel" apparaît dans une petite fenêtre contextuelle lorsque vous commencez à fabriquer.</value>
+  </data>
+  <data name="IfYouHaveQuestionsAboutThingsNot" xml:space="preserve">
+    <value>Si vous avez des questions sur des points non abordés ici, vous pouvez les poser sur notre</value>
+  </data>
+  <data name="IWouldFirstLikeToThankYou" xml:space="preserve">
+    <value>Je tiens tout d'abord à vous remercier d'avoir téléchargé mon petit plugin d'artisanat. Je travaille sans relâche sur Artisan depuis juin 2022 et c'est mon chef-d'oeuvre en matière de plugin.</value>
+  </data>
+  <data name="OnceYouHaveCreatedAMacroYou" xml:space="preserve">
+    <value>Une fois que vous avez créé une macro, vous devez l'assigner à une recette. Cela se fait facilement à l'aide du menu déroulant de la fenêtre de recette. Par défaut, celui-ci est attaché en haut à droite de la fenêtre du carnet d'artisanat du jeu, mais il peut être détaché dans les paramètres.</value>
+  </data>
+  <data name="SelectAMacroYouHaveCreatedFrom" xml:space="preserve">
+    <value>Sélectionnez dans le menu déroulant une macro que vous avez créée. Lorsque vous fabriquerez cet objet, les suggestions seront remplacées par le contenu de votre macro.</value>
+  </data>
+  <data name="SolversMacros" xml:space="preserve">
+    <value>Solveurs/Macros</value>
+  </data>
+  <data name="YouCanAlsoRaiseIssuesOnOur" xml:space="preserve">
+    <value>Vous pouvez également signaler des problèmes sur notre</value>
+  </data>
+</root>

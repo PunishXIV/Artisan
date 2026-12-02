@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionUsage" xml:space="preserve">
+    <value>アクションの使用</value>
+  </data>
+  <data name="AddNewItemsToListsThisMany" xml:space="preserve">
+    <value>コンテキストメニューからリストに新しいアイテムを追加するときの回数</value>
+  </data>
+  <data name="ArtisanWillRequireTheConfiguredFoodManual" xml:space="preserve">
+    <value>Artisanは設定された食事・マニュアル・薬品を必須とし、見つからない場合は製作を行いません。</value>
+  </data>
+  <data name="ArtisanWindows" xml:space="preserve">
+    <value>Artisanのウィンドウ</value>
+  </data>
+  <data name="AutomaticActionExecutionMode2" xml:space="preserve">
+    <value>自動アクション実行モード</value>
+  </data>
+  <data name="AutomaticallyAdjustAllSubCraftsAfterChanging" xml:space="preserve">
+    <value>数量変更後にすべての中間素材を自動調整する</value>
+  </data>
+  <data name="AutomaticallyExtractMateriaFromSpiritbonded" xml:space="preserve">
+    <value>錬精度が最大の装備から自動でマテリアを精製する</value>
+  </data>
+  <data name="AutomaticallyRepairGear" xml:space="preserve">
+    <value>装備を自動で修理する</value>
+  </data>
+  <data name="AutomaticallyUseEachRecommendedActionInsteadOf" xml:space="preserve">
+    <value>推奨アクションをハイライト表示する代わりに、自動で使用します。</value>
+  </data>
+  <data name="Automation" xml:space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="CExcellent" xml:space="preserve">
+    <value>[c!Excellent]</value>
+  </data>
+  <data name="CGood" xml:space="preserve">
+    <value>[c!Good]</value>
+  </data>
+  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
+    <value>列の設定は、リストの素材テーブルをすでに表示したことがある場合にのみ反映されます。</value>
+  </data>
+  <data name="Consumables" xml:space="preserve">
+    <value>消耗品</value>
+  </data>
+  <data name="DefaultConsumables" xml:space="preserve">
+    <value>デフォルトの消耗品</value>
+  </data>
+  <data name="DefaultEnableColourValidation" xml:space="preserve">
+    <value>デフォルト: 「色による検証」を有効にする</value>
+  </data>
+  <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
+    <value>デフォルト: 「HQ製作品のみ表示」を有効にする</value>
+  </data>
+  <data name="DefaultHideCategoryColumn" xml:space="preserve">
+    <value>デフォルト: 「カテゴリ」列を非表示</value>
+  </data>
+  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
+    <value>デフォルト: 「採集エリア」列を非表示</value>
+  </data>
+  <data name="DefaultHideIDColumn" xml:space="preserve">
+    <value>デフォルト: 「ID」列を非表示</value>
+  </data>
+  <data name="DefaultHideInventoryColumn" xml:space="preserve">
+    <value>デフォルト: 「所持品」列を非表示</value>
+  </data>
+  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
+    <value>デフォルト: 「製作可能数」列を非表示</value>
+  </data>
+  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
+    <value>デフォルト: 「残り必要数」列を非表示</value>
+  </data>
+  <data name="DefaultHideRetainersColumn" xml:space="preserve">
+    <value>デフォルト: 「リテイナー」列を非表示</value>
+  </data>
+  <data name="DefaultHideSourcesColumn" xml:space="preserve">
+    <value>デフォルト: 「入手方法」列を非表示</value>
+  </data>
+  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
+    <value>デフォルト: 「使用先」列を非表示</value>
+  </data>
+  <data name="DelayBeforeResumingSeconds" xml:space="preserve">
+    <value>再開までのディレイ (秒)</value>
+  </data>
+  <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
+    <value>リスト製作間のディレイ (秒)</value>
+  </data>
+  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
+    <value>製作リストとAllagan Toolsの連携を無効にする</value>
+  </data>
+  <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
+    <value>特殊レシピで必要なアイテムの自動装備を無効にする</value>
+  </data>
+  <data name="DisableContextMenuOptions" xml:space="preserve">
+    <value>コンテキストメニューの項目を無効にする</value>
+  </data>
+  <data name="DisableCustomTheme" xml:space="preserve">
+    <value>カスタムテーマを無効にする</value>
+  </data>
+  <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
+    <value>コンテンツファインダーの突入準備が完了したら、エンデュランスを無効にしてリストを一時停止する</value>
+  </data>
+  <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
+    <value>修理できない場合はエンデュランスを無効にする</value>
+  </data>
+  <data name="DisableHighlightingBox" xml:space="preserve">
+    <value>ハイライト枠を無効にする</value>
+  </data>
+  <data name="DisableRecommendationToasts" xml:space="preserve">
+    <value>推奨のトースト通知を無効にする</value>
+  </data>
+  <data name="DockMiniMenuPositionToCraftingLog" xml:space="preserve">
+    <value>ミニメニューの位置を製作手帳に固定する</value>
+  </data>
+  <data name="DontUseConsumablesWhenLevelDifferenceWith" xml:space="preserve">
+    <value>レシピとのレベル差が次の値より大きい場合は消耗品を使用しない</value>
+  </data>
+  <data name="Durability" xml:space="preserve">
+    <value>耐久</value>
+  </data>
+  <data name="EnableHoverPreviewInManualMode" xml:space="preserve">
+    <value>手動モードでホバープレビューを有効にする</value>
+  </data>
+  <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
+    <value>エンデュランスは、1回完成させた後も同じアイテムを製作し続ける機能、つまり「X回製作」です。</value>
+  </data>
+  <data name="EnforceConsumables" xml:space="preserve">
+    <value>消耗品を必須にする</value>
+  </data>
+  <data name="ExamplesIncludeTheIxalSocietyQuestAnd" xml:space="preserve">
+    <value>例として、イクサル族の友好部族クエストや、暁月のフィナーレの主道具強化レシピなどがあります。</value>
+  </data>
+  <data name="ExecutionDelayMs" xml:space="preserve">
+    <value>実行ディレイ (ミリ秒)</value>
+  </data>
+  <data name="ExpandedCraftingLogSearchBar" xml:space="preserve">
+    <value>製作手帳の検索バーを拡張</value>
+  </data>
+  <data name="ExpandsTheSearchBarInTheCrafting" xml:space="preserve">
+    <value>製作手帳の検索バーを拡張し、結果を即座に表示します。結果をクリックすると製作手帳で開きます。</value>
+  </data>
+  <data name="ExpertRecipeSolverSettings" xml:space="preserve">
+    <value>高難易度レシピ用ソルバー設定</value>
+  </data>
+  <data name="FetchPricesFromUniversalis" xml:space="preserve">
+    <value>Universalisから価格を取得する</value>
+  </data>
+  <data name="ForceSTricksOfTradeWhenXIs" xml:space="preserve">
+    <value>{0}が次のとき [s!TricksOfTrade] を強制的に使用:</value>
+  </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>一般設定</value>
+  </data>
+  <data name="HereYouCanChangeSomeSettingsArtisan" xml:space="preserve">
+    <value>ここでは、Artisanが使用する設定の一部を変更できます。一部は製作中にも切り替えられます。</value>
+  </data>
+  <data name="HideActionTooltipsInManualMode" xml:space="preserve">
+    <value>手動モードでアクションのツールチップを非表示にする</value>
+  </data>
+  <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
+    <value>ミニメニューのシミュレーター結果を非表示にする</value>
+  </data>
+  <data name="HideQuestHelper" xml:space="preserve">
+    <value>クエストヘルパーを非表示にする</value>
+  </data>
+  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
+    <value>無効の場合、各製作は [s!MuscleMemory] から開始します。</value>
+  </data>
+  <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
+    <value>有効の場合、価格を取得するにはアイテムごとにボタンをクリックする必要があります。</value>
+  </data>
+  <data name="IfNotDisabledTheQuestHelperIs" xml:space="preserve">
+    <value>無効にしていない場合、クエストヘルパーは、必要とするクエスト向けに、製作手帳で特定のレシピを開く、/sayで特定のフレーズを発言する、特定のエモートを実行するといった操作ができる小さなウィンドウです。該当するクエストの進行中にのみ表示されます。</value>
+  </data>
+  <data name="IfTheCurrentJobIsASpecialist" xml:space="preserve">
+    <value>現在のジョブがマイスターの場合、クラフターの製図用紙を消費します。</value>
+  </data>
+  <data name="IngredientTableSettings" xml:space="preserve">
+    <value>素材テーブル設定</value>
+  </data>
+  <data name="InOrderToUseArtisansManualRecommendation" xml:space="preserve">
+    <value>Artisanの手動用推奨ハイライトを使用するには、習得済みの製作アクションをすべて、表示されているホットバーに登録してください。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="LanguageAutomatic" xml:space="preserve">
+    <value>自動 (Dalamudに従う)</value>
+  </data>
+  <data name="LanguageHelp" xml:space="preserve">
+    <value>Artisan独自のテキストの言語を変更します。アイテム、アクション、レシピの名前は常にゲームクライアントの言語に従います。</value>
+  </data>
+  <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
+    <value>ミニメニューの現在位置を固定する</value>
+  </data>
+  <data name="MacroSettings" xml:space="preserve">
+    <value>マクロ設定</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="MaxSMaterialMiracleUsesPerCraft" xml:space="preserve">
+    <value>1回の製作での [s!MaterialMiracle] の最大使用回数</value>
+  </data>
+  <data name="MaxXForNonCollectableRecipes" xml:space="preserve">
+    <value>収集品以外のレシピの最大{0}:</value>
+  </data>
+  <data name="Misc" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="N1St" xml:space="preserve">
+    <value>第1</value>
+  </data>
+  <data name="N2Nd" xml:space="preserve">
+    <value>第2</value>
+  </data>
+  <data name="N3Rd" xml:space="preserve">
+    <value>第3</value>
+  </data>
+  <data name="NativeUIReplacements" xml:space="preserve">
+    <value>ネイティブUIの置き換え</value>
+  </data>
+  <data name="NumberOfActionsToQueueUp" xml:space="preserve">
+    <value>キューに入れるアクション数</value>
+  </data>
+  <data name="OnceQualityHasReachedThisPercentageThe" xml:space="preserve">
+    <value>品質がこの割合に達すると、標準ソルバーは工数を優先します。</value>
+  </data>
+  <data name="OnlyAppliesIfTheMacroDoesntFinish" xml:space="preserve">
+    <value>マクロでレシピが完成しない場合にのみ適用されます。Artisanはレシピに応じて標準ソルバーまたはエキスパートソルバーを使用します。</value>
+  </data>
+  <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
+    <value>要求したときのみ価格を取得する</value>
+  </data>
+  <data name="OtherPlugins" xml:space="preserve">
+    <value>他のプラグイン</value>
+  </data>
+  <data name="PauseListsIfUnableToRepair" xml:space="preserve">
+    <value>修理できない場合はリストを一時停止する</value>
+  </data>
+  <data name="PlaySoundAfterFinishingAList" xml:space="preserve">
+    <value>リスト完了時にサウンドを再生する</value>
+  </data>
+  <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
+    <value>エンデュランス完了時にサウンドを再生する</value>
+  </data>
+  <data name="PlaySoundOnErrors" xml:space="preserve">
+    <value>エラー時にサウンドを再生する</value>
+  </data>
+  <data name="PreventArtisanFromAutoSolvingAfterMacro" xml:space="preserve">
+    <value>マクロ終了後にArtisanが自動で解くのを防ぐ</value>
+  </data>
+  <data name="PrioritizeNPCRepairsOverSelfRepairs" xml:space="preserve">
+    <value>自分での修理よりNPC修理を優先する</value>
+  </data>
+  <data name="ReducingThisCanHelpSaveCP" xml:space="preserve">
+    <value>この値を下げるとCPの節約になる場合があります。</value>
+  </data>
+  <data name="RepairAt" xml:space="preserve">
+    <value>修理するタイミング:</value>
+  </data>
+  <data name="Repairs" xml:space="preserve">
+    <value>修理</value>
+  </data>
+  <data name="ReplacesTheButtonWhenNotUsingAuto" xml:space="preserve">
+    <value>自動アクションモードを使用していないとき、次のアクションを実行するボタンを、マクロのように指定した数のアクションをキューに入れるボタンに置き換えます。</value>
+  </data>
+  <data name="ReplicateMacroDelay" xml:space="preserve">
+    <value>マクロのディレイを再現する</value>
+  </data>
+  <data name="ResetAllCosmicExplorationRecipeConfigs" xml:space="preserve">
+    <value>コスモエクスプローラーのレシピ設定をすべてリセット</value>
+  </data>
+  <data name="ResetMiniMenuPosition" xml:space="preserve">
+    <value>ミニメニューの位置をリセット</value>
+  </data>
+  <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
+    <value>リストに追加した後に「追加する回数」をリセットする</value>
+  </data>
+  <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
+    <value>終了後にエンデュランスとリストを再開する</value>
+  </data>
+  <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
+    <value>ソルバーが [s!Observe] を使う場面では、常に [s!CarefulObservation] を使用します。</value>
+  </data>
+  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
+    <value>スクリプトソルバー設定 (現在無効)</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
+    <value>リストに追加した新しいアイテムを簡易製作に設定する</value>
+  </data>
+  <data name="SetsTheScaleOfTheActionImages" xml:space="preserve">
+    <value>シミュレーター内のアクション画像の拡大率を設定します。</value>
+  </data>
+  <data name="SetThisToXToDisableX" xml:space="preserve">
+    <value>無効にするには {0} に設定してください。
+{1}</value>
+  </data>
+  <data name="SHeartAndSoulWillBeUsedForAn" xml:space="preserve">
+    <value>[s!HeartAndSoul] は早めの [s!PreciseTouch] のために使用されます。</value>
+  </data>
+  <data name="ShowLevelingCategoryCompletionInCraftingLog" xml:space="preserve">
+    <value>製作手帳にレベル別カテゴリの達成状況を表示する</value>
+  </data>
+  <data name="ShowOtherCategoriesCompletionInCraftingLog" xml:space="preserve">
+    <value>製作手帳にその他のカテゴリの達成状況を表示する</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesIn" xml:space="preserve">
+    <value>レベル別の各カテゴリについて、製作済みレシピの合計を表示します。すべて製作済みの場合はチェックマークを表示します。</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesOr" xml:space="preserve">
+    <value>ハウジング系カテゴリと装飾品について、製作済みレシピの合計（完了している場合はチェックマーク）を表示します。これらのカテゴリにはネイティブUIで達成のチェックマークがありますが、アチーブメントとは直接結び付いていません。</value>
+  </data>
+  <data name="SimulatorActionImageSize" xml:space="preserve">
+    <value>シミュレーターのアクション画像サイズ</value>
+  </data>
+  <data name="SimulatorUI" xml:space="preserve">
+    <value>シミュレーターUI</value>
+  </data>
+  <data name="SkipCraftingItemsYouAlreadyHaveEnough" xml:space="preserve">
+    <value>すでに十分な数を所持しているアイテムの製作をスキップする</value>
+  </data>
+  <data name="SkipMacroStepIfUnableToUse" xml:space="preserve">
+    <value>アクションを使用できない場合はマクロのステップをスキップする</value>
+  </data>
+  <data name="Sounds" xml:space="preserve">
+    <value>サウンド</value>
+  </data>
+  <data name="StandardRecipeSolverSettings" xml:space="preserve">
+    <value>標準レシピソルバー設定</value>
+  </data>
+  <data name="StartCraftsWithSReflect" xml:space="preserve">
+    <value>[s!Reflect] から製作を開始する</value>
+  </data>
+  <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
+    <value>[s!TricksOfTrade] は、最適な場面ではこの設定に関係なく使用されます。</value>
+  </data>
+  <data name="ThemeCopiedToClipboard" xml:space="preserve">
+    <value>テーマをクリップボードにコピーしました</value>
+  </data>
+  <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
+    <value>レシピやアイテムを右クリックするか□ボタンを押したときに表示される、Artisanが追加した項目です。</value>
+  </data>
+  <data name="TheseAreThePopUpsWheneverA" xml:space="preserve">
+    <value>新しいアクションが推奨されるたびに表示されるポップアップです。</value>
+  </data>
+  <data name="TheseOptionsMakeTheSolverPrioritizeS" xml:space="preserve">
+    <value>これらのオプションを使うと、ソルバーは該当する{0}のときに [s!TricksOfTrade] を優先します。</value>
+  </data>
+  <data name="TheseSettingsApplyToArtisansSimulatorTab" xml:space="preserve">
+    <value>これらの設定は、Artisanの「シミュレーター」タブに適用されます。</value>
+  </data>
+  <data name="TheseSettingsWillAutomaticallyBeAppliedWhen" xml:space="preserve">
+    <value>これらの設定は、製作リストの作成時に自動で適用されます。</value>
+  </data>
+  <data name="TheSolverWillStopGoingForX" xml:space="preserve">
+    <value>収集品がこの段階に達すると、ソルバーはそれ以上{0}を上げようとしなくなります。具体的な段階の値はレシピごとに異なります。</value>
+  </data>
+  <data name="ThisIsOnlyInvokedWhenSPreciseTouch" xml:space="preserve">
+    <value>これは [s!PreciseTouch] または [s!IntensiveSynthesis] が使用される場面でのみ発動します。</value>
+  </data>
+  <data name="ThisIsTheBoxThatHighlightsThe" xml:space="preserve">
+    <value>手動操作用に、ホットバー上のアクションをハイライト表示する枠です。</value>
+  </data>
+  <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
+    <value>この設定を有効にすると、&lt;wait.2&gt; や &lt;wait.3&gt; を使ったゲーム内マクロのように、自動アクションごとにディレイが入ります。無効の場合は、各アクションの後にArtisanが待機する時間を手動で設定できます。</value>
+  </data>
+  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
+    <value>耐久の低いレシピで有利になる傾向があります。</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
+    <value>バフの効果時間中、標準ソルバーをエキスパートソルバーに切り替えます。ミラクルマテリアルはスタック制の永続バフではなく時間制のバフです。標準ソルバーでレシピをシミュレートする際は、各スキルのアニメーションの長さをもとにバフの持続時間を推定します。</value>
+  </data>
+  <data name="UISettings" xml:space="preserve">
+    <value>UI設定</value>
+  </data>
+  <data name="UseAfterThisManySteps2" xml:space="preserve">
+    <value>このステップ数の後に使用</value>
+  </data>
+  <data name="UseConsumablesForQuickSynthCrafts" xml:space="preserve">
+    <value>簡易製作で消耗品を使用する</value>
+  </data>
+  <data name="UseConsumablesForTrialCrafts" xml:space="preserve">
+    <value>製作練習で消耗品を使用する</value>
+  </data>
+  <data name="UseQueueNextXButtonInsteadOf" xml:space="preserve">
+    <value>「推奨アクションを実行」ボタンの代わりに「次のX個をキューに追加」ボタンを使用する</value>
+  </data>
+  <data name="UseSpecialistActions" xml:space="preserve">
+    <value>マイスター専用アクションを使用する</value>
+  </data>
+  <data name="UseSPreparatoryTouchAtOrBelowThis" xml:space="preserve">
+    <value>{0} のスタックがこの数以下のとき [s!PreparatoryTouch] を使用:</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="WhenRepairingIfARepairNPCIs" xml:space="preserve">
+    <value>修理の際、近くに修理NPCがいれば、自分で修理する代わりにNPCでの修理を試みます。NPCが見つからず、修理に必要なレベルを満たしている場合は、自分での修理を試みます。</value>
+  </data>
+  <data name="XBreakpointForCollectables" xml:space="preserve">
+    <value>収集品の{0}の段階:</value>
+  </data>
+</root>

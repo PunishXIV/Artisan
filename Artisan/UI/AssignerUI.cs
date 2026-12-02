@@ -39,7 +39,7 @@ namespace Artisan.UI
         {
             try
             {
-                ImGuiEx.TextWrapped($"This tab allows you to quickly assign solvers and consumables to recipes based on recipe criteria.");
+                ImGuiEx.TextWrapped(AssignerStrings.ThisTabAllowsYouToQuicklyAssign);
                 ImGui.Separator();
                 ImGui.Spacing();
                 DrawCriteria();
@@ -50,7 +50,7 @@ namespace Artisan.UI
 
         private static void DrawCriteria()
         {
-            ImGuiEx.TextCentered($"Criteria");
+            ImGuiEx.TextCentered(AssignerStrings.Criteria);
             DrawAssignOptions();
         }
 
@@ -75,8 +75,8 @@ namespace Artisan.UI
             DummyConfig.DrawWarnings(c);
             RaphaelCache.DrawRaphaelDropdown(c, false);
 
-            ImGui.Checkbox("Show which crafts have been assigned as a notification", ref Notification);
-            if (ImGui.Button("Assign To All", new Vector2(ImGui.GetContentRegionAvail().X, 25f.Scale())))
+            ImGui.Checkbox(AssignerStrings.ShowWhichCraftsHaveBeenAssignedAs, ref Notification);
+            if (ImGui.Button(AssignerStrings.AssignToAll, new Vector2(ImGui.GetContentRegionAvail().X, 25f.Scale())))
             {
                 foreach (var rec in filteredRecipes)
                 {
@@ -93,7 +93,7 @@ namespace Artisan.UI
                     };
                     if (Notification)
                     {
-                        P.TM.Enqueue(() => Notify.Success($"Assigned {rec.CraftType.Value.Name} - {rec.ItemResult.Value.Name}"));
+                        P.TM.Enqueue(() => Notify.Success(string.Format(AssignerStrings.AssignedXX, rec.CraftType.Value.Name, rec.ItemResult.Value.Name)));
                         P.TM.DelayNext(75);
                     }
                 }

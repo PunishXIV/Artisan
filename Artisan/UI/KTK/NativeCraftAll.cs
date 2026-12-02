@@ -65,7 +65,7 @@ namespace Artisan.UI.KTK
         bool resized = false;
         bool regularSetupFailed = false;
 
-        string CraftLabel => synthVal == 0 ? $"Craft All ({SynthesizeableCount})" : $"Craft {synthVal}";
+        string CraftLabel => synthVal == 0 ? string.Format(CraftingStrings.NativeCraftAllCount, SynthesizeableCount) : string.Format(CraftingStrings.NativeCraftCount, synthVal);
 
         public NativeCraftAll()
         {
@@ -120,7 +120,7 @@ namespace Artisan.UI.KTK
         private static string RestockSummary()
         {
             var (all, exclCrystals) = GetRestockableAmount();
-            return $"Restock: {FormatNumber(all)} (Excl. Crystals: {FormatNumber(exclCrystals)})";
+            return string.Format(CraftingStrings.NativeRestockSummary, FormatNumber(all), FormatNumber(exclCrystals));
         }
 
         private static (int AllIngredients, int ExcludingCrystals) GetRestockableAmount()
@@ -292,7 +292,7 @@ namespace Artisan.UI.KTK
                     {
                         Position = new Vector2(12, SynthesizeXCounter.Y + SynthesizeXCounter.Height),
                         Size = new Vector2(140, 36),
-                        String = "Please install and enable Allagan Tools for retainer restock features.",
+                        String = CraftingStrings.NativeInstallAllaganTools,
                         FontSize = 12,
                         NodeId = 100013
                     };
@@ -317,7 +317,7 @@ namespace Artisan.UI.KTK
                 String = CraftLabel,
                 OnClick = SynthesizeX,
                 IsEnabled = SynthesizeableCount > 0,
-                TextTooltip = "Button added by Artisan.",
+                TextTooltip = CraftingStrings.ButtonAddedByArtisan,
                 NodeId = 100000
             };
         }
@@ -353,10 +353,10 @@ namespace Artisan.UI.KTK
             {
                 Position = new Vector2(synthAll.X, synthAll.Y + synthAll.Height),
                 Size = new Vector2(140, 36),
-                String = "Restock",
+                String = CraftingStrings.NativeRestock,
                 OnClick = RestockX,
                 IsEnabled = true,
-                TextTooltip = "Button added by Artisan.",
+                TextTooltip = CraftingStrings.ButtonAddedByArtisan,
                 NodeId = 100002
             };
             RestockButton.AttachNode(synthCounter, NodePosition.AfterTarget);
@@ -370,7 +370,7 @@ namespace Artisan.UI.KTK
                 {
                     restockVal = t;
                     if (RestockButton is not null)
-                        RestockButton.String = restockVal == 0 ? "Restock" : $"Restock {t}";
+                        RestockButton.String = restockVal == 0 ? CraftingStrings.NativeRestock : string.Format(CraftingStrings.NativeRestockCount, t);
                 },
                 Max = 999,
                 IsEnabled = true,
@@ -393,7 +393,7 @@ namespace Artisan.UI.KTK
                 Position = new Vector2(secondCrystal->X + 120, 138),
                 Size = new Vector2(140, 28),
                 FontSize = 12,
-                String = "Crystal 1 Restock:",
+                String = string.Format(CraftingStrings.NativeCrystal1Restock, 0),
                 NodeId = 100005
             };
             Crystal1Label.AttachNode(RestockLabel, NodePosition.AfterTarget);
@@ -403,7 +403,7 @@ namespace Artisan.UI.KTK
                 Position = new Vector2(Crystal1Label.X, 152),
                 Size = new Vector2(140, 28),
                 FontSize = 12,
-                String = "Crystal 2 Restock:",
+                String = string.Format(CraftingStrings.NativeCrystal2Restock, 0),
                 NodeId = 100006,
                 IsVisible = crystalCount == 2
             };
@@ -420,7 +420,7 @@ namespace Artisan.UI.KTK
                     Position = new Vector2(ingBase->X + ingBase->Width + 8, ingBase->Y),
                     Size = labelSize,
                     FontSize = 12,
-                    String = "Restock:",
+                    String = string.Format(CraftingStrings.NativeIngredientRestock, 0),
                     NodeId = 100007 + (uint)i,
                     IsVisible = visible
                 };
@@ -453,12 +453,12 @@ namespace Artisan.UI.KTK
             var ingredients = itemIds.Where(id => id > MaxCrystalItemId).ToList();
 
             if (Crystal1Label is not null)
-                Crystal1Label.String = $"Crystal 1 Restock: {RetainerCount(crystals.ElementAtOrDefault(0))}";
+                Crystal1Label.String = string.Format(CraftingStrings.NativeCrystal1Restock, RetainerCount(crystals.ElementAtOrDefault(0)));
 
             if (Crystal2Label is not null)
             {
                 Crystal2Label.IsVisible = crystals.Count == 2;
-                Crystal2Label.String = $"Crystal 2 Restock: {RetainerCount(crystals.ElementAtOrDefault(1))}";
+                Crystal2Label.String = string.Format(CraftingStrings.NativeCrystal2Restock, RetainerCount(crystals.ElementAtOrDefault(1)));
             }
 
             for (var i = 0; i < MaxIngredients; i++)
@@ -468,7 +468,7 @@ namespace Artisan.UI.KTK
                 if (IngredientRestock[i] is { } label)
                 {
                     label.IsVisible = visible;
-                    label.String = $"Restock: {FormatNumber(RetainerCount(ingredients.ElementAtOrDefault(i)))}";
+                    label.String = string.Format(CraftingStrings.NativeIngredientRestock, FormatNumber(RetainerCount(ingredients.ElementAtOrDefault(i))));
                 }
 
                 if (IngredientRestockSeparator[i] is { } separator)
@@ -555,7 +555,7 @@ namespace Artisan.UI.KTK
                 var amountToWithdraw = ingredient.Amount * restockVal;
                 var available = RetainerInfo.GetRetainerItemCount(ingredient.Item.RowId);
                 if (available < amountToWithdraw)
-                    DuoLog.Warning($"Not enough stock for {ingredient.Item.Name} in retainers.\nNeeded: {amountToWithdraw}, Available: {available}. Will withdraw what is available.");
+                    DuoLog.Warning(string.Format(CraftingStrings.NotEnoughStockForXInRetainers, ingredient.Item.Name, amountToWithdraw, available));
 
                 ingredients.Add((ingredient.Item.RowId, amountToWithdraw));
             }

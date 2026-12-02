@@ -422,13 +422,13 @@ namespace Artisan.IPC
 
             if (TM.IsBusy)
             {
-                DuoLog.Error("Unable to restock from retainers: another retainer task is still running.");
+                DuoLog.Error(CraftingStrings.UnableToRestockFromRetainersAnotherRetainer);
                 return;
             }
 
             if (GetReachableRetainerBell() == null)
             {
-                DuoLog.Error("Unable to restock from retainers: no summoning bell in range.");
+                DuoLog.Error(CraftingStrings.UnableToRestockFromRetainersNoSummoning);
                 return;
             }
 
@@ -549,7 +549,7 @@ namespace Artisan.IPC
         /// </summary>
         private static void AbortRestock(string reason)
         {
-            DuoLog.Error($"Retainer restock aborted: {reason}");
+            DuoLog.Error(string.Format(CraftingStrings.RetainerRestockAbortedX, reason));
             TM.Abort();
 
             EnqueueRestockCleanupStep("AbortCloseRetainer", () => RetainerHandlers.CloseAgentRetainer() == true, 500);

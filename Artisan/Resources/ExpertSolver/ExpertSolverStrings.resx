@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowFinishingWithSRapidSynthesisWhenOut" xml:space="preserve">
+    <value>Allow finishing with [s!RapidSynthesis] when out of options</value>
+  </data>
+  <data name="AnExpertSolverProfileIsASnapshot" xml:space="preserve">
+    <value>An expert solver profile is a snapshot, or "loadout", of specific expert solver settings. Like macros, different profiles can be assigned to specific expert recipes.</value>
+  </data>
+  <data name="AtThisManyXStacks10To" xml:space="preserve">
+    <value>At this many {0} stacks (10 to disable)</value>
+  </data>
+  <data name="ByDefaultCosmicExplorationSettingsAreTracked" xml:space="preserve">
+    <value>By default, Cosmic Exploration settings are tracked for each recipe. Enable this option to instead use the settings below.</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSInnovationTo" xml:space="preserve">
+    <value>CAUTION: Will only spam [s!Innovation] to collect condition data. Faster than [s!Observe].</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSObserveAnd" xml:space="preserve">
+    <value>CAUTION: Will only spam [s!Observe] and [s!TricksOfTrade] to collect condition data.</value>
+  </data>
+  <data name="DEBUGInnovationOnly" xml:space="preserve">
+    <value>DEBUG: Innovation only</value>
+  </data>
+  <data name="DEBUGObserveOnly" xml:space="preserve">
+    <value>DEBUG: Observe only</value>
+  </data>
+  <data name="EitherActionDefaultsToSGroundworkOn" xml:space="preserve">
+    <value>"Either action" defaults to [s!Groundwork] on a neutral {0}.</value>
+  </data>
+  <data name="EnablingThisOptionIsGenerallyMoreEfficient" xml:space="preserve">
+    <value>Enabling this option is generally more efficient.</value>
+  </data>
+  <data name="EnablingThisUsesMoreCPButLess" xml:space="preserve">
+    <value>Enabling this uses more CP but less {0}, and may help avoid a usage of an expensive {0}-related action.</value>
+  </data>
+  <data name="EnsureXIsFinished" xml:space="preserve">
+    <value>Ensure {0} is finished:</value>
+  </data>
+  <data name="ExpertRecipesHaveThisIconInThe" xml:space="preserve">
+    <value>Expert recipes have this icon in the crafting log:</value>
+  </data>
+  <data name="ExSInnovationSObserveSAdvancedTouch" xml:space="preserve">
+    <value>ex. [s!Innovation] → [s!Observe] → [s!AdvancedTouch].</value>
+  </data>
+  <data name="Finisher" xml:space="preserve">
+    <value>Finisher</value>
+  </data>
+  <data name="FishesForCPliantAndCPrimed" xml:space="preserve">
+    <value>Fishes for [c!Pliant] (and [c!Primed] if the appropriate option is enabled.)</value>
+  </data>
+  <data name="FishesForCPliantAndPossiblyC" xml:space="preserve">
+    <value>Fishes for [c!Pliant] (and possibly [c!Primed]).</value>
+  </data>
+  <data name="ForSByregotsBlessingAsAMakeshiftS" xml:space="preserve">
+    <value>For [s!ByregotsBlessing] as a makeshift [s!GreatStrides]</value>
+  </data>
+  <data name="ForSTricksOfTradeIfReallyLowOn" xml:space="preserve">
+    <value>For [s!TricksOfTrade] if really low on CP</value>
+  </data>
+  <data name="FreeSPreparatoryTouchRefersToS" xml:space="preserve">
+    <value>"Free" [s!PreparatoryTouch] refers to [s!TrainedPerfection], which can be enabled in the Pre-{0} settings.</value>
+  </data>
+  <data name="IconInTheCraftingLog" xml:space="preserve">
+    <value>icon in the crafting log.</value>
+  </data>
+  <data name="IfBeingUsedMoreThanOnceThe" xml:space="preserve">
+    <value>If being used more than once, the buff will be immediately re-applied when it runs out.</value>
+  </data>
+  <data name="IfDisabledActionsThatRestoreOrRequire" xml:space="preserve">
+    <value>If disabled, actions that restore or require 0 {0} will be used immediately regardless of {1}.</value>
+  </data>
+  <data name="IfDisabledCGoodWillBeUsed" xml:space="preserve">
+    <value>If disabled, [c!Good] will be used on [s!PreciseTouch] or [s!TricksOfTrade] (if allowed by other settings), even with {0} remaining.</value>
+  </data>
+  <data name="IfDisabledSManipulationWillBeUsed" xml:space="preserve">
+    <value>If disabled, [s!Manipulation] will be used immediately regardless of {0}.</value>
+  </data>
+  <data name="IfDisabledTheSolverWillDoNothing" xml:space="preserve">
+    <value>If disabled, the solver will do nothing instead, which may interrupt AFK expert crafting. Usually safe to enable, as it will only be invoked with no CP or {0} left.</value>
+  </data>
+  <data name="IfDisabledTheSolverWillPrioritizeA" xml:space="preserve">
+    <value>If disabled, the solver will prioritize a buff skill and spend the [c!Good] turn on {0} or {1}.</value>
+  </data>
+  <data name="IfThisIsDisabledSManipulationWill" xml:space="preserve">
+    <value>If this is disabled, [s!Manipulation] will only be used during [c!Pliant] while [s!MuscleMemory] is active.</value>
+  </data>
+  <data name="IMPORTANTTheseAreNotAdvancedSettingsOr" xml:space="preserve">
+    <value>IMPORTANT: These are not advanced settings or "expert user" profiles. They are exclusively for the expert recipe solver.</value>
+  </data>
+  <data name="IMPORTANTTheseSettingsHaveBeenSelectedFor" xml:space="preserve">
+    <value>IMPORTANT: These settings have been selected for optimal performance. Changing them may make the solver significantly worse. Use at your own risk.</value>
+  </data>
+  <data name="InvokedWhenSGreatStridesSByregotsBlessingWould" xml:space="preserve">
+    <value>Invoked when [s!GreatStrides] + [s!ByregotsBlessing] would get us there, but we don't have enough CP for [s!GreatStrides] or standard [s!Observe].</value>
+  </data>
+  <data name="InvokedWhenTotallyOutOfOtherOptions" xml:space="preserve">
+    <value>Invoked when totally out of other options and even [s!ByregotsBlessing] wouldn't be enough {0}.</value>
+  </data>
+  <data name="IshgardianRestoration" xml:space="preserve">
+    <value>Ishgardian Restoration</value>
+  </data>
+  <data name="IUnderstandLetMeIn" xml:space="preserve">
+    <value>I understand, let me in</value>
+  </data>
+  <data name="LeftClickAProfileToEditRight" xml:space="preserve">
+    <value>Left click a profile to edit. Right click a profile to select it without editing.</value>
+  </data>
+  <data name="LessEfficientThanSPreciseTouchDespiteThe" xml:space="preserve">
+    <value>Less efficient than [s!PreciseTouch], despite the big quality bump.</value>
+  </data>
+  <data name="LooksForCCenteredCSturdyC" xml:space="preserve">
+    <value>Looks for [c!Centered], [c!Sturdy]/[c!Robust], or [c!Malleable].</value>
+  </data>
+  <data name="LooksForCGoodOrCPliant" xml:space="preserve">
+    <value>Looks for [c!Good] or [c!Pliant] for [s!PreparatoryTouch].</value>
+  </data>
+  <data name="LooksForCMalleableForSGroundwork" xml:space="preserve">
+    <value>Looks for [c!Malleable] for [s!Groundwork].</value>
+  </data>
+  <data name="MainRotationPreXPhase" xml:space="preserve">
+    <value>Main Rotation - Pre-{0} Phase</value>
+  </data>
+  <data name="MainRotationXPhase" xml:space="preserve">
+    <value>Main Rotation - {0} Phase</value>
+  </data>
+  <data name="MaxOutCosmicExplorationRecipesInsteadOf" xml:space="preserve">
+    <value>Max out Cosmic Exploration recipes instead of hitting third breakpoint</value>
+  </data>
+  <data name="MaxOutIshgardRestorationRecipesInsteadOf" xml:space="preserve">
+    <value>Max out Ishgard Restoration recipes instead of just hitting max breakpoint</value>
+  </data>
+  <data name="MaxUsesPerCraft" xml:space="preserve">
+    <value>Max uses per craft</value>
+  </data>
+  <data name="N1ForNoLimit0ToDisable" xml:space="preserve">
+    <value>(-1 for no limit, 0 to disable)</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Name:</value>
+  </data>
+  <data name="NormallyTheSolverWillUseEachX" xml:space="preserve">
+    <value>Normally, the solver will use each {0} to advance either {1} or {2} as appropriate.</value>
+  </data>
+  <data name="NumberOfSteps" xml:space="preserve">
+    <value>Number of steps</value>
+  </data>
+  <data name="OnAnyOtherX" xml:space="preserve">
+    <value>On any other {0}</value>
+  </data>
+  <data name="OnCGoodOmenPrioritizeSObserveS" xml:space="preserve">
+    <value>On [c!GoodOmen], prioritize [s!Observe] → [s!TricksOfTrade] when not under buffs</value>
+  </data>
+  <data name="OnCPrimed" xml:space="preserve">
+    <value>On [c!Primed]</value>
+  </data>
+  <data name="OnlyAtXXStacks" xml:space="preserve">
+    <value>Only at &lt;= X {0} stacks</value>
+  </data>
+  <data name="Opener" xml:space="preserve">
+    <value>Opener</value>
+  </data>
+  <data name="OpenerAction" xml:space="preserve">
+    <value>Opener action:</value>
+  </data>
+  <data name="OverriddenByThePrioritizeXSettingIf" xml:space="preserve">
+    <value>Overridden by the "Prioritize {0}" setting, if enabled.</value>
+  </data>
+  <data name="OverridePerRecipeCosmicExplorationSettings" xml:space="preserve">
+    <value>Override per-recipe Cosmic Exploration settings</value>
+  </data>
+  <data name="PreferSObserveSAdvancedTouchOverS" xml:space="preserve">
+    <value>Prefer [s!Observe] → [s!AdvancedTouch] over [s!PrudentTouch]</value>
+  </data>
+  <data name="PrioritizeSImmaculateMendWhenMissingThisMuch" xml:space="preserve">
+    <value>Prioritize [s!ImmaculateMend] when missing this much {0}</value>
+  </data>
+  <data name="ProfilesLetYouSetDifferentExpertSolver" xml:space="preserve">
+    <value>Profiles let you set different expert solver settings for different recipes. This is for advanced users - the expert solver should "just work" for almost everything.</value>
+  </data>
+  <data name="ResetExpertSolverSettingsToDefault" xml:space="preserve">
+    <value>Reset Expert Solver Settings To Default</value>
+  </data>
+  <data name="ResetToArtisanDefaultExpertSettings" xml:space="preserve">
+    <value>Reset to Artisan Default Expert Settings</value>
+  </data>
+  <data name="ResetToGlobalExpertSettings" xml:space="preserve">
+    <value>Reset to Global Expert Settings</value>
+  </data>
+  <data name="ReUpSManipulationWithThisMany" xml:space="preserve">
+    <value>Re-up [s!Manipulation] with this many turns left</value>
+  </data>
+  <data name="SavingSQuickInnovationForAnEmergencyS" xml:space="preserve">
+    <value>Saving [s!QuickInnovation] for an emergency [s!ByregotsBlessing] in the finisher is the most efficient, but might not be necessary.</value>
+  </data>
+  <data name="SetTo0ToDisable" xml:space="preserve">
+    <value>Set to 0 to disable.</value>
+  </data>
+  <data name="SManipulation" xml:space="preserve">
+    <value>[s!Manipulation]</value>
+  </data>
+  <data name="SMaterialMiracleUsage" xml:space="preserve">
+    <value>[s!MaterialMiracle] usage:</value>
+  </data>
+  <data name="SObserveThisManyTimesForBetter" xml:space="preserve">
+    <value>[s!Observe] this many times for better {0} during [s!TrainedPerfection] (0 to disable)</value>
+  </data>
+  <data name="SpecificallyIfASingleSIntensiveSynthesis" xml:space="preserve">
+    <value>Specifically if a single [s!IntensiveSynthesis] couldn't finish the craft without [s!Veneration], even this late in the craft.</value>
+  </data>
+  <data name="SpecificallyIfTheUpcomingCGoodSteps" xml:space="preserve">
+    <value>Specifically if the upcoming [c!Good] step's [s!IntensiveSynthesis] won't max out {0} without [s!Veneration].</value>
+  </data>
+  <data name="SRapidSynthesisWillStillBeUsedIf" xml:space="preserve">
+    <value>[s!RapidSynthesis] will still be used if the last step is [c!Centered].</value>
+  </data>
+  <data name="SSteadyHandWillBeUsedASAPTo" xml:space="preserve">
+    <value>[s!SteadyHand] will be used ASAP to guarantee [s!RapidSynthesis].</value>
+  </data>
+  <data name="SVeneration" xml:space="preserve">
+    <value>[s!Veneration]</value>
+  </data>
+  <data name="TheExpertRecipeSolverIsNotAn" xml:space="preserve">
+    <value>The expert recipe solver is not an alternative to the standard solver. This is used exclusively with expert recipes.</value>
+  </data>
+  <data name="TheLateOptionWillTryToUse" xml:space="preserve">
+    <value>The "(Late)" option will try to use [s!PreparatoryTouch] under [s!Innovation] and [s!GreatStrides].</value>
+  </data>
+  <data name="TheseSettingsApplyAfterReachingMaxX" xml:space="preserve">
+    <value>These settings apply after reaching max {0} stacks.</value>
+  </data>
+  <data name="TheseSettingsApplyAfterTheOpenerBut" xml:space="preserve">
+    <value>These settings apply after the opener, but before reaching max {0} stacks.</value>
+  </data>
+  <data name="TheseSettingsApplyWhenCloseToMax" xml:space="preserve">
+    <value>These settings apply when close to max {0} or when running out of other options.</value>
+  </data>
+  <data name="TheSolverWillStillOnlyUseThese" xml:space="preserve">
+    <value>The solver will still only use these skills under an appropriate {0}.</value>
+  </data>
+  <data name="ThisSavesXAtTheCostOf" xml:space="preserve">
+    <value>This saves {0} at the cost of [s!MuscleMemory] steps.</value>
+  </data>
+  <data name="ThisSolverOnlyAppliesToRecipesWith" xml:space="preserve">
+    <value>This solver only applies to recipes with the</value>
+  </data>
+  <data name="ThisWillTryToMaximiseQualityTo" xml:space="preserve">
+    <value>This will try to maximise quality to earn more Skyward points.</value>
+  </data>
+  <data name="UnderCGoodSInnovationSGreatStrides" xml:space="preserve">
+    <value>Under [c!Good] + [s!Innovation] + [s!GreatStrides]</value>
+  </data>
+  <data name="UnderCSturdyCRobustSInnovation" xml:space="preserve">
+    <value>Under [c!Sturdy]/[c!Robust] + [s!Innovation]</value>
+  </data>
+  <data name="UnderSInnovationAtMaxXStacks" xml:space="preserve">
+    <value>Under [s!Innovation] at max {3} stacks, however, there are fewer opportunities for {1}.</value>
+  </data>
+  <data name="UseExpertSolverProfiles" xml:space="preserve">
+    <value>Use expert solver profiles</value>
+  </data>
+  <data name="UseSCarefulObservationToTryAndProc" xml:space="preserve">
+    <value>Use [s!CarefulObservation] to try and proc [c!Good]:</value>
+  </data>
+  <data name="UseSGreatStridesBeforeNonFinisherX" xml:space="preserve">
+    <value>Use [s!GreatStrides] before non-finisher {0} combos</value>
+  </data>
+  <data name="UseSHastyTouchAndSDaringTouch" xml:space="preserve">
+    <value>Use [s!HastyTouch] and [s!DaringTouch]:</value>
+  </data>
+  <data name="UseSHeartAndSoulToForceSPreciseTouch" xml:space="preserve">
+    <value>Use [s!HeartAndSoul] to force [s!PreciseTouch]:</value>
+  </data>
+  <data name="UseSInnovationWithXXStacks" xml:space="preserve">
+    <value>Use [s!Innovation] with &gt;= X {0} stacks (10 to disable):</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimed" xml:space="preserve">
+    <value>Use [s!Manipulation] during [c!Primed]:</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimedIf" xml:space="preserve">
+    <value>Use [s!Manipulation] during [c!Primed] if enough CP is left to effectively use the restored {0}</value>
+  </data>
+  <data name="UseSPreparatoryTouch" xml:space="preserve">
+    <value>Use [s!PreparatoryTouch]:</value>
+  </data>
+  <data name="UseSQuickInnovationBeforeSReflect" xml:space="preserve">
+    <value>Use [s!QuickInnovation] before [s!Reflect]</value>
+  </data>
+  <data name="UseSQuickInnovationToFinishWhenLow" xml:space="preserve">
+    <value>Use [s!QuickInnovation] to finish when low on CP</value>
+  </data>
+  <data name="UseSTrainedPerfectionOn" xml:space="preserve">
+    <value>Use [s!TrainedPerfection] on:</value>
+  </data>
+  <data name="UseSVenerationDuringCGoodOmenWith" xml:space="preserve">
+    <value>Use [s!Veneration] during [c!GoodOmen] with large {0} deficit</value>
+  </data>
+  <data name="UseSVenerationWhenForcingXWith" xml:space="preserve">
+    <value>Use [s!Veneration] when forcing {0} with a large progress deficit</value>
+  </data>
+  <data name="UseSVenerationWithLargeXDeficit" xml:space="preserve">
+    <value>Use [s!Veneration] with large {0} deficit</value>
+  </data>
+  <data name="UseSWasteNot" xml:space="preserve">
+    <value>Use [s!WasteNot]:</value>
+  </data>
+  <data name="UseTheseSkillsOnlyIfSMuscleMemory" xml:space="preserve">
+    <value>Use these skills only if [s!MuscleMemory] has more than this many steps left:</value>
+  </data>
+  <data name="UseThisSettingToEnsureXFinishes" xml:space="preserve">
+    <value>Use this setting to ensure {1} finishes when desired.</value>
+  </data>
+  <data name="When1StepLeftOnSMuscleMemory" xml:space="preserve">
+    <value>When 1 step left on [s!MuscleMemory] and not [c!Centered], use [s!IntensiveSynthesis] (via [s!HeartAndSoul] if necessary)</value>
+  </data>
+  <data name="WhenCCentered85Success10X" xml:space="preserve">
+    <value>When [c!Centered] (85% success, 10 {0})</value>
+  </data>
+  <data name="WhenCGoodAndOnlySGreatStrides" xml:space="preserve">
+    <value>When [c!Good] and only [s!GreatStrides] is up:</value>
+  </data>
+  <data name="WhenCGoodAndStillWorkingOn" xml:space="preserve">
+    <value>When [c!Good] and still working on {0}:</value>
+  </data>
+  <data name="WhenCGoodPrioritizeSIntensiveSynthesis400" xml:space="preserve">
+    <value>When [c!Good], prioritize [s!IntensiveSynthesis] (400%) over [s!RapidSynthesis] (500%)</value>
+  </data>
+  <data name="WhenCGoodUseSPreciseTouch" xml:space="preserve">
+    <value>When [c!Good], use [s!PreciseTouch]:</value>
+  </data>
+  <data name="WhenCMalleableUseSHeartAndSoulS" xml:space="preserve">
+    <value>When [c!Malleable], use [s!HeartAndSoul] → [s!IntensiveSynthesis] (if available)</value>
+  </data>
+  <data name="WhenCNormalOrOtherIrrelevantX" xml:space="preserve">
+    <value>When [c!Normal] or other irrelevant {0}, use [s!Observe] instead of [s!RapidSynthesis]</value>
+  </data>
+  <data name="WhenCPrimedAndSVenerationIs" xml:space="preserve">
+    <value>When [c!Primed] and [s!Veneration] is already active, use [s!Manipulation]</value>
+  </data>
+  <data name="WhenCSturdyCRobust" xml:space="preserve">
+    <value>When [c!Sturdy]/[c!Robust]</value>
+  </data>
+  <data name="WhenCSturdyCRobust60Success" xml:space="preserve">
+    <value>When [c!Sturdy]/[c!Robust] (60% success, 5 {0})</value>
+  </data>
+  <data name="WhenForcingXSObserveThisMany" xml:space="preserve">
+    <value>When forcing {1}, [s!Observe] this many times for better [s!RapidSynthesis] {0}:</value>
+  </data>
+  <data name="WhenTheresNotEnoughCPToUse" xml:space="preserve">
+    <value>When there's not enough CP to use [s!Innovation] and/or [s!GreatStrides], but [s!QuickInnovation] is enough to reach the {0} goal.</value>
+  </data>
+  <data name="WhenToStart" xml:space="preserve">
+    <value>When to start</value>
+  </data>
+  <data name="WhenXIsCriticalUseSObserve" xml:space="preserve">
+    <value>When {0} is critical, use [s!Observe] to try and proc a favorable {1} for [s!Manipulation]</value>
+  </data>
+  <data name="WhenXIsVeryLowUseS" xml:space="preserve">
+    <value>When {0} is very low, use [s!Observe] to proc a favorable {1} for restoring {0}</value>
+  </data>
+  <data name="WhenXStartsToRunLowAnd" xml:space="preserve">
+    <value>When {0} starts to run low and we need to use [s!RapidSynthesis]:</value>
+  </data>
+  <data name="WhileTheSMuscleMemoryBuffIsActive" xml:space="preserve">
+    <value>While the [s!MuscleMemory] buff is active:</value>
+  </data>
+</root>

@@ -1,0 +1,596 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbortCollectingFromRetainer" xml:space="preserve">
+    <value>Interrompre la récupération auprès du servant</value>
+  </data>
+  <data name="AddAllVisible" xml:space="preserve">
+    <value>Ajouter tous les éléments visibles</value>
+  </data>
+  <data name="AddAllVisibleWithSubCrafts" xml:space="preserve">
+    <value>Ajouter tous les éléments visibles (avec sous-fabrications)</value>
+  </data>
+  <data name="AddedXXXToGatherChill" xml:space="preserve">
+    <value>{0}x {1} ajouté à Gather &amp; Chill.</value>
+  </data>
+  <data name="AddToGatherChillList" xml:space="preserve">
+    <value>Ajouter à la liste Gather &amp; Chill</value>
+  </data>
+  <data name="AddToList" xml:space="preserve">
+    <value>Ajouter à la liste</value>
+  </data>
+  <data name="AddToListWithAllSubCrafts" xml:space="preserve">
+    <value>Ajouter à la liste (avec toutes les sous-fabrications)</value>
+  </data>
+  <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
+    <value>Ajuster toutes les sous-fabrications après un changement de quantités</value>
+  </data>
+  <data name="AdjustQuantity" xml:space="preserve">
+    <value>Ajuster la quantité</value>
+  </data>
+  <data name="AllItemsCopiedFromXToX" xml:space="preserve">
+    <value>Tous les objets ont été copiés de {0} vers {1}.</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>Appliquer à tous</value>
+  </data>
+  <data name="ApplyToAll2" xml:space="preserve">
+    <value>Appliquer à tous</value>
+  </data>
+  <data name="ApproximateListTimeX" xml:space="preserve">
+    <value>Durée approximative de la liste : {0}</value>
+  </data>
+  <data name="AssumeMaxStartingQualityForSimulator" xml:space="preserve">
+    <value>Supposer la qualité initiale maximale (pour le simulateur)</value>
+  </data>
+  <data name="BeginCraftingList" xml:space="preserve">
+    <value>Commencer la liste de fabrication</value>
+  </data>
+  <data name="BuildingCraftableItemsListXX" xml:space="preserve">
+    <value>Construction de la liste des objets fabricables : {0}/{1}</value>
+  </data>
+  <data name="BuildingRetainerCacheXX" xml:space="preserve">
+    <value>Construction du cache des servants : {0}/{1}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="CatchingXXXWithFeesh" xml:space="preserve">
+    <value>Pêche de {0}x {1} avec Feesh.</value>
+  </data>
+  <data name="CatchWithFeesh" xml:space="preserve">
+    <value>Pêcher avec Feesh</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>Catégorie</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>Effacer les filtres</value>
+  </data>
+  <data name="ClickingAndDraggingOnTheSpaceOn" xml:space="preserve">
+    <value>Cliquer et faire glisser l'espace entre les colonnes dans les en-têtes (signalé par sa mise en surbrillance) vous permet de réorganiser les colonnes.</value>
+  </data>
+  <data name="ClickToTravelToX" xml:space="preserve">
+    <value>Cliquer pour voyager vers {0}.</value>
+  </data>
+  <data name="ClipboardIsEmpty" xml:space="preserve">
+    <value>Le presse-papiers est vide.</value>
+  </data>
+  <data name="CloseHelp" xml:space="preserve">
+    <value>Fermer l'aide</value>
+  </data>
+  <data name="CombinationOfInventoryCraftableHasAllRequired" xml:space="preserve">
+    <value> - La combinaison de l'inventaire et des objets fabricables couvre tous les objets requis.</value>
+  </data>
+  <data name="CombinationOfRetainerInventoryHasAllRequired" xml:space="preserve">
+    <value> - La combinaison des servants et de l'inventaire couvre tous les objets requis</value>
+  </data>
+  <data name="CopyFromOtherList" xml:space="preserve">
+    <value>Copier depuis une autre liste</value>
+  </data>
+  <data name="CopyItems" xml:space="preserve">
+    <value>Copier les objets</value>
+  </data>
+  <data name="Crafted" xml:space="preserve">
+    <value>Fabriqué</value>
+  </data>
+  <data name="CraftedByX" xml:space="preserve">
+    <value>Fabriqué par : {0}</value>
+  </data>
+  <data name="CraftingListsAreAFantasticWayTo" xml:space="preserve">
+    <value>Les listes de fabrication sont un excellent moyen de mettre en file d'attente différentes fabrications et de les réaliser une par une. Créez une liste en important depuis Teamcraft à l'aide du bouton en bas, ou cliquez sur l'icône '+' et donnez un nom à votre liste. Vous pouvez aussi faire un clic droit sur un objet dans le menu de recettes du jeu pour l'ajouter à la liste sélectionnée ou, si aucune liste n'est sélectionnée, créer une nouvelle liste avec cet objet comme premier élément.</value>
+  </data>
+  <data name="CraftingX" xml:space="preserve">
+    <value>Fabrication : {0}</value>
+  </data>
+  <data name="CurrentItemProgressXX" xml:space="preserve">
+    <value>Progression de l'objet actuel : {0} / {1}</value>
+  </data>
+  <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
+    <value>Récupération en cours. Veuillez patienter.</value>
+  </data>
+  <data name="DifficultyXDurabilityXQualityX" xml:space="preserve">
+    <value>Difficulté : {0} | Solidité : {1} | Qualité : {2}</value>
+  </data>
+  <data name="DontSeeAnyItemsCheckTheTable" xml:space="preserve">
+    <value>Vous ne voyez aucun objet ? Vérifiez si un en-tête du tableau est en rouge. Cela indique qu'un filtre est appliqué à cette colonne. Un clic droit sur l'en-tête efface le filtre.</value>
+  </data>
+  <data name="EnableColourValidation" xml:space="preserve">
+    <value>Activer la validation par couleur</value>
+  </data>
+  <data name="ExportList" xml:space="preserve">
+    <value>Exporter la liste</value>
+  </data>
+  <data name="ExportRemainingIngredientsAsPlainText" xml:space="preserve">
+    <value>Exporter les ingrédients restants en texte brut</value>
+  </data>
+  <data name="ExportRequiredIngredientsAsPlainText" xml:space="preserve">
+    <value>Exporter les ingrédients requis en texte brut</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingItsLog" xml:space="preserve">
+    <value>Feesh n'a pas pu commencer à pêcher. Son journal en indique la raison.</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingXIts" xml:space="preserve">
+    <value>Feesh n'a pas pu commencer à pêcher {0}. Son journal en indique la raison.</value>
+  </data>
+  <data name="FeeshIsCatchingXFish" xml:space="preserve">
+    <value>Feesh pêche {0} poissons.</value>
+  </data>
+  <data name="FetchFromRetainer" xml:space="preserve">
+    <value>Récupérer auprès du servant</value>
+  </data>
+  <data name="FetchFromRetainerPleaseStandByA" xml:space="preserve">
+    <value>Récupérer auprès du servant (veuillez vous placer près d'une sonnette)</value>
+  </data>
+  <data name="FetchPrices" xml:space="preserve">
+    <value>Récupérer les prix</value>
+  </data>
+  <data name="FinalItems" xml:space="preserve">
+    <value>Objets finaux</value>
+  </data>
+  <data name="ForSomeReasonTriedToQuickSynth" xml:space="preserve">
+    <value>Pour une raison inconnue, une synthèse rapide de 0 {0} a été tentée. Ignoré.</value>
+  </data>
+  <data name="GatherChillCouldNotAddX" xml:space="preserve">
+    <value>Gather &amp; Chill n'a pas pu ajouter {0}.</value>
+  </data>
+  <data name="GatherChillCouldNotStartGatheringX" xml:space="preserve">
+    <value>Gather &amp; Chill n'a pas pu commencer à récolter {0}.</value>
+  </data>
+  <data name="Gathered" xml:space="preserve">
+    <value>Récolté</value>
+  </data>
+  <data name="GatheredZone" xml:space="preserve">
+    <value>Zone de récolte</value>
+  </data>
+  <data name="GatheringXXXWithGatherChill" xml:space="preserve">
+    <value>Récolte de {0}x {1} avec Gather &amp; Chill.</value>
+  </data>
+  <data name="GatherWithGatherbuddy" xml:space="preserve">
+    <value>Récolter avec Gatherbuddy</value>
+  </data>
+  <data name="GatherWithGatherbuddyPleaseInstallGatherbuddy" xml:space="preserve">
+    <value>Récolter avec Gatherbuddy (veuillez installer Gatherbuddy)</value>
+  </data>
+  <data name="GatherWithGatherChill" xml:space="preserve">
+    <value>Récolter avec Gather &amp; Chill</value>
+  </data>
+  <data name="GuideToImportingListsStep1Open" xml:space="preserve">
+    <value>Guide d'importation des listes.
+
+Étape 1. Ouvrez sur Teamcraft une liste contenant les objets que vous souhaitez fabriquer.
+
+Étape 2. Trouvez la section des pré-fabrications et cliquez sur le bouton "Copy as Text".
+
+Étape 3. Collez le texte dans le champ des objets de pré-fabrication de cette fenêtre.
+
+Étape 4. Répétez les étapes 2 &amp; 3 pour la section des objets finaux.
+
+Étape 5. Donnez un nom à votre liste et cliquez sur Importer.</value>
+  </data>
+  <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
+    <value>Demande à Feesh de pêcher tous les poissons restants. Ils sont protégés du nettoyage de sac de Feesh jusqu'à ce que cette liste soit terminée ou supprimée.</value>
+  </data>
+  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
+    <value>Maintenez Maj pour passer de restant à requis.</value>
+  </data>
+  <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
+    <value>Pour les ingrédients pouvant être fabriqués, seules les quantités HQ de l'inventaire et des servants seront affichées.</value>
+  </data>
+  <data name="HQCountsInventoryOnlyHelp" xml:space="preserve">
+    <value>Pour les ingrédients pouvant être fabriqués, seules les quantités HQ de l'inventaire seront affichées.</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="ImportAsQuickSynth" xml:space="preserve">
+    <value>Importer en synthèse rapide</value>
+  </data>
+  <data name="ImportListFromClipboardArtisanExport" xml:space="preserve">
+    <value>Importer une liste depuis le presse-papiers (export Artisan)</value>
+  </data>
+  <data name="IncludeRetainers" xml:space="preserve">
+    <value>Inclure les servants</value>
+  </data>
+  <data name="Ingredient" xml:space="preserve">
+    <value>Ingrédient</value>
+  </data>
+  <data name="Ingredients" xml:space="preserve">
+    <value>Ingrédients</value>
+  </data>
+  <data name="IngredientTableIsStillPopulatingPleaseWait" xml:space="preserve">
+    <value>Le tableau des ingrédients est encore en cours de remplissage. Veuillez patienter.</value>
+  </data>
+  <data name="InsufficientLevelForXMovingOn" xml:space="preserve">
+    <value>Niveau insuffisant pour {0}. Passage au suivant.</value>
+  </data>
+  <data name="InsufficientMaterialsForXMovingOn" xml:space="preserve">
+    <value>Matériaux insuffisants pour {0}. Passage au suivant.</value>
+  </data>
+  <data name="InvalidImportString" xml:space="preserve">
+    <value>Chaîne d'importation invalide.</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>Nom de l'objet</value>
+  </data>
+  <data name="ItemVendorLookup" xml:space="preserve">
+    <value>Recherche de marchand pour l'objet</value>
+  </data>
+  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
+    <value>Recherche de marchand pour l'objet (veuillez installer Item Vendor Location)</value>
+  </data>
+  <data name="LeftClickAListToOpenThe" xml:space="preserve">
+    <value>Clic gauche sur une liste pour ouvrir l'éditeur. Clic droit sur une liste pour la sélectionner sans ouvrir l'éditeur.</value>
+  </data>
+  <data name="LegendInventoryHasAllOrNotRequired" xml:space="preserve">
+    <value> - L'inventaire contient tous les objets requis, ou l'ingrédient n'est pas nécessaire car vous possédez déjà des matériaux fabriqués qui l'utilisent</value>
+  </data>
+  <data name="LegendInventoryHasAllRequiredItems" xml:space="preserve">
+    <value> - L'inventaire contient tous les objets requis</value>
+  </data>
+  <data name="LinkCopiedToClipboard" xml:space="preserve">
+    <value>Lien copié dans le presse-papiers</value>
+  </data>
+  <data name="ListExportedToClipboard" xml:space="preserve">
+    <value>Liste exportée dans le presse-papiers.</value>
+  </data>
+  <data name="MarketBoardLookup" xml:space="preserve">
+    <value>Recherche sur le tableau des marchés</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>Méthode</value>
+  </data>
+  <data name="MonsterLootLookup" xml:space="preserve">
+    <value>Recherche de butin de monstre</value>
+  </data>
+  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
+    <value>Recherche de butin de monstre (veuillez installer Monster Loot Hunter)</value>
+  </data>
+  <data name="NameCopiedToClipboard" xml:space="preserve">
+    <value>Nom copié dans le presse-papiers</value>
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>Besoin d'aide ?</value>
+  </data>
+  <data name="NoItemsRemainingToBeCopied" xml:space="preserve">
+    <value>Aucun objet restant à copier.</value>
+  </data>
+  <data name="NoItemsRequiredToBeCopied" xml:space="preserve">
+    <value>Aucun objet requis à copier.</value>
+  </data>
+  <data name="NoNeedToBuy" xml:space="preserve">
+    <value>Achat inutile</value>
+  </data>
+  <data name="NoRemainingFishThatFeeshCanCatch" xml:space="preserve">
+    <value>Aucun poisson restant que Feesh puisse pêcher.</value>
+  </data>
+  <data name="NoRemainingItemsThatGatherChillCan" xml:space="preserve">
+    <value>Aucun objet restant que Gather &amp; Chill puisse récolter.</value>
+  </data>
+  <data name="NowProcessingX" xml:space="preserve">
+    <value>En cours de traitement : {0}</value>
+  </data>
+  <data name="NumberCraftable" xml:space="preserve">
+    <value>Nombre fabricable</value>
+  </data>
+  <data name="NumberOfTimesToAdd" xml:space="preserve">
+    <value>Nombre de fois à ajouter</value>
+  </data>
+  <data name="OnlyRestockNonCraftedItems" xml:space="preserve">
+    <value>Ne réapprovisionner que les objets non fabriqués</value>
+  </data>
+  <data name="OnlyShowHQCrafts" xml:space="preserve">
+    <value>N'afficher que les fabrications HQ</value>
+  </data>
+  <data name="OpenRecipeLog" xml:space="preserve">
+    <value>Ouvrir le carnet de recettes</value>
+  </data>
+  <data name="OptimalWorldForBuying" xml:space="preserve">
+    <value>Monde optimal pour l'achat</value>
+  </data>
+  <data name="OverallListProgressXX" xml:space="preserve">
+    <value>Progression globale de la liste : {0} / {1}</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="PleaseAddItemsToYourListTo" xml:space="preserve">
+    <value>Veuillez ajouter des objets à votre liste pour remplir l'onglet des ingrédients.</value>
+  </data>
+  <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>Veuillez activer Allagan Tools pour les fonctions liées aux servants.</value>
+  </data>
+  <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>Veuillez installer Allagan Tools pour les fonctions liées aux servants.</value>
+  </data>
+  <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
+    <value>Veuillez lancer cette recette dans le simulateur pour obtenir des résultats.</value>
+  </data>
+  <data name="PreCraftItems" xml:space="preserve">
+    <value>Objets de pré-fabrication</value>
+  </data>
+  <data name="PremadeLists" xml:space="preserve">
+    <value>Listes prédéfinies</value>
+  </data>
+  <data name="QuantityForSaleAllWorlds" xml:space="preserve">
+    <value>Quantité en vente (tous les mondes)</value>
+  </data>
+  <data name="QuickSynthAppliedToAllListItems" xml:space="preserve">
+    <value>Synthèse rapide appliquée à tous les éléments de la liste.</value>
+  </data>
+  <data name="QuickSynthesisThisItem" xml:space="preserve">
+    <value>Fabriquer cet objet en synthèse rapide</value>
+  </data>
+  <data name="RawIngredients" xml:space="preserve">
+    <value>Ingrédients bruts</value>
+  </data>
+  <data name="RawIngredientsRequired" xml:space="preserve">
+    <value>Ingrédients bruts requis</value>
+  </data>
+  <data name="RecipeInformation" xml:space="preserve">
+    <value>Informations sur la recette</value>
+  </data>
+  <data name="Recipes" xml:space="preserve">
+    <value>Recettes</value>
+  </data>
+  <data name="REFRESHINGLISTQUANTITIES" xml:space="preserve">
+    <value>ACTUALISATION DES QUANTITÉS DE LA LISTE</value>
+  </data>
+  <data name="RemainingItemsCopiedToClipboard" xml:space="preserve">
+    <value>Objets restants copiés dans le presse-papiers.</value>
+  </data>
+  <data name="RemainingNeeded" xml:space="preserve">
+    <value>Restant nécessaire</value>
+  </data>
+  <data name="ReplacesGatherChillsGatherListWithAll" xml:space="preserve">
+    <value>Remplace la liste de récolte de Gather &amp; Chill par tous les ingrédients récoltables restants.</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>Requis</value>
+  </data>
+  <data name="RequiredItemsCopiedToClipboard" xml:space="preserve">
+    <value>Objets requis copiés dans le presse-papiers.</value>
+  </data>
+  <data name="Requirements" xml:space="preserve">
+    <value>Prérequis :</value>
+  </data>
+  <data name="RestockFromRetainers" xml:space="preserve">
+    <value>Réapprovisionner via les servants</value>
+  </data>
+  <data name="RestockInventoryFromRetainers" xml:space="preserve">
+    <value>Réapprovisionner l'inventaire via les servants</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Reprendre</value>
+  </data>
+  <data name="RightClickingOnAHeaderWillAllow" xml:space="preserve">
+    <value>Un clic droit sur un en-tête vous permet d'afficher/masquer des colonnes ou de les redimensionner.</value>
+  </data>
+  <data name="RightClickingOnAnIngredientNameOpens" xml:space="preserve">
+    <value>Un clic droit sur le nom d'un ingrédient ouvre un menu contextuel avec d'autres options.</value>
+  </data>
+  <data name="RightClickToEnableThisRecipe" xml:space="preserve">
+    <value>Clic droit pour activer cette recette.</value>
+  </data>
+  <data name="RightClickToSkipThisRecipe" xml:space="preserve">
+    <value>Clic droit pour ignorer cette recette.</value>
+  </data>
+  <data name="SearchForItem" xml:space="preserve">
+    <value>Rechercher l'objet</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>Sélectionner une liste</value>
+  </data>
+  <data name="SendRemainingToFeesh" xml:space="preserve">
+    <value>Envoyer le reste à Feesh</value>
+  </data>
+  <data name="SendRemainingToGatherChill" xml:space="preserve">
+    <value>Envoyer le reste à Gather &amp; Chill</value>
+  </data>
+  <data name="SentXItemsToGatherChill" xml:space="preserve">
+    <value>{0} objets envoyés à Gather &amp; Chill.</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs" xml:space="preserve">
+    <value>Définir les nouveaux objets ajoutés à la liste en synthèse rapide</value>
+  </data>
+  <data name="ShowIngredientsUsedForThis" xml:space="preserve">
+    <value>Afficher les ingrédients utilisés pour ceci</value>
+  </data>
+  <data name="ShowOnlyRecipesYouHaveMaterialsFor" xml:space="preserve">
+    <value>N'afficher que les recettes dont vous avez les matériaux (basculer pour actualiser)</value>
+  </data>
+  <data name="ShowsTheCraftingRequirementsProgressNeededTo" xml:space="preserve">
+    <value>Affiche les prérequis de fabrication : la progression nécessaire pour terminer la fabrication, la solidité de la recette et l'objectif de qualité requis pour atteindre le niveau de qualité le plus élevé (dans le cas d'un objet collectionnable). Utilisez ces informations pour choisir une macro adaptée, si vous le souhaitez.</value>
+  </data>
+  <data name="SkipCraftingUnnecessaryMaterials" xml:space="preserve">
+    <value>Ne pas fabriquer les matériaux inutiles</value>
+  </data>
+  <data name="SkippingXDueToHavingEnoughIn" xml:space="preserve">
+    <value>{0} ignoré car l'inventaire en contient suffisamment [Ne pas fabriquer les objets déjà possédés en quantité suffisante]</value>
+  </data>
+  <data name="SkipUpToListAmount" xml:space="preserve">
+    <value>Ignorer jusqu'à la quantité de la liste</value>
+  </data>
+  <data name="SomethingWentWrongCreatingTheTableTry" xml:space="preserve">
+    <value>Une erreur s'est produite lors de la création du tableau. Réessayer ?</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>Trier</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>Sources</value>
+  </data>
+  <data name="StartCraftingList" xml:space="preserve">
+    <value>Démarrer la liste de fabrication</value>
+  </data>
+  <data name="StopFeesh" xml:space="preserve">
+    <value>Arrêter Feesh</value>
+  </data>
+  <data name="StopGatherChill" xml:space="preserve">
+    <value>Arrêter Gather &amp; Chill</value>
+  </data>
+  <data name="SwitchCraftedJob" xml:space="preserve">
+    <value>Changer le job de fabrication</value>
+  </data>
+  <data name="TheImportedListHasNoItemsPlease" xml:space="preserve">
+    <value>La liste importée ne contient aucun objet. Veuillez vérifier votre importation et réessayer.</value>
+  </data>
+  <data name="TheseItemsWillTryToBeAdded" xml:space="preserve">
+    <value>Ces objets seront, si possible, ajoutés en synthèse rapide car le paramètre par défaut est activé.</value>
+  </data>
+  <data name="ThisHasBeenReworkedHavingThisEnabled" xml:space="preserve">
+    <value>Cette fonction a été retravaillée ! Lorsqu'elle est activée, toutes les quantités de votre liste sont ajustées au lieu de simplement retirer les fabrications inutiles. Elle ajoute désormais aussi des fabrications si nécessaire. Elle trie également la liste ensuite pour s'assurer que la fabrication se fait dans le bon ordre au cas où vous auriez retiré des objets.
+
+Petite précision : l'objet sélectionné est traité comme une "fabrication finale" et seules les sous-fabrications nécessaires à cet objet sont ajustées, pas ce à quoi cet objet peut servir. Par exemple, modifier du bois d'oeuvre ne mettra pas à jour les fabrications qui utilisent ce bois.</value>
+  </data>
+  <data name="ThisIngredientsTableShowsYouEverythingNeeded" xml:space="preserve">
+    <value>Ce tableau des ingrédients vous montre tout ce qu'il faut pour fabriquer les objets de votre liste. Dans son fonctionnement de base, le tableau affiche des informations telles que la quantité d'un ingrédient dans votre inventaire, les sources d'un ingrédient, la zone où il peut être récolté, etc.</value>
+  </data>
+  <data name="ThisItemCannotBeQuickSynthed" xml:space="preserve">
+    <value>Cet objet ne peut pas être fabriqué en synthèse rapide.</value>
+  </data>
+  <data name="ThisWillCopy" xml:space="preserve">
+    <value>Ceci copiera :</value>
+  </data>
+  <data name="ThisWillSortYourListByRecipe" xml:space="preserve">
+    <value>Cela triera votre liste par profondeur de recette, puis par difficulté. La profondeur de recette est définie par le nombre d'ingrédients qui dépendent d'autres recettes de la liste.
+
+Par exemple : {0} nécessite {1}, qui nécessite à son tour {2}, ce qui donne à cette recette une profondeur de 3 si tous ces objets figurent dans la liste.
+Les objets sans dépendance à d'autres recettes ont une profondeur de 1 et vont donc en haut de la liste, par ex. {3}
+
+Enfin, le tri se fait selon la difficulté en jeu des fabrications, ce qui devrait regrouper les fabrications similaires.</value>
+  </data>
+  <data name="ThisWillToggleAllItemsInThis" xml:space="preserve">
+    <value>Cela basculera tous les objets de cette liste entre ignoré et activé.</value>
+  </data>
+  <data name="TipFilterOnRemainingNeededAndSources" xml:space="preserve">
+    <value>Astuce : lors de la récolte, filtrez sur "Restant nécessaire" et "Sources" pour isoler les objets manquants, et triez par zone de récolte
+pour réduire les temps de trajet.</value>
+  </data>
+  <data name="Toggle" xml:space="preserve">
+    <value>Basculer</value>
+  </data>
+  <data name="UsedInX" xml:space="preserve">
+    <value>Utilisé dans :
+{0}</value>
+  </data>
+  <data name="UsedToCraft" xml:space="preserve">
+    <value>Utilisé pour fabriquer</value>
+  </data>
+  <data name="UserLists" xml:space="preserve">
+    <value>Listes de l'utilisateur</value>
+  </data>
+  <data name="WillContinueToCraftMaterialsWhilstYour" xml:space="preserve">
+    <value>Continue à fabriquer des matériaux tant que votre inventaire en contient moins que la quantité que la liste fabriquerait en partant de zéro.
+
+[Quantité obtenue par la recette] x [Nombre de fabrications] est inférieur à [Quantité dans l'inventaire].
+
+Utilisez cette option lorsque vous fabriquez des matériaux pour des objets qui ne figurent pas dans votre liste (par ex. les projets d'atelier de compagnie)
+
+Cela ajuste également la colonne "restant" du tableau des ingrédients et la validation par couleur afin de ne plus vérifier les objets fabriqués dans lesquels l'ingrédient pourrait être utilisé.</value>
+  </data>
+  <data name="WillSkipCraftingAnyUnnecessaryMaterials" xml:space="preserve">
+    <value>Ne fabriquera pas les matériaux inutiles pour votre liste.</value>
+  </data>
+  <data name="YouCanClickOnTheColumnHeaders" xml:space="preserve">
+    <value>Vous pouvez cliquer sur les en-têtes de colonnes pour filtrer les résultats, soit en saisissant du texte, soit via un filtre prédéfini.</value>
+  </data>
+  <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
+    <value>Vous pouvez étendre les fonctionnalités du tableau en installant les plugins suivants :
+- Allagan Tools (active toutes les fonctions liées aux servants)
+- Item Vendor Lookup
+- Gatherbuddy
+- Gather &amp; Chill (récolter des objets ou les ajouter à sa liste de récolte)
+- WahTools (pêcher des poissons avec Feesh)
+- Monster Loot Hunter</value>
+  </data>
+  <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
+    <value>Les consommables pour la synthèse rapide ne sont pas activés. Les activer ?</value>
+  </data>
+  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
+    <value>Vous avez désactivé l'intégration d'Allagan Tools.</value>
+  </data>
+</root>

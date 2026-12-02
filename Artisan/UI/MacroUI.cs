@@ -39,19 +39,19 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.TextWrapped("This tab will allow you to add macros that Artisan can use instead of its own decisions. Once you create a new macro, click on it from the list below to open up the macro editor window for your macro.");
+                ImGui.TextWrapped(MacrosStrings.ThisTabWillAllowYouToAdd);
                 ImGui.Separator();
 
                 if (Svc.ClientState.IsLoggedIn && Crafting.CurState is not Crafting.State.IdleNormal and not Crafting.State.IdleBetween)
                 {
-                    ImGui.Text($"Crafting in progress. Macro settings will be unavailable until you stop crafting.");
+                    ImGui.Text(CommonStrings.CraftingInProgressMacroSettingsWillBe);
                     return;
                 }
                 ImGui.Spacing();
-                if (ImGui.Button("Import Macro From Clipboard"))
+                if (ImGui.Button(MacrosStrings.ImportMacroFromClipboard))
                     OpenMacroNamePopup(MacroNameUse.FromClipboard);
 
-                if (ImGui.Button("Import Macro From Clipboard (Artisan Export)"))
+                if (ImGui.Button(MacrosStrings.ImportMacroFromClipboardArtisanExport))
                 {
                     try
                     {
@@ -65,11 +65,11 @@ namespace Artisan.UI
                     catch (Exception ex)
                     {
                         ex.Log();
-                        Notify.Error("Unable to import.");
+                        Notify.Error(MacrosStrings.UnableToImport);
                     }
                 }
 
-                if (ImGui.Button("New Macro"))
+                if (ImGui.Button(MacrosStrings.NewMacro))
                     OpenMacroNamePopup(MacroNameUse.NewMacro);
 
                 DrawMacroNamePopup(MacroNameUse.FromClipboard);
@@ -78,14 +78,14 @@ namespace Artisan.UI
                 if (P.Config.MacroSolverConfig.Macros.Count > 0)
                 {
                     if (P.Config.MacroSolverConfig.Macros.Count > 1)
-                        ImGui.Checkbox("Reorder Mode (Click and Drag to Reorder)", ref reorderMode);
+                        ImGui.Checkbox(MacrosStrings.ReorderModeClickAndDragToReorder, ref reorderMode);
                     else
                         reorderMode = false;
 
                     if (reorderMode)
-                        ImGuiEx.CenterColumnText("Reorder Mode");
+                        ImGuiEx.CenterColumnText(MacrosStrings.ReorderMode);
                     else
-                        ImGuiEx.CenterColumnText("Macro Editor Select");
+                        ImGuiEx.CenterColumnText(MacrosStrings.MacroEditorSelect);
 
                     if (ImGui.BeginChild("##selector", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y), true))
                     {
@@ -93,7 +93,7 @@ namespace Artisan.UI
                         {
                             var m = P.Config.MacroSolverConfig.Macros[i];
                             int cpCost = GetCPCost(m);
-                            var selected = ImGui.Selectable($"{m.Name} (CP Cost: {cpCost}) (ID: {m.ID})###{m.ID}");
+                            var selected = ImGui.Selectable(string.Format(MacrosStrings.XCPCostXIDX, m.Name, cpCost, m.ID) + $"###{m.ID}");
 
                             if (ImGui.IsItemActive() && !ImGui.IsItemHovered() && reorderMode)
                             {
@@ -198,7 +198,7 @@ namespace Artisan.UI
                     _keyboardFocus = false;
                 }
 
-                if (ImGui.InputText("Macro Name##macroName", ref _newMacroName, 64, ImGuiInputTextFlags.EnterReturnsTrue) && _newMacroName.Any())
+                if (ImGui.InputText(CommonStrings.MacroName + "##macroName", ref _newMacroName, 64, ImGuiInputTextFlags.EnterReturnsTrue) && _newMacroName.Any())
                 {
                     switch (use)
                     {
@@ -220,11 +220,11 @@ namespace Artisan.UI
                                     macro.Steps = steps;
                                     P.Config.MacroSolverConfig.AddNewMacro(macro);
                                     P.Config.Save();
-                                    DuoLog.Information($"{macro.Name} has been saved.");
+                                    DuoLog.Information(string.Format(MacrosStrings.XHasBeenSaved, macro.Name));
                                 }
                                 else
                                 {
-                                    DuoLog.Error("Unable to parse clipboard. Please check your clipboard contains a working macro with actions.");
+                                    DuoLog.Error(MacrosStrings.UnableToParseClipboardPleaseCheckYour);
                                 }
                             }
                             catch (Exception e)
@@ -288,7 +288,7 @@ namespace Artisan.UI
                         act = Enum.GetValues(typeof(Skills)).Cast<Skills>().FirstOrDefault(s => s.NameOfAction(raphParseEN).Replace(" ", "").Replace("'", "").Equals(action, StringComparison.CurrentCultureIgnoreCase));
                         if (act == default)
                         {
-                            DuoLog.Error($"Unable to parse action: {action}");
+                            DuoLog.Error(string.Format(MacrosStrings.UnableToParseActionX, action));
                             continue;
                         }
                     }

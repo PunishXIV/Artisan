@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>About</value>
+  </data>
+  <data name="ApproximateRemainingDurationX" xml:space="preserve">
+    <value>Approximate Remaining Duration: {0}</value>
+  </data>
+  <data name="AutoActionMode" xml:space="preserve">
+    <value>Auto Action Mode</value>
+  </data>
+  <data name="AutomaticallyExtractMateria" xml:space="preserve">
+    <value>Automatically Extract Materia</value>
+  </data>
+  <data name="AutomaticRepairs" xml:space="preserve">
+    <value>Automatic Repairs</value>
+  </data>
+  <data name="CancelRaphaelGeneration" xml:space="preserve">
+    <value>Cancel Raphael Generation</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="CosmicExploration" xml:space="preserve">
+    <value>Cosmic Exploration</value>
+  </data>
+  <data name="CP" xml:space="preserve">
+    <value>CP</value>
+  </data>
+  <data name="CraftingInProgressMacroSettingsWillBe" xml:space="preserve">
+    <value>Crafting in progress. Macro settings will be unavailable until you stop crafting.</value>
+  </data>
+  <data name="CraftingLists" xml:space="preserve">
+    <value>Crafting Lists</value>
+  </data>
+  <data name="DEBUG" xml:space="preserve">
+    <value>DEBUG</value>
+  </data>
+  <data name="Durability2" xml:space="preserve">
+    <value>Durability</value>
+  </data>
+  <data name="Endurance" xml:space="preserve">
+    <value>Endurance</value>
+  </data>
+  <data name="ExpertProfiles" xml:space="preserve">
+    <value>Expert Profiles</value>
+  </data>
+  <data name="ExpertRecipe" xml:space="preserve">
+    <value>Expert Recipe</value>
+  </data>
+  <data name="FCWorkshopListCreated" xml:space="preserve">
+    <value>FC Workshop List Created</value>
+  </data>
+  <data name="FCWorkshops" xml:space="preserve">
+    <value>FC Workshops</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="IfEnabledArtisanWillAutomaticallyRepairYour" xml:space="preserve">
+    <value>If enabled, Artisan will automatically repair your gear when any piece reaches the configured repair threshold.
+
+Current min gear condition is {0}% and cost to repair at a vendor is {1} gil.
+
+If unable to repair with Dark Matter, will try for a nearby repair NPC.</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>Inventory</value>
+  </data>
+  <data name="ListBuilder" xml:space="preserve">
+    <value>List Builder</value>
+  </data>
+  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
+    <value>Listen buddy, you're on Dalamud staging, there's every chance any problems you might encounter is specific to Dalamud's testing and not Artisan. I don't make this plugin to work on staging, so don't expect any fixes unless the problem makes it to Dalamud release.</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>List Name</value>
+  </data>
+  <data name="ListSettings" xml:space="preserve">
+    <value>List Settings</value>
+  </data>
+  <data name="MacroName" xml:space="preserve">
+    <value>Macro Name</value>
+  </data>
+  <data name="Macros" xml:space="preserve">
+    <value>Macros</value>
+  </data>
+  <data name="MaxSSteadyHandUsesPerCraft" xml:space="preserve">
+    <value>Max [s!SteadyHand] uses per craft</value>
+  </data>
+  <data name="OpenConfig" xml:space="preserve">
+    <value>Open Config</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>Overview</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="RaphaelCache" xml:space="preserve">
+    <value>Raphael Cache</value>
+  </data>
+  <data name="RaphaelSolverSettings" xml:space="preserve">
+    <value>Raphael Solver Settings</value>
+  </data>
+  <data name="RecipeAssigner" xml:space="preserve">
+    <value>Recipe Assigner</value>
+  </data>
+  <data name="Retainers" xml:space="preserve">
+    <value>Retainers</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="SelectRecipe" xml:space="preserve">
+    <value>Select Recipe</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>Simulator</value>
+  </data>
+  <data name="ThisCharacterHasNotUnlockedMateriaExtraction" xml:space="preserve">
+    <value>This character has not unlocked materia extraction. This setting will be ignored.</value>
+  </data>
+  <data name="WillAutomaticallyExtractMateriaFromAnyEquipped" xml:space="preserve">
+    <value>Will automatically extract materia from any equipped gear once it's spiritbond is 100%</value>
+  </data>
+  <data name="XIDX" xml:space="preserve">
+    <value>{0} (ID: {1})</value>
+  </data>
+  <data name="YouAreThe69ThPersonTo" xml:space="preserve">
+    <value>You are the 69th person to find this secret. Nice!</value>
+  </data>
+</root>

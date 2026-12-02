@@ -77,7 +77,7 @@ public class ScriptSolverCompiler : IDisposable
             }
             catch (Exception ex)
             {
-                DuoLog.Error($"Failed to compile {script.SourcePath}, see log for details.");
+                DuoLog.Error(string.Format(SolversStrings.FailedToCompileXSeeLogFor, script.SourcePath));
                 Svc.Log.Error(ex, $"[ArtisanScript] Error compiling {script.SourcePath}");
                 script.UpdateCompilation(ScriptSolverSettings.CompilationState.Failed, diagnostics, null);
             }

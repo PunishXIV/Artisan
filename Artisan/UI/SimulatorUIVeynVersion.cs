@@ -57,7 +57,7 @@ internal static class SimulatorUIVeynVersion
 
         if (_selectedRecipe == null || _selectedCraft == null)
         {
-            ImGui.TextUnformatted($"Please select a recipe to use simulator");
+            ImGui.TextUnformatted(SimulatorStrings.PleaseSelectARecipeToUseSimulator);
             return;
         }
 
@@ -72,11 +72,11 @@ internal static class SimulatorUIVeynVersion
         if (!n)
             return;
 
-        if (ImGui.Button("Refresh stats"))
+        if (ImGui.Button(SimulatorStrings.RefreshStats))
             SetSelectedRecipe(r);
-        ImGui.InputFloat("Starting quality percent", ref _startingQualityPct);
+        ImGui.InputFloat(SimulatorStrings.StartingQualityPercent, ref _startingQualityPct);
         for (int i = 1; i < craft.CraftConditionProbabilities.Length; ++i)
-            ImGui.InputFloat($"Transition probability to {(Condition)i}", ref craft.CraftConditionProbabilities[i]);
+            ImGui.InputFloat(string.Format(SimulatorStrings.TransitionProbabilityToX, (Condition)i), ref craft.CraftConditionProbabilities[i]);
     }
 
     private static void DrawStatistics(CraftState craft)
@@ -85,14 +85,14 @@ internal static class SimulatorUIVeynVersion
         if (!n)
             return;
 
-        ImGui.InputInt("Num iterations", ref _statsNumIterations);
+        ImGui.InputInt(SimulatorStrings.NumIterations, ref _statsNumIterations);
         ImGui.SameLine();
         if (StatisticsInProgress())
         {
             using var d = ImRaii.Disabled();
-            ImGui.Button("Please wait...");
+            ImGui.Button(SimulatorStrings.PleaseWait);
         }
-        else if (ImGui.Button("Run!"))
+        else if (ImGui.Button(SimulatorStrings.Run))
         {
             SetSelectedRecipe(_selectedRecipe);
             _statsCurrent = null;
@@ -121,9 +121,9 @@ internal static class SimulatorUIVeynVersion
         var yieldQ3 = yieldQ2 + (craft.CraftQualityMin3 > craft.CraftQualityMin2 ? 1 : 0);
         var yield = _statsCurrent.NumOutcomes[3] * yieldQ1 + _statsCurrent.NumOutcomes[4] * yieldQ2 + _statsCurrent.NumOutcomes[5] * yieldQ3;
         if (craft.CraftCollectible)
-            ImGui.TextUnformatted($"Average yield: {(double)yield / _statsCurrent.NumExperiments:f3}");
+            ImGui.TextUnformatted(string.Format(SimulatorStrings.AverageYieldX, (double)yield / _statsCurrent.NumExperiments));
         else
-            ImGui.TextUnformatted($"Average quality: {Math.Round(_statsCurrent.QualityPercents.Average(), 0)}%");
+            ImGui.TextUnformatted(string.Format(SimulatorStrings.AverageQualityX, Math.Round(_statsCurrent.QualityPercents.Average(), 0)));
     }
 
     private static void DrawStatistic(string prompt, int count) => ImGui.TextUnformatted($"{prompt}: {count} ({count * 100.0 / _statsCurrent!.NumExperiments:f2}%)");
@@ -148,7 +148,7 @@ internal static class SimulatorUIVeynVersion
     {
         if (taskRunning)
         {
-            if (ImGui.Button("Stop Running"))
+            if (ImGui.Button(SimulatorStrings.StopRunning))
             {
                 _cancelTokenSource.Cancel();
                 taskRunning = false;
@@ -156,24 +156,24 @@ internal static class SimulatorUIVeynVersion
         }
         else
         {
-            if (ImGui.Button("Restart!"))
+            if (ImGui.Button(SimulatorStrings.Restart))
             {
                 RestartSimulator(craft, _simRngForSeeds.Next());
             }
             ImGui.SameLine();
-            if (ImGui.Button("Restart and solve"))
+            if (ImGui.Button(SimulatorStrings.RestartAndSolve))
             {
                 RestartSimulator(craft, _simRngForSeeds.Next());
                 SolveRestSimulator(craft);
             }
             ImGui.SameLine();
-            if (ImGui.Button("Restart and solve until..."))
+            if (ImGui.Button(SimulatorStrings.RestartAndSolveUntil))
             {
                 _cancelTokenSource = new CancellationTokenSource();
                 ImGui.OpenPopup("SolveUntil");
             }
             ImGui.SameLine();
-            if (ImGui.Button($"Restart with seed:"))
+            if (ImGui.Button(SimulatorStrings.RestartWithSeed))
             {
                 RestartSimulator(craft, _simCurSeed);
             }
@@ -184,42 +184,42 @@ internal static class SimulatorUIVeynVersion
             if (popup)
             {
                 var token = _cancelTokenSource.Token;
-                if (ImGui.MenuItem("Solver error"))
+                if (ImGui.MenuItem(SimulatorStrings.SolverError))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.InProgress), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Failure due to durability running out"))
+                if (ImGui.MenuItem(SimulatorStrings.FailureDueToDurabilityRunningOut))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.FailedDurability), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Failure due to lack of quality"))
+                if (ImGui.MenuItem(SimulatorStrings.FailureDueToLackOfQuality))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.FailedMinQuality), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Breakpoint 1 success"))
+                if (ImGui.MenuItem(SimulatorStrings.Breakpoint1Success))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.SucceededQ1), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Breakpoint 2 success"))
+                if (ImGui.MenuItem(SimulatorStrings.Breakpoint2Success))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.SucceededQ2), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Breakpoint 3 success"))
+                if (ImGui.MenuItem(SimulatorStrings.Breakpoint3Success))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.SucceededQ3), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Max quality"))
+                if (ImGui.MenuItem(SimulatorStrings.MaxQuality))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.SucceededMaxQuality), token);
                     ImGui.CloseCurrentPopup();
                 }
-                if (ImGui.MenuItem("Success, some quality"))
+                if (ImGui.MenuItem(SimulatorStrings.SuccessSomeQuality))
                 {
                     Task.Run(() => RestartSimulatorUntil(craft, Simulator.CraftStatus.SucceededSomeQuality), token);
                     ImGui.CloseCurrentPopup();
@@ -230,19 +230,19 @@ internal static class SimulatorUIVeynVersion
 
     private static void DrawSimulatorStepRow(CraftState craft)
     {
-        if (ImGui.Button("Solve next"))
+        if (ImGui.Button(SimulatorStrings.SolveNext))
             SolveNextSimulator(craft);
         ImGui.SameLine();
-        if (ImGui.Button("Solve all"))
+        if (ImGui.Button(SimulatorStrings.SolveAll))
             SolveRestSimulator(craft);
         ImGui.SameLine();
-        if (ImGui.Button("Manual..."))
+        if (ImGui.Button(SimulatorStrings.Manual))
             ImGui.OpenPopup("Manual");
         ImGui.SameLine();
 
         if (_simCurSteps.Count == 0) return;
 
-        ImGui.TextUnformatted($"Status: {Simulator.Status(craft, _simCurSteps.Last().step)}, Suggestion: {_simNextRec.Action} ({_simNextRec.Comment})");
+        ImGui.TextUnformatted(string.Format(SimulatorStrings.StatusXSuggestionXX, Simulator.Status(craft, _simCurSteps.Last().step), _simNextRec.Action, _simNextRec.Comment));
 
         using var popup = ImRaii.Popup("Manual");
         if (popup)
@@ -253,7 +253,7 @@ internal static class SimulatorUIVeynVersion
                 if (opt == Skills.None)
                     continue;
 
-                if (ImGui.MenuItem($"{opt} ({Simulator.GetCPCost(step, opt)}cp, {Simulator.GetDurabilityCost(step, opt)}dur)", Simulator.CanUseAction(craft, step, opt)))
+                if (ImGui.MenuItem(string.Format(SimulatorStrings.XXCpXDur, opt, Simulator.GetCPCost(step, opt), Simulator.GetDurabilityCost(step, opt)), Simulator.CanUseAction(craft, step, opt)))
                 {
                     var (res, next) = Simulator.Execute(craft, step, opt, _simRngForSim.NextSingle(), _simRngForSim.NextSingle());
                     if (res != Simulator.ExecuteResult.CantUse)

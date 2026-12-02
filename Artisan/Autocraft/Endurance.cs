@@ -101,24 +101,24 @@ namespace Artisan.Autocraft
             {
                 if (CraftingListUI.Processing)
                 {
-                    ImGui.TextWrapped("Processing list...");
+                    ImGui.TextWrapped(EnduranceStrings.ProcessingList);
                     return;
                 }
 
-                ImGui.TextWrapped("Endurance mode is Artisan's way to repeat the same craft over and over, either so many times or until you run out of materials. It has full capabilities to automatically repair your gear once a piece is under a certain percentage, use food/potions/exp manuals and extract materia from spiritbonding. Please note these settings are independent of crafting list settings, and only intended to be used to craft the one item repeatedly.");
+                ImGui.TextWrapped(EnduranceStrings.EnduranceModeIsArtisansWayToRepeat);
                 ImGui.Separator();
                 ImGui.Spacing();
 
                 if (RecipeID == 0)
                 {
-                    ImGuiEx.TextV(ImGuiColors.DalamudRed, "No recipe selected");
+                    ImGuiEx.TextV(ImGuiColors.DalamudRed, EnduranceStrings.NoRecipeSelected);
                 }
                 else
                 {
                     if (!CraftingListFunctions.HasItemsForRecipe(RecipeID))
                         ImGui.BeginDisabled();
 
-                    if (ImGui.Checkbox("Enable Endurance Mode", ref enable))
+                    if (ImGui.Checkbox(EnduranceStrings.EnableEnduranceMode, ref enable))
                     {
                         ToggleEndurance(enable);
                     }
@@ -130,23 +130,23 @@ namespace Artisan.Autocraft
                         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                         {
                             ImGui.BeginTooltip();
-                            ImGui.Text($"You cannot start Endurance as you do not possess ingredients to craft this recipe.");
+                            ImGui.Text(EnduranceStrings.YouCannotStartEnduranceAsYouDo);
                             ImGui.EndTooltip();
                         }
                     }
 
-                    ImGuiComponents.HelpMarker("In order to begin Endurance Mode crafting you should first select the recipe in the crafting menu.\nEndurance Mode will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so.");
+                    ImGuiComponents.HelpMarker(EnduranceStrings.InOrderToBeginEnduranceModeCrafting);
 
-                    ImGuiEx.Text($"Recipe: {RecipeName} {(RecipeID != 0 ? $"({LuminaSheets.ClassJobSheet[LuminaSheets.RecipeSheet[RecipeID].CraftType.RowId + 8].Abbreviation})" : "")}");
+                    ImGuiEx.Text(string.Format(EnduranceStrings.RecipeNameAndJob, RecipeName, RecipeID != 0 ? $"({LuminaSheets.ClassJobSheet[LuminaSheets.RecipeSheet[RecipeID].CraftType.RowId + 8].Abbreviation})" : ""));
                 }
 
                 bool repairs = P.Config.Repair;
-                if (ImGui.Checkbox("Automatic Repairs", ref repairs))
+                if (ImGui.Checkbox(CommonStrings.AutomaticRepairs, ref repairs))
                 {
                     P.Config.Repair = repairs;
                     P.Config.Save();
                 }
-                ImGuiComponents.HelpMarker($"If enabled, Artisan will automatically repair your gear when any piece reaches the configured repair threshold.\n\nCurrent min gear condition is {RepairManager.GetMinEquippedPercent()}% and cost to repair at a vendor is {RepairManager.GetNPCRepairPrice()} gil.\n\nIf unable to repair with Dark Matter, will try for a nearby repair NPC.");
+                ImGuiComponents.HelpMarker(string.Format(CommonStrings.IfEnabledArtisanWillAutomaticallyRepairYour, RepairManager.GetMinEquippedPercent(), RepairManager.GetNPCRepairPrice()));
                 if (P.Config.Repair)
                 {
                     //ImGui.SameLine();
@@ -163,7 +163,7 @@ namespace Artisan.Autocraft
                     ImGui.BeginDisabled();
 
                 bool materia = P.Config.Materia;
-                if (ImGui.Checkbox("Automatically Extract Materia", ref materia))
+                if (ImGui.Checkbox(CommonStrings.AutomaticallyExtractMateria, ref materia))
                 {
                     P.Config.Materia = materia;
                     P.Config.Save();
@@ -173,15 +173,15 @@ namespace Artisan.Autocraft
                 {
                     ImGui.EndDisabled();
 
-                    ImGuiComponents.HelpMarker("This character has not unlocked materia extraction. This setting will be ignored.");
+                    ImGuiComponents.HelpMarker(CommonStrings.ThisCharacterHasNotUnlockedMateriaExtraction);
                 }
                 else
-                    ImGuiComponents.HelpMarker("Will automatically extract materia from any equipped gear once it's spiritbond is 100%");
+                    ImGuiComponents.HelpMarker(CommonStrings.WillAutomaticallyExtractMateriaFromAnyEquipped);
 
-                ImGui.Checkbox("Craft only X times", ref P.Config.CraftingX);
+                ImGui.Checkbox(EnduranceStrings.CraftOnlyXTimes, ref P.Config.CraftingX);
                 if (P.Config.CraftingX)
                 {
-                    ImGui.Text("Number of Times:");
+                    ImGui.Text(EnduranceStrings.NumberOfTimes);
                     ImGui.SameLine();
                     ImGui.PushItemWidth(200);
                     if (ImGui.InputInt("###TimesRepeat", ref P.Config.CraftX))
@@ -191,33 +191,33 @@ namespace Artisan.Autocraft
                     }
                 }
 
-                if (ImGui.Checkbox("Use Quick Synthesis where possible", ref P.Config.QuickSynthMode))
+                if (ImGui.Checkbox(EnduranceStrings.UseQuickSynthesisWherePossible, ref P.Config.QuickSynthMode))
                 {
                     P.Config.Save();
                 }
 
                 bool stopIfFail = P.Config.EnduranceStopFail;
-                if (ImGui.Checkbox("Disable Endurance Mode Upon Failed Craft", ref stopIfFail))
+                if (ImGui.Checkbox(EnduranceStrings.DisableEnduranceModeUponFailedCraft, ref stopIfFail))
                 {
                     P.Config.EnduranceStopFail = stopIfFail;
                     P.Config.Save();
                 }
 
                 bool stopIfNQ = P.Config.EnduranceStopNQ;
-                if (ImGui.Checkbox("Disable Endurance Mode Upon Crafting an NQ item", ref stopIfNQ))
+                if (ImGui.Checkbox(EnduranceStrings.DisableEnduranceModeUponCraftingAnNQ, ref stopIfNQ))
                 {
                     P.Config.EnduranceStopNQ = stopIfNQ;
                     P.Config.Save();
                 }
 
-                if (ImGui.Checkbox("Max Quantity Mode", ref P.Config.MaxQuantityMode))
+                if (ImGui.Checkbox(EnduranceStrings.MaxQuantityMode, ref P.Config.MaxQuantityMode))
                 {
                     P.Config.Save();
                 }
 
-                ImGuiComponents.HelpMarker("Will set ingredients for you, to maximise the amount of crafts possible.");
+                ImGuiComponents.HelpMarker(EnduranceStrings.WillSetIngredientsForYouToMaximise);
 
-                if (ImGui.Checkbox("Exit Crafting Stance After Completion", ref P.Config.ExitCraftStanceEndurance))
+                if (ImGui.Checkbox(EnduranceStrings.ExitCraftingStanceAfterCompletion, ref P.Config.ExitCraftStanceEndurance))
                 {
                     P.Config.Save();
                 }
@@ -320,8 +320,8 @@ namespace Artisan.Autocraft
 
                 if (RecipeID == 0)
                 {
-                    Svc.Toasts.ShowError("No recipe has been set for Endurance mode. Disabling Endurance mode.");
-                    DuoLog.Error("No recipe has been set for Endurance mode. Disabling Endurance mode.");
+                    Svc.Toasts.ShowError(EnduranceStrings.NoRecipeHasBeenSetForEndurance);
+                    DuoLog.Error(EnduranceStrings.NoRecipeHasBeenSetForEndurance);
                     ToggleEndurance(false);
                     return;
                 }
@@ -423,11 +423,11 @@ namespace Artisan.Autocraft
                                         {
                                             if (!IPCOverride)
                                             {
-                                                DuoLog.Error($"Unable to start crafting. Disabling Endurance. {(!P.Config.MaxQuantityMode ? "Please enable Max Quantity mode or set your ingredients before starting." : "")}");
+                                                DuoLog.Error(EnduranceStrings.UnableToStartCraftingDisablingEndurance + (!P.Config.MaxQuantityMode ? " " + EnduranceStrings.PleaseEnableMaxQuantityModeOrSetIngredients : ""));
                                             }
                                             else
                                             {
-                                                DuoLog.Error($"Something has gone wrong whilst another plugin tried to control Artisan. Disabling Endurance.");
+                                                DuoLog.Error(EnduranceStrings.SomethingHasGoneWrongWhilstAnotherPlugin);
                                             }
                                             ToggleEndurance(false);
                                         }
@@ -471,8 +471,8 @@ namespace Artisan.Autocraft
                 Svc.Log.Warning($"Error Warnings [{Errors.Count(x => x > Environment.TickCount64 - 10 * 1000)}]: {message}");
                 if (Errors.Count() >= 5 && Errors.All(x => x > Environment.TickCount64 - 10 * 1000))
                 {
-                    Svc.Toasts.ShowError($"Current crafting mode has been {(Enable ? "disabled" : "paused")} due to too many errors in succession.");
-                    DuoLog.Error($"Current crafting mode has been {(Enable ? "disabled" : "paused")} due to too many errors in succession.");
+                    Svc.Toasts.ShowError(Enable ? EnduranceStrings.CraftingModeDisabledTooManyErrors : EnduranceStrings.CraftingModePausedTooManyErrors);
+                    DuoLog.Error(Enable ? EnduranceStrings.CraftingModeDisabledTooManyErrors : EnduranceStrings.CraftingModePausedTooManyErrors);
                     if (enable)
                         ToggleEndurance(false);
                     if (CraftingListUI.Processing)

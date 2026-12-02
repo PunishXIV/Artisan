@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowFinishingWithSRapidSynthesisWhenOut" xml:space="preserve">
+    <value>Autoriser à terminer avec [s!RapidSynthesis] quand il n'y a plus d'autre option</value>
+  </data>
+  <data name="AnExpertSolverProfileIsASnapshot" xml:space="preserve">
+    <value>Un profil de solveur expert est un instantané, ou "configuration", de paramètres spécifiques du solveur expert. Comme les macros, différents profils peuvent être assignés à des recettes avancées précises.</value>
+  </data>
+  <data name="AtThisManyXStacks10To" xml:space="preserve">
+    <value>À ce nombre de cumuls de {0} (10 pour désactiver)</value>
+  </data>
+  <data name="ByDefaultCosmicExplorationSettingsAreTracked" xml:space="preserve">
+    <value>Par défaut, les paramètres d'exploration cosmique sont suivis pour chaque recette. Activez cette option pour utiliser à la place les paramètres ci-dessous.</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSInnovationTo" xml:space="preserve">
+    <value>ATTENTION : utilise uniquement [s!Innovation] en boucle pour collecter des données d'état. Plus rapide que [s!Observe].</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSObserveAnd" xml:space="preserve">
+    <value>ATTENTION : utilise uniquement [s!Observe] et [s!TricksOfTrade] en boucle pour collecter des données d'état.</value>
+  </data>
+  <data name="DEBUGInnovationOnly" xml:space="preserve">
+    <value>DEBUG : Innovation uniquement</value>
+  </data>
+  <data name="DEBUGObserveOnly" xml:space="preserve">
+    <value>DEBUG : Observation uniquement</value>
+  </data>
+  <data name="EitherActionDefaultsToSGroundworkOn" xml:space="preserve">
+    <value>"L'une ou l'autre action" utilise par défaut [s!Groundwork] avec un {0} neutre.</value>
+  </data>
+  <data name="EnablingThisOptionIsGenerallyMoreEfficient" xml:space="preserve">
+    <value>Activer cette option est généralement plus efficace.</value>
+  </data>
+  <data name="EnablingThisUsesMoreCPButLess" xml:space="preserve">
+    <value>Activer cette option consomme plus de PS mais moins de {0}, et peut permettre d'éviter l'utilisation d'une action coûteuse liée à {0}.</value>
+  </data>
+  <data name="EnsureXIsFinished" xml:space="preserve">
+    <value>S'assurer que {0} est terminé :</value>
+  </data>
+  <data name="ExpertRecipesHaveThisIconInThe" xml:space="preserve">
+    <value>Les recettes avancées ont cette icône dans le carnet d'artisanat :</value>
+  </data>
+  <data name="ExSInnovationSObserveSAdvancedTouch" xml:space="preserve">
+    <value>ex. [s!Innovation] → [s!Observe] → [s!AdvancedTouch].</value>
+  </data>
+  <data name="Finisher" xml:space="preserve">
+    <value>Finition</value>
+  </data>
+  <data name="FishesForCPliantAndCPrimed" xml:space="preserve">
+    <value>Attend [c!Pliant] (et [c!Primed] si l'option correspondante est activée.)</value>
+  </data>
+  <data name="FishesForCPliantAndPossiblyC" xml:space="preserve">
+    <value>Attend [c!Pliant] (et éventuellement [c!Primed]).</value>
+  </data>
+  <data name="ForSByregotsBlessingAsAMakeshiftS" xml:space="preserve">
+    <value>Pour [s!ByregotsBlessing], en guise de [s!GreatStrides] de fortune</value>
+  </data>
+  <data name="ForSTricksOfTradeIfReallyLowOn" xml:space="preserve">
+    <value>Pour [s!TricksOfTrade] si les PS sont vraiment bas</value>
+  </data>
+  <data name="FreeSPreparatoryTouchRefersToS" xml:space="preserve">
+    <value>[s!PreparatoryTouch] "gratuit" fait référence à [s!TrainedPerfection], qui peut être activé dans les paramètres de la phase pré-{0}.</value>
+  </data>
+  <data name="IconInTheCraftingLog" xml:space="preserve">
+    <value>icône dans le carnet d'artisanat.</value>
+  </data>
+  <data name="IfBeingUsedMoreThanOnceThe" xml:space="preserve">
+    <value>En cas d'utilisations multiples, le bonus sera immédiatement réappliqué lorsqu'il expire.</value>
+  </data>
+  <data name="IfDisabledActionsThatRestoreOrRequire" xml:space="preserve">
+    <value>Si désactivé, les actions qui restaurent {0} ou nécessitent 0 {0} seront utilisées immédiatement, quel que soit {1}.</value>
+  </data>
+  <data name="IfDisabledCGoodWillBeUsed" xml:space="preserve">
+    <value>Si désactivé, [c!Good] sera utilisé pour [s!PreciseTouch] ou [s!TricksOfTrade] (si les autres paramètres l'autorisent), même s'il reste de la {0} à faire.</value>
+  </data>
+  <data name="IfDisabledSManipulationWillBeUsed" xml:space="preserve">
+    <value>Si désactivé, [s!Manipulation] sera utilisé immédiatement, quel que soit {0}.</value>
+  </data>
+  <data name="IfDisabledTheSolverWillDoNothing" xml:space="preserve">
+    <value>Si désactivé, le solveur ne fera rien à la place, ce qui peut interrompre la fabrication d'expert en AFK. Généralement sans risque à activer, car cela n'intervient que lorsqu'il ne reste ni PS ni {0}.</value>
+  </data>
+  <data name="IfDisabledTheSolverWillPrioritizeA" xml:space="preserve">
+    <value>Si désactivé, le solveur donnera la priorité à une action de bonus et consacrera le tour [c!Good] à {0} ou {1}.</value>
+  </data>
+  <data name="IfThisIsDisabledSManipulationWill" xml:space="preserve">
+    <value>Si cette option est désactivée, [s!Manipulation] ne sera utilisé que pendant [c!Pliant] tant que [s!MuscleMemory] est actif.</value>
+  </data>
+  <data name="IMPORTANTTheseAreNotAdvancedSettingsOr" xml:space="preserve">
+    <value>IMPORTANT : il ne s'agit pas de paramètres avancés ni de profils pour "utilisateurs experts". Ils sont exclusivement destinés au solveur de recettes avancées.</value>
+  </data>
+  <data name="IMPORTANTTheseSettingsHaveBeenSelectedFor" xml:space="preserve">
+    <value>IMPORTANT : ces paramètres ont été choisis pour des performances optimales. Les modifier peut rendre le solveur nettement moins bon. À utiliser à vos risques et périls.</value>
+  </data>
+  <data name="InvokedWhenSGreatStridesSByregotsBlessingWould" xml:space="preserve">
+    <value>Intervient lorsque [s!GreatStrides] + [s!ByregotsBlessing] suffirait, mais que les PS ne suffisent ni pour [s!GreatStrides] ni pour un [s!Observe] standard.</value>
+  </data>
+  <data name="InvokedWhenTotallyOutOfOtherOptions" xml:space="preserve">
+    <value>Intervient lorsqu'il n'y a plus aucune autre option et que même [s!ByregotsBlessing] n'apporterait pas assez de {0}.</value>
+  </data>
+  <data name="IshgardianRestoration" xml:space="preserve">
+    <value>Reconstruction d'Ishgard</value>
+  </data>
+  <data name="IUnderstandLetMeIn" xml:space="preserve">
+    <value>J'ai compris, laissez-moi entrer</value>
+  </data>
+  <data name="LeftClickAProfileToEditRight" xml:space="preserve">
+    <value>Clic gauche sur un profil pour le modifier. Clic droit sur un profil pour le sélectionner sans le modifier.</value>
+  </data>
+  <data name="LessEfficientThanSPreciseTouchDespiteThe" xml:space="preserve">
+    <value>Moins efficace que [s!PreciseTouch], malgré le gros gain de qualité.</value>
+  </data>
+  <data name="LooksForCCenteredCSturdyC" xml:space="preserve">
+    <value>Recherche [c!Centered], [c!Sturdy]/[c!Robust] ou [c!Malleable].</value>
+  </data>
+  <data name="LooksForCGoodOrCPliant" xml:space="preserve">
+    <value>Recherche [c!Good] ou [c!Pliant] pour [s!PreparatoryTouch].</value>
+  </data>
+  <data name="LooksForCMalleableForSGroundwork" xml:space="preserve">
+    <value>Recherche [c!Malleable] pour [s!Groundwork].</value>
+  </data>
+  <data name="MainRotationPreXPhase" xml:space="preserve">
+    <value>Rotation principale - Phase pré-{0}</value>
+  </data>
+  <data name="MainRotationXPhase" xml:space="preserve">
+    <value>Rotation principale - Phase {0}</value>
+  </data>
+  <data name="MaxOutCosmicExplorationRecipesInsteadOf" xml:space="preserve">
+    <value>Maximiser les recettes d'exploration cosmique au lieu d'atteindre le troisième palier</value>
+  </data>
+  <data name="MaxOutIshgardRestorationRecipesInsteadOf" xml:space="preserve">
+    <value>Maximiser les recettes de la reconstruction d'Ishgard au lieu d'atteindre simplement le palier maximal</value>
+  </data>
+  <data name="MaxUsesPerCraft" xml:space="preserve">
+    <value>Utilisations max. par fabrication</value>
+  </data>
+  <data name="N1ForNoLimit0ToDisable" xml:space="preserve">
+    <value>(-1 pour illimité, 0 pour désactiver)</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom :</value>
+  </data>
+  <data name="NormallyTheSolverWillUseEachX" xml:space="preserve">
+    <value>Normalement, le solveur utilise chaque {0} pour faire avancer soit {1}, soit {2}, selon le cas.</value>
+  </data>
+  <data name="NumberOfSteps" xml:space="preserve">
+    <value>Nombre d'étapes</value>
+  </data>
+  <data name="OnAnyOtherX" xml:space="preserve">
+    <value>Avec tout autre {0}</value>
+  </data>
+  <data name="OnCGoodOmenPrioritizeSObserveS" xml:space="preserve">
+    <value>Avec [c!GoodOmen], privilégier [s!Observe] → [s!TricksOfTrade] en l'absence de bonus</value>
+  </data>
+  <data name="OnCPrimed" xml:space="preserve">
+    <value>Avec [c!Primed]</value>
+  </data>
+  <data name="OnlyAtXXStacks" xml:space="preserve">
+    <value>Uniquement à &lt;= X cumuls de {0}</value>
+  </data>
+  <data name="Opener" xml:space="preserve">
+    <value>Ouverture</value>
+  </data>
+  <data name="OpenerAction" xml:space="preserve">
+    <value>Action d'ouverture :</value>
+  </data>
+  <data name="OverriddenByThePrioritizeXSettingIf" xml:space="preserve">
+    <value>Remplacé par le paramètre "Privilégier {0}", s'il est activé.</value>
+  </data>
+  <data name="OverridePerRecipeCosmicExplorationSettings" xml:space="preserve">
+    <value>Remplacer les paramètres d'exploration cosmique propres à chaque recette</value>
+  </data>
+  <data name="PreferSObserveSAdvancedTouchOverS" xml:space="preserve">
+    <value>Préférer [s!Observe] → [s!AdvancedTouch] à [s!PrudentTouch]</value>
+  </data>
+  <data name="PrioritizeSImmaculateMendWhenMissingThisMuch" xml:space="preserve">
+    <value>Privilégier [s!ImmaculateMend] lorsqu'il manque autant de {0}</value>
+  </data>
+  <data name="ProfilesLetYouSetDifferentExpertSolver" xml:space="preserve">
+    <value>Les profils vous permettent de définir des paramètres de solveur expert différents selon les recettes. Ceci s'adresse aux utilisateurs avancés : le solveur expert devrait "tout simplement fonctionner" dans presque tous les cas.</value>
+  </data>
+  <data name="ResetExpertSolverSettingsToDefault" xml:space="preserve">
+    <value>Réinitialiser les paramètres du solveur expert par défaut</value>
+  </data>
+  <data name="ResetToArtisanDefaultExpertSettings" xml:space="preserve">
+    <value>Réinitialiser aux paramètres d'expert par défaut d'Artisan</value>
+  </data>
+  <data name="ResetToGlobalExpertSettings" xml:space="preserve">
+    <value>Réinitialiser aux paramètres d'expert globaux</value>
+  </data>
+  <data name="ReUpSManipulationWithThisMany" xml:space="preserve">
+    <value>Renouveler [s!Manipulation] lorsqu'il reste ce nombre de tours</value>
+  </data>
+  <data name="SavingSQuickInnovationForAnEmergencyS" xml:space="preserve">
+    <value>Garder [s!QuickInnovation] pour un [s!ByregotsBlessing] d'urgence lors de la finition est le plus efficace, mais ce n'est pas forcément nécessaire.</value>
+  </data>
+  <data name="SetTo0ToDisable" xml:space="preserve">
+    <value>Régler sur 0 pour désactiver.</value>
+  </data>
+  <data name="SManipulation" xml:space="preserve">
+    <value>[s!Manipulation]</value>
+  </data>
+  <data name="SMaterialMiracleUsage" xml:space="preserve">
+    <value>Utilisation de [s!MaterialMiracle] :</value>
+  </data>
+  <data name="SObserveThisManyTimesForBetter" xml:space="preserve">
+    <value>[s!Observe] ce nombre de fois pour un meilleur {0} pendant [s!TrainedPerfection] (0 pour désactiver)</value>
+  </data>
+  <data name="SpecificallyIfASingleSIntensiveSynthesis" xml:space="preserve">
+    <value>Plus précisément, si un seul [s!IntensiveSynthesis] ne pouvait pas terminer la fabrication sans [s!Veneration], même aussi tard dans la fabrication.</value>
+  </data>
+  <data name="SpecificallyIfTheUpcomingCGoodSteps" xml:space="preserve">
+    <value>Plus précisément, si le [s!IntensiveSynthesis] de la prochaine étape [c!Good] ne maximiserait pas {0} sans [s!Veneration].</value>
+  </data>
+  <data name="SRapidSynthesisWillStillBeUsedIf" xml:space="preserve">
+    <value>[s!RapidSynthesis] sera tout de même utilisé si la dernière étape est [c!Centered].</value>
+  </data>
+  <data name="SSteadyHandWillBeUsedASAPTo" xml:space="preserve">
+    <value>[s!SteadyHand] sera utilisé dès que possible pour garantir [s!RapidSynthesis].</value>
+  </data>
+  <data name="SVeneration" xml:space="preserve">
+    <value>[s!Veneration]</value>
+  </data>
+  <data name="TheExpertRecipeSolverIsNotAn" xml:space="preserve">
+    <value>Le solveur de recettes avancées n'est pas une alternative au solveur standard. Il est utilisé exclusivement pour les recettes avancées.</value>
+  </data>
+  <data name="TheLateOptionWillTryToUse" xml:space="preserve">
+    <value>L'option "(Tard)" tentera d'utiliser [s!PreparatoryTouch] sous [s!Innovation] et [s!GreatStrides].</value>
+  </data>
+  <data name="TheseSettingsApplyAfterReachingMaxX" xml:space="preserve">
+    <value>Ces paramètres s'appliquent une fois le nombre maximal de cumuls de {0} atteint.</value>
+  </data>
+  <data name="TheseSettingsApplyAfterTheOpenerBut" xml:space="preserve">
+    <value>Ces paramètres s'appliquent après l'ouverture, mais avant d'atteindre le nombre maximal de cumuls de {0}.</value>
+  </data>
+  <data name="TheseSettingsApplyWhenCloseToMax" xml:space="preserve">
+    <value>Ces paramètres s'appliquent à l'approche du maximum de {0} ou lorsqu'il n'y a plus d'autres options.</value>
+  </data>
+  <data name="TheSolverWillStillOnlyUseThese" xml:space="preserve">
+    <value>Le solveur n'utilisera toujours ces actions qu'avec un {0} approprié.</value>
+  </data>
+  <data name="ThisSavesXAtTheCostOf" xml:space="preserve">
+    <value>Cela économise {0} au prix d'étapes de [s!MuscleMemory].</value>
+  </data>
+  <data name="ThisSolverOnlyAppliesToRecipesWith" xml:space="preserve">
+    <value>Ce solveur ne s'applique qu'aux recettes ayant l'</value>
+  </data>
+  <data name="ThisWillTryToMaximiseQualityTo" xml:space="preserve">
+    <value>Tentera de maximiser la qualité pour gagner plus de points d'azur.</value>
+  </data>
+  <data name="UnderCGoodSInnovationSGreatStrides" xml:space="preserve">
+    <value>Sous [c!Good] + [s!Innovation] + [s!GreatStrides]</value>
+  </data>
+  <data name="UnderCSturdyCRobustSInnovation" xml:space="preserve">
+    <value>Sous [c!Sturdy]/[c!Robust] + [s!Innovation]</value>
+  </data>
+  <data name="UnderSInnovationAtMaxXStacks" xml:space="preserve">
+    <value>Cependant, sous [s!Innovation] avec le nombre maximal de cumuls de {3}, il y a moins d'occasions pour {1}.</value>
+  </data>
+  <data name="UseExpertSolverProfiles" xml:space="preserve">
+    <value>Utiliser les profils de solveur expert</value>
+  </data>
+  <data name="UseSCarefulObservationToTryAndProc" xml:space="preserve">
+    <value>Utiliser [s!CarefulObservation] pour tenter de déclencher [c!Good] :</value>
+  </data>
+  <data name="UseSGreatStridesBeforeNonFinisherX" xml:space="preserve">
+    <value>Utiliser [s!GreatStrides] avant les combos de {0} hors finition</value>
+  </data>
+  <data name="UseSHastyTouchAndSDaringTouch" xml:space="preserve">
+    <value>Utiliser [s!HastyTouch] et [s!DaringTouch] :</value>
+  </data>
+  <data name="UseSHeartAndSoulToForceSPreciseTouch" xml:space="preserve">
+    <value>Utiliser [s!HeartAndSoul] pour forcer [s!PreciseTouch] :</value>
+  </data>
+  <data name="UseSInnovationWithXXStacks" xml:space="preserve">
+    <value>Utiliser [s!Innovation] avec &gt;= X cumuls de {0} (10 pour désactiver) :</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimed" xml:space="preserve">
+    <value>Utiliser [s!Manipulation] pendant [c!Primed] :</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimedIf" xml:space="preserve">
+    <value>Utiliser [s!Manipulation] pendant [c!Primed] s'il reste assez de PS pour exploiter efficacement la {0} restaurée</value>
+  </data>
+  <data name="UseSPreparatoryTouch" xml:space="preserve">
+    <value>Utiliser [s!PreparatoryTouch] :</value>
+  </data>
+  <data name="UseSQuickInnovationBeforeSReflect" xml:space="preserve">
+    <value>Utiliser [s!QuickInnovation] avant [s!Reflect]</value>
+  </data>
+  <data name="UseSQuickInnovationToFinishWhenLow" xml:space="preserve">
+    <value>Utiliser [s!QuickInnovation] pour terminer quand les PS sont bas</value>
+  </data>
+  <data name="UseSTrainedPerfectionOn" xml:space="preserve">
+    <value>Utiliser [s!TrainedPerfection] sur :</value>
+  </data>
+  <data name="UseSVenerationDuringCGoodOmenWith" xml:space="preserve">
+    <value>Utiliser [s!Veneration] pendant [c!GoodOmen] en cas de gros déficit de {0}</value>
+  </data>
+  <data name="UseSVenerationWhenForcingXWith" xml:space="preserve">
+    <value>Utiliser [s!Veneration] en forçant {0} avec un gros déficit de progression</value>
+  </data>
+  <data name="UseSVenerationWithLargeXDeficit" xml:space="preserve">
+    <value>Utiliser [s!Veneration] en cas de gros déficit de {0}</value>
+  </data>
+  <data name="UseSWasteNot" xml:space="preserve">
+    <value>Utiliser [s!WasteNot] :</value>
+  </data>
+  <data name="UseTheseSkillsOnlyIfSMuscleMemory" xml:space="preserve">
+    <value>N'utiliser ces actions que s'il reste plus que ce nombre d'étapes à [s!MuscleMemory] :</value>
+  </data>
+  <data name="UseThisSettingToEnsureXFinishes" xml:space="preserve">
+    <value>Utilisez ce paramètre pour vous assurer que {1} se termine au moment voulu.</value>
+  </data>
+  <data name="When1StepLeftOnSMuscleMemory" xml:space="preserve">
+    <value>Lorsqu'il reste 1 étape à [s!MuscleMemory] et que l'état n'est pas [c!Centered], utiliser [s!IntensiveSynthesis] (via [s!HeartAndSoul] si nécessaire)</value>
+  </data>
+  <data name="WhenCCentered85Success10X" xml:space="preserve">
+    <value>Avec [c!Centered] (85% de réussite, 10 {0})</value>
+  </data>
+  <data name="WhenCGoodAndOnlySGreatStrides" xml:space="preserve">
+    <value>Avec [c!Good] lorsque seul [s!GreatStrides] est actif :</value>
+  </data>
+  <data name="WhenCGoodAndStillWorkingOn" xml:space="preserve">
+    <value>Avec [c!Good] alors que {0} est encore en cours :</value>
+  </data>
+  <data name="WhenCGoodPrioritizeSIntensiveSynthesis400" xml:space="preserve">
+    <value>Avec [c!Good], privilégier [s!IntensiveSynthesis] (400%) par rapport à [s!RapidSynthesis] (500%)</value>
+  </data>
+  <data name="WhenCGoodUseSPreciseTouch" xml:space="preserve">
+    <value>Avec [c!Good], utiliser [s!PreciseTouch] :</value>
+  </data>
+  <data name="WhenCMalleableUseSHeartAndSoulS" xml:space="preserve">
+    <value>Avec [c!Malleable], utiliser [s!HeartAndSoul] → [s!IntensiveSynthesis] (si disponible)</value>
+  </data>
+  <data name="WhenCNormalOrOtherIrrelevantX" xml:space="preserve">
+    <value>Avec [c!Normal] ou un autre {0} sans intérêt, utiliser [s!Observe] au lieu de [s!RapidSynthesis]</value>
+  </data>
+  <data name="WhenCPrimedAndSVenerationIs" xml:space="preserve">
+    <value>Avec [c!Primed] alors que [s!Veneration] est déjà actif, utiliser [s!Manipulation]</value>
+  </data>
+  <data name="WhenCSturdyCRobust" xml:space="preserve">
+    <value>Avec [c!Sturdy]/[c!Robust]</value>
+  </data>
+  <data name="WhenCSturdyCRobust60Success" xml:space="preserve">
+    <value>Avec [c!Sturdy]/[c!Robust] (60% de réussite, 5 {0})</value>
+  </data>
+  <data name="WhenForcingXSObserveThisMany" xml:space="preserve">
+    <value>En forçant {1}, [s!Observe] ce nombre de fois pour un meilleur {0} pour [s!RapidSynthesis] :</value>
+  </data>
+  <data name="WhenTheresNotEnoughCPToUse" xml:space="preserve">
+    <value>Lorsqu'il n'y a pas assez de PS pour utiliser [s!Innovation] et/ou [s!GreatStrides], mais que [s!QuickInnovation] suffit pour atteindre l'objectif de {0}.</value>
+  </data>
+  <data name="WhenToStart" xml:space="preserve">
+    <value>Quand commencer</value>
+  </data>
+  <data name="WhenXIsCriticalUseSObserve" xml:space="preserve">
+    <value>Lorsque {0} est critique, utiliser [s!Observe] pour tenter de déclencher un {1} favorable à [s!Manipulation]</value>
+  </data>
+  <data name="WhenXIsVeryLowUseS" xml:space="preserve">
+    <value>Lorsque {0} est très bas, utiliser [s!Observe] pour déclencher un {1} favorable à la restauration de {0}</value>
+  </data>
+  <data name="WhenXStartsToRunLowAnd" xml:space="preserve">
+    <value>Lorsque {0} commence à manquer et qu'il faut utiliser [s!RapidSynthesis] :</value>
+  </data>
+  <data name="WhileTheSMuscleMemoryBuffIsActive" xml:space="preserve">
+    <value>Tant que le bonus [s!MuscleMemory] est actif :</value>
+  </data>
+</root>

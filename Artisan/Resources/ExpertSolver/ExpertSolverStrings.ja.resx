@@ -1,0 +1,424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowFinishingWithSRapidSynthesisWhenOut" xml:space="preserve">
+    <value>他に手段がない場合は [s!RapidSynthesis] での完成を許可する</value>
+  </data>
+  <data name="AnExpertSolverProfileIsASnapshot" xml:space="preserve">
+    <value>エキスパートソルバーのプロファイルとは、特定のエキスパートソルバー設定のスナップショット、いわば「ロードアウト」です。マクロと同様に、特定の高難易度レシピに異なるプロファイルを割り当てることができます。</value>
+  </data>
+  <data name="AtThisManyXStacks10To" xml:space="preserve">
+    <value>{0} のスタックがこの数のとき (10で無効)</value>
+  </data>
+  <data name="ByDefaultCosmicExplorationSettingsAreTracked" xml:space="preserve">
+    <value>デフォルトでは、コスモエクスプローラーの設定はレシピごとに保持されます。代わりに以下の設定を使用するには、このオプションを有効にしてください。</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSInnovationTo" xml:space="preserve">
+    <value>注意: 状態データを収集するために [s!Innovation] だけを連打します。[s!Observe] より高速です。</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSObserveAnd" xml:space="preserve">
+    <value>注意: 状態データを収集するために [s!Observe] と [s!TricksOfTrade] だけを連打します。</value>
+  </data>
+  <data name="DEBUGInnovationOnly" xml:space="preserve">
+    <value>DEBUG: イノベーションのみ</value>
+  </data>
+  <data name="DEBUGObserveOnly" xml:space="preserve">
+    <value>DEBUG: 経過観察のみ</value>
+  </data>
+  <data name="EitherActionDefaultsToSGroundworkOn" xml:space="preserve">
+    <value>「どちらかのアクション」は、{0}が中立のとき [s!Groundwork] を既定で使用します。</value>
+  </data>
+  <data name="EnablingThisOptionIsGenerallyMoreEfficient" xml:space="preserve">
+    <value>通常はこのオプションを有効にしたほうが効率的です。</value>
+  </data>
+  <data name="EnablingThisUsesMoreCPButLess" xml:space="preserve">
+    <value>有効にするとCPの消費は増えますが{0}の消費は減り、{0}関連のコストの高いアクションを使わずに済む場合があります。</value>
+  </data>
+  <data name="EnsureXIsFinished" xml:space="preserve">
+    <value>{0}を確実に完了させる:</value>
+  </data>
+  <data name="ExpertRecipesHaveThisIconInThe" xml:space="preserve">
+    <value>高難易度レシピには、製作手帳で次のアイコンが表示されます:</value>
+  </data>
+  <data name="ExSInnovationSObserveSAdvancedTouch" xml:space="preserve">
+    <value>例: [s!Innovation] → [s!Observe] → [s!AdvancedTouch]。</value>
+  </data>
+  <data name="Finisher" xml:space="preserve">
+    <value>フィニッシュ</value>
+  </data>
+  <data name="FishesForCPliantAndCPrimed" xml:space="preserve">
+    <value>[c!Pliant]（該当オプションが有効な場合は [c!Primed] も）を狙って待ちます。</value>
+  </data>
+  <data name="FishesForCPliantAndPossiblyC" xml:space="preserve">
+    <value>[c!Pliant]（場合によっては [c!Primed] も）を狙って待ちます。</value>
+  </data>
+  <data name="ForSByregotsBlessingAsAMakeshiftS" xml:space="preserve">
+    <value>[s!ByregotsBlessing] 用に、[s!GreatStrides] の代用として</value>
+  </data>
+  <data name="ForSTricksOfTradeIfReallyLowOn" xml:space="preserve">
+    <value>CPが非常に少ない場合の [s!TricksOfTrade] 用に</value>
+  </data>
+  <data name="FreeSPreparatoryTouchRefersToS" xml:space="preserve">
+    <value>「無料」の [s!PreparatoryTouch] とは [s!TrainedPerfection] を指しており、{0}前フェーズの設定で有効にできます。</value>
+  </data>
+  <data name="IconInTheCraftingLog" xml:space="preserve">
+    <value>アイコンが付いたレシピ（製作手帳）。</value>
+  </data>
+  <data name="IfBeingUsedMoreThanOnceThe" xml:space="preserve">
+    <value>複数回使用する場合、バフが切れるとすぐにかけ直します。</value>
+  </data>
+  <data name="IfDisabledActionsThatRestoreOrRequire" xml:space="preserve">
+    <value>無効の場合、{0}を回復するアクションや{0}を消費しないアクションは、{1}に関係なくすぐに使用されます。</value>
+  </data>
+  <data name="IfDisabledCGoodWillBeUsed" xml:space="preserve">
+    <value>無効の場合、{0}が残っていても、[c!Good] は [s!PreciseTouch] または [s!TricksOfTrade]（他の設定で許可されている場合）に使用されます。</value>
+  </data>
+  <data name="IfDisabledSManipulationWillBeUsed" xml:space="preserve">
+    <value>無効の場合、[s!Manipulation] は{0}に関係なくすぐに使用されます。</value>
+  </data>
+  <data name="IfDisabledTheSolverWillDoNothing" xml:space="preserve">
+    <value>無効の場合、ソルバーは代わりに何もしなくなり、放置での高難易度製作が中断される可能性があります。CPも{0}も残っていないときにしか発動しないため、通常は有効にしても安全です。</value>
+  </data>
+  <data name="IfDisabledTheSolverWillPrioritizeA" xml:space="preserve">
+    <value>無効の場合、ソルバーはバフスキルを優先し、[c!Good] のターンを{0}または{1}に使います。</value>
+  </data>
+  <data name="IfThisIsDisabledSManipulationWill" xml:space="preserve">
+    <value>これが無効の場合、[s!MuscleMemory] の効果中は [c!Pliant] のときにのみ [s!Manipulation] を使用します。</value>
+  </data>
+  <data name="IMPORTANTTheseAreNotAdvancedSettingsOr" xml:space="preserve">
+    <value>重要: これらは詳細設定や「上級ユーザー」向けのプロファイルではありません。高難易度レシピ用ソルバー専用のものです。</value>
+  </data>
+  <data name="IMPORTANTTheseSettingsHaveBeenSelectedFor" xml:space="preserve">
+    <value>重要: これらの設定は最適なパフォーマンスになるよう選ばれています。変更するとソルバーの性能が大幅に低下する可能性があります。自己責任で使用してください。</value>
+  </data>
+  <data name="InvokedWhenSGreatStridesSByregotsBlessingWould" xml:space="preserve">
+    <value>[s!GreatStrides] + [s!ByregotsBlessing] で届くものの、[s!GreatStrides] や通常の [s!Observe] に必要なCPが足りない場合に発動します。</value>
+  </data>
+  <data name="InvokedWhenTotallyOutOfOtherOptions" xml:space="preserve">
+    <value>他の手段が完全になくなり、[s!ByregotsBlessing] でも{0}が足りない場合に発動します。</value>
+  </data>
+  <data name="IshgardianRestoration" xml:space="preserve">
+    <value>イシュガルド復興</value>
+  </data>
+  <data name="IUnderstandLetMeIn" xml:space="preserve">
+    <value>理解しました。先に進みます</value>
+  </data>
+  <data name="LeftClickAProfileToEditRight" xml:space="preserve">
+    <value>プロファイルを左クリックすると編集します。右クリックすると編集せずに選択します。</value>
+  </data>
+  <data name="LessEfficientThanSPreciseTouchDespiteThe" xml:space="preserve">
+    <value>品質は大きく上がりますが、[s!PreciseTouch] より効率は劣ります。</value>
+  </data>
+  <data name="LooksForCCenteredCSturdyC" xml:space="preserve">
+    <value>[c!Centered]、[c!Sturdy]/[c!Robust]、または [c!Malleable] を待ちます。</value>
+  </data>
+  <data name="LooksForCGoodOrCPliant" xml:space="preserve">
+    <value>[s!PreparatoryTouch] のために [c!Good] または [c!Pliant] を待ちます。</value>
+  </data>
+  <data name="LooksForCMalleableForSGroundwork" xml:space="preserve">
+    <value>[s!Groundwork] のために [c!Malleable] を待ちます。</value>
+  </data>
+  <data name="MainRotationPreXPhase" xml:space="preserve">
+    <value>メインローテーション - {0}前フェーズ</value>
+  </data>
+  <data name="MainRotationXPhase" xml:space="preserve">
+    <value>メインローテーション - {0}フェーズ</value>
+  </data>
+  <data name="MaxOutCosmicExplorationRecipesInsteadOf" xml:space="preserve">
+    <value>コスモエクスプローラーのレシピは第3段階で止めずに最大まで上げる</value>
+  </data>
+  <data name="MaxOutIshgardRestorationRecipesInsteadOf" xml:space="preserve">
+    <value>イシュガルド復興のレシピは最高段階で止めずに最大まで上げる</value>
+  </data>
+  <data name="MaxUsesPerCraft" xml:space="preserve">
+    <value>1回の製作での最大使用回数</value>
+  </data>
+  <data name="N1ForNoLimit0ToDisable" xml:space="preserve">
+    <value>(-1で無制限、0で無効)</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名前:</value>
+  </data>
+  <data name="NormallyTheSolverWillUseEachX" xml:space="preserve">
+    <value>通常、ソルバーはそれぞれの{0}を、状況に応じて{1}または{2}を進めるために使用します。</value>
+  </data>
+  <data name="NumberOfSteps" xml:space="preserve">
+    <value>ステップ数</value>
+  </data>
+  <data name="OnAnyOtherX" xml:space="preserve">
+    <value>その他の{0}のとき</value>
+  </data>
+  <data name="OnCGoodOmenPrioritizeSObserveS" xml:space="preserve">
+    <value>[c!GoodOmen] のとき、バフがなければ [s!Observe] → [s!TricksOfTrade] を優先する</value>
+  </data>
+  <data name="OnCPrimed" xml:space="preserve">
+    <value>[c!Primed] のとき</value>
+  </data>
+  <data name="OnlyAtXXStacks" xml:space="preserve">
+    <value>{0} のスタックが X 以下のときのみ</value>
+  </data>
+  <data name="Opener" xml:space="preserve">
+    <value>オープナー</value>
+  </data>
+  <data name="OpenerAction" xml:space="preserve">
+    <value>オープナーのアクション:</value>
+  </data>
+  <data name="OverriddenByThePrioritizeXSettingIf" xml:space="preserve">
+    <value>「{0}を優先」の設定が有効な場合は、そちらが優先されます。</value>
+  </data>
+  <data name="OverridePerRecipeCosmicExplorationSettings" xml:space="preserve">
+    <value>レシピごとのコスモエクスプローラー設定を上書きする</value>
+  </data>
+  <data name="PreferSObserveSAdvancedTouchOverS" xml:space="preserve">
+    <value>[s!PrudentTouch] より [s!Observe] → [s!AdvancedTouch] を優先する</value>
+  </data>
+  <data name="PrioritizeSImmaculateMendWhenMissingThisMuch" xml:space="preserve">
+    <value>{0}がこの値だけ減っているとき [s!ImmaculateMend] を優先する</value>
+  </data>
+  <data name="ProfilesLetYouSetDifferentExpertSolver" xml:space="preserve">
+    <value>プロファイルを使うと、レシピごとに異なるエキスパートソルバー設定を使用できます。これは上級者向けの機能です。エキスパートソルバーは、ほとんどの場合「そのまま使える」はずです。</value>
+  </data>
+  <data name="ResetExpertSolverSettingsToDefault" xml:space="preserve">
+    <value>エキスパートソルバー設定をデフォルトに戻す</value>
+  </data>
+  <data name="ResetToArtisanDefaultExpertSettings" xml:space="preserve">
+    <value>Artisanのデフォルトのエキスパート設定に戻す</value>
+  </data>
+  <data name="ResetToGlobalExpertSettings" xml:space="preserve">
+    <value>グローバルのエキスパート設定に戻す</value>
+  </data>
+  <data name="ReUpSManipulationWithThisMany" xml:space="preserve">
+    <value>残りターンがこの数になったら [s!Manipulation] をかけ直す</value>
+  </data>
+  <data name="SavingSQuickInnovationForAnEmergencyS" xml:space="preserve">
+    <value>[s!QuickInnovation] をフィニッシュでの緊急用 [s!ByregotsBlessing] のために温存するのが最も効率的ですが、必須ではない場合もあります。</value>
+  </data>
+  <data name="SetTo0ToDisable" xml:space="preserve">
+    <value>0に設定すると無効になります。</value>
+  </data>
+  <data name="SManipulation" xml:space="preserve">
+    <value>[s!Manipulation]</value>
+  </data>
+  <data name="SMaterialMiracleUsage" xml:space="preserve">
+    <value>[s!MaterialMiracle] の使用:</value>
+  </data>
+  <data name="SObserveThisManyTimesForBetter" xml:space="preserve">
+    <value>[s!TrainedPerfection] 中、より良い{0}を得るために [s!Observe] を使う回数 (0で無効)</value>
+  </data>
+  <data name="SpecificallyIfASingleSIntensiveSynthesis" xml:space="preserve">
+    <value>具体的には、製作の終盤であっても、[s!Veneration] なしでは [s!IntensiveSynthesis] 1回で製作を完了できない場合です。</value>
+  </data>
+  <data name="SpecificallyIfTheUpcomingCGoodSteps" xml:space="preserve">
+    <value>具体的には、次の [c!Good] のステップでの [s!IntensiveSynthesis] が、[s!Veneration] なしでは{0}を最大にできない場合です。</value>
+  </data>
+  <data name="SRapidSynthesisWillStillBeUsedIf" xml:space="preserve">
+    <value>最後のステップが [c!Centered] の場合は、それでも [s!RapidSynthesis] を使用します。</value>
+  </data>
+  <data name="SSteadyHandWillBeUsedASAPTo" xml:space="preserve">
+    <value>[s!RapidSynthesis] を確実に成功させるため、[s!SteadyHand] をできるだけ早く使用します。</value>
+  </data>
+  <data name="SVeneration" xml:space="preserve">
+    <value>[s!Veneration]</value>
+  </data>
+  <data name="TheExpertRecipeSolverIsNotAn" xml:space="preserve">
+    <value>高難易度レシピ用ソルバーは、標準ソルバーの代替ではありません。高難易度レシピ専用です。</value>
+  </data>
+  <data name="TheLateOptionWillTryToUse" xml:space="preserve">
+    <value>「(後半)」オプションは、[s!Innovation] と [s!GreatStrides] の効果中に [s!PreparatoryTouch] を使おうとします。</value>
+  </data>
+  <data name="TheseSettingsApplyAfterReachingMaxX" xml:space="preserve">
+    <value>これらの設定は、{0} のスタックが最大に達した後に適用されます。</value>
+  </data>
+  <data name="TheseSettingsApplyAfterTheOpenerBut" xml:space="preserve">
+    <value>これらの設定は、オープナーの後、{0} のスタックが最大に達する前に適用されます。</value>
+  </data>
+  <data name="TheseSettingsApplyWhenCloseToMax" xml:space="preserve">
+    <value>これらの設定は、{0}が最大に近いとき、または他の手段がなくなったときに適用されます。</value>
+  </data>
+  <data name="TheSolverWillStillOnlyUseThese" xml:space="preserve">
+    <value>ソルバーは引き続き、適切な{0}のときにのみこれらのスキルを使用します。</value>
+  </data>
+  <data name="ThisSavesXAtTheCostOf" xml:space="preserve">
+    <value>[s!MuscleMemory] のステップ数と引き換えに{0}を節約します。</value>
+  </data>
+  <data name="ThisSolverOnlyAppliesToRecipesWith" xml:space="preserve">
+    <value>このソルバーが適用されるのは次のレシピのみです:</value>
+  </data>
+  <data name="ThisWillTryToMaximiseQualityTo" xml:space="preserve">
+    <value>より多くの技巧点を得るために、品質を最大まで上げようとします。</value>
+  </data>
+  <data name="UnderCGoodSInnovationSGreatStrides" xml:space="preserve">
+    <value>[c!Good] + [s!Innovation] + [s!GreatStrides] のとき</value>
+  </data>
+  <data name="UnderCSturdyCRobustSInnovation" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust] + [s!Innovation] のとき</value>
+  </data>
+  <data name="UnderSInnovationAtMaxXStacks" xml:space="preserve">
+    <value>ただし、{3} のスタックが最大で [s!Innovation] の効果中は、{1}を進める機会が少なくなります。</value>
+  </data>
+  <data name="UseExpertSolverProfiles" xml:space="preserve">
+    <value>エキスパートソルバーのプロファイルを使用する</value>
+  </data>
+  <data name="UseSCarefulObservationToTryAndProc" xml:space="preserve">
+    <value>[s!CarefulObservation] を使用して [c!Good] を狙う:</value>
+  </data>
+  <data name="UseSGreatStridesBeforeNonFinisherX" xml:space="preserve">
+    <value>フィニッシュ以外の{0}コンボの前に [s!GreatStrides] を使用する</value>
+  </data>
+  <data name="UseSHastyTouchAndSDaringTouch" xml:space="preserve">
+    <value>[s!HastyTouch] と [s!DaringTouch] を使用:</value>
+  </data>
+  <data name="UseSHeartAndSoulToForceSPreciseTouch" xml:space="preserve">
+    <value>[s!HeartAndSoul] を使用して [s!PreciseTouch] を強制的に使う:</value>
+  </data>
+  <data name="UseSInnovationWithXXStacks" xml:space="preserve">
+    <value>{0} のスタックが X 以上のとき [s!Innovation] を使用 (10で無効):</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimed" xml:space="preserve">
+    <value>[c!Primed] のとき [s!Manipulation] を使用:</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimedIf" xml:space="preserve">
+    <value>回復した{0}を有効に使えるだけのCPが残っている場合、[c!Primed] のとき [s!Manipulation] を使用する</value>
+  </data>
+  <data name="UseSPreparatoryTouch" xml:space="preserve">
+    <value>[s!PreparatoryTouch] を使用:</value>
+  </data>
+  <data name="UseSQuickInnovationBeforeSReflect" xml:space="preserve">
+    <value>[s!Reflect] の前に [s!QuickInnovation] を使用する</value>
+  </data>
+  <data name="UseSQuickInnovationToFinishWhenLow" xml:space="preserve">
+    <value>CPが少ないとき、仕上げに [s!QuickInnovation] を使用する</value>
+  </data>
+  <data name="UseSTrainedPerfectionOn" xml:space="preserve">
+    <value>[s!TrainedPerfection] の使用対象:</value>
+  </data>
+  <data name="UseSVenerationDuringCGoodOmenWith" xml:space="preserve">
+    <value>{0}が大きく不足している場合、[c!GoodOmen] のとき [s!Veneration] を使用する</value>
+  </data>
+  <data name="UseSVenerationWhenForcingXWith" xml:space="preserve">
+    <value>工数が大きく不足した状態で{0}を強制的に進めるとき、[s!Veneration] を使用する</value>
+  </data>
+  <data name="UseSVenerationWithLargeXDeficit" xml:space="preserve">
+    <value>{0}が大きく不足しているとき [s!Veneration] を使用する</value>
+  </data>
+  <data name="UseSWasteNot" xml:space="preserve">
+    <value>[s!WasteNot] を使用:</value>
+  </data>
+  <data name="UseTheseSkillsOnlyIfSMuscleMemory" xml:space="preserve">
+    <value>[s!MuscleMemory] の残りステップ数がこの数より多い場合にのみ、これらのスキルを使用:</value>
+  </data>
+  <data name="UseThisSettingToEnsureXFinishes" xml:space="preserve">
+    <value>この設定を使用すると、{1}を望むタイミングで確実に完了させられます。</value>
+  </data>
+  <data name="When1StepLeftOnSMuscleMemory" xml:space="preserve">
+    <value>[s!MuscleMemory] の残りが1ステップで [c!Centered] ではないとき、[s!IntensiveSynthesis] を使用する（必要なら [s!HeartAndSoul] 経由）</value>
+  </data>
+  <data name="WhenCCentered85Success10X" xml:space="preserve">
+    <value>[c!Centered] のとき (成功率85%、{0} 10)</value>
+  </data>
+  <data name="WhenCGoodAndOnlySGreatStrides" xml:space="preserve">
+    <value>[c!Good] で [s!GreatStrides] のみ効果中のとき:</value>
+  </data>
+  <data name="WhenCGoodAndStillWorkingOn" xml:space="preserve">
+    <value>[c!Good] で、まだ{0}を進めている途中のとき:</value>
+  </data>
+  <data name="WhenCGoodPrioritizeSIntensiveSynthesis400" xml:space="preserve">
+    <value>[c!Good] のとき、[s!RapidSynthesis] (500%) より [s!IntensiveSynthesis] (400%) を優先する</value>
+  </data>
+  <data name="WhenCGoodUseSPreciseTouch" xml:space="preserve">
+    <value>[c!Good] のとき [s!PreciseTouch] を使用:</value>
+  </data>
+  <data name="WhenCMalleableUseSHeartAndSoulS" xml:space="preserve">
+    <value>[c!Malleable] のとき [s!HeartAndSoul] → [s!IntensiveSynthesis] を使用する（使用可能な場合）</value>
+  </data>
+  <data name="WhenCNormalOrOtherIrrelevantX" xml:space="preserve">
+    <value>[c!Normal] やその他の無関係な{0}のとき、[s!RapidSynthesis] の代わりに [s!Observe] を使用する</value>
+  </data>
+  <data name="WhenCPrimedAndSVenerationIs" xml:space="preserve">
+    <value>[c!Primed] で [s!Veneration] がすでに効果中のとき、[s!Manipulation] を使用する</value>
+  </data>
+  <data name="WhenCSturdyCRobust" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust] のとき</value>
+  </data>
+  <data name="WhenCSturdyCRobust60Success" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust] のとき (成功率60%、{0} 5)</value>
+  </data>
+  <data name="WhenForcingXSObserveThisMany" xml:space="preserve">
+    <value>{1}を強制的に進めるとき、[s!RapidSynthesis] 用のより良い{0}を得るために [s!Observe] を使う回数:</value>
+  </data>
+  <data name="WhenTheresNotEnoughCPToUse" xml:space="preserve">
+    <value>[s!Innovation] や [s!GreatStrides] を使うCPは足りないものの、[s!QuickInnovation] で{0}の目標に届く場合。</value>
+  </data>
+  <data name="WhenToStart" xml:space="preserve">
+    <value>開始タイミング</value>
+  </data>
+  <data name="WhenXIsCriticalUseSObserve" xml:space="preserve">
+    <value>{0}が危険域のとき、[s!Manipulation] に有利な{1}を狙って [s!Observe] を使用する</value>
+  </data>
+  <data name="WhenXIsVeryLowUseS" xml:space="preserve">
+    <value>{0}が非常に少ないとき、{0}の回復に有利な{1}を狙って [s!Observe] を使用する</value>
+  </data>
+  <data name="WhenXStartsToRunLowAnd" xml:space="preserve">
+    <value>{0}が少なくなり、[s!RapidSynthesis] を使う必要があるとき:</value>
+  </data>
+  <data name="WhileTheSMuscleMemoryBuffIsActive" xml:space="preserve">
+    <value>[s!MuscleMemory] のバフ効果中:</value>
+  </data>
+</root>

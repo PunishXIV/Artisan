@@ -20,16 +20,16 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.TextWrapped("This tab shows all of the currently saved Raphael-generated macros for the currently logged in character.");
+                ImGui.TextWrapped(RaphaelCacheStrings.ThisTabShowsAllOfTheCurrently);
 
                 if (Svc.ClientState.IsLoggedIn && Crafting.CurState is not Crafting.State.IdleNormal and not Crafting.State.IdleBetween)
                 {
-                    ImGui.Text($"Crafting in progress. Macro settings will be unavailable until you stop crafting.");
+                    ImGui.Text(CommonStrings.CraftingInProgressMacroSettingsWillBe);
                     return;
                 }
                 ImGui.Spacing();
 
-                ImGui.TextWrapped($"Currently saved macros: {RaphaelCache.CurrentCache.Keys.Count}");
+                ImGui.TextWrapped(string.Format(RaphaelCacheStrings.CurrentlySavedMacrosX, RaphaelCache.CurrentCache.Keys.Count));
                 ImGui.Spacing();
 
                 using (ImRaii.Child("##selector", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - 32f.Scale()), true))
@@ -47,7 +47,7 @@ namespace Artisan.UI
                 var filterCount = filterActive ? $"{Table.FilteredItems.Count} " : "";
 
                 if (!filterActive) ImGui.BeginDisabled();
-                if (ImGuiEx.ButtonCtrl($"Delete {filterCount}Filtered Macro{(Table.FilteredItems.Count == 1 ? "" : "s")}", new Vector2(ImGui.GetContentRegionAvail().X / 2, ImGui.GetContentRegionAvail().Y)))
+                if (ImGuiEx.ButtonCtrl(string.Format(RaphaelCacheStrings.DeleteXFilteredMacroX, filterCount, (Table.FilteredItems.Count == 1 ? "" : "s")), new Vector2(ImGui.GetContentRegionAvail().X / 2, ImGui.GetContentRegionAvail().Y)))
                 {
                     var toDelete = Table.FilteredItems.JSONClone();
                     foreach ((RaphaelOptions key, int _) in toDelete)
@@ -61,7 +61,7 @@ namespace Artisan.UI
 
                 ImGui.SameLine();
 
-                if (ImGuiEx.ButtonCtrl($"Delete Entire Cache", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y)))
+                if (ImGuiEx.ButtonCtrl(RaphaelCacheStrings.DeleteEntireCache, new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y)))
                 {
                     RaphaelCache.CurrentCache.Clear();
                     P.Config.Save();

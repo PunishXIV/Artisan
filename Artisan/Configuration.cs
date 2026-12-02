@@ -75,6 +75,9 @@ namespace Artisan
         public bool DisableListsNoRepair = false;
         public bool QuickSynthMode = false;
         public bool DisableToasts = false;
+
+        /// <summary>Language code for Artisan's own text. Empty follows Dalamud's UI language.</summary>
+        public string Language = string.Empty;
         public bool ShowOnlyCraftable = false;
         public bool ShowOnlyCraftableRetainers = false;
         public bool Materia = false;

@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CreateCraftingListForThisPart" xml:space="preserve">
+    <value>このパーツの製作リストを作成</value>
+  </data>
+  <data name="CreateCraftingListForThisPartIncluding" xml:space="preserve">
+    <value>このパーツの製作リストを作成（中間素材を含む）</value>
+  </data>
+  <data name="CreateCraftingListForThisPhase" xml:space="preserve">
+    <value>このフェーズの製作リストを作成</value>
+  </data>
+  <data name="CreateCraftingListForThisPhaseIncluding" xml:space="preserve">
+    <value>このフェーズの製作リストを作成（中間素材を含む）</value>
+  </data>
+  <data name="CreateCraftingListForThisProject" xml:space="preserve">
+    <value>このプロジェクトの製作リストを作成</value>
+  </data>
+  <data name="CreateCraftingListForThisProjectIncluding" xml:space="preserve">
+    <value>このプロジェクトの製作リストを作成（中間素材を含む）</value>
+  </data>
+  <data name="CreatingListPleaseWait" xml:space="preserve">
+    <value>リストを作成中です。お待ちください。</value>
+  </data>
+  <data name="InThisTabYouCanBrowseAll" xml:space="preserve">
+    <value>このタブでは、ゲーム内のすべての地下工房プロジェクトを閲覧できます。大きく3つのセクションに分かれています。1つ目はプロジェクト全体の概要、2つ目は各パーツの内訳、3つ目は各フェーズです。各セクションでは、ボタンをクリックすることで、そのセクションの製作に必要なものをすべて含む製作リストを作成できます。</value>
+  </data>
+  <data name="Item" xml:space="preserve">
+    <value>アイテム</value>
+  </data>
+  <data name="NumberOfParts" xml:space="preserve">
+    <value>パーツ数:</value>
+  </data>
+  <data name="NumberOfPhases" xml:space="preserve">
+    <value>フェーズ数:</value>
+  </data>
+  <data name="NumberOfTimes2" xml:space="preserve">
+    <value>回数</value>
+  </data>
+  <data name="PartType" xml:space="preserve">
+    <value>パーツの種類:</value>
+  </data>
+  <data name="ProjectInformation" xml:space="preserve">
+    <value>プロジェクト情報</value>
+  </data>
+  <data name="ProjectParts" xml:space="preserve">
+    <value>プロジェクトのパーツ</value>
+  </data>
+  <data name="ProjectPhases" xml:space="preserve">
+    <value>プロジェクトのフェーズ</value>
+  </data>
+  <data name="SelectedProject" xml:space="preserve">
+    <value>選択中のプロジェクト:</value>
+  </data>
+  <data name="SetQuantity" xml:space="preserve">
+    <value>1セットの数量</value>
+  </data>
+  <data name="SetsRequired" xml:space="preserve">
+    <value>必要セット数</value>
+  </data>
+  <data name="TotalNumberOfPhases" xml:space="preserve">
+    <value>フェーズ総数:</value>
+  </data>
+  <data name="TotalRequired" xml:space="preserve">
+    <value>必要総数</value>
+  </data>
+  <data name="XPhaseX" xml:space="preserve">
+    <value>{0} - フェーズ {1}</value>
+  </data>
+</root>

@@ -98,9 +98,9 @@ namespace Artisan.IPC
             if (owner != Owner) return;
 
             if (done)
-                Notify.Success("Feesh caught all the fish.");
+                Notify.Success(CraftingStrings.FeeshCaughtAllTheFish);
             else
-                Notify.Error("Feesh stopped before catching all the fish.");
+                Notify.Error(CraftingStrings.FeeshStoppedBeforeCatchingAllTheFish);
         }
     }
 }

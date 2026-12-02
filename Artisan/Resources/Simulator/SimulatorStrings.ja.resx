@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AssumeNormalConditionOnly" xml:space="preserve">
+    <value>状態は「通常」のみと仮定する</value>
+  </data>
+  <data name="AverageQualityX" xml:space="preserve">
+    <value>平均品質: {0}%</value>
+  </data>
+  <data name="AverageYieldX" xml:space="preserve">
+    <value>平均獲得数: {0:f3}</value>
+  </data>
+  <data name="Breakpoint1Success" xml:space="preserve">
+    <value>第1段階で成功</value>
+  </data>
+  <data name="Breakpoint2Success" xml:space="preserve">
+    <value>第2段階で成功</value>
+  </data>
+  <data name="Breakpoint3Success" xml:space="preserve">
+    <value>第3段階で成功</value>
+  </data>
+  <data name="CannotUseX" xml:space="preserve">
+    <value>{0} は使用できません。</value>
+  </data>
+  <data name="ConditionXX" xml:space="preserve">
+    <value>状態: {0} -&gt; {1}</value>
+  </data>
+  <data name="ControlXXX" xml:space="preserve">
+    <value>加工精度: {0} ({1} + {2})</value>
+  </data>
+  <data name="CPXXX" xml:space="preserve">
+    <value>CP: {0} / {1} ({2}%)</value>
+  </data>
+  <data name="CPXXX2" xml:space="preserve">
+    <value>CP: {0} ({1} + {2})</value>
+  </data>
+  <data name="CrafterStats" xml:space="preserve">
+    <value>クラフターステータス</value>
+  </data>
+  <data name="CraftsmanshipXXX" xml:space="preserve">
+    <value>作業精度: {0} ({1} + {2})</value>
+  </data>
+  <data name="ExportAsMacro" xml:space="preserve">
+    <value>マクロとしてエクスポート</value>
+  </data>
+  <data name="FailureDueToDurabilityRunningOut" xml:space="preserve">
+    <value>耐久が尽きて失敗</value>
+  </data>
+  <data name="FailureDueToLackOfQuality" xml:space="preserve">
+    <value>品質不足で失敗</value>
+  </data>
+  <data name="Gearset" xml:space="preserve">
+    <value>ギアセット</value>
+  </data>
+  <data name="GearsetNameAndItemLevel" xml:space="preserve">
+    <value>{0} (IL{1})</value>
+  </data>
+  <data name="GenerateSolution" xml:space="preserve">
+    <value>ソリューションを生成</value>
+  </data>
+  <data name="GeneratingSolutionPleaseWait" xml:space="preserve">
+    <value>ソリューションを生成中です。お待ちください。</value>
+  </data>
+  <data name="GUISim" xml:space="preserve">
+    <value>GUIシミュレーター</value>
+  </data>
+  <data name="HQ" xml:space="preserve">
+    <value>HQ</value>
+  </data>
+  <data name="IngredientLayouts" xml:space="preserve">
+    <value>素材構成</value>
+  </data>
+  <data name="InThisSimulatorYouCanTestOut" xml:space="preserve">
+    <value>このシミュレーターでは、さまざまなソルバーをレシピに対して試し、その性能を分析できます。HQ素材の構成、消耗品、さらには使用するギアセットも設定できます。シミュレーターは状態をランダムにするか、「通常」のみを使用するように設定できるため、実際の実行結果とは異なる場合があります。</value>
+  </data>
+  <data name="ManipulationUnlockedX" xml:space="preserve">
+    <value>マニピュレーション習得済み: {0}</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>手動...</value>
+  </data>
+  <data name="ManualMode" xml:space="preserve">
+    <value>手動モード</value>
+  </data>
+  <data name="MassSimMode" xml:space="preserve">
+    <value>一括シミュレーションモード</value>
+  </data>
+  <data name="MasterRecipe" xml:space="preserve">
+    <value>秘伝書レシピ</value>
+  </data>
+  <data name="Material" xml:space="preserve">
+    <value>素材</value>
+  </data>
+  <data name="MaxQuality" xml:space="preserve">
+    <value>最大品質</value>
+  </data>
+  <data name="NormalRecipe" xml:space="preserve">
+    <value>通常レシピ</value>
+  </data>
+  <data name="NQ" xml:space="preserve">
+    <value>NQ</value>
+  </data>
+  <data name="NumIterations" xml:space="preserve">
+    <value>試行回数</value>
+  </data>
+  <data name="PleaseAddAGearsetForX" xml:space="preserve">
+    <value>{0} のギアセットを追加してください</value>
+  </data>
+  <data name="PleaseHaveAGearsetSelectedFromAbove" xml:space="preserve">
+    <value>この機能を使用するには、上でギアセットを選択してください。</value>
+  </data>
+  <data name="PleaseProvideANameForTheMacro" xml:space="preserve">
+    <value>マクロの名前を入力してください</value>
+  </data>
+  <data name="PleaseSelectARecipeToUseSimulator" xml:space="preserve">
+    <value>シミュレーターを使用するにはレシピを選択してください</value>
+  </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>お待ちください...</value>
+  </data>
+  <data name="PreconfiguredMode" xml:space="preserve">
+    <value>プリセットモード</value>
+  </data>
+  <data name="QualityIQX" xml:space="preserve">
+    <value>品質 (IQ: {0})</value>
+  </data>
+  <data name="RefreshStats" xml:space="preserve">
+    <value>ステータスを更新</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>リスタート！</value>
+  </data>
+  <data name="RestartAndSolve" xml:space="preserve">
+    <value>リスタートして解く</value>
+  </data>
+  <data name="RestartAndSolveUntil" xml:space="preserve">
+    <value>リスタートして指定の状態まで解く...</value>
+  </data>
+  <data name="RestartWithSeed" xml:space="preserve">
+    <value>シードを指定してリスタート:</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>実行！</value>
+  </data>
+  <data name="RunSimulatedSolver" xml:space="preserve">
+    <value>シミュレーションソルバーを実行</value>
+  </data>
+  <data name="SelectFood" xml:space="preserve">
+    <value>食事を選択</value>
+  </data>
+  <data name="SelectGearset" xml:space="preserve">
+    <value>ギアセットを選択</value>
+  </data>
+  <data name="SelectMedicine" xml:space="preserve">
+    <value>薬品を選択</value>
+  </data>
+  <data name="SelectSolver" xml:space="preserve">
+    <value>ソルバーを選択</value>
+  </data>
+  <data name="SimulatorResultX" xml:space="preserve">
+    <value>シミュレーター結果 - {0}</value>
+  </data>
+  <data name="SolveAll" xml:space="preserve">
+    <value>すべて解く</value>
+  </data>
+  <data name="SolveNext" xml:space="preserve">
+    <value>次を解く</value>
+  </data>
+  <data name="SolverError" xml:space="preserve">
+    <value>ソルバーエラー</value>
+  </data>
+  <data name="SpecialistX" xml:space="preserve">
+    <value>マイスター: {0}</value>
+  </data>
+  <data name="SplendorousCosmicToolX" xml:space="preserve">
+    <value>モーエンツール/コスモツール: {0}</value>
+  </data>
+  <data name="StartingQualityPercent" xml:space="preserve">
+    <value>初期品質の割合</value>
+  </data>
+  <data name="StartingQualityXXXHQChance" xml:space="preserve">
+    <value>初期品質: {0} / {1} (HQ率 {2}%、品質 {3}%)</value>
+  </data>
+  <data name="StatusXSuggestionXX" xml:space="preserve">
+    <value>状況: {0}、提案: {1} ({2})</value>
+  </data>
+  <data name="StopRunning" xml:space="preserve">
+    <value>実行を停止</value>
+  </data>
+  <data name="SuccessSomeQuality" xml:space="preserve">
+    <value>成功（品質は一部）</value>
+  </data>
+  <data name="SwitchToCustomStatMode" xml:space="preserve">
+    <value>カスタムステータスモードに切り替え</value>
+  </data>
+  <data name="SwitchToGearsetMode" xml:space="preserve">
+    <value>ギアセットモードに切り替え</value>
+  </data>
+  <data name="ThisWillAlsoAutomaticallyAssignTheMacro" xml:space="preserve">
+    <value>マクロはこのレシピに自動で割り当てられます。</value>
+  </data>
+  <data name="TransitionProbabilityToX" xml:space="preserve">
+    <value>{0} への遷移確率</value>
+  </data>
+  <data name="WarningDetectedMateriaDifference" xml:space="preserve">
+    <value>警告: マテリアの差異を検出しました。ギアセットを更新してください</value>
+  </data>
+  <data name="XHasFailed" xml:space="preserve">
+    <value>{0} が失敗しました</value>
+  </data>
+  <data name="XXCP" xml:space="preserve">
+    <value>{0} - {1} CP</value>
+  </data>
+  <data name="XXCpXDur" xml:space="preserve">
+    <value>{0} (CP {1}、耐久 {2})</value>
+  </data>
+</root>

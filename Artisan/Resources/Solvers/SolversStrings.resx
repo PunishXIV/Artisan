@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
+    <value>Add or edit expert solver profiles</value>
+  </data>
+  <data name="AllowBackloadX" xml:space="preserve">
+    <value>Allow "Backload {0}"</value>
+  </data>
+  <data name="AllowEnsure100Reliability" xml:space="preserve">
+    <value>Allow "Ensure 100% reliability"</value>
+  </data>
+  <data name="AllowSHeartAndSoul" xml:space="preserve">
+    <value>Allow [s!HeartAndSoul]</value>
+  </data>
+  <data name="AllowSpecialistActionsWhenAvailable" xml:space="preserve">
+    <value>Allow specialist actions when available</value>
+  </data>
+  <data name="AllowSQuickInnovation" xml:space="preserve">
+    <value>Allow [s!QuickInnovation]</value>
+  </data>
+  <data name="AnAlternativeSolutionWillBeUsedGenerated" xml:space="preserve">
+    <value>An alternative solution will be used/generated when you start crafting.</value>
+  </data>
+  <data name="ApplyToAllValidCrafts" xml:space="preserve">
+    <value>Apply to all valid crafts</value>
+  </data>
+  <data name="AutomaticallyGenerateARaphaelMacroIfA" xml:space="preserve">
+    <value>Automatically generate a Raphael macro if a valid one hasn't been created</value>
+  </data>
+  <data name="AutomaticallyGenerateOnExpertRecipes" xml:space="preserve">
+    <value>Automatically generate on expert recipes</value>
+  </data>
+  <data name="AutomaticallySwitchToTheRaphaelMacroOnce" xml:space="preserve">
+    <value>Automatically switch to the Raphael macro once one has been created</value>
+  </data>
+  <data name="AutomaticUsage" xml:space="preserve">
+    <value>Automatic Usage</value>
+  </data>
+  <data name="BackloadProgress" xml:space="preserve">
+    <value>Backload progress</value>
+  </data>
+  <data name="ByDefaultTheRaphaelGeneratorUsesEverything" xml:space="preserve">
+    <value>By default the Raphael generator uses everything it can (setting = 0), but on lower-end machines you might need to use less CPU at the cost of speed.</value>
+  </data>
+  <data name="ClearRaphaelMacroCacheCurrentlyXStored" xml:space="preserve">
+    <value>Clear Raphael Macro Cache (currently {0} stored)</value>
+  </data>
+  <data name="ClickToOpenInSimulator" xml:space="preserve">
+    <value>Click to open in simulator</value>
+  </data>
+  <data name="CompilationOutputX" xml:space="preserve">
+    <value>Compilation output:
+{0}</value>
+  </data>
+  <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
+    <value>Consumables will not be used due to level difference setting.</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>Disable</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog" xml:space="preserve">
+    <value>Enables a checkbox on the Crafting Log mini-menu. This setting will try to find a solution that works for any permutation of per-step crafting conditions.</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog2" xml:space="preserve">
+    <value>Enables a checkbox on the Crafting Log mini-menu. This setting ensures that {0} is finished before starting on {1}. Useful for simple expert recipes where the Malleable condition might otherwise cause an early finish.</value>
+  </data>
+  <data name="EnablesCheckboxesOnTheCraftingLogMini" xml:space="preserve">
+    <value>Enables checkboxes on the Crafting Log mini-menu that let the solver use {0} and {1}.</value>
+  </data>
+  <data name="Ensure100Reliability" xml:space="preserve">
+    <value>Ensure 100% reliability</value>
+  </data>
+  <data name="Ensure100ReliabilityIsEnabledWhichIs" xml:space="preserve">
+    <value>"Ensure 100% reliability" is enabled, which is very CPU- and RAM-intensive.
+Due to this, no support will be given if you have issues.</value>
+  </data>
+  <data name="EnsuringReliabilityMayNotAlwaysWorkAnd" xml:space="preserve">
+    <value>Ensuring reliability may not always work and is very CPU and RAM intensive. 16GB+ of spare RAM is recommended. NO SUPPORT SHALL BE GIVEN IF YOU HAVE THIS ON</value>
+  </data>
+  <data name="ExpertPleaseRunThisRecipeInThe" xml:space="preserve">
+    <value>[Expert] Please run this recipe in the simulator for results.</value>
+  </data>
+  <data name="ExpertProfile" xml:space="preserve">
+    <value>Expert Profile:</value>
+  </data>
+  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
+    <value>Failed to compile {0}, see log for details.</value>
+  </data>
+  <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
+    <value>Fallback to another solver if Raphael is locked.</value>
+  </data>
+  <data name="FindASolutionThatFinishesQualityBefore" xml:space="preserve">
+    <value>Find a solution that finishes quality before starting on progress. Useful for simple expert recipes where the Malleable condition might otherwise cause an early finish.</value>
+  </data>
+  <data name="FoodUsage" xml:space="preserve">
+    <value>Food Usage:</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>Generating...</value>
+  </data>
+  <data name="IfASolutionTakesLongerThanThis" xml:space="preserve">
+    <value>If a solution takes longer than this many minutes to generate, macro generation will be canceled.</value>
+  </data>
+  <data name="ImportantNotesAnyRecipesOpenedWithArtisan" xml:space="preserve">
+    <value>Important notes:
+
+• Any recipes opened with Artisan before changing this setting will still use their current solvers.
+• If you disable this setting, any recipes that were set to Raphael will stay that way until changed.
+• The Standard Solver is used as the default solver if this setting is disabled.</value>
+  </data>
+  <data name="ItIsHighlyRecommendedToDoSo" xml:space="preserve">
+    <value>It is highly recommended to do so as it will make crafting much easier.</value>
+  </data>
+  <data name="MacroGeneration" xml:space="preserve">
+    <value>Macro Generation</value>
+  </data>
+  <data name="MacroGenerationTimeoutMinutes" xml:space="preserve">
+    <value>Macro generation timeout (minutes)</value>
+  </data>
+  <data name="ManualUsage" xml:space="preserve">
+    <value>Manual Usage:</value>
+  </data>
+  <data name="MaterialMiracleWillGiveInconsistentSimulator" xml:space="preserve">
+    <value>Material Miracle will give inconsistent simulator results.</value>
+  </data>
+  <data name="MaximumThreads0ForAll" xml:space="preserve">
+    <value>Maximum threads (0 for all)</value>
+  </data>
+  <data name="MedicineUsage" xml:space="preserve">
+    <value>Medicine Usage:</value>
+  </data>
+  <data name="NewScriptPath" xml:space="preserve">
+    <value>New script path</value>
+  </data>
+  <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
+    <value>No Raphael solution generated</value>
+  </data>
+  <data name="OverwriteCraftsThatAlreadyHaveAMacro" xml:space="preserve">
+    <value>Overwrite crafts that already have a macro assigned to them</value>
+  </data>
+  <data name="Performance" xml:space="preserve">
+    <value>Performance</value>
+  </data>
+  <data name="RaphaelHasTimedOutOrCancelledBefore" xml:space="preserve">
+    <value>Raphael has timed out or cancelled before a solution could be generated. Crafting will not start, please restart this craft.</value>
+  </data>
+  <data name="RaphaelSettingsCanAffectYourPerformanceAnd" xml:space="preserve">
+    <value>Raphael settings can affect your performance and system memory consumption while generating a macro.
+If you have low amounts of RAM, try not to change these settings. At least 2GB of free RAM is recommended.</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe" xml:space="preserve">
+    <value>Raphael was unable to solve this recipe. You haven't unlocked Manipulation. Go do your job quests then try again.</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
+    <value>Raphael was unable to solve this recipe, likely due to insufficient stats.</value>
+  </data>
+  <data name="RecompileX" xml:space="preserve">
+    <value>Recompile: {0}</value>
+  </data>
+  <data name="Solver" xml:space="preserve">
+    <value>Solver:</value>
+  </data>
+  <data name="SpecialistActionsAreEnabledThisCanSlow" xml:space="preserve">
+    <value>Specialist actions are enabled. This can slow down the solver a lot.</value>
+  </data>
+  <data name="SquadronManual" xml:space="preserve">
+    <value>Squadron Manual:</value>
+  </data>
+  <data name="TheGeneratedMacroWillRequireOneCrafters" xml:space="preserve">
+    <value>The generated macro will require one crafter's delineation per craft.</value>
+  </data>
+  <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
+    <value>The Raphael solver will use UP TO this many charges depending on the recipe's difficulty.</value>
+  </data>
+  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
+    <value>This is a very advanced feature, aimed at users wishing to create their own dynamic solvers using C#. Please visit the github source code and view the Demoscripts folder for an example. No support will be given as to learning C# to do this.</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
+    <value>This setting only applies to Cosmic Exploration recipes on missions with [s!SteadyHand].</value>
+  </data>
+  <data name="ThisWillPreventRaphaelFromBeingUsed" xml:space="preserve">
+    <value>This will prevent Raphael from being used if it is currently locked, meaning another solver will automatically be set instead.</value>
+  </data>
+  <data name="TryToFindASolutionThatWorks" xml:space="preserve">
+    <value>Try to find a solution that works for any permutation of per-step crafting conditions. EXTREMELY RAM AND CPU INTENSIVE NO SUPPORT WILL BE GIVEN IF YOU HAVE THIS ON</value>
+  </data>
+  <data name="UnableToGenerateASimulatorWithoutA" xml:space="preserve">
+    <value>Unable to generate a simulator without a Raphael solution generated.</value>
+  </data>
+  <data name="UnableToSelectAnExpertSolverProfile" xml:space="preserve">
+    <value>Unable to select an expert solver profile. Please select from dropdown.</value>
+  </data>
+  <data name="UnableToSelectDefaultSolverPleaseSelect" xml:space="preserve">
+    <value>Unable to select default solver. Please select from dropdown.</value>
+  </data>
+  <data name="UnableToUseXX" xml:space="preserve">
+    <value>Unable to use {0}: {1}</value>
+  </data>
+  <data name="UseRaphaelAsDefaultSolver" xml:space="preserve">
+    <value>Use Raphael as default solver</value>
+  </data>
+  <data name="XDefault" xml:space="preserve">
+    <value>{0} (Default)</value>
+  </data>
+  <data name="XIsUnsupportedX" xml:space="preserve">
+    <value>{0} is unsupported - {1}</value>
+  </data>
+  <data name="XQtyX" xml:space="preserve">
+    <value>{0} (Qty: {1})</value>
+  </data>
+  <data name="XQtyX2" xml:space="preserve">
+    <value> {0} (Qty: {1})</value>
+  </data>
+  <data name="XRaphaelSolution" xml:space="preserve">
+    <value>{0} Raphael Solution</value>
+  </data>
+  <data name="YouCanNowGoUnlockManipulationFor" xml:space="preserve">
+    <value>You can now go unlock Manipulation for this job.</value>
+  </data>
+  <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
+    <value>You do not have enough {0} for this solver ({1} required).</value>
+  </data>
+</root>

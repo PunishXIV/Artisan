@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanHasBeenRequestedToRestartBy" xml:space="preserve">
+    <value>外部プラグインからArtisanの再開が要求されました。</value>
+  </data>
+  <data name="ArtisanHasBeenRequestedToStopBy" xml:space="preserve">
+    <value>外部プラグインからArtisanの停止が要求されました。</value>
+  </data>
+  <data name="ArtisanHasFailedToInitialiseAMemory" xml:space="preserve">
+    <value>サードパーティ製ライブラリの不具合により、Artisanはメモリフックの初期化に失敗しました。一部の機能が正しく動作しない可能性があります。解決するにはゲームを再起動してください。</value>
+  </data>
+  <data name="AutomaticActionExecutionMode" xml:space="preserve">
+    <value>自動アクション実行モード</value>
+  </data>
+  <data name="ButtonAddedByArtisan" xml:space="preserve">
+    <value>Artisanが追加したボタンです。</value>
+  </data>
+  <data name="CancelQueue" xml:space="preserve">
+    <value>キューをキャンセル</value>
+  </data>
+  <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
+    <value>レシピに必要な素材が所持品にすべて揃っていないため、エンデュランスを開始できません。</value>
+  </data>
+  <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
+    <value>リストの処理中はエンデュランスを開始できません。</value>
+  </data>
+  <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
+    <value>レシピを設定しないとエンデュランスを開始できません。</value>
+  </data>
+  <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
+    <value>{0} を製作できません: 必要な消耗品の効果がなく、{1} が不足しています</value>
+  </data>
+  <data name="CantCraftXRequiredItemXNot" xml:space="preserve">
+    <value>{0} を製作できません: 必要なアイテム {1} を装備していません</value>
+  </data>
+  <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
+    <value>{0} を製作できません: クラスが違います。{1} が必要です</value>
+  </data>
+  <data name="CraftAllX" xml:space="preserve">
+    <value>すべて製作 ({0})</value>
+  </data>
+  <data name="CraftingListCreated" xml:space="preserve">
+    <value>製作リストを作成しました</value>
+  </data>
+  <data name="CraftX" xml:space="preserve">
+    <value>{0} 個製作</value>
+  </data>
+  <data name="CraftXTimes" xml:space="preserve">
+    <value>X回製作:</value>
+  </data>
+  <data name="DisableEndurance" xml:space="preserve">
+    <value>エンデュランスを無効にする</value>
+  </data>
+  <data name="DoNextXActions" xml:space="preserve">
+    <value>次の {0} アクションを実行</value>
+  </data>
+  <data name="EmergencyCancelButton" xml:space="preserve">
+    <value>緊急キャンセルボタン</value>
+  </data>
+  <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
+    <value>エンデュランスは実行されていないため、停止できません。</value>
+  </data>
+  <data name="EnduranceModeToggle" xml:space="preserve">
+    <value>エンデュランスモード切り替え</value>
+  </data>
+  <data name="ExecuteRecommendedAction" xml:space="preserve">
+    <value>推奨アクションを実行</value>
+  </data>
+  <data name="ExMaxSSteadyHandUses" xml:space="preserve">
+    <value>[ex] [s!SteadyHand] の最大使用回数</value>
+  </data>
+  <data name="ExNumberOfSteps" xml:space="preserve">
+    <value>[ex] ステップ数</value>
+  </data>
+  <data name="ExWhenToStart" xml:space="preserve">
+    <value>[ex] 開始タイミング</value>
+  </data>
+  <data name="FailedToFindGearsetForX" xml:space="preserve">
+    <value>{0} のギアセットが見つかりませんでした</value>
+  </data>
+  <data name="FailedToFindItemXIDX" xml:space="preserve">
+    <value>アイテム {0} (ID: {1}) が所持品に見つかりませんでした</value>
+  </data>
+  <data name="FeeshCaughtAllTheFish" xml:space="preserve">
+    <value>Feeshがすべての魚を釣り上げました。</value>
+  </data>
+  <data name="FeeshStoppedBeforeCatchingAllTheFish" xml:space="preserve">
+    <value>Feeshはすべての魚を釣り上げる前に停止しました。</value>
+  </data>
+  <data name="FetchRecommendation" xml:space="preserve">
+    <value>推奨を取得</value>
+  </data>
+  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
+    <value>Artisanの使用中は、Tweak「Improved Crafting Log」が無効になります。</value>
+  </data>
+  <data name="ListIDDoesNotExist" xml:space="preserve">
+    <value>リストIDが存在しません。</value>
+  </data>
+  <data name="MacroIDDoesNotExist" xml:space="preserve">
+    <value>マクロIDが存在しません。</value>
+  </data>
+  <data name="MissingIngredientsList" xml:space="preserve">
+    <value>不足している素材:
+- {0}</value>
+  </data>
+  <data name="NativeCraftAllCount" xml:space="preserve">
+    <value>すべて製作 ({0})</value>
+  </data>
+  <data name="NativeCraftCount" xml:space="preserve">
+    <value>{0} 個製作</value>
+  </data>
+  <data name="NativeCreateCraftingList" xml:space="preserve">
+    <value>製作リストを作成</value>
+  </data>
+  <data name="NativeCreateListForPhase" xml:space="preserve">
+    <value>このフェーズの製作リストを作成</value>
+  </data>
+  <data name="NativeCreateListForPhaseWithPrecrafts" xml:space="preserve">
+    <value>このフェーズの製作リストを作成（中間素材を含む）</value>
+  </data>
+  <data name="NativeCrystal1Restock" xml:space="preserve">
+    <value>クリスタル1の補充: {0}</value>
+  </data>
+  <data name="NativeCrystal2Restock" xml:space="preserve">
+    <value>クリスタル2の補充: {0}</value>
+  </data>
+  <data name="NativeIngredientRestock" xml:space="preserve">
+    <value>補充: {0}</value>
+  </data>
+  <data name="NativeInstallAllaganTools" xml:space="preserve">
+    <value>リテイナーからの補充機能を使用するには、Allagan Toolsをインストールして有効にしてください。</value>
+  </data>
+  <data name="NativeRestock" xml:space="preserve">
+    <value>補充</value>
+  </data>
+  <data name="NativeRestockCount" xml:space="preserve">
+    <value>{0} 個補充</value>
+  </data>
+  <data name="NativeRestockSummary" xml:space="preserve">
+    <value>補充: {0} (クリスタル除く: {1})</value>
+  </data>
+  <data name="NativeStarOnlySuffix" xml:space="preserve">
+    <value>(星のみ)</value>
+  </data>
+  <data name="NativeWithSubcraftsSuffix" xml:space="preserve">
+    <value>(中間素材を含む)</value>
+  </data>
+  <data name="NotAllIngredientsForXFoundMissing" xml:space="preserve">
+    <value>{0} の素材がすべて揃っていません。
+不足: {1}</value>
+  </data>
+  <data name="NotEnoughStockForXInRetainers" xml:space="preserve">
+    <value>リテイナーの {0} の在庫が不足しています。
+必要数: {1}、在庫: {2}。在庫分を引き出します。</value>
+  </data>
+  <data name="ProcessingActionXX" xml:space="preserve">
+    <value>アクションを実行中 {0}/{1}</value>
+  </data>
+  <data name="QuestHelperClickToOpenRecipe" xml:space="preserve">
+    <value>クエストヘルパー (クリックでレシピを開く)</value>
+  </data>
+  <data name="QuestHelperClickToSay" xml:space="preserve">
+    <value>クエストヘルパー (クリックで発言)</value>
+  </data>
+  <data name="QuestHelperClickToTargetAndEmote" xml:space="preserve">
+    <value>クエストヘルパー (クリックでターゲットしてエモート)</value>
+  </data>
+  <data name="RaphaelCLINotFoundPleaseCheckYour" xml:space="preserve">
+    <value>Raphael CLIが見つかりません。ウイルス対策ソフトを確認し、'raphael-cli.bin' が許可リストに登録されていることを確かめたうえで、Artisanを再インストールしてください。製作は開始されません。</value>
+  </data>
+  <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
+    <value>Raphaelが生成中です。お待ちください...</value>
+  </data>
+  <data name="RemainingCraftsX" xml:space="preserve">
+    <value>残り製作回数: {0}</value>
+  </data>
+  <data name="RetainerRestockAbortedX" xml:space="preserve">
+    <value>リテイナーからの補充を中止しました: {0}</value>
+  </data>
+  <data name="SayX" xml:space="preserve">
+    <value>「{0}」と発言</value>
+  </data>
+  <data name="SemiManualMode" xml:space="preserve">
+    <value>半手動モード</value>
+  </data>
+  <data name="SetDelayMs" xml:space="preserve">
+    <value>ディレイを設定 (ミリ秒)</value>
+  </data>
+  <data name="SimulatedStartingQuality" xml:space="preserve">
+    <value>シミュレーション上の初期品質</value>
+  </data>
+  <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
+    <value>なぜかレシピがnullになっています。Discordで報告してください。</value>
+  </data>
+  <data name="TargetXAndDoX" xml:space="preserve">
+    <value>{0} をターゲットして {1} を実行</value>
+  </data>
+  <data name="TheseSettingsAreOverriddenByYourCurrent" xml:space="preserve">
+    <value>これらの設定は、現在のエキスパートプロファイルによって上書きされています。
+レシピごとに設定するには、そのオプションを無効にしてください。</value>
+  </data>
+  <data name="ThisIsACurrentLevelMasterRecipe" xml:space="preserve">
+    <value>これは現行レベルの秘伝書レシピです。成功率にばらつきが出る可能性があるため、Artisanのマクロを使用するか、手動で製作することをおすすめします。</value>
+  </data>
+  <data name="ThisMissionSupportsXToConfigureIts" xml:space="preserve">
+    <value>このミッションは {0} に対応しています。Raphaelソルバーでの使用を設定するには、設定 &gt; Raphaelソルバー設定 に移動してください。</value>
+  </data>
+  <data name="ThisSettingIsOverriddenByYourCurrent" xml:space="preserve">
+    <value>この設定は、現在のエキスパートプロファイルによって上書きされています。
+レシピごとに設定するには、そのオプションを無効にしてください。</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToTheExpert" xml:space="preserve">
+    <value>この設定はエキスパートソルバーにのみ適用されます。
+{0}</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToTheExpert2" xml:space="preserve">
+    <value>この設定はエキスパートソルバーにのみ適用されます。
+Raphaelソルバーでの使用を変更するには、設定 &gt; Raphaelソルバー設定 に移動してください。</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardRecipeSolver" xml:space="preserve">
+    <value>バフの効果時間中、標準レシピソルバーをエキスパートソルバーに切り替えます。
+{0}</value>
+  </data>
+  <data name="TrialCraftRepeat" xml:space="preserve">
+    <value>製作練習を繰り返す</value>
+  </data>
+  <data name="UnableToOpenEditMacrosWhilstCrafting" xml:space="preserve">
+    <value>製作中はマクロの編集を開けません。</value>
+  </data>
+  <data name="UnableToOpenListWhilstProcessing" xml:space="preserve">
+    <value>処理中はリストを開けません。</value>
+  </data>
+  <data name="UnableToParseIDAsANumber" xml:space="preserve">
+    <value>IDを数値として解析できません。</value>
+  </data>
+  <data name="UnableToRestockFromRetainersAnotherRetainer" xml:space="preserve">
+    <value>リテイナーから補充できません: 別のリテイナー処理がまだ実行中です。</value>
+  </data>
+  <data name="UnableToRestockFromRetainersNoSummoning" xml:space="preserve">
+    <value>リテイナーから補充できません: 範囲内に呼び鈴がありません。</value>
+  </data>
+  <data name="UnableToSetSpecifiedIngredientsProperlyDue" xml:space="preserve">
+    <value>素材が不足しているため、指定された素材を正しく設定できません。</value>
+  </data>
+  <data name="UnableToSwitchGearsets" xml:space="preserve">
+    <value>ギアセットを切り替えられません。</value>
+  </data>
+  <data name="UseAfterThisManySteps" xml:space="preserve">
+    <value>このステップ数の後に使用:</value>
+  </data>
+  <data name="UseX" xml:space="preserve">
+    <value>{0} を使用</value>
+  </data>
+  <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
+    <value>警告: SimpleTweakの「Auto Focus Recipe Search」が有効になっています。これはArtisanとの互換性が非常に低いため、無効にすることをおすすめします。</value>
+  </data>
+</root>

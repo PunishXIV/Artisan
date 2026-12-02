@@ -96,14 +96,14 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
 
         ImGui.PushItemWidth(250);
-        changed |= SliderIntWithIcons("ImmacMissingDura", ref s.ImmacMissingDura, 30, 80, "Prioritize [s!ImmaculateMend] when missing this much {0}", [DurabilityString.ToLower()]);
+        changed |= SliderIntWithIcons("ImmacMissingDura", ref s.ImmacMissingDura, 30, 80, ExpertSolverStrings.PrioritizeSImmaculateMendWhenMissingThisMuch, [DurabilityString.ToLower()]);
 
         ImGui.PushItemWidth(250);
-        changed |= SliderIntWithIcons("ManipClipTurns", ref s.ManipClipTurns, 0, 10, "Re-up [s!Manipulation] with this many turns left");
+        changed |= SliderIntWithIcons("ManipClipTurns", ref s.ManipClipTurns, 0, 10, ExpertSolverStrings.ReUpSManipulationWithThisMany);
 
         ImGui.Dummy(new Vector2(0, 5f));
-        DrawIconText("Use [s!TrainedPerfection] on:");
-        HelpMarkerWithIcons(["The \"(Late)\" option will try to use [s!PreparatoryTouch] under [s!Innovation] and [s!GreatStrides].", "\"Either action\" defaults to [s!Groundwork] on a neutral {0}."], [ConditionString.ToLower()]);
+        DrawIconText(ExpertSolverStrings.UseSTrainedPerfectionOn);
+        HelpMarkerWithIcons([ExpertSolverStrings.TheLateOptionWillTryToUse, ExpertSolverStrings.EitherActionDefaultsToSGroundworkOn], [ConditionString.ToLower()]);
         ImGui.PushItemWidth(400);
         if (ImGui.BeginCombo("##midUseTPSetting", s.GetMidUseTPSettingName(s.MidUseTP)))
         {
@@ -120,34 +120,34 @@ internal class ExpertSolverSettingsUI
         if (s.MidUseTP != MidUseTPSetting.MidUseTPDuringQuality)
         {
             ImGui.PushItemWidth(150);
-            changed |= SliderIntWithIcons("MidMaxBaitStepsForTP", ref s.MidMaxBaitStepsForTP, 0, 5, "[s!Observe] this many times for better {0} during [s!TrainedPerfection] (0 to disable)", [ConditionString.ToLower()]);
-            HelpMarkerWithIcons(["Looks for [c!Malleable] for [s!Groundwork].", "Looks for [c!Good] or [c!Pliant] for [s!PreparatoryTouch]."]);
+            changed |= SliderIntWithIcons("MidMaxBaitStepsForTP", ref s.MidMaxBaitStepsForTP, 0, 5, ExpertSolverStrings.SObserveThisManyTimesForBetter, [ConditionString.ToLower()]);
+            HelpMarkerWithIcons([ExpertSolverStrings.LooksForCMalleableForSGroundwork, ExpertSolverStrings.LooksForCGoodOrCPliant]);
         }
 
         ImGui.Dummy(new Vector2(0, 5f));
-        ImGui.TextWrapped($"Ishgardian Restoration");
+        ImGui.TextWrapped(ExpertSolverStrings.IshgardianRestoration);
         ImGui.Indent();
-        changed |= ImGui.Checkbox("Max out Ishgard Restoration recipes instead of just hitting max breakpoint", ref s.MaxIshgardRecipes);
-        ImGuiComponents.HelpMarker("This will try to maximise quality to earn more Skyward points.");
+        changed |= ImGui.Checkbox(ExpertSolverStrings.MaxOutIshgardRestorationRecipesInsteadOf, ref s.MaxIshgardRecipes);
+        ImGuiComponents.HelpMarker(ExpertSolverStrings.ThisWillTryToMaximiseQualityTo);
         ImGui.Unindent();
 
-        ImGui.TextWrapped($"Cosmic Exploration");
+        ImGui.TextWrapped(CommonStrings.CosmicExploration);
         ImGui.Indent();
-        changed |= ImGui.Checkbox("Max out Cosmic Exploration recipes instead of hitting third breakpoint", ref s.MaxCosmicRecipes);
-        changed |= ImGui.Checkbox("Override per-recipe Cosmic Exploration settings###overrideCosmic", ref s.OverrideCosmicRecipeSettings);
-        ImGuiComponents.HelpMarker("By default, Cosmic Exploration settings are tracked for each recipe. Enable this option to instead use the settings below.");
+        changed |= ImGui.Checkbox(ExpertSolverStrings.MaxOutCosmicExplorationRecipesInsteadOf, ref s.MaxCosmicRecipes);
+        changed |= ImGui.Checkbox(ExpertSolverStrings.OverridePerRecipeCosmicExplorationSettings + "###overrideCosmic", ref s.OverrideCosmicRecipeSettings);
+        ImGuiComponents.HelpMarker(ExpertSolverStrings.ByDefaultCosmicExplorationSettingsAreTracked);
         ImGui.Indent();
         if (!s.OverrideCosmicRecipeSettings) ImGui.BeginDisabled();
         ImGui.Dummy(new Vector2(0, 2f));
-        DrawIconText("[s!MaterialMiracle] usage:");
+        DrawIconText(ExpertSolverStrings.SMaterialMiracleUsage);
         ImGui.Indent();
         ImGui.PushItemWidth(250);
-        changed |= SliderIntWithIcons("MaxMaterialMiracleUses", ref s.MaxMaterialMiracleUses, 0, 3, "Max uses per craft");
-        ImGuiComponents.HelpMarker("If being used more than once, the buff will be immediately re-applied when it runs out.");
+        changed |= SliderIntWithIcons("MaxMaterialMiracleUses", ref s.MaxMaterialMiracleUses, 0, 3, ExpertSolverStrings.MaxUsesPerCraft);
+        ImGuiComponents.HelpMarker(ExpertSolverStrings.IfBeingUsedMoreThanOnceThe);
         if (s.MaxMaterialMiracleUses > 0)
         {
             ImGui.PushItemWidth(250);
-            if (ImGui.BeginCombo("When to start##mmSet", s.GetMMSet(s.UseMMWhen)))
+            if (ImGui.BeginCombo(ExpertSolverStrings.WhenToStart + "##mmSet", s.GetMMSet(s.UseMMWhen)))
             {
                 foreach (MMSet x in Enum.GetValues<MMSet>())
                 {
@@ -162,15 +162,15 @@ internal class ExpertSolverSettingsUI
             if (s.UseMMWhen == MMSet.Steps)
             {
                 ImGui.PushItemWidth(250);
-                changed |= SliderIntWithIcons("MinimumStepsBeforeMiracle", ref s.MinimumStepsBeforeMiracle, 0, 20, "Number of steps");
+                changed |= SliderIntWithIcons("MinimumStepsBeforeMiracle", ref s.MinimumStepsBeforeMiracle, 0, 20, ExpertSolverStrings.NumberOfSteps);
             }
         }
         ImGui.Unindent();
 
         ImGui.Dummy(new Vector2(0, 5f));
         ImGui.PushItemWidth(250);
-        changed |= SliderIntWithIcons("MaxSteadyUses", ref s.MaxSteadyUses, 0, 2, "Max [s!SteadyHand] uses per craft");
-        HelpMarkerWithIcons(["[s!SteadyHand] will be used ASAP to guarantee [s!RapidSynthesis].", "Set to 0 to disable."]);
+        changed |= SliderIntWithIcons("MaxSteadyUses", ref s.MaxSteadyUses, 0, 2, CommonStrings.MaxSSteadyHandUsesPerCraft);
+        HelpMarkerWithIcons([ExpertSolverStrings.SSteadyHandWillBeUsedASAPTo, ExpertSolverStrings.SetTo0ToDisable]);
         if (!s.OverrideCosmicRecipeSettings) ImGui.EndDisabled();
         ImGui.Unindent();
         ImGui.Unindent();
@@ -183,7 +183,7 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGui.TextWrapped($"Opener action:");
+            ImGui.TextWrapped(ExpertSolverStrings.OpenerAction);
             ImGui.PushItemWidth(400);
             if (ImGui.BeginCombo("##OpenerAction", s.GetOpenerSet(s.OpenerAction)))
             {
@@ -201,31 +201,31 @@ internal class ExpertSolverSettingsUI
             if (s.OpenerAction != OpenerSet.MuMe)
             {
                 ImGui.Dummy(new Vector2(0, 5f));
-                changed |= CheckboxWithIcons("ReflectQuickInno", ref s.ReflectQuickInno, "Use [s!QuickInnovation] before [s!Reflect]");
+                changed |= CheckboxWithIcons("ReflectQuickInno", ref s.ReflectQuickInno, ExpertSolverStrings.UseSQuickInnovationBeforeSReflect);
             }
 
             if (s.OpenerAction != OpenerSet.Reflect)
             {
                 ImGui.Dummy(new Vector2(0, 5f));
-                DrawIconText("While the [s!MuscleMemory] buff is active:");
+                DrawIconText(ExpertSolverStrings.WhileTheSMuscleMemoryBuffIsActive);
                 ImGui.Indent();
-                changed |= CheckboxWithIcons("MuMeIntensiveGood", ref s.MuMeIntensiveGood, "When [c!Good], prioritize [s!IntensiveSynthesis] (400%) over [s!RapidSynthesis] (500%)");
-                changed |= CheckboxWithIcons("MuMeIntensiveMalleable", ref s.MuMeIntensiveMalleable, "When [c!Malleable], use [s!HeartAndSoul] → [s!IntensiveSynthesis] (if available)");
-                changed |= CheckboxWithIcons("MuMePrimedManip", ref s.MuMePrimedManip, "When [c!Primed] and [s!Veneration] is already active, use [s!Manipulation]");
-                HelpMarkerWithIcons("If this is disabled, [s!Manipulation] will only be used during [c!Pliant] while [s!MuscleMemory] is active.");
-                changed |= CheckboxWithIcons("MuMeAllowObserve", ref s.MuMeAllowObserve, "When [c!Normal] or other irrelevant {0}, use [s!Observe] instead of [s!RapidSynthesis]", [ConditionString.ToLower()]);
-                HelpMarkerWithIcons("This saves {0} at the cost of [s!MuscleMemory] steps.", [DurabilityString.ToLower()]);
-                changed |= CheckboxWithIcons("MuMeIntensiveLastResort", ref s.MuMeIntensiveLastResort, "When 1 step left on [s!MuscleMemory] and not [c!Centered], use [s!IntensiveSynthesis] (via [s!HeartAndSoul] if necessary)");
-                HelpMarkerWithIcons("[s!RapidSynthesis] will still be used if the last step is [c!Centered].");
+                changed |= CheckboxWithIcons("MuMeIntensiveGood", ref s.MuMeIntensiveGood, ExpertSolverStrings.WhenCGoodPrioritizeSIntensiveSynthesis400);
+                changed |= CheckboxWithIcons("MuMeIntensiveMalleable", ref s.MuMeIntensiveMalleable, ExpertSolverStrings.WhenCMalleableUseSHeartAndSoulS);
+                changed |= CheckboxWithIcons("MuMePrimedManip", ref s.MuMePrimedManip, ExpertSolverStrings.WhenCPrimedAndSVenerationIs);
+                HelpMarkerWithIcons(ExpertSolverStrings.IfThisIsDisabledSManipulationWill);
+                changed |= CheckboxWithIcons("MuMeAllowObserve", ref s.MuMeAllowObserve, ExpertSolverStrings.WhenCNormalOrOtherIrrelevantX, [ConditionString.ToLower()]);
+                HelpMarkerWithIcons(ExpertSolverStrings.ThisSavesXAtTheCostOf, [DurabilityString.ToLower()]);
+                changed |= CheckboxWithIcons("MuMeIntensiveLastResort", ref s.MuMeIntensiveLastResort, ExpertSolverStrings.When1StepLeftOnSMuscleMemory);
+                HelpMarkerWithIcons(ExpertSolverStrings.SRapidSynthesisWillStillBeUsedIf);
 
                 ImGui.Dummy(new Vector2(0, 5f));
-                DrawIconText("Use these skills only if [s!MuscleMemory] has more than this many steps left:");
-                ImGuiComponents.HelpMarker($"The solver will still only use these skills under an appropriate {ConditionString.ToLower()}.");
+                DrawIconText(ExpertSolverStrings.UseTheseSkillsOnlyIfSMuscleMemory);
+                ImGuiComponents.HelpMarker(string.Format(ExpertSolverStrings.TheSolverWillStillOnlyUseThese, ConditionString.ToLower()));
                 // these have a minimum of 1 to avoid using a buff on the final turn of MuMe
                 ImGui.PushItemWidth(250);
-                SliderIntWithIcons("MuMeMinStepsForManip", ref s.MuMeMinStepsForManip, 1, 5, "[s!Manipulation]");
+                SliderIntWithIcons("MuMeMinStepsForManip", ref s.MuMeMinStepsForManip, 1, 5, ExpertSolverStrings.SManipulation);
                 ImGui.PushItemWidth(250);
-                SliderIntWithIcons("MuMeMinStepsForVene", ref s.MuMeMinStepsForVene, 1, 5, "[s!Veneration]");
+                SliderIntWithIcons("MuMeMinStepsForVene", ref s.MuMeMinStepsForVene, 1, 5, ExpertSolverStrings.SVeneration);
                 ImGui.Unindent();
             }
         }
@@ -241,18 +241,18 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"These settings apply after the opener, but before reaching max {Buffs.InnerQuiet.NameOfBuff()} stacks.");
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, string.Format(ExpertSolverStrings.TheseSettingsApplyAfterTheOpenerBut, Buffs.InnerQuiet.NameOfBuff()));
 
             // Pre-quality dura/CP settings
             ImGui.Dummy(new Vector2(0, 5f));
-            ImGui.TextWrapped($"General");
+            ImGui.TextWrapped(CommonStrings.General);
             ImGui.Indent();
 
-            changed |= CheckboxWithIcons("MidBaitPliantWithObservePreQuality", ref s.MidBaitPliantWithObservePreQuality, "When {0} is critical, use [s!Observe] to try and proc a favorable {1} for [s!Manipulation]", [DurabilityString.ToLower(), ConditionString.ToLower()]);
-            HelpMarkerWithIcons(["Fishes for [c!Pliant] (and [c!Primed] if the appropriate option is enabled.)", "If disabled, [s!Manipulation] will be used immediately regardless of {0}."], [ConditionString.ToLower()]);
+            changed |= CheckboxWithIcons("MidBaitPliantWithObservePreQuality", ref s.MidBaitPliantWithObservePreQuality, ExpertSolverStrings.WhenXIsCriticalUseSObserve, [DurabilityString.ToLower(), ConditionString.ToLower()]);
+            HelpMarkerWithIcons([ExpertSolverStrings.FishesForCPliantAndCPrimed, ExpertSolverStrings.IfDisabledSManipulationWillBeUsed], [ConditionString.ToLower()]);
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("Use [s!Manipulation] during [c!Primed]:");
+            DrawIconText(ExpertSolverStrings.UseSManipulationDuringCPrimed);
             ImGui.PushItemWidth(400);
             if (ImGui.BeginCombo("##PQPrimedManip", s.GetPQPrimedManipSet(s.PQPrimedManip)))
             {
@@ -268,7 +268,7 @@ internal class ExpertSolverSettingsUI
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("Use [s!WasteNot]:");
+            DrawIconText(ExpertSolverStrings.UseSWasteNot);
             ImGui.PushItemWidth(300);
             if (ImGui.BeginCombo("##PQWasteNot", s.GetPQWasteNotSet(s.PQWasteNot)))
             {
@@ -286,7 +286,7 @@ internal class ExpertSolverSettingsUI
             {
                 ImGui.Indent();
                 ImGui.PushItemWidth(250);
-                changed |= SliderIntWithIcons("PQWasteNotMaxIQ", ref s.PQWasteNotMaxIQ, 0, 9, "Only at <= X {0} stacks", [Buffs.InnerQuiet.NameOfBuff()]);
+                changed |= SliderIntWithIcons("PQWasteNotMaxIQ", ref s.PQWasteNotMaxIQ, 0, 9, ExpertSolverStrings.OnlyAtXXStacks, [Buffs.InnerQuiet.NameOfBuff()]);
                 ImGui.Unindent();
             }
 
@@ -296,8 +296,8 @@ internal class ExpertSolverSettingsUI
             ImGui.Dummy(new Vector2(0, 5f));
             ImGui.TextWrapped($"{ProgressString}");
             ImGui.Indent();
-            DrawIconText("Ensure {0} is finished:", [ProgressString.ToLower()]);
-            HelpMarkerWithIcons(["Normally, the solver will use each {0} to advance either {1} or {2} as appropriate.", "Under [s!Innovation] at max {3} stacks, however, there are fewer opportunities for {1}.", "Use this setting to ensure {1} finishes when desired."], [ConditionString.ToLower(), ProgressString.ToLower(), QualityString.ToLower(), Buffs.InnerQuiet.NameOfBuff()]);
+            DrawIconText(ExpertSolverStrings.EnsureXIsFinished, [ProgressString.ToLower()]);
+            HelpMarkerWithIcons([ExpertSolverStrings.NormallyTheSolverWillUseEachX, ExpertSolverStrings.UnderSInnovationAtMaxXStacks, ExpertSolverStrings.UseThisSettingToEnsureXFinishes], [ConditionString.ToLower(), ProgressString.ToLower(), QualityString.ToLower(), Buffs.InnerQuiet.NameOfBuff()]);
             ImGui.PushItemWidth(400);
             if (ImGui.BeginCombo("##whenToForceProgressSetting", s.GetWhenToForceProgressSettingName(s.WhenToForceProgress)))
             {
@@ -315,16 +315,16 @@ internal class ExpertSolverSettingsUI
             {
                 ImGui.Dummy(new Vector2(0, 3f));
                 ImGui.Indent();
-                changed |= CheckboxWithIcons("ForceProgressVene", ref s.ForceProgressVene, "Use [s!Veneration] when forcing {0} with a large progress deficit", [ProgressString.ToLower()]);
-                DrawIconText("When forcing {1}, [s!Observe] this many times for better [s!RapidSynthesis] {0}:", [ConditionString.ToLower(), ProgressString.ToLower()]);
-                HelpMarkerWithIcons("Looks for [c!Centered], [c!Sturdy]/[c!Robust], or [c!Malleable].");
+                changed |= CheckboxWithIcons("ForceProgressVene", ref s.ForceProgressVene, ExpertSolverStrings.UseSVenerationWhenForcingXWith, [ProgressString.ToLower()]);
+                DrawIconText(ExpertSolverStrings.WhenForcingXSObserveThisMany, [ConditionString.ToLower(), ProgressString.ToLower()]);
+                HelpMarkerWithIcons(ExpertSolverStrings.LooksForCCenteredCSturdyC);
                 ImGui.PushItemWidth(250);
-                changed |= ImGui.SliderInt("(-1 for no limit, 0 to disable)##ForceProgressMaxBait", ref s.ForceProgressMaxBait, -1, 10);
+                changed |= ImGui.SliderInt(ExpertSolverStrings.N1ForNoLimit0ToDisable + "##ForceProgressMaxBait", ref s.ForceProgressMaxBait, -1, 10);
                 ImGui.Unindent();
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("When {0} starts to run low and we need to use [s!RapidSynthesis]:", [DurabilityString.ToLower()]);
+            DrawIconText(ExpertSolverStrings.WhenXStartsToRunLowAnd, [DurabilityString.ToLower()]);
             ImGui.PushItemWidth(400);
             if (ImGui.BeginCombo("##midKeepHighDuraSetting", s.GetMidKeepHighDuraSettingName(s.MidKeepHighDura)))
             {
@@ -340,8 +340,8 @@ internal class ExpertSolverSettingsUI
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("When [c!Good] and still working on {0}:", [ProgressString.ToLower()]);
-            HelpMarkerWithIcons("If disabled, [c!Good] will be used on [s!PreciseTouch] or [s!TricksOfTrade] (if allowed by other settings), even with {0} remaining.", [ProgressString.ToLower()]);
+            DrawIconText(ExpertSolverStrings.WhenCGoodAndStillWorkingOn, [ProgressString.ToLower()]);
+            HelpMarkerWithIcons(ExpertSolverStrings.IfDisabledCGoodWillBeUsed, [ProgressString.ToLower()]);
             if (ImGui.BeginCombo("##midAllowIntensiveSetting", s.GetMidAllowIntensiveSettingName(s.MidAllowIntensive)))
             {
                 foreach (MidAllowIntensiveSetting x in Enum.GetValues<MidAllowIntensiveSetting>())
@@ -356,15 +356,15 @@ internal class ExpertSolverSettingsUI
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            changed |= CheckboxWithIcons("MidAllowVenerationGoodOmen", ref s.MidAllowVenerationGoodOmen, "Use [s!Veneration] during [c!GoodOmen] with large {0} deficit", [ProgressString.ToLower()]);
-            HelpMarkerWithIcons("Specifically if the upcoming [c!Good] step's [s!IntensiveSynthesis] won't max out {0} without [s!Veneration].", [ProgressString.ToLower()]);
+            changed |= CheckboxWithIcons("MidAllowVenerationGoodOmen", ref s.MidAllowVenerationGoodOmen, ExpertSolverStrings.UseSVenerationDuringCGoodOmenWith, [ProgressString.ToLower()]);
+            HelpMarkerWithIcons(ExpertSolverStrings.SpecificallyIfTheUpcomingCGoodSteps, [ProgressString.ToLower()]);
             ImGui.Unindent();
 
             // Pre-quality Inner Quiet settings
             ImGui.Dummy(new Vector2(0, 5f));
             ImGui.TextWrapped($"{Buffs.InnerQuiet.NameOfBuff()}");
             ImGui.Indent();
-            DrawIconText("When [c!Good], use [s!PreciseTouch]:");
+            DrawIconText(ExpertSolverStrings.WhenCGoodUseSPreciseTouch);
             ImGui.PushItemWidth(300);
             if (ImGui.BeginCombo("##PQGoodPrecise", s.GetPQGoodPreciseSet(s.PQGoodPrecise)))
             {
@@ -380,21 +380,21 @@ internal class ExpertSolverSettingsUI
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("Use [s!HeartAndSoul] to force [s!PreciseTouch]:");
+            DrawIconText(ExpertSolverStrings.UseSHeartAndSoulToForceSPreciseTouch);
             ImGui.Indent();
-            changed |= CheckboxWithIcons("MidAllowSturdyPreсise", ref s.MidAllowSturdyPreсise, "When [c!Sturdy]/[c!Robust]");
+            changed |= CheckboxWithIcons("MidAllowSturdyPreсise", ref s.MidAllowSturdyPreсise, ExpertSolverStrings.WhenCSturdyCRobust);
             ImGui.PushItemWidth(250);
-            changed |= SliderIntWithIcons("MidMinIQForHSPrecise", ref s.MidMinIQForHSPrecise, 0, 10, "At this many {0} stacks (10 to disable)", [Buffs.InnerQuiet.NameOfBuff()]);
+            changed |= SliderIntWithIcons("MidMinIQForHSPrecise", ref s.MidMinIQForHSPrecise, 0, 10, ExpertSolverStrings.AtThisManyXStacks10To, [Buffs.InnerQuiet.NameOfBuff()]);
             ImGui.Unindent();
 
             ImGui.Dummy(new Vector2(0, 5f));
-            changed |= CheckboxWithIcons("PQAdvancedCombo", ref s.PQAdvancedCombo, "Prefer [s!Observe] → [s!AdvancedTouch] over [s!PrudentTouch]");
+            changed |= CheckboxWithIcons("PQAdvancedCombo", ref s.PQAdvancedCombo, ExpertSolverStrings.PreferSObserveSAdvancedTouchOverS);
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("Use [s!HastyTouch] and [s!DaringTouch]:");
+            DrawIconText(ExpertSolverStrings.UseSHastyTouchAndSDaringTouch);
             ImGui.Indent();
-            changed |= CheckboxWithIcons("MidAllowCenteredHasty", ref s.MidAllowCenteredHasty, "When [c!Centered] (85% success, 10 {0})", [DurabilityString.ToLower()]);
-            changed |= CheckboxWithIcons("MidAllowSturdyHasty", ref s.MidAllowSturdyHasty, "When [c!Sturdy]/[c!Robust] (60% success, 5 {0})", [DurabilityString.ToLower()]);
+            changed |= CheckboxWithIcons("MidAllowCenteredHasty", ref s.MidAllowCenteredHasty, ExpertSolverStrings.WhenCCentered85Success10X, [DurabilityString.ToLower()]);
+            changed |= CheckboxWithIcons("MidAllowSturdyHasty", ref s.MidAllowSturdyHasty, ExpertSolverStrings.WhenCSturdyCRobust60Success, [DurabilityString.ToLower()]);
             ImGui.Unindent();
 
             ImGui.Unindent();
@@ -404,12 +404,12 @@ internal class ExpertSolverSettingsUI
             ImGui.TextWrapped($"{QualityString}");
             ImGui.Indent();
 
-            DrawIconText("Use [s!Innovation] with >= X {0} stacks (10 to disable):", [Buffs.InnerQuiet.NameOfBuff()]);
+            DrawIconText(ExpertSolverStrings.UseSInnovationWithXXStacks, [Buffs.InnerQuiet.NameOfBuff()]);
             ImGui.Indent();
             ImGui.PushItemWidth(250);
-            changed |= SliderIntWithIcons("PQPrimedInnoIQ", ref s.PQPrimedInnoIQ, 0, 10, "On [c!Primed]");
+            changed |= SliderIntWithIcons("PQPrimedInnoIQ", ref s.PQPrimedInnoIQ, 0, 10, ExpertSolverStrings.OnCPrimed);
             ImGui.PushItemWidth(250);
-            changed |= SliderIntWithIcons("PQOtherInnoIQ", ref s.PQOtherInnoIQ, 0, 10, "On any other {0}", [ConditionString.ToLower()]);
+            changed |= SliderIntWithIcons("PQOtherInnoIQ", ref s.PQOtherInnoIQ, 0, 10, ExpertSolverStrings.OnAnyOtherX, [ConditionString.ToLower()]);
             ImGui.Unindent();
 
             ImGui.Unindent();
@@ -426,25 +426,25 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"These settings apply after reaching max {Buffs.InnerQuiet.NameOfBuff()} stacks.");
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, string.Format(ExpertSolverStrings.TheseSettingsApplyAfterReachingMaxX, Buffs.InnerQuiet.NameOfBuff()));
 
             // Mid-quality dura/CP settings
             ImGui.Dummy(new Vector2(0, 5f));
-            ImGui.TextWrapped($"General");
+            ImGui.TextWrapped(CommonStrings.General);
             ImGui.Indent();
-            changed |= CheckboxWithIcons("MidBaitPliantWithObserveAfterIQ", ref s.MidBaitPliantWithObserveAfterIQ, "When {0} is very low, use [s!Observe] to proc a favorable {1} for restoring {0}", [DurabilityString.ToLower(), ConditionString.ToLower()]);
-            HelpMarkerWithIcons(["Fishes for [c!Pliant] (and possibly [c!Primed]).", "If disabled, actions that restore or require 0 {0} will be used immediately regardless of {1}."], [DurabilityString.ToLower(), ConditionString.ToLower()]);
-            changed |= CheckboxWithIcons("MidPrimedManipAfterIQ", ref s.MidPrimedManipAfterIQ, "Use [s!Manipulation] during [c!Primed] if enough CP is left to effectively use the restored {0}", [DurabilityString.ToLower()]);
-            changed |= CheckboxWithIcons("MidObserveGoodOmenForTricks", ref s.MidObserveGoodOmenForTricks, "On [c!GoodOmen], prioritize [s!Observe] → [s!TricksOfTrade] when not under buffs");
-            HelpMarkerWithIcons(["If disabled, the solver will prioritize a buff skill and spend the [c!Good] turn on {0} or {1}.", "Enabling this option is generally more efficient."], [ProgressString.ToLower(), QualityString.ToLower()]);
+            changed |= CheckboxWithIcons("MidBaitPliantWithObserveAfterIQ", ref s.MidBaitPliantWithObserveAfterIQ, ExpertSolverStrings.WhenXIsVeryLowUseS, [DurabilityString.ToLower(), ConditionString.ToLower()]);
+            HelpMarkerWithIcons([ExpertSolverStrings.FishesForCPliantAndPossiblyC, ExpertSolverStrings.IfDisabledActionsThatRestoreOrRequire], [DurabilityString.ToLower(), ConditionString.ToLower()]);
+            changed |= CheckboxWithIcons("MidPrimedManipAfterIQ", ref s.MidPrimedManipAfterIQ, ExpertSolverStrings.UseSManipulationDuringCPrimedIf, [DurabilityString.ToLower()]);
+            changed |= CheckboxWithIcons("MidObserveGoodOmenForTricks", ref s.MidObserveGoodOmenForTricks, ExpertSolverStrings.OnCGoodOmenPrioritizeSObserveS);
+            HelpMarkerWithIcons([ExpertSolverStrings.IfDisabledTheSolverWillPrioritizeA, ExpertSolverStrings.EnablingThisOptionIsGenerallyMoreEfficient], [ProgressString.ToLower(), QualityString.ToLower()]);
             ImGui.Unindent();
 
             // Mid-quality progress settings
             ImGui.Dummy(new Vector2(0, 5f));
             ImGui.TextWrapped($"{ProgressString}");
             ImGui.Indent();
-            changed |= CheckboxWithIcons("MidAllowVenerationAfterIQ", ref s.MidAllowVenerationAfterIQ, "Use [s!Veneration] with large {0} deficit", [ProgressString.ToLower()]);
-            HelpMarkerWithIcons(["Specifically if a single [s!IntensiveSynthesis] couldn't finish the craft without [s!Veneration], even this late in the craft.", "Overridden by the \"Prioritize {0}\" setting, if enabled."], [ProgressString.ToLower()]);
+            changed |= CheckboxWithIcons("MidAllowVenerationAfterIQ", ref s.MidAllowVenerationAfterIQ, ExpertSolverStrings.UseSVenerationWithLargeXDeficit, [ProgressString.ToLower()]);
+            HelpMarkerWithIcons([ExpertSolverStrings.SpecificallyIfASingleSIntensiveSynthesis, ExpertSolverStrings.OverriddenByThePrioritizeXSettingIf], [ProgressString.ToLower()]);
             ImGui.Unindent();
 
             // Mid-quality action settings
@@ -452,20 +452,20 @@ internal class ExpertSolverSettingsUI
             ImGui.TextWrapped($"{QualityString}");
             ImGui.Indent();
 
-            DrawIconText("Use [s!PreparatoryTouch]:");
+            DrawIconText(ExpertSolverStrings.UseSPreparatoryTouch);
             ImGui.Indent();
-            changed |= CheckboxWithIcons("MidAllowGoodPrep", ref s.MidAllowGoodPrep, "Under [c!Good] + [s!Innovation] + [s!GreatStrides]");
-            HelpMarkerWithIcons("Less efficient than [s!PreciseTouch], despite the big quality bump.");
-            changed |= CheckboxWithIcons("MidAllowSturdyPrep", ref s.MidAllowSturdyPrep, "Under [c!Sturdy]/[c!Robust] + [s!Innovation]");
+            changed |= CheckboxWithIcons("MidAllowGoodPrep", ref s.MidAllowGoodPrep, ExpertSolverStrings.UnderCGoodSInnovationSGreatStrides);
+            HelpMarkerWithIcons(ExpertSolverStrings.LessEfficientThanSPreciseTouchDespiteThe);
+            changed |= CheckboxWithIcons("MidAllowSturdyPrep", ref s.MidAllowSturdyPrep, ExpertSolverStrings.UnderCSturdyCRobustSInnovation);
             ImGui.Unindent();
 
             ImGui.Dummy(new Vector2(0, 5f));
-            changed |= CheckboxWithIcons("MidGSBeforeInno", ref s.MidGSBeforeInno, "Use [s!GreatStrides] before non-finisher {0} combos", [QualityString.ToLower()]);
-            HelpMarkerWithIcons(["ex. [s!Innovation] → [s!Observe] → [s!AdvancedTouch].", "Enabling this uses more CP but less {0}, and may help avoid a usage of an expensive {0}-related action."], [DurabilityString.ToLower()]);
+            changed |= CheckboxWithIcons("MidGSBeforeInno", ref s.MidGSBeforeInno, ExpertSolverStrings.UseSGreatStridesBeforeNonFinisherX, [QualityString.ToLower()]);
+            HelpMarkerWithIcons([ExpertSolverStrings.ExSInnovationSObserveSAdvancedTouch, ExpertSolverStrings.EnablingThisUsesMoreCPButLess], [DurabilityString.ToLower()]);
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("When [c!Good] and only [s!GreatStrides] is up:");
-            HelpMarkerWithIcons(["\"Free\" [s!PreparatoryTouch] refers to [s!TrainedPerfection], which can be enabled in the Pre-{0} settings.", "Saving [s!QuickInnovation] for an emergency [s!ByregotsBlessing] in the finisher is the most efficient, but might not be necessary."], [QualityString]);
+            DrawIconText(ExpertSolverStrings.WhenCGoodAndOnlySGreatStrides);
+            HelpMarkerWithIcons([ExpertSolverStrings.FreeSPreparatoryTouchRefersToS, ExpertSolverStrings.SavingSQuickInnovationForAnEmergencyS], [QualityString]);
             ImGui.PushItemWidth(350);
             if (ImGui.BeginCombo("##midAllowQuickInnoGoodSetting", s.GetQQuickInnoGoodSet(s.QQuickInnoGood)))
             {
@@ -493,22 +493,22 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"These settings apply when close to max {QualityString.ToLower()} or when running out of other options.");
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, string.Format(ExpertSolverStrings.TheseSettingsApplyWhenCloseToMax, QualityString.ToLower()));
 
             ImGui.Dummy(new Vector2(0, 5f));
-            DrawIconText("Use [s!CarefulObservation] to try and proc [c!Good]:");
+            DrawIconText(ExpertSolverStrings.UseSCarefulObservationToTryAndProc);
             ImGui.Indent();
-            changed |= CheckboxWithIcons("FinisherBaitGoodByregot", ref s.FinisherBaitGoodByregot, "For [s!ByregotsBlessing] as a makeshift [s!GreatStrides]");
-            HelpMarkerWithIcons("Invoked when [s!GreatStrides] + [s!ByregotsBlessing] would get us there, but we don't have enough CP for [s!GreatStrides] or standard [s!Observe].");
-            changed |= CheckboxWithIcons("EmergencyCPBaitGood", ref s.EmergencyCPBaitGood, "For [s!TricksOfTrade] if really low on CP");
-            HelpMarkerWithIcons("Invoked when totally out of other options and even [s!ByregotsBlessing] wouldn't be enough {0}.", [QualityString.ToLower()]);
+            changed |= CheckboxWithIcons("FinisherBaitGoodByregot", ref s.FinisherBaitGoodByregot, ExpertSolverStrings.ForSByregotsBlessingAsAMakeshiftS);
+            HelpMarkerWithIcons(ExpertSolverStrings.InvokedWhenSGreatStridesSByregotsBlessingWould);
+            changed |= CheckboxWithIcons("EmergencyCPBaitGood", ref s.EmergencyCPBaitGood, ExpertSolverStrings.ForSTricksOfTradeIfReallyLowOn);
+            HelpMarkerWithIcons(ExpertSolverStrings.InvokedWhenTotallyOutOfOtherOptions, [QualityString.ToLower()]);
             ImGui.Unindent();
 
             ImGui.Dummy(new Vector2(0, 5f));
-            changed |= CheckboxWithIcons("FinisherUseQuickInno", ref s.FinisherUseQuickInno, "Use [s!QuickInnovation] to finish when low on CP");
-            HelpMarkerWithIcons("When there's not enough CP to use [s!Innovation] and/or [s!GreatStrides], but [s!QuickInnovation] is enough to reach the {0} goal.", [QualityString.ToLower()]);
-            changed |= CheckboxWithIcons("RapidSynthYoloAllowed", ref s.RapidSynthYoloAllowed, "Allow finishing with [s!RapidSynthesis] when out of options");
-            ImGuiComponents.HelpMarker($"If disabled, the solver will do nothing instead, which may interrupt AFK expert crafting. Usually safe to enable, as it will only be invoked with no CP or {DurabilityString.ToLower()} left.");
+            changed |= CheckboxWithIcons("FinisherUseQuickInno", ref s.FinisherUseQuickInno, ExpertSolverStrings.UseSQuickInnovationToFinishWhenLow);
+            HelpMarkerWithIcons(ExpertSolverStrings.WhenTheresNotEnoughCPToUse, [QualityString.ToLower()]);
+            changed |= CheckboxWithIcons("RapidSynthYoloAllowed", ref s.RapidSynthYoloAllowed, ExpertSolverStrings.AllowFinishingWithSRapidSynthesisWhenOut);
+            ImGuiComponents.HelpMarker(string.Format(ExpertSolverStrings.IfDisabledTheSolverWillDoNothing, DurabilityString.ToLower()));
         }
         catch (Exception ex)
         {
@@ -522,34 +522,34 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
 
         ImGuiTreeNodeFlags flags = startOpen ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None;
-        if (ImGui.CollapsingHeader("General", flags))
+        if (ImGui.CollapsingHeader(CommonStrings.General, flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawGeneralSettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
-        if (ImGui.CollapsingHeader("Opener", flags))
+        if (ImGui.CollapsingHeader(ExpertSolverStrings.Opener, flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawOpenerSettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
 
-        if (ImGui.CollapsingHeader($"Main Rotation - Pre-{QualityString} Phase", flags))
+        if (ImGui.CollapsingHeader(string.Format(ExpertSolverStrings.MainRotationPreXPhase, QualityString), flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawPreQualitySettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
 
-        if (ImGui.CollapsingHeader($"Main Rotation - {QualityString} Phase", flags))
+        if (ImGui.CollapsingHeader(string.Format(ExpertSolverStrings.MainRotationXPhase, QualityString), flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawQualitySettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
 
-        if (ImGui.CollapsingHeader($"Finisher", flags))
+        if (ImGui.CollapsingHeader(ExpertSolverStrings.Finisher, flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawFinisherSettings(s);
@@ -557,10 +557,10 @@ internal class ExpertSolverSettingsUI
 
 #if DEBUG
         ImGui.Dummy(new Vector2(0, 5f));
-        changed |= ImGui.Checkbox("DEBUG: Observe only###debugObserve", ref s.DebugObserveOnly);
-        HelpMarkerWithIcons("CAUTION: Will only spam [s!Observe] and [s!TricksOfTrade] to collect condition data.");
-        changed |= ImGui.Checkbox("DEBUG: Innovation only###debugInnovate", ref s.DebugInnovateOnly);
-        HelpMarkerWithIcons("CAUTION: Will only spam [s!Innovation] to collect condition data. Faster than [s!Observe].");
+        changed |= ImGui.Checkbox(ExpertSolverStrings.DEBUGObserveOnly + "###debugObserve", ref s.DebugObserveOnly);
+        HelpMarkerWithIcons(ExpertSolverStrings.CAUTIONWillOnlySpamSObserveAnd);
+        changed |= ImGui.Checkbox(ExpertSolverStrings.DEBUGInnovationOnly + "###debugInnovate", ref s.DebugInnovateOnly);
+        HelpMarkerWithIcons(ExpertSolverStrings.CAUTIONWillOnlySpamSInnovationTo);
 #endif
 
         return changed;
@@ -571,19 +571,19 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGui.TextWrapped($"The expert recipe solver is not an alternative to the standard solver. This is used exclusively with expert recipes.");
+            ImGui.TextWrapped(ExpertSolverStrings.TheExpertRecipeSolverIsNotAn);
             if (expertIcon != null)
             {
-                ImGui.TextWrapped($"This solver only applies to recipes with the");
+                ImGui.TextWrapped(ExpertSolverStrings.ThisSolverOnlyAppliesToRecipesWith);
                 ImGui.SameLine();
                 ImGui.Image(expertIcon.Handle, expertIcon.Size, new Vector2(0, 0), new Vector2(1, 1), new Vector4(0.94f, 0.57f, 0f, 1f));
                 ImGui.SameLine();
-                ImGui.TextWrapped($"icon in the crafting log.");
+                ImGui.TextWrapped(ExpertSolverStrings.IconInTheCraftingLog);
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, $"IMPORTANT: These settings have been selected for optimal performance. Changing them may make the solver significantly worse. Use at your own risk.");
-            if (ImGui.Checkbox("I understand, let me in", ref P.Config.AcknowledgeExpertSettings))
+            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.IMPORTANTTheseSettingsHaveBeenSelectedFor);
+            if (ImGui.Checkbox(ExpertSolverStrings.IUnderstandLetMeIn, ref P.Config.AcknowledgeExpertSettings))
             {
                 P.Config.Save();
             }
@@ -597,10 +597,10 @@ internal class ExpertSolverSettingsUI
                 ImGui.Unindent();
 
                 ImGui.Indent();
-                ImGui.TextWrapped($"Expert Profiles");
+                ImGui.TextWrapped(CommonStrings.ExpertProfiles);
                 ImGui.Indent();
-                changed |= ImGui.Checkbox("Use expert solver profiles", ref s.EnableExpertProfiles);
-                ImGuiComponents.HelpMarker("Profiles let you set different expert solver settings for different recipes. This is for advanced users - the expert solver should \"just work\" for almost everything.");
+                changed |= ImGui.Checkbox(ExpertSolverStrings.UseExpertSolverProfiles, ref s.EnableExpertProfiles);
+                ImGuiComponents.HelpMarker(ExpertSolverStrings.ProfilesLetYouSetDifferentExpertSolver);
 
                 if (s.EnableExpertProfiles)
                 {
@@ -612,7 +612,7 @@ internal class ExpertSolverSettingsUI
                 ImGui.Unindent();
 
                 ImGui.Dummy(new Vector2(0, 5f));
-                if (ImGuiEx.ButtonCtrl("Reset Expert Solver Settings To Default"))
+                if (ImGuiEx.ButtonCtrl(ExpertSolverStrings.ResetExpertSolverSettingsToDefault))
                 {
                     P.Config.ExpertSolverConfig = new();
                     changed |= true;

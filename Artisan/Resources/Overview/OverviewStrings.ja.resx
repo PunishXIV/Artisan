@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanAlsoHasTheAbilityToCreate" xml:space="preserve">
+    <value>Artisanはアイテムのリストを作成し、それらを1つずつ順番に自動で製作することもできます。製作リストには、素材から完成品までの工程を効率化する強力なツールが多数用意されています。Teamcraftとのインポート・エクスポートにも対応しています。</value>
+  </data>
+  <data name="ArtisanByDefaultWillProvideYouWith" xml:space="preserve">
+    <value>Artisanはデフォルトで、次に行うべき製作アクションを提案します。ただし、このソルバーは完璧ではなく、適切な装備の代わりになるものでは決してありません。Artisanを有効にしておく以外に、この機能を有効にするために必要な操作はありません。 
+
+デフォルトのソルバーでは製作できないレシピに挑戦する場合は、デフォルトのソルバーの代わりに提案として使用できるマクロを作成できます。Artisanのマクロには長さの制限がなく、ゲームが許す限りの速さで実行でき、その場で調整できる追加オプションも備えています。</value>
+  </data>
+  <data name="ArtisanFeaturesAnAutomaticActionExecutionMode" xml:space="preserve">
+    <value>Artisanには「自動アクション実行モード」があり、提示された提案をそのまま受け取って、あなたの代わりにアクションを実行します。デフォルトではゲームが許す限りの速さで実行され、通常のマクロよりも高速です。これによってゲームの制限を回避しているわけではありませんが、必要であればディレイを設定することもできます。このモードを有効にしても、Artisanがデフォルトで行う提案の生成処理には影響しません。</value>
+  </data>
+  <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
+    <value>Artisanには「エンデュランスモード」というモードがあります。これは要するに「自動リピートモード」をかっこよく言い換えたもので、同じアイテムを繰り返し製作し続けます。エンデュランスモードは、ゲーム内の製作手帳でレシピを選択し、機能を有効にすることで動作します。その後、キャラクターは素材がある限りそのアイテムを製作し続けます。 
+
+その他の機能は見ればわかるはずです。エンデュランスモードでは、製作の合間に食事・薬品・マニュアルの使用、修理、マテリア精製も管理できます。修理機能はダークマターによる修理のみに対応しており、修理NPCには対応していません。</value>
+  </data>
+  <data name="ArtisanOverview" xml:space="preserve">
+    <value>Artisan - 概要</value>
+  </data>
+  <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
+    <value>Artisanを使い始める前に、このプラグインの仕組みについていくつか確認しておきましょう。いくつかの重要なポイントを理解すれば、Artisanは簡単に使えます。</value>
+  </data>
+  <data name="ByClickingTheExecuteRecommendedActionButton" xml:space="preserve">
+    <value>「推奨アクションを実行」ボタンをクリックすると、プラグインが推奨した提案を実行するよう指示することになります。各アクションごとにクリックする必要があるため半手動とみなされますが、ホットバーからアクションを探す手間はありません。「完全手動」モードでは、通常どおりホットバーのボタンを押して操作します。デフォルトでは補助機能として、アクションがホットバーに登録されていればArtisanがそれをハイライト表示します。（設定で無効にできます）</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe" xml:space="preserve">
+    <value>ここをクリックするとマクロメニューに移動します。</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
+    <value>ここをクリックするとエンデュランスメニューに移動します。</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
+    <value>ここをクリックすると製作リストメニューに移動します。</value>
+  </data>
+  <data name="CraftingModes" xml:space="preserve">
+    <value>製作モード</value>
+  </data>
+  <data name="DiscordServer" xml:space="preserve">
+    <value>Discordサーバー</value>
+  </data>
+  <data name="GithubPage" xml:space="preserve">
+    <value>Githubページ</value>
+  </data>
+  <data name="GotQuestions" xml:space="preserve">
+    <value>質問がありますか？</value>
+  </data>
+  <data name="IfYouDoNotHaveTheAutomatic" xml:space="preserve">
+    <value>自動モードを有効にしていない場合は、「半手動モード」と「完全手動」の2つのモードを利用できます。「半手動モード」は、製作を開始すると小さなポップアップウィンドウに表示されます。</value>
+  </data>
+  <data name="IfYouHaveQuestionsAboutThingsNot" xml:space="preserve">
+    <value>ここで説明されていないことについて質問がある場合は、こちらで質問できます:</value>
+  </data>
+  <data name="IWouldFirstLikeToThankYou" xml:space="preserve">
+    <value>まずは、私のささやかなクラフタープラグインをダウンロードしていただきありがとうございます。2022年6月から継続してArtisanの開発に取り組んでおり、これは私のプラグインの最高傑作です。</value>
+  </data>
+  <data name="OnceYouHaveCreatedAMacroYou" xml:space="preserve">
+    <value>マクロを作成したら、それをレシピに割り当てる必要があります。これはレシピウィンドウのドロップダウンから簡単に行えます。デフォルトではゲーム内の製作手帳ウィンドウの右上に固定されていますが、設定で固定を解除できます。</value>
+  </data>
+  <data name="SelectAMacroYouHaveCreatedFrom" xml:space="preserve">
+    <value>作成したマクロをドロップダウンから選択してください。このアイテムを製作する際、提案がマクロの内容に置き換えられます。</value>
+  </data>
+  <data name="SolversMacros" xml:space="preserve">
+    <value>ソルバー/マクロ</value>
+  </data>
+  <data name="YouCanAlsoRaiseIssuesOnOur" xml:space="preserve">
+    <value>問題の報告はこちらでも受け付けています:</value>
+  </data>
+</root>

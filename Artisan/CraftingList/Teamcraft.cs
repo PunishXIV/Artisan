@@ -79,7 +79,7 @@ namespace Artisan.CraftingLists
 
             Svc.Log.Debug($"{baseUrl}{base64}");
             ImGui.SetClipboardText($"{baseUrl}{base64}");
-            Notify.Success("Link copied to clipboard");
+            Notify.Success(ListsStrings.LinkCopiedToClipboard);
         }
 
         private static void ExtractRecipes(List<ListItem> sublist, Recipe recipe)
@@ -118,32 +118,27 @@ namespace Artisan.CraftingLists
             ImGui.SetNextWindowSize(new Vector2(1, 1), ImGuiCond.Appearing);
             if (ImGui.Begin("Teamcraft Import###TCImport", ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.AlwaysAutoResize))
             {
-                ImGui.Text("List Name");
+                ImGui.Text(CommonStrings.ListName);
                 ImGui.SameLine();
-                ImGuiComponents.HelpMarker("Guide to importing lists.\r\n\r\n" +
-                    "Step 1. Open a list on Teamcraft with the items you wish to craft.\r\n\r\n" +
-                    "Step 2. Find the pre crafts section and click the \"Copy as Text\" button.\r\n\r\n" +
-                    "Step 3. Paste into the Pre-Craft Items box in this window.\r\n\r\n" +
-                    "Step 4. Repeat Step 2 & 3 but for the final items section.\r\n\r\n" +
-                    "Step 5. Give your list a name and click import.");
+                ImGuiComponents.HelpMarker(ListsStrings.GuideToImportingListsStep1Open);
                 ImGui.InputText("###ImportListName", ref importListName, 50);
-                ImGui.Text("Pre-craft Items");
+                ImGui.Text(ListsStrings.PreCraftItems);
                 ImGui.InputTextMultiline("###PrecraftItems", ref importListPreCraft, 5000000, new Vector2(ImGui.GetContentRegionAvail().X, 100));
 
                 if (!P.Config.DefaultListQuickSynth)
-                    ImGui.Checkbox("Import as Quick Synth###ImportQSPre", ref precraftQS);
+                    ImGui.Checkbox(ListsStrings.ImportAsQuickSynth + "###ImportQSPre", ref precraftQS);
                 else
-                    ImGui.TextWrapped($@"These items will try to be added as quick synth due to the default setting being enabled.");
-                ImGui.Text("Final Items");
+                    ImGui.TextWrapped(string.Format(ListsStrings.TheseItemsWillTryToBeAdded));
+                ImGui.Text(ListsStrings.FinalItems);
                 ImGui.InputTextMultiline("###FinalItems", ref importListItems, 5000000, new Vector2(ImGui.GetContentRegionAvail().X, 100));
                 if (!P.Config.DefaultListQuickSynth)
-                    ImGui.Checkbox("Import as Quick Synth###ImportQSFinal", ref finalitemQS);
+                    ImGui.Checkbox(ListsStrings.ImportAsQuickSynth + "###ImportQSFinal", ref finalitemQS);
                 else
-                    ImGui.TextWrapped($@"These items will try to be added as quick synth due to the default setting being enabled.");
+                    ImGui.TextWrapped(string.Format(ListsStrings.TheseItemsWillTryToBeAdded));
 
                 try
                 {
-                    if (ImGui.Button("Import"))
+                    if (ImGui.Button(ListsStrings.Import))
                     {
                         NewCraftingList? importedList = ParseImport(precraftQS, finalitemQS);
                         if (importedList is not null)
@@ -160,7 +155,7 @@ namespace Artisan.CraftingLists
                         }
                         else
                         {
-                            Notify.Error("The imported list has no items. Please check your import and try again.");
+                            Notify.Error(ListsStrings.TheImportedListHasNoItemsPlease);
                         }
 
                     }
@@ -170,7 +165,7 @@ namespace Artisan.CraftingLists
                     ex.Log();
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Cancel"))
+                if (ImGui.Button(ListsStrings.Cancel))
                 {
                     openImportWindow = false;
                     importListName = "";

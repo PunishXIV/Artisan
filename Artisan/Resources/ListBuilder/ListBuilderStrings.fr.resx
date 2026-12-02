@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AlreadyCraftedRecipe" xml:space="preserve">
+    <value>Recette déjà fabriquée</value>
+  </data>
+  <data name="AmountResult" xml:space="preserve">
+    <value>Quantité obtenue</value>
+  </data>
+  <data name="BaseStats" xml:space="preserve">
+    <value>Statistiques de base</value>
+  </data>
+  <data name="BuildList" xml:space="preserve">
+    <value>Générer la liste</value>
+  </data>
+  <data name="BuildListWithSubcrafts" xml:space="preserve">
+    <value>Générer la liste (avec sous-fabrications)</value>
+  </data>
+  <data name="CollectableRecipe" xml:space="preserve">
+    <value>Recette d'objet collectionnable</value>
+  </data>
+  <data name="HQableRecipe" xml:space="preserve">
+    <value>Recette pouvant être HQ</value>
+  </data>
+  <data name="LevelBasedRecipes" xml:space="preserve">
+    <value>Recettes basées sur le niveau</value>
+  </data>
+  <data name="MaxDurability" xml:space="preserve">
+    <value>Solidité max.</value>
+  </data>
+  <data name="MaxLevel" xml:space="preserve">
+    <value>Niveau maximum</value>
+  </data>
+  <data name="MinControl" xml:space="preserve">
+    <value>Contrôle min.</value>
+  </data>
+  <data name="MinCraftsmanship" xml:space="preserve">
+    <value>Habileté min.</value>
+  </data>
+  <data name="MinimumLevel" xml:space="preserve">
+    <value>Niveau minimum</value>
+  </data>
+  <data name="NameContains" xml:space="preserve">
+    <value>Le nom contient</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>Non</value>
+  </data>
+  <data name="PleaseGiveYourListAName" xml:space="preserve">
+    <value>Veuillez donner un nom à votre liste.</value>
+  </data>
+  <data name="QuestOnlyRecipe" xml:space="preserve">
+    <value>Recette de quête uniquement</value>
+  </data>
+  <data name="RecipeFromABook" xml:space="preserve">
+    <value>Recette issue d'un livre</value>
+  </data>
+  <data name="SecondaryRecipe" xml:space="preserve">
+    <value>Recette secondaire</value>
+  </data>
+  <data name="SelectJobS" xml:space="preserve">
+    <value>Sélectionner le(s) job(s)</value>
+  </data>
+  <data name="Stars" xml:space="preserve">
+    <value>Étoiles</value>
+  </data>
+  <data name="SupportsRegEx" xml:space="preserve">
+    <value>Prend en charge les RegEx.</value>
+  </data>
+  <data name="ThisSectionIsForBuildingListsBased" xml:space="preserve">
+    <value>Cette section sert à générer des listes selon certains critères plutôt qu'objet par objet. Donnez un nom à votre liste, sélectionnez vos critères ci-dessous puis cliquez sur "Générer la liste" : une nouvelle liste sera créée avec tous les objets correspondant aux critères. Si vous ne cochez aucune case dans une catégorie, celle-ci sera traitée comme "N'importe lequel" ou "Tous", sauf pour le job qui fabrique la recette.</value>
+  </data>
+  <data name="XHasBeenCreated" xml:space="preserve">
+    <value>{0} a été créée.</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="YourListHasNoItems" xml:space="preserve">
+    <value>Votre liste ne contient aucun objet</value>
+  </data>
+  <data name="YourListIsBeingCreatedPleaseWait" xml:space="preserve">
+    <value>Votre liste est en cours de création. Veuillez patienter.</value>
+  </data>
+</root>

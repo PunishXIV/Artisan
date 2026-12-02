@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="ApproximateRemainingDurationX" xml:space="preserve">
+    <value>残り時間の目安: {0}</value>
+  </data>
+  <data name="AutoActionMode" xml:space="preserve">
+    <value>自動アクションモード</value>
+  </data>
+  <data name="AutomaticallyExtractMateria" xml:space="preserve">
+    <value>マテリアを自動で精製する</value>
+  </data>
+  <data name="AutomaticRepairs" xml:space="preserve">
+    <value>自動修理</value>
+  </data>
+  <data name="CancelRaphaelGeneration" xml:space="preserve">
+    <value>Raphaelの生成をキャンセル</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="CosmicExploration" xml:space="preserve">
+    <value>コスモエクスプローラー</value>
+  </data>
+  <data name="CP" xml:space="preserve">
+    <value>CP</value>
+  </data>
+  <data name="CraftingInProgressMacroSettingsWillBe" xml:space="preserve">
+    <value>製作中です。製作を終了するまでマクロ設定は使用できません。</value>
+  </data>
+  <data name="CraftingLists" xml:space="preserve">
+    <value>製作リスト</value>
+  </data>
+  <data name="DEBUG" xml:space="preserve">
+    <value>DEBUG</value>
+  </data>
+  <data name="Durability2" xml:space="preserve">
+    <value>耐久</value>
+  </data>
+  <data name="Endurance" xml:space="preserve">
+    <value>エンデュランス</value>
+  </data>
+  <data name="ExpertProfiles" xml:space="preserve">
+    <value>エキスパートプロファイル</value>
+  </data>
+  <data name="ExpertRecipe" xml:space="preserve">
+    <value>高難易度レシピ</value>
+  </data>
+  <data name="FCWorkshopListCreated" xml:space="preserve">
+    <value>地下工房リストを作成しました</value>
+  </data>
+  <data name="FCWorkshops" xml:space="preserve">
+    <value>地下工房</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="IfEnabledArtisanWillAutomaticallyRepairYour" xml:space="preserve">
+    <value>有効にすると、いずれかの装備が設定した修理しきい値に達したときに、Artisanが自動で装備を修理します。
+
+現在の装備の最低耐久度は {0}%、NPCでの修理費用は {1} ギルです。
+
+ダークマターで修理できない場合は、近くの修理NPCを利用しようとします。</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>所持品</value>
+  </data>
+  <data name="ListBuilder" xml:space="preserve">
+    <value>リストビルダー</value>
+  </data>
+  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
+    <value>いいかい、君はDalamudのstaging版を使っている。遭遇する問題はArtisanではなく、Dalamudのテスト版に固有のものである可能性が高い。このプラグインはstaging版での動作を想定して作っていないので、問題がDalamudのリリース版でも発生しない限り、修正は期待しないでほしい。</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>リスト名</value>
+  </data>
+  <data name="ListSettings" xml:space="preserve">
+    <value>リスト設定</value>
+  </data>
+  <data name="MacroName" xml:space="preserve">
+    <value>マクロ名</value>
+  </data>
+  <data name="Macros" xml:space="preserve">
+    <value>マクロ</value>
+  </data>
+  <data name="MaxSSteadyHandUsesPerCraft" xml:space="preserve">
+    <value>1回の製作での [s!SteadyHand] の最大使用回数</value>
+  </data>
+  <data name="OpenConfig" xml:space="preserve">
+    <value>設定を開く</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>工数</value>
+  </data>
+  <data name="RaphaelCache" xml:space="preserve">
+    <value>Raphaelキャッシュ</value>
+  </data>
+  <data name="RaphaelSolverSettings" xml:space="preserve">
+    <value>Raphaelソルバー設定</value>
+  </data>
+  <data name="RecipeAssigner" xml:space="preserve">
+    <value>レシピ割り当て</value>
+  </data>
+  <data name="Retainers" xml:space="preserve">
+    <value>リテイナー</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="SelectRecipe" xml:space="preserve">
+    <value>レシピを選択</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>シミュレーター</value>
+  </data>
+  <data name="ThisCharacterHasNotUnlockedMateriaExtraction" xml:space="preserve">
+    <value>このキャラクターはマテリア精製を開放していません。この設定は無視されます。</value>
+  </data>
+  <data name="WillAutomaticallyExtractMateriaFromAnyEquipped" xml:space="preserve">
+    <value>装備中のアイテムの錬精度が100%になると、自動でマテリアを精製します</value>
+  </data>
+  <data name="XIDX" xml:space="preserve">
+    <value>{0} (ID: {1})</value>
+  </data>
+  <data name="YouAreThe69ThPersonTo" xml:space="preserve">
+    <value>あなたはこの秘密を見つけた69人目です。ナイス！</value>
+  </data>
+</root>

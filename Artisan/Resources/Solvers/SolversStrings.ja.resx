@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>追加</value>
+  </data>
+  <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
+    <value>エキスパートソルバーのプロファイルを追加・編集</value>
+  </data>
+  <data name="AllowBackloadX" xml:space="preserve">
+    <value>「{0}を後回し」を許可</value>
+  </data>
+  <data name="AllowEnsure100Reliability" xml:space="preserve">
+    <value>「100%の確実性を保証」を許可</value>
+  </data>
+  <data name="AllowSHeartAndSoul" xml:space="preserve">
+    <value>[s!HeartAndSoul] を許可</value>
+  </data>
+  <data name="AllowSpecialistActionsWhenAvailable" xml:space="preserve">
+    <value>使用可能な場合はマイスター専用アクションを許可</value>
+  </data>
+  <data name="AllowSQuickInnovation" xml:space="preserve">
+    <value>[s!QuickInnovation] を許可</value>
+  </data>
+  <data name="AnAlternativeSolutionWillBeUsedGenerated" xml:space="preserve">
+    <value>製作開始時に、代替のソリューションが使用または生成されます。</value>
+  </data>
+  <data name="ApplyToAllValidCrafts" xml:space="preserve">
+    <value>有効なすべてのレシピに適用</value>
+  </data>
+  <data name="AutomaticallyGenerateARaphaelMacroIfA" xml:space="preserve">
+    <value>有効なマクロが未作成の場合、Raphaelマクロを自動生成する</value>
+  </data>
+  <data name="AutomaticallyGenerateOnExpertRecipes" xml:space="preserve">
+    <value>高難易度レシピで自動生成する</value>
+  </data>
+  <data name="AutomaticallySwitchToTheRaphaelMacroOnce" xml:space="preserve">
+    <value>Raphaelマクロが作成されたら自動で切り替える</value>
+  </data>
+  <data name="AutomaticUsage" xml:space="preserve">
+    <value>自動使用</value>
+  </data>
+  <data name="BackloadProgress" xml:space="preserve">
+    <value>工数を後回し</value>
+  </data>
+  <data name="ByDefaultTheRaphaelGeneratorUsesEverything" xml:space="preserve">
+    <value>デフォルトではRaphaelジェネレーターは使用可能なリソースをすべて使用します（設定 = 0）が、低スペックのマシンでは、速度を犠牲にしてCPU使用量を抑える必要があるかもしれません。</value>
+  </data>
+  <data name="ClearRaphaelMacroCacheCurrentlyXStored" xml:space="preserve">
+    <value>Raphaelマクロのキャッシュを消去 (現在 {0} 件保存)</value>
+  </data>
+  <data name="ClickToOpenInSimulator" xml:space="preserve">
+    <value>クリックしてシミュレーターで開く</value>
+  </data>
+  <data name="CompilationOutputX" xml:space="preserve">
+    <value>コンパイル出力:
+{0}</value>
+  </data>
+  <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
+    <value>レベル差の設定により、消耗品は使用されません。</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>無効にする</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog" xml:space="preserve">
+    <value>製作手帳のミニメニューにチェックボックスを追加します。この設定では、ステップごとの状態がどのような並びになっても成立するソリューションを探します。</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog2" xml:space="preserve">
+    <value>製作手帳のミニメニューにチェックボックスを追加します。この設定では、{1}に取りかかる前に{0}を確実に完了させます。「高進捗」の状態によって早期に完成してしまう恐れのある、簡単な高難易度レシピで便利です。</value>
+  </data>
+  <data name="EnablesCheckboxesOnTheCraftingLogMini" xml:space="preserve">
+    <value>製作手帳のミニメニューに、ソルバーが {0} と {1} を使用できるようにするチェックボックスを追加します。</value>
+  </data>
+  <data name="Ensure100Reliability" xml:space="preserve">
+    <value>100%の確実性を保証</value>
+  </data>
+  <data name="Ensure100ReliabilityIsEnabledWhichIs" xml:space="preserve">
+    <value>「100%の確実性を保証」が有効になっています。これはCPUとRAMに非常に大きな負荷がかかります。
+そのため、問題が発生してもサポートは行いません。</value>
+  </data>
+  <data name="EnsuringReliabilityMayNotAlwaysWorkAnd" xml:space="preserve">
+    <value>確実性の保証は常に成功するとは限らず、CPUとRAMに非常に大きな負荷がかかります。16GB以上の空きRAMを推奨します。これを有効にしている場合、サポートは一切行いません</value>
+  </data>
+  <data name="ExpertPleaseRunThisRecipeInThe" xml:space="preserve">
+    <value>[高難易度] 結果を確認するには、このレシピをシミュレーターで実行してください。</value>
+  </data>
+  <data name="ExpertProfile" xml:space="preserve">
+    <value>エキスパートプロファイル:</value>
+  </data>
+  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
+    <value>{0} のコンパイルに失敗しました。詳細はログを確認してください。</value>
+  </data>
+  <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
+    <value>Raphaelがロックされている場合は別のソルバーにフォールバックする。</value>
+  </data>
+  <data name="FindASolutionThatFinishesQualityBefore" xml:space="preserve">
+    <value>工数に取りかかる前に品質を完了させるソリューションを探します。「高進捗」の状態によって早期に完成してしまう恐れのある、簡単な高難易度レシピで便利です。</value>
+  </data>
+  <data name="FoodUsage" xml:space="preserve">
+    <value>食事の使用:</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>生成中...</value>
+  </data>
+  <data name="IfASolutionTakesLongerThanThis" xml:space="preserve">
+    <value>ソリューションの生成にこの分数より長くかかった場合、マクロの生成はキャンセルされます。</value>
+  </data>
+  <data name="ImportantNotesAnyRecipesOpenedWithArtisan" xml:space="preserve">
+    <value>重要な注意事項:
+
+• この設定を変更する前にArtisanで開いたレシピは、現在のソルバーを引き続き使用します。
+• この設定を無効にしても、Raphaelに設定されていたレシピは変更するまでそのままです。
+• この設定が無効の場合、標準ソルバーがデフォルトのソルバーとして使用されます。</value>
+  </data>
+  <data name="ItIsHighlyRecommendedToDoSo" xml:space="preserve">
+    <value>製作がずっと楽になるため、習得することを強くおすすめします。</value>
+  </data>
+  <data name="MacroGeneration" xml:space="preserve">
+    <value>マクロ生成</value>
+  </data>
+  <data name="MacroGenerationTimeoutMinutes" xml:space="preserve">
+    <value>マクロ生成のタイムアウト (分)</value>
+  </data>
+  <data name="ManualUsage" xml:space="preserve">
+    <value>マニュアルの使用:</value>
+  </data>
+  <data name="MaterialMiracleWillGiveInconsistentSimulator" xml:space="preserve">
+    <value>ミラクルマテリアルを使用すると、シミュレーター結果が安定しません。</value>
+  </data>
+  <data name="MaximumThreads0ForAll" xml:space="preserve">
+    <value>最大スレッド数 (0ですべて)</value>
+  </data>
+  <data name="MedicineUsage" xml:space="preserve">
+    <value>薬品の使用:</value>
+  </data>
+  <data name="NewScriptPath" xml:space="preserve">
+    <value>新しいスクリプトのパス</value>
+  </data>
+  <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
+    <value>Raphaelソリューションが生成されていません</value>
+  </data>
+  <data name="OverwriteCraftsThatAlreadyHaveAMacro" xml:space="preserve">
+    <value>マクロが割り当て済みのレシピを上書きする</value>
+  </data>
+  <data name="Performance" xml:space="preserve">
+    <value>パフォーマンス</value>
+  </data>
+  <data name="RaphaelHasTimedOutOrCancelledBefore" xml:space="preserve">
+    <value>ソリューションが生成される前に、Raphaelがタイムアウトまたはキャンセルされました。製作は開始されません。この製作をやり直してください。</value>
+  </data>
+  <data name="RaphaelSettingsCanAffectYourPerformanceAnd" xml:space="preserve">
+    <value>Raphaelの設定は、マクロ生成中のパフォーマンスやシステムメモリの消費量に影響する場合があります。
+RAMが少ない場合は、これらの設定を変更しないようにしてください。2GB以上の空きRAMを推奨します。</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe" xml:space="preserve">
+    <value>Raphaelはこのレシピを解けませんでした。マニピュレーションを習得していません。ジョブクエストを進めてからもう一度お試しください。</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
+    <value>Raphaelはこのレシピを解けませんでした。ステータス不足の可能性があります。</value>
+  </data>
+  <data name="RecompileX" xml:space="preserve">
+    <value>再コンパイル: {0}</value>
+  </data>
+  <data name="Solver" xml:space="preserve">
+    <value>ソルバー:</value>
+  </data>
+  <data name="SpecialistActionsAreEnabledThisCanSlow" xml:space="preserve">
+    <value>マイスター専用アクションが有効です。ソルバーが大幅に遅くなる場合があります。</value>
+  </data>
+  <data name="SquadronManual" xml:space="preserve">
+    <value>軍用マニュアル:</value>
+  </data>
+  <data name="TheGeneratedMacroWillRequireOneCrafters" xml:space="preserve">
+    <value>生成されるマクロは、1回の製作につきクラフターの製図用紙を1個必要とします。</value>
+  </data>
+  <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
+    <value>Raphaelソルバーは、レシピの難易度に応じて「最大で」この回数分のチャージを使用します。</value>
+  </data>
+  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
+    <value>これは、C#で独自の動的ソルバーを作成したいユーザー向けの非常に高度な機能です。例については、GithubのソースコードにあるDemoscriptsフォルダーを参照してください。そのためのC#の学習に関するサポートは行いません。</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
+    <value>この設定は、[s!SteadyHand] が使用できるミッションのコスモエクスプローラーのレシピにのみ適用されます。</value>
+  </data>
+  <data name="ThisWillPreventRaphaelFromBeingUsed" xml:space="preserve">
+    <value>Raphaelが現在ロックされている場合に使用されないようにし、代わりに別のソルバーが自動で設定されます。</value>
+  </data>
+  <data name="TryToFindASolutionThatWorks" xml:space="preserve">
+    <value>ステップごとの状態がどのような並びになっても成立するソリューションを探します。RAMとCPUに極めて大きな負荷がかかります。これを有効にしている場合、サポートは一切行いません</value>
+  </data>
+  <data name="UnableToGenerateASimulatorWithoutA" xml:space="preserve">
+    <value>Raphaelソリューションが生成されていないと、シミュレーターを生成できません。</value>
+  </data>
+  <data name="UnableToSelectAnExpertSolverProfile" xml:space="preserve">
+    <value>エキスパートソルバーのプロファイルを選択できません。ドロップダウンから選択してください。</value>
+  </data>
+  <data name="UnableToSelectDefaultSolverPleaseSelect" xml:space="preserve">
+    <value>デフォルトのソルバーを選択できません。ドロップダウンから選択してください。</value>
+  </data>
+  <data name="UnableToUseXX" xml:space="preserve">
+    <value>{0} を使用できません: {1}</value>
+  </data>
+  <data name="UseRaphaelAsDefaultSolver" xml:space="preserve">
+    <value>Raphaelをデフォルトのソルバーとして使用する</value>
+  </data>
+  <data name="XDefault" xml:space="preserve">
+    <value>{0} (デフォルト)</value>
+  </data>
+  <data name="XIsUnsupportedX" xml:space="preserve">
+    <value>{0} は非対応です - {1}</value>
+  </data>
+  <data name="XQtyX" xml:space="preserve">
+    <value>{0} (数量: {1})</value>
+  </data>
+  <data name="XQtyX2" xml:space="preserve">
+    <value>{0} (数量: {1})</value>
+  </data>
+  <data name="XRaphaelSolution" xml:space="preserve">
+    <value>{0}: Raphaelソリューション</value>
+  </data>
+  <data name="YouCanNowGoUnlockManipulationFor" xml:space="preserve">
+    <value>このジョブでマニピュレーションを習得できるようになりました。</value>
+  </data>
+  <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
+    <value>このソルバーに必要な {0} が足りません ({1} 個必要)。</value>
+  </data>
+</root>

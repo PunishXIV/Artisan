@@ -51,24 +51,24 @@ namespace Artisan.UI.Tables
         private static float _colWidthMacroSteps;
         private static float _scale;
 
-        public readonly CraftLevelColumn _colCraftLevel = new() { Label = "Craft Level" };
-        public readonly ProgressColumn _colProgress = new() { Label = "Progress" };
-        public readonly QualityColumn _colQuality = new() { Label = "Quality" };
-        public readonly DurabilityColumn _colDurability = new() { Label = "Durability" };
-        public readonly StatLevelColumn _colStatLevel = new() { Label = "Stat Level" };
-        public readonly CraftsmanshipColumn _colCraftsmanship = new() { Label = "Craftsmanship" };
-        public readonly ControlColumn _colControl = new() { Label = "Control" };
-        public readonly CPColumn _colCP = new() { Label = "CP" };
-        public readonly IsExpertColumn _colIsExpert = new() { Label = "Expert" };
-        public readonly InitialQualityColumn _colInitialQuality = new() { Label = "Initial Quality" };
-        public readonly SpecialistColumn _colSpecialist = new() { Label = "Specialist" };
-        public readonly SteadyHandsColumn _colSteadyHands = new() { Label = "Steady Hand" };
-        public readonly UseHeartAndSoulColumn _colUseHeartAndSoul = new() { Label = "Heart & Soul" };
-        public readonly UseQuickInnoColumn _colUseQuickInno = new() { Label = "Quick Innovation" };
-        public readonly HasManipulationColumn _colHasManipulation = new() { Label = "Manipulation" };
-        public readonly EnsureReliabilityColumn _colEnsureReliability = new() { Label = "Ensure Reliability" };
-        public readonly BackloadProgressColumn _colBackloadProgress = new() { Label = "Backload Progress" };
-        public readonly MacroStepColumn _colMacroStep = new() { Label = "Macro Step Count" };
+        public readonly CraftLevelColumn _colCraftLevel = new() { Label = RaphaelCacheStrings.CraftLevel };
+        public readonly ProgressColumn _colProgress = new() { Label = CommonStrings.Progress };
+        public readonly QualityColumn _colQuality = new() { Label = RaphaelCacheStrings.Quality };
+        public readonly DurabilityColumn _colDurability = new() { Label = CommonStrings.Durability2 };
+        public readonly StatLevelColumn _colStatLevel = new() { Label = RaphaelCacheStrings.StatLevel };
+        public readonly CraftsmanshipColumn _colCraftsmanship = new() { Label = RaphaelCacheStrings.Craftsmanship };
+        public readonly ControlColumn _colControl = new() { Label = RaphaelCacheStrings.Control };
+        public readonly CPColumn _colCP = new() { Label = CommonStrings.CP };
+        public readonly IsExpertColumn _colIsExpert = new() { Label = RaphaelCacheStrings.Expert };
+        public readonly InitialQualityColumn _colInitialQuality = new() { Label = RaphaelCacheStrings.InitialQuality };
+        public readonly SpecialistColumn _colSpecialist = new() { Label = RaphaelCacheStrings.Specialist };
+        public readonly SteadyHandsColumn _colSteadyHands = new() { Label = RaphaelCacheStrings.SteadyHand };
+        public readonly UseHeartAndSoulColumn _colUseHeartAndSoul = new() { Label = RaphaelCacheStrings.HeartSoul };
+        public readonly UseQuickInnoColumn _colUseQuickInno = new() { Label = RaphaelCacheStrings.QuickInnovation };
+        public readonly HasManipulationColumn _colHasManipulation = new() { Label = RaphaelCacheStrings.Manipulation };
+        public readonly EnsureReliabilityColumn _colEnsureReliability = new() { Label = RaphaelCacheStrings.EnsureReliability };
+        public readonly BackloadProgressColumn _colBackloadProgress = new() { Label = RaphaelCacheStrings.BackloadProgress2 };
+        public readonly MacroStepColumn _colMacroStep = new() { Label = RaphaelCacheStrings.MacroStepCount };
 
         private static float TextWidth(string text) => ImGui.CalcTextSize(text).X + ImGui.GetStyle().ItemSpacing.X;
 

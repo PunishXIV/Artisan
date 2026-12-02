@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanRecommendation" xml:space="preserve">
+    <value>Recommandation d'Artisan</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou" xml:space="preserve">
+    <value>Artisan ne commencera pas la fabrication si vous n'atteignez pas cette habileté minimale avec cette macro sélectionnée.</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou2" xml:space="preserve">
+    <value>Artisan ne commencera pas la fabrication si vous n'atteignez pas ce contrôle minimal avec cette macro sélectionnée.</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou3" xml:space="preserve">
+    <value>Artisan ne commencera pas la fabrication si vous n'atteignez pas ces PS minimaux avec cette macro sélectionnée.</value>
+  </data>
+  <data name="ArtisanXSeconds" xml:space="preserve">
+    <value>Artisan : {0} secondes</value>
+  </data>
+  <data name="Centered" xml:space="preserve">
+    <value>Stable</value>
+  </data>
+  <data name="DeleteActionHoldCtrl" xml:space="preserve">
+    <value>Supprimer l'action (maintenir Ctrl)</value>
+  </data>
+  <data name="DeleteMacroHoldCtrl" xml:space="preserve">
+    <value>Supprimer la macro (maintenir Ctrl)</value>
+  </data>
+  <data name="EstimatedMacroLength" xml:space="preserve">
+    <value>Durée estimée de la macro</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>Excellent</value>
+  </data>
+  <data name="ExcludeOptions" xml:space="preserve">
+    <value>Exclure les options</value>
+  </data>
+  <data name="ExportMacro" xml:space="preserve">
+    <value>Exporter la macro</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>Bon</value>
+  </data>
+  <data name="GoodOmen" xml:space="preserve">
+    <value>Bon présage</value>
+  </data>
+  <data name="IfYouGetAGoodOrExcellent" xml:space="preserve">
+    <value>Si vous obtenez l'état Bon ou Excellent et que votre macro en est à une étape qui augmente la qualité (hors Bénédiction de Byregot), l'action sera améliorée en Ouvrage précis.</value>
+  </data>
+  <data name="IfYouGetAGoodOrExcellent2" xml:space="preserve">
+    <value>Si vous obtenez l'état Bon ou Excellent et que votre macro en est à une étape qui augmente la progression, l'action sera améliorée en Travail vigilant.</value>
+  </data>
+  <data name="ImportMacroFromClipboard" xml:space="preserve">
+    <value>Importer une macro depuis le presse-papiers</value>
+  </data>
+  <data name="ImportMacroFromClipboardArtisanExport" xml:space="preserve">
+    <value>Importer une macro depuis le presse-papiers (export Artisan)</value>
+  </data>
+  <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
+    <value>Insérer une nouvelle action - identique à la précédente ({0})</value>
+  </data>
+  <data name="InsertNewActionX" xml:space="preserve">
+    <value>Insérer une nouvelle action ({0})</value>
+  </data>
+  <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
+    <value>Au lieu de passer, remplacer par :</value>
+  </data>
+  <data name="MacroActions" xml:space="preserve">
+    <value>Actions de la macro</value>
+  </data>
+  <data name="MacroActionsLinePerAction" xml:space="preserve">
+    <value>Actions de la macro (une ligne par action)</value>
+  </data>
+  <data name="MacroCopiedToClipboard" xml:space="preserve">
+    <value>Macro copiée dans le presse-papiers.</value>
+  </data>
+  <data name="MacroEditorSelect" xml:space="preserve">
+    <value>Sélection de l'éditeur de macros</value>
+  </data>
+  <data name="MacroUpdated" xml:space="preserve">
+    <value>Macro mise à jour</value>
+  </data>
+  <data name="Malleable" xml:space="preserve">
+    <value>Malléable</value>
+  </data>
+  <data name="MinimumControl" xml:space="preserve">
+    <value>Contrôle minimum</value>
+  </data>
+  <data name="MinimumCP" xml:space="preserve">
+    <value>PS minimum</value>
+  </data>
+  <data name="MinimumCraftsmanship" xml:space="preserve">
+    <value>Habileté minimum</value>
+  </data>
+  <data name="NewMacro" xml:space="preserve">
+    <value>Nouvelle macro</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="NormalMacroXSeconds" xml:space="preserve">
+    <value>Macro normale : {0} secondes</value>
+  </data>
+  <data name="OnceYoureAt100QualityTheMacro" xml:space="preserve">
+    <value>Une fois la qualité à 100%, la macro ignorera toutes les actions liées à la qualité, y compris les bonus.</value>
+  </data>
+  <data name="Pliant" xml:space="preserve">
+    <value>Modulable</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>Mauvais</value>
+  </data>
+  <data name="Primed" xml:space="preserve">
+    <value>Apprêté</value>
+  </data>
+  <data name="RawEditor" xml:space="preserve">
+    <value>Éditeur brut</value>
+  </data>
+  <data name="ReOrderAction" xml:space="preserve">
+    <value>Réorganiser l'action</value>
+  </data>
+  <data name="ReorderMode" xml:space="preserve">
+    <value>Mode réorganisation</value>
+  </data>
+  <data name="ReorderModeClickAndDragToReorder" xml:space="preserve">
+    <value>Mode réorganisation (cliquer-glisser pour réorganiser)</value>
+  </data>
+  <data name="ReplaceAction" xml:space="preserve">
+    <value>Remplacer l'action</value>
+  </data>
+  <data name="Robust" xml:space="preserve">
+    <value>Résistant</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="SaveAndClose" xml:space="preserve">
+    <value>Enregistrer et fermer</value>
+  </data>
+  <data name="SelectedActionX" xml:space="preserve">
+    <value>Action sélectionnée : {0}</value>
+  </data>
+  <data name="SelectedMacroX" xml:space="preserve">
+    <value>Macro sélectionnée : {0}</value>
+  </data>
+  <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
+    <value>Comme l'autre combo d'ouvrage, celui-ci alterne entre Ouvrage de base et Ouvrage raffiné selon l'action précédemment utilisée.</value>
+  </data>
+  <data name="Skip" xml:space="preserve">
+    <value>Passer</value>
+  </data>
+  <data name="SkipObservesIfNotPoor" xml:space="preserve">
+    <value>Passer les Observations si l'état n'est pas Mauvais</value>
+  </data>
+  <data name="SkipOnTheseConditions" xml:space="preserve">
+    <value>Passer dans ces états</value>
+  </data>
+  <data name="SkipQualityActionsIfAt100" xml:space="preserve">
+    <value>Passer les actions de qualité à 100%</value>
+  </data>
+  <data name="SkipUpgradesForThisAction" xml:space="preserve">
+    <value>Ignorer les améliorations pour cette action</value>
+  </data>
+  <data name="Sturdy" xml:space="preserve">
+    <value>Robuste</value>
+  </data>
+  <data name="ThisTabWillAllowYouToAdd" xml:space="preserve">
+    <value>Cet onglet vous permet d'ajouter des macros qu'Artisan peut utiliser à la place de ses propres décisions. Une fois une nouvelle macro créée, cliquez dessus dans la liste ci-dessous pour ouvrir la fenêtre de l'éditeur de macros.</value>
+  </data>
+  <data name="ThisWillUseTheAppropriateStepOf" xml:space="preserve">
+    <value>Utilise l'étape appropriée du combo d'ouvrage en 3 étapes, selon la dernière action réellement utilisée. Utile en cas d'amélioration des actions de qualité ou de passage selon les états.</value>
+  </data>
+  <data name="TouchCombo" xml:space="preserve">
+    <value>Combo d'ouvrage</value>
+  </data>
+  <data name="TouchComboRefinedTouchRoute" xml:space="preserve">
+    <value>Combo d'ouvrage (voie Ouvrage raffiné)</value>
+  </data>
+  <data name="UnableToImport" xml:space="preserve">
+    <value>Importation impossible.</value>
+  </data>
+  <data name="UnableToParseActionX" xml:space="preserve">
+    <value>Impossible d'interpréter l'action : {0}</value>
+  </data>
+  <data name="UnableToParseClipboardPleaseCheckYour" xml:space="preserve">
+    <value>Impossible d'interpréter le presse-papiers. Veuillez vérifier que votre presse-papiers contient une macro fonctionnelle avec des actions.</value>
+  </data>
+  <data name="UpgradeProgressActions" xml:space="preserve">
+    <value>Améliorer les actions de progression</value>
+  </data>
+  <data name="UpgradeQualityActions" xml:space="preserve">
+    <value>Améliorer les actions de qualité</value>
+  </data>
+  <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
+    <value>Utilise une recommandation du solveur par défaut approprié, c.-à-d. le solveur de recettes standard pour les recettes classiques et le solveur de recettes avancées pour les recettes avancées.</value>
+  </data>
+  <data name="XCPCostXIDX" xml:space="preserve">
+    <value>{0} (Coût en PS : {1}) (ID : {2})</value>
+  </data>
+  <data name="XHasBeenSaved" xml:space="preserve">
+    <value>{0} a été enregistrée.</value>
+  </data>
+  <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
+    <value>Vous pouvez soit copier/coller les macros directement comme une macro de jeu normale, soit indiquer chaque action sur sa propre ligne.
+Par exemple :
+/ac Mémoire musculaire
+
+équivaut à
+
+Mémoire musculaire
+
+Vous pouvez également utiliser * (astérisque) ou 'Artisan Recommendation' pour insérer la recommandation d'Artisan comme étape.</value>
+  </data>
+</root>

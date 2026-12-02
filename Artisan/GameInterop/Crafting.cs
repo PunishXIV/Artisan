@@ -403,7 +403,7 @@ public static unsafe class Crafting
                     else
                     {
                         if (EzThrottler.Throttle("CLIWarning", TimeSpan.FromSeconds(10)))
-                            DuoLog.Warning("Raphael CLI not found. Please check your anti-virus and ensure 'raphael-cli.bin' is whitelisted and re-install Artisan. Crafting will not start.");
+                            DuoLog.Warning(CraftingStrings.RaphaelCLINotFoundPleaseCheckYour);
 
                         return State.InvalidState;
                     }
