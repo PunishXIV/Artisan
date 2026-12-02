@@ -855,7 +855,7 @@ namespace Artisan.IPC
 
         internal static string BellName
         {
-            get => Svc.Data.GetExcelSheet<EObjName>().GetRow(2000401).Singular.ToString();
+            get => LuminaSheets.ClientSheet<EObjName>().GetRow(2000401).Singular.ToString();
         }
 
         public unsafe static bool IsTargetable(this IGameObject o)

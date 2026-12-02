@@ -22,7 +22,7 @@ namespace Artisan.RawInformation
         {
             ItemId = Item;
             MonsterId = monsterId;
-            CanObtainFromRetainer = Svc.Data.GetExcelSheet<RetainerTaskNormal>()!.Any(x => x.Item.RowId == ItemId);
+            CanObtainFromRetainer = LuminaSheets.Sheet<RetainerTaskNormal>()!.Any(x => x.Item.RowId == ItemId);
             UsedInRecipes = LuminaSheets.RecipeSheet.Values.Any(y => y.Ingredients().Any(x => x.Item.RowId == ItemId));
         }
 

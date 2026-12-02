@@ -34,7 +34,7 @@ namespace Artisan.CraftingLists
             {
                 TryLoadFromFile();
                 bool needToUpdate = false;
-                foreach (var questCats in Svc.Data.GetExcelSheet<Quest>().Where(x => x.JournalGenre.RowId is >= 165 and <= 172).GroupBy(x => x.JournalGenre.RowId).OrderBy(x => x.Key))
+                foreach (var questCats in LuminaSheets.Sheet<Quest>().Where(x => x.JournalGenre.RowId is >= 165 and <= 172).GroupBy(x => x.JournalGenre.RowId).OrderBy(x => x.Key))
                 {
                     foreach (var quest in questCats.OrderBy(x => x.ClassJobLevel.First()))
                     {
@@ -114,7 +114,7 @@ namespace Artisan.CraftingLists
                     continue;
                 }
 
-                var rowFound = Svc.Data.GetExcelSheet<RecipeNotebookList>().TryGetRow(i, out var recipes);
+                var rowFound = LuminaSheets.Sheet<RecipeNotebookList>().TryGetRow(i, out var recipes);
 
                 if (rowFound)
                 {

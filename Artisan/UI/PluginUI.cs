@@ -560,12 +560,12 @@ namespace Artisan.UI
                 StringBuilder helper = new("You will not use consumables on crafts below this level for each of the following jobs:\n\n");
                 for (uint i = (uint)Job.CRP; i <= (uint)Job.ALC; i++)
                 {
-                    var j = Svc.Data.GetExcelSheet<ClassJob>().GetRow(i).Abbreviation.ToString().ToUpper();
+                    var j = LuminaSheets.Sheet<ClassJob>().GetRow(i).Abbreviation.ToString().ToUpper();
                     var l = CharacterInfo.JobLevel((Job)i);
                     var d = Math.Max(1, l - P.Config.ConsumableLevelGapDifference);
                     helper.Append($"{j} - {d}\n");
                 }
-                var maxLevel = Svc.Data.GetExcelSheet<RecipeLevelTable>().Max(x => x.ClassJobLevel);
+                var maxLevel = LuminaSheets.Sheet<RecipeLevelTable>().Max(x => x.ClassJobLevel);
                 ImGuiComponents.HelpMarker(string.Format(SettingsStrings.SetThisToXToDisableX, maxLevel, helper));
 
                 if (ImGui.CollapsingHeader(SettingsStrings.DefaultConsumables))
@@ -661,7 +661,7 @@ namespace Artisan.UI
                     var copy = P.Config.RecipeConfigs;
                     foreach (var c in copy)
                     {
-                        if (Svc.Data.GetExcelSheet<Recipe>().GetRow(c.Key).Number == 0)
+                        if (LuminaSheets.Sheet<Recipe>().GetRow(c.Key).Number == 0)
                             P.Config.RecipeConfigs.Remove(c.Key);
                     }
                     P.Config.Save();

@@ -1,4 +1,5 @@
-﻿using ECommons;
+﻿using Artisan.RawInformation;
+using ECommons;
 using ECommons.DalamudServices;
 using Lumina.Excel.Sheets;
 using System;
@@ -83,7 +84,7 @@ namespace Artisan.Universalis
 
         public static string? GetWorldName(uint world)
         {
-            var name = Svc.Data.GetExcelSheet<World>()?.FirstOrDefault(x => x.RowId == world).Name;
+            var name = LuminaSheets.Sheet<World>()?.FirstOrDefault(x => x.RowId == world).Name;
 
             if (name != null)
                 return name.Value.GetText();

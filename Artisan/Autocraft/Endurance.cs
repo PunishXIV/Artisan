@@ -270,10 +270,10 @@ namespace Artisan.Autocraft
         private static void CheckNonMaxQuantityModeFinished(ref SeString message, ref bool isHandled)
         {
             if (!P.Config.MaxQuantityMode && Enable &&
-                (message.GetText() == Svc.Data.GetExcelSheet<LogMessage>()?.First(x => x.RowId == 1147).Text.GetText() ||
-                 message.GetText() == Svc.Data.GetExcelSheet<LogMessage>()?.First(x => x.RowId == 1146).Text.GetText() ||
-                 message.GetText() == Svc.Data.GetExcelSheet<LogMessage>()?.First(x => x.RowId == 1145).Text.GetText() ||
-                 message.GetText() == Svc.Data.GetExcelSheet<LogMessage>()?.First(x => x.RowId == 1144).Text.GetText()))
+                (message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == 1147).Text.GetText() ||
+                 message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == 1146).Text.GetText() ||
+                 message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == 1145).Text.GetText() ||
+                 message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == 1144).Text.GetText()))
             {
                 if (P.Config.PlaySoundFinishEndurance)
                     SoundPlayer.PlaySound();
@@ -452,7 +452,7 @@ namespace Artisan.Autocraft
             {
                 //foreach (uint errorId in UnableToCraftErrors)
                 //{
-                //    if (message.GetText() == Svc.Data.GetExcelSheet<LogMessage>()?.First(x => x.RowId == errorId).Text.GetText())
+                //    if (message.GetText() == LuminaSheets.ClientSheet<LogMessage>()?.First(x => x.RowId == errorId).Text.GetText())
                 //    {
                 //        Svc.Toasts.ShowError($"Current crafting mode has been {(Enable ? "disabled" : "paused")} due to unable to craft error.");
                 //        DuoLog.Error($"Current crafting mode has been {(Enable ? "disabled" : "paused")} due to unable to craft error.");

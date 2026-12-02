@@ -48,15 +48,24 @@ namespace Artisan.RawInformation
         public static Dictionary<uint, CompanyCraftSupplyItem>? WorkshopSupplyItemSheet;
 
         /// <summary>Language the cached sheets were loaded in. Follows Artisan's language where the game client has that language.</summary>
-        public static ClientLanguage Language { get; private set; }
+        public static ClientLanguage Language => language ?? Svc.ClientState.ClientLanguage;
+        private static ClientLanguage? language;
 
-        private static ExcelSheet<T>? Sheet<T>() where T : struct, IExcelRow<T>
-            => Svc.Data?.GetExcelSheet<T>(Language);
+        /// <summary>A game sheet in <see cref="Language"/>. Use this for anything Artisan displays.</summary>
+        public static ExcelSheet<T> Sheet<T>() where T : struct, IExcelRow<T>
+            => Svc.Data.GetExcelSheet<T>(Language);
 
-        /// <summary>Loads (or reloads) every cached sheet in <paramref name="language"/>, defaulting to the game client's language.</summary>
-        public static void Init(ClientLanguage? language = null)
+        /// <summary>
+        /// A game sheet in the game client's own language. Use this only for text that is compared against,
+        /// or written into, the game's own UI and messages.
+        /// </summary>
+        public static ExcelSheet<T> ClientSheet<T>() where T : struct, IExcelRow<T>
+            => Svc.Data.GetExcelSheet<T>();
+
+        /// <summary>Loads (or reloads) every cached sheet in <paramref name="sheetLanguage"/>, defaulting to the game client's language.</summary>
+        public static void Init(ClientLanguage? sheetLanguage = null)
         {
-            Language = language ?? Svc.ClientState.ClientLanguage;
+            language = sheetLanguage ?? Svc.ClientState.ClientLanguage;
 
             RecipeSheet = Sheet<Recipe>()?
            .Where(x => x.ItemResult.RowId > 0)
@@ -156,17 +165,17 @@ namespace Artisan.RawInformation
                 .ToLookup(x => x.id, x => x.b);
 
             GatheringPointByBase = new();
-            foreach (var gp in Svc.Data.GetExcelSheet<GatheringPoint>())
+            foreach (var gp in LuminaSheets.Sheet<GatheringPoint>())
             {
                 if (gp.TerritoryType.IsValid && gp.TerritoryType.Value.PlaceName.RowId > 0)
                     GatheringPointByBase.TryAdd(gp.GatheringPointBase.RowId, gp);
             }
 
-            FishingSpotItemIds = Svc.Data.GetExcelSheet<FishingSpot>()
+            FishingSpotItemIds = LuminaSheets.Sheet<FishingSpot>()
                 .SelectMany(x => x.Item.Select(y => y.RowId))
                 .ToHashSet();
 
-            RetainerVentureItemIds = Svc.Data.GetExcelSheet<RetainerTaskNormal>()
+            RetainerVentureItemIds = LuminaSheets.Sheet<RetainerTaskNormal>()
                 .Where(x => x.GatheringLog.RowId == 0 && x.FishingLog.RowId == 0)
                 .Select(x => x.Item.RowId)
                 .ToHashSet();
@@ -269,14 +278,14 @@ namespace Artisan.RawInformation
                 Svc.Data.GameData.Options.PanicOnSheetChecksumMismatch = false;
                 var id = recipe.RowId;
       
-                var missionRec = Svc.Data.GetExcelSheet<WKSMissionRecipe>().FirstOrDefault(missionRec => missionRec.Recipe.Any(recipe => recipe.RowId == id));
+                var missionRec = LuminaSheets.Sheet<WKSMissionRecipe>().FirstOrDefault(missionRec => missionRec.Recipe.Any(recipe => recipe.RowId == id));
         
                 if (missionRec.RowId == 0)
                     return false;
 
-                var missionUnit = Svc.Data.GetExcelSheet<WKSMissionUnit>().First(missionUnit => missionUnit.WKSMissionRecipe.RowId == (ushort)missionRec.RowId);
+                var missionUnit = LuminaSheets.Sheet<WKSMissionUnit>().First(missionUnit => missionUnit.WKSMissionRecipe.RowId == (ushort)missionRec.RowId);
                 
-                var missionToDo = Svc.Data.GetExcelSheet<WKSMissionToDo>().GetRow(missionUnit.MissionToDo[0].RowId);
+                var missionToDo = LuminaSheets.Sheet<WKSMissionToDo>().GetRow(missionUnit.MissionToDo[0].RowId);
                 
                 action = missionToDo.TemporaryAction.RowId;
 

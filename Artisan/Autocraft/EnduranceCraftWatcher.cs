@@ -1,4 +1,5 @@
-﻿using Artisan.CraftingLists;
+﻿using Artisan.RawInformation;
+using Artisan.CraftingLists;
 using Artisan.CraftingLogic;
 using Artisan.GameInterop;
 using Artisan.Sounds;
@@ -30,7 +31,7 @@ namespace Artisan.Autocraft
             if (handler.LogKind == XivChatType.Crafting && handler.SourceKind == XivChatRelationKind.LocalPlayer && Crafting.CurState == Crafting.State.WaitFinish)
             {
                 var item = handler.Message.Payloads.FirstOrDefault(x => x.Type == PayloadType.Item) as ItemPayload;
-                if (item is not null && Svc.Data.Excel.GetSheet<Item>().GetRow(item.Item.RowId).CanBeHq &&
+                if (item is not null && LuminaSheets.Sheet<Item>().GetRow(item.Item.RowId).CanBeHq &&
                     Endurance.Enable && P.Config.EnduranceStopNQ && !item.IsHQ)
                 {
                     if (Crafting.CurCraft is not null)

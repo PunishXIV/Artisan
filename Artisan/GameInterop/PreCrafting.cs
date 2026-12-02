@@ -623,7 +623,7 @@ public unsafe static class PreCrafting
     private static void StartCraftingFromSynth(int eventParam)
     {
         var re = Operations.GetSelectedRecipeEntry();
-        var recipe = re != null ? Svc.Data.GetExcelSheet<Recipe>()?.GetRow(re->RecipeId) : null;
+        var recipe = re != null ? LuminaSheets.Sheet<Recipe>()?.GetRow(re->RecipeId) : null;
         if (recipe != null)
             StartCrafting(recipe.Value, eventParam is 14 ? CraftType.Normal : eventParam is 15 ? CraftType.Quick : CraftType.Trial);
         else

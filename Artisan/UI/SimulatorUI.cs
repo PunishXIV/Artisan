@@ -94,7 +94,7 @@ namespace Artisan.UI
             public uint Id;
             public ConsumableStats Stats;
             public bool ConsumableHQ;
-            public string ConsumableString => string.Join(", ", Stats.Stats.Where(x => x.Param != 0).Select(x => $"{Svc.Data.Excel.GetSheet<BaseParam>().GetRow((uint)x.Param).Name} +{x.Percent}% - max {x.Max}"));
+            public string ConsumableString => string.Join(", ", Stats.Stats.Where(x => x.Param != 0).Select(x => $"{LuminaSheets.Sheet<BaseParam>().GetRow((uint)x.Param).Name} +{x.Percent}% - max {x.Max}"));
         }
 
         public static void Draw()

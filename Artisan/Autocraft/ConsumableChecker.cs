@@ -28,13 +28,13 @@ namespace Artisan.Autocraft
         internal static void Init()
         {
             itemContextMenuAgent = Framework.Instance()->UIModule->GetAgentModule()->GetAgentByInternalId(AgentId.InventoryContext);
-            Usables = Svc.Data.GetExcelSheet<Item>().Where(i => i.ItemAction.RowId > 0).ToDictionary(i => i.RowId, i => i.Name.ToString().ToLower())
-            .Concat(Svc.Data.GetExcelSheet<EventItem>().Where(i => i.Action.RowId > 0).ToDictionary(i => i.RowId, i => i.Name.ToString().ToLower()))
+            Usables = LuminaSheets.Sheet<Item>().Where(i => i.ItemAction.RowId > 0).ToDictionary(i => i.RowId, i => i.Name.ToString().ToLower())
+            .Concat(LuminaSheets.Sheet<EventItem>().Where(i => i.Action.RowId > 0).ToDictionary(i => i.RowId, i => i.Name.ToString().ToLower()))
             .ToDictionary(kv => kv.Key, kv => kv.Value);
-            Food = Svc.Data.GetExcelSheet<Item>().Where(IsCraftersFood).Select(x => (x.RowId, x.Name.ToString())).ToArray();
-            Pots = Svc.Data.GetExcelSheet<Item>().Where(IsCraftersPot).Select(x => (x.RowId, x.Name.ToString())).ToArray();
-            Manuals = Svc.Data.GetExcelSheet<Item>().Where(IsManual).Select(x => (x.RowId, x.Name.ToString())).ToArray();
-            SquadronManuals = Svc.Data.GetExcelSheet<Item>().Where(IsSquadronManual).Select(x => (x.RowId, x.Name.ToString())).ToArray();
+            Food = LuminaSheets.Sheet<Item>().Where(IsCraftersFood).Select(x => (x.RowId, x.Name.ToString())).ToArray();
+            Pots = LuminaSheets.Sheet<Item>().Where(IsCraftersPot).Select(x => (x.RowId, x.Name.ToString())).ToArray();
+            Manuals = LuminaSheets.Sheet<Item>().Where(IsManual).Select(x => (x.RowId, x.Name.ToString())).ToArray();
+            SquadronManuals = LuminaSheets.Sheet<Item>().Where(IsSquadronManual).Select(x => (x.RowId, x.Name.ToString())).ToArray();
         }
 
         internal static (uint Id, string Name)[] GetFood(bool inventoryOnly = false, bool hq = false)
@@ -69,7 +69,7 @@ namespace Artisan.Autocraft
             var actionParams = hq ? action.DataHQ : action.Data; // [0] = status, [1] = extra == ItemFood row, [2] = duration
             if (actionParams[0] is not 48 and not 49)
                 return null; // not 'well fed' or 'medicated'
-            return Svc.Data.GetExcelSheet<ItemFood>()?.GetRow(actionParams[1]);
+            return LuminaSheets.Sheet<ItemFood>()?.GetRow(actionParams[1]);
         }
 
         internal static bool IsCraftersFood(Item item)

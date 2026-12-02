@@ -422,7 +422,7 @@ public class RecipeConfig
         }
         if (!Crafting.EnoughDelinsForCraft(this, craft, out var req))
         {
-            ImGuiEx.TextCentered(ImGuiColors.DalamudRed, string.Format(SolversStrings.YouDoNotHaveEnoughXFor, Svc.Data.GetExcelSheet<Item>().GetRow(28724).Name, req));
+            ImGuiEx.TextCentered(ImGuiColors.DalamudRed, string.Format(SolversStrings.YouDoNotHaveEnoughXFor, LuminaSheets.Sheet<Item>().GetRow(28724).Name, req));
             if (this.CurrentSolverType.Contains("Raphael"))
             {
                 ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.AnAlternativeSolutionWillBeUsedGenerated);

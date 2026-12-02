@@ -112,7 +112,7 @@ internal static class CraftingListContextMenu
             if (item.ItemUICategory.RowId is 112) //Outfits
             {
                 var listOfRecipes = new List<uint>();
-                var outfitSet = Svc.Data.GetExcelSheet<MirageStoreSetItem>().GetRow(itemId);
+                var outfitSet = LuminaSheets.Sheet<MirageStoreSetItem>().GetRow(itemId);
                 foreach (var piece in outfitSet.Items)
                 {
                     if (piece.RowId != 0 && LuminaSheets.RecipeSheet.Values.TryGetFirst(x => x.ItemResult.RowId == piece.RowId, out var rec))

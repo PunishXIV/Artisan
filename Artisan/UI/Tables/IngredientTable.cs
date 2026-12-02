@@ -548,7 +548,7 @@ namespace Artisan.UI.Tables
 
             public override void DrawColumn(Ingredient item, int idx)
             {
-                ImGui.Text(Svc.Data.Excel.GetSheet<ItemSearchCategory>().GetRow(item.Category).Name.ToString());
+                ImGui.Text(LuminaSheets.Sheet<ItemSearchCategory>().GetRow(item.Category).Name.ToString());
             }
 
             public override bool FilterFunc(Ingredient item)

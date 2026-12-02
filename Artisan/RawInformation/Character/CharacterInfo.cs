@@ -42,7 +42,7 @@ namespace Artisan.RawInformation.Character
 
         public static unsafe IStatus? FCCraftsmanshipbuff;
 
-        public static unsafe int JobLevel(Job job) => PlayerState.Instance()->ClassJobLevels[Svc.Data.GetExcelSheet<ClassJob>()?.GetRow((uint)job).ExpArrayIndex ?? 0];
+        public static unsafe int JobLevel(Job job) => PlayerState.Instance()->ClassJobLevels[LuminaSheets.Sheet<ClassJob>()?.GetRow((uint)job).ExpArrayIndex ?? 0];
 
         internal static bool IsManipulationUnlocked(Job job) => job switch
         {
@@ -147,7 +147,7 @@ namespace Artisan.RawInformation.Character
         }
 
         public static Dictionary<(Job Job, uint DivisionID), (int Completed, int Total)> CompletedRecipes = new();
-        public static Lumina.Excel.ExcelSheet<RecipeNotebookList> logSheet = Svc.Data.GetExcelSheet<RecipeNotebookList>();
+        public static Lumina.Excel.ExcelSheet<RecipeNotebookList> logSheet => LuminaSheets.Sheet<RecipeNotebookList>();
 
         public static void UpdateCompletedRecipes()
         {

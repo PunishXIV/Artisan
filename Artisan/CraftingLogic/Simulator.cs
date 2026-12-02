@@ -1,4 +1,5 @@
-﻿using Artisan.CraftingLogic.CraftData;
+﻿using Artisan.RawInformation;
+using Artisan.CraftingLogic.CraftData;
 using Artisan.GameInterop;
 using Artisan.GameInterop.CSExt;
 using Artisan.RawInformation.Character;
@@ -176,7 +177,7 @@ public static class Simulator
         var rd = RecipeNoteRecipeData.Ptr();
         var re = rd != null ? rd->FindRecipeById(recipe.RowId) : null;
         var shqf = (float)recipe.MaterialQualityFactor / 100;
-        var lt = recipe.Number == 0 && characterLevel < 100 ? Svc.Data.GetExcelSheet<RecipeLevelTable>().First(x => x.ClassJobLevel == characterLevel) : recipe.RecipeLevelTable.Value;
+        var lt = recipe.Number == 0 && characterLevel < 100 ? LuminaSheets.Sheet<RecipeLevelTable>().First(x => x.ClassJobLevel == characterLevel) : recipe.RecipeLevelTable.Value;
         var startingQuality = assumeMaxStartingQuality ? (int)(Calculations.RecipeMaxQuality(recipe, lt) * shqf) : re != null ? Calculations.GetStartingQuality(recipe, re->GetAssignedHQIngredients(), lt) : 0;
         return startingQuality;
     }

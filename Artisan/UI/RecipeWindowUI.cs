@@ -122,7 +122,7 @@ namespace Artisan
                 var filteredList = RecipeInformation.CompletedRecipes.Where(x => x.Key.Job == job).ToDictionary(x => x.Key.DivisionID, x => x.Value);
 
                 uint visited = 0;
-                var toVisit = Svc.Data.GetExcelSheet<NotebookDivision>().Where(x => x.RowId < 1000 && x.CraftOpeningLevel <= jobLevel && x.NotebookDivisionCategory.RowId == 0).LastOrDefault().RowId;
+                var toVisit = LuminaSheets.Sheet<NotebookDivision>().Where(x => x.RowId < 1000 && x.CraftOpeningLevel <= jobLevel && x.NotebookDivisionCategory.RowId == 0).LastOrDefault().RowId;
 
                 foreach (var subNode in n->UldManager.Nodes)
                 {
@@ -145,7 +145,7 @@ namespace Artisan
 
                             if (filteredList.TryGetFirst(x => x.Key == bracket, out var entry))
                             {
-                                var label = Svc.Data.GetExcelSheet<NotebookDivision>().GetRow(bracket).Name.ToString();
+                                var label = LuminaSheets.ClientSheet<NotebookDivision>().GetRow(bracket).Name.ToString();
 
                                 if (entry.Value.Completed == entry.Value.Total)
                                     textNode->GetAsAtkTextNode()->SetText($"{label} ✓");
@@ -160,7 +160,7 @@ namespace Artisan
                             var curLabel = textNode->GetAsAtkTextNode()->NodeText.GetText();
                             foreach (var (divisionId, v) in filteredList)
                             {
-                                var divLabel = Svc.Data.GetExcelSheet<NotebookDivision>().GetRow(divisionId).Name.ToString();
+                                var divLabel = LuminaSheets.ClientSheet<NotebookDivision>().GetRow(divisionId).Name.ToString();
                                 if (curLabel == divLabel)
                                 {
                                     var noParenLabel = curLabel.Replace("(", "").Replace(")", "");
@@ -274,7 +274,7 @@ namespace Artisan
                 }
                 else
                 {
-                    string searchText = Svc.Data.Excel.GetSheet<Addon>().GetRow(1412).Text.GetText();
+                    string searchText = LuminaSheets.ClientSheet<Addon>().GetRow(1412).Text.GetText();
                     searchLabel->GetAsAtkTextNode()->SetText(searchText);
                     return;
                 }
@@ -407,8 +407,8 @@ namespace Artisan
             var itemName1 = addonPtr->GetTextNodeById(4)->NodeText.GetText();
             var itemName2 = addonPtr->GetTextNodeById(6)->NodeText.GetText();
             // These names are matched against the game's own window text, so they must be in the client's language rather than Artisan's.
-            var clientItems = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
-            var clientPartTypes = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyCraftType>();
+            var clientItems = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Item>();
+            var clientPartTypes = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.CompanyCraftType>();
             var project = LuminaSheets.WorkshopSequenceSheet.Values.FirstOrDefault(x => clientItems.GetRowOrDefault(x.ResultItem.RowId)?.Name.GetText() is { } resultName && (resultName == itemName1 || resultName == itemName2));
             if (project.RowId == 0)
                 return;

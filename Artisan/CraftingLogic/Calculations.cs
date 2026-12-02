@@ -68,7 +68,7 @@ namespace Artisan.CraftingLogic
 
         public static int GetStartingQuality(Recipe recipe, int[] hqCount, RecipeLevelTable? lt = null)
         {
-            var itemSheet = Svc.Data.GetExcelSheet<Item>();
+            var itemSheet = LuminaSheets.Sheet<Item>();
             long sumLevelHQ = 0, sumLevel = 0, idx = 0;
             foreach (var i in recipe.Ingredients())
             {

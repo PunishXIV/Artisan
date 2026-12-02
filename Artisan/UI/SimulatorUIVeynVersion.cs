@@ -1,4 +1,5 @@
-﻿using Artisan.CraftingLogic;
+﻿using Artisan.RawInformation;
+using Artisan.CraftingLogic;
 using Artisan.GameInterop;
 using Artisan.RawInformation.Character;
 using Dalamud.Bindings.ImGui;
@@ -310,7 +311,7 @@ internal static class SimulatorUIVeynVersion
 
         var re = Operations.GetSelectedRecipeEntry();
         if (re != null)
-            return Svc.Data.GetExcelSheet<Recipe>()?.GetRow(re->RecipeId); // recipenote opened
+            return LuminaSheets.Sheet<Recipe>()?.GetRow(re->RecipeId); // recipenote opened
 
         return null;
     }

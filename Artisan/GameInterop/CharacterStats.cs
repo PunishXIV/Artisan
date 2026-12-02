@@ -59,7 +59,7 @@ public unsafe struct ItemStats
         if (ItemId == 0 || ItemId == 8575) //Eternity ring is weird?
             return;
 
-        Data = Svc.Data.GetExcelSheet<Item>()?.GetRow(ItemId);
+        Data = LuminaSheets.Sheet<Item>()?.GetRow(ItemId);
         if (Data == null)
             return;
          
@@ -86,7 +86,7 @@ public unsafe struct ItemStats
         Stats[1].Max = Math.Max(Stats[1].Base, (int)(0.5 + 0.001 * CharacterStatsUtils.StatCapModifiers[Data.Value.EquipSlotCategory.RowId, 1] * ilvl.Control));
         Stats[2].Max = Math.Max(Stats[2].Base, (int)(0.5 + 0.001 * CharacterStatsUtils.StatCapModifiers[Data.Value.EquipSlotCategory.RowId, 2] * ilvl.CP));
 
-        var sheetMat = Svc.Data.GetExcelSheet<Materia>();
+        var sheetMat = LuminaSheets.Sheet<Materia>();
         for (int i = 0; i < 5; ++i)
         {
             if (materia[i] == 0)
@@ -132,7 +132,7 @@ public unsafe struct ConsumableStats
         if (ItemId == 0)
             return;
 
-        Data = Svc.Data.GetExcelSheet<Item>()?.GetRow(ItemId);
+        Data = LuminaSheets.Sheet<Item>()?.GetRow(ItemId);
         if (Data == null)
             return;
 
@@ -182,7 +182,7 @@ public unsafe struct CharacterStats
         stats.Control = CharacterInfo.Control;
         stats.CP = (int)CharacterInfo.MaxCP;
         stats.Specialist = InventoryManager.Instance()->GetInventorySlot(InventoryType.EquippedItems, 13)->ItemId != 0; // specialist == job crystal equipped
-        stats.SplendorCosmic = Svc.Data.GetExcelSheet<Item>()?.GetRow(InventoryManager.Instance()->GetInventorySlot(InventoryType.EquippedItems, 0)->ItemId) is { LevelEquip: 90 or 100, Rarity: >= 4 };
+        stats.SplendorCosmic = LuminaSheets.Sheet<Item>()?.GetRow(InventoryManager.Instance()->GetInventorySlot(InventoryType.EquippedItems, 0)->ItemId) is { LevelEquip: 90 or 100, Rarity: >= 4 };
         stats.Manipulation = CharacterInfo.IsManipulationUnlocked(CharacterInfo.JobID);
 
         return stats;

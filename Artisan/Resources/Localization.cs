@@ -1,3 +1,4 @@
+using Artisan.Autocraft;
 using Artisan.RawInformation;
 using Dalamud.Game;
 using ECommons.DalamudServices;
@@ -46,7 +47,13 @@ namespace Artisan.Resources
             // Reload the cached game sheets so item, action and recipe names match the language just applied.
             var sheetLanguage = ResolveSheetLanguage(culture);
             if (LuminaSheets.RecipeSheet is not null && LuminaSheets.Language != sheetLanguage)
+            {
                 LuminaSheets.Init(sheetLanguage);
+
+                // Name lists built from the sheets at startup need rebuilding in the new language.
+                if (ConsumableChecker.Food is not null)
+                    ConsumableChecker.Init();
+            }
         }
 
         /// <summary>

@@ -119,14 +119,14 @@ internal unsafe static class RetainerHandlers
 {
     internal static bool? SelectQuit()
     {
-        var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRow(2383).Text.ToDalamudString().GetText(true);
+        var text = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Addon>().GetRow(2383).Text.ToDalamudString().GetText(true);
         return TrySelectSpecificEntry(text);
     }
 
     internal static bool? SelectEntrustItems()
     {
         //2378	Entrust or withdraw items.
-        var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRow(2378).Text.ToDalamudString().GetText(true);
+        var text = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Addon>().GetRow(2378).Text.ToDalamudString().GetText(true);
         return TrySelectSpecificEntry(text);
     }
 
@@ -171,7 +171,7 @@ internal unsafe static class RetainerHandlers
                             var label = MemoryHelper.ReadSeStringNullTerminated(new IntPtr(contextObj.String));
 
                             // Compared against the game's own menu text, so this must be the client's language rather than Artisan's.
-                            var clientAddon = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>();
+                            var clientAddon = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Addon>();
                             if (clientAddon.GetRow(98).Text == label.TextValue) indexOfRetrieveAll = looper;
                             if (clientAddon.GetRow(773).Text == label.TextValue) indexOfRetrieveQuantity = looper;
 
@@ -213,7 +213,7 @@ internal unsafe static class RetainerHandlers
     internal static bool? ClickCloseEntrustWindow()
     {
         //13530	Close Window
-        var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>().GetRow(13530).Text.ToDalamudString().GetText();
+        var text = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Addon>().GetRow(13530).Text.ToDalamudString().GetText();
         if (TryGetAddonByName<AtkUnitBase>("RetainerItemTransferProgress", out var addon) && IsAddonReady(addon))
         {
             var button = addon->GetComponentButtonById(9);// (AtkComponentButton*)addon->UldManager.NodeList[2]->GetComponent();

@@ -395,11 +395,11 @@ namespace Artisan.UI
                         var j = (Job)i;
                         for (uint l = 0; l <= 39; l++)
                         {
-                            var sheet = Svc.Data.GetExcelSheet<RecipeNotebookList>();
+                            var sheet = LuminaSheets.Sheet<RecipeNotebookList>();
                             uint row = (uint)(((i - 8)  * 40) + l);
                             if (sheet.TryGetRow(row, out var d))
                             {
-                                var division = Svc.Data.GetExcelSheet<NotebookDivision>().GetRow(l);
+                                var division = LuminaSheets.Sheet<NotebookDivision>().GetRow(l);
                                 int count = d.Count;
                                 if (count == 0)
                                     continue;
@@ -632,9 +632,9 @@ namespace Artisan.UI
                 if (ImGui.CollapsingHeader("Quest Data"))
                 {
                     var requiredQuests = CsvLoader.LoadResource<QuestRequiredItem>(CsvLoader.QuestRequiredItemResourceName, true, out var failed, out var exceptions, Svc.Data.GameData);
-                    foreach (var questCats in Svc.Data.GetExcelSheet<Quest>().Where(x => x.JournalGenre.RowId is >= 165 and <= 172).GroupBy(x => x.JournalGenre.RowId).OrderBy(x => x.Key))
+                    foreach (var questCats in LuminaSheets.Sheet<Quest>().Where(x => x.JournalGenre.RowId is >= 165 and <= 172).GroupBy(x => x.JournalGenre.RowId).OrderBy(x => x.Key))
                     {
-                        ImGuiEx.TextUnderlined($"{Svc.Data.GetExcelSheet<JournalGenre>().GetRow(questCats.Key).Name}");
+                        ImGuiEx.TextUnderlined($"{LuminaSheets.Sheet<JournalGenre>().GetRow(questCats.Key).Name}");
                         foreach (var quest in questCats.OrderBy(x => x.ClassJobLevel.First()))
                         {
                             var extQuest = requiredQuests.Where(x => x.QuestId == quest.RowId);
@@ -665,7 +665,7 @@ namespace Artisan.UI
                 ImGui.InputInt("Debug Value", ref DebugValue, 1, 10);
                 if (ImGui.Button($"Open Recipe"))
                 {
-                    PreCrafting.TaskSelectRecipe(Svc.Data.GetExcelSheet<Recipe>().GetRow((uint)DebugValue));
+                    PreCrafting.TaskSelectRecipe(LuminaSheets.Sheet<Recipe>().GetRow((uint)DebugValue));
                 }
 
                 ImGui.Text($"Item Count? {CraftingListUI.NumberOfIngredient((uint)DebugValue)}");
@@ -763,7 +763,7 @@ namespace Artisan.UI
 
         private static void DrawRecipeEntry(string tag, RecipeNoteRecipeEntry* e)
         {
-            var recipe = Svc.Data.GetExcelSheet<Recipe>()?.GetRow(e->RecipeId);
+            var recipe = LuminaSheets.Sheet<Recipe>()?.GetRow(e->RecipeId);
             using var n = ImRaii.TreeNode($"{tag}: {e->RecipeId} '{recipe?.ItemResult.Value.Name.ToDalamudString()}'###{tag}");
             if (!n)
                 return;
@@ -773,7 +773,7 @@ namespace Artisan.UI
             {
                 if (ing.NumTotal != 0)
                 {
-                    var item = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>()?.GetRow(ing.ItemId);
+                    var item = LuminaSheets.Sheet<Lumina.Excel.Sheets.Item>()?.GetRow(ing.ItemId);
                     using var n1 = ImRaii.TreeNode($"Ingredient {i}: {ing.ItemId} '{item?.Name}' (ilvl={item?.LevelItem.RowId}, hq={item?.CanBeHq}), max={ing.NumTotal}, nq={ing.NumAssignedNQ}/{ing.NumAvailableNQ}, hq={ing.NumAssignedHQ}/{ing.NumAvailableHQ}###ingy{ing.ItemId}");
                     if (n1)
                     {

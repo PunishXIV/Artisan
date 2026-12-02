@@ -90,7 +90,7 @@ public static unsafe class Crafting
     public static CraftState BuildCraftStateForRecipe(CharacterStats stats, Job job, Recipe recipe)
     {
         stats.Level = stats.Level == default ? CharacterInfo.JobLevel(job) : stats.Level;
-        var lt = recipe.Number == 0 && stats.Level < 100 ? Svc.Data.GetExcelSheet<RecipeLevelTable>().First(x => x.ClassJobLevel == stats.Level) : recipe.RecipeLevelTable.Value;
+        var lt = recipe.Number == 0 && stats.Level < 100 ? LuminaSheets.Sheet<RecipeLevelTable>().First(x => x.ClassJobLevel == stats.Level) : recipe.RecipeLevelTable.Value;
         bool recipeHasExtraAction = recipe.MissionHasExtraAction(out var act);
         var res = new CraftState()
         {
@@ -730,7 +730,7 @@ public static unsafe class Crafting
                     Svc.Log.Debug($"Starting craft: recipe #{startPayload->RecipeId}, initial quality {startPayload->StartingQuality}, u8={startPayload->u8}");
                     if (CurRecipe != null)
                         Svc.Log.Error($"Unexpected non-null recipe when receiving {*payload} message");
-                    CurRecipe = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Recipe>()?.GetRow(startPayload->RecipeId);
+                    CurRecipe = LuminaSheets.Sheet<Lumina.Excel.Sheets.Recipe>()?.GetRow(startPayload->RecipeId);
                     if (CurRecipe == null)
                         Svc.Log.Error($"Failed to find recipe #{startPayload->RecipeId}");
 
@@ -828,7 +828,7 @@ public static unsafe class Crafting
                     Svc.Log.Debug($"Starting quicksynth: recipe #{quickSynthPayload->RecipeId}, count {quickSynthPayload->MaxCount}");
                     if (CurRecipe != null)
                         Svc.Log.Error($"Unexpected non-null recipe when receiving {*payload} message");
-                    CurRecipe = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Recipe>()?.GetRow(quickSynthPayload->RecipeId);
+                    CurRecipe = LuminaSheets.Sheet<Lumina.Excel.Sheets.Recipe>()?.GetRow(quickSynthPayload->RecipeId);
                     if (CurRecipe == null)
                         Svc.Log.Error($"Failed to find recipe #{quickSynthPayload->RecipeId}");
                     break;
