@@ -214,6 +214,11 @@ namespace Artisan
         public static Configuration Load()
         {
             var fallback = Svc.PluginInterface.GetPluginConfig() as Configuration ?? new();
+
+            // Fresh install: nothing to read yet, the file gets written on the first save.
+            if (!File.Exists(Svc.PluginInterface.ConfigFile.FullName))
+                return fallback;
+
             try
             {
                 var contents = File.ReadAllText(Svc.PluginInterface.ConfigFile.FullName);
