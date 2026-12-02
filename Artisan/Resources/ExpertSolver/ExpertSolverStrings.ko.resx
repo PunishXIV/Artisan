@@ -1,0 +1,493 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowFinishingWithSRapidSynthesisWhenOut" xml:space="preserve">
+    <value>다른 수단이 없을 때 [s!RapidSynthesis](으)로 마무리 허용</value>
+  </data>
+  <data name="AnExpertSolverProfileIsASnapshot" xml:space="preserve">
+    <value>전문가 솔버 프로필은 특정 전문가 솔버 설정의 스냅샷, 즉 '로드아웃'입니다. 매크로처럼 특정 고난도 레시피에 서로 다른 프로필을 지정할 수 있습니다.</value>
+  </data>
+  <data name="AtThisManyXStacks10To" xml:space="preserve">
+    <value>{0} 중첩이 이 수일 때 (10은 비활성화)</value>
+  </data>
+  <data name="ByDefaultCosmicExplorationSettingsAreTracked" xml:space="preserve">
+    <value>기본적으로 우주 탐사 설정은 레시피별로 기록됩니다. 대신 아래 설정을 사용하려면 이 옵션을 켜세요.</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSInnovationTo" xml:space="preserve">
+    <value>주의: 상태 데이터를 수집하기 위해 [s!Innovation]만 연속으로 사용합니다. [s!Observe]보다 빠릅니다.</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSObserveAnd" xml:space="preserve">
+    <value>주의: 상태 데이터를 수집하기 위해 [s!Observe]와(과) [s!TricksOfTrade]만 연속으로 사용합니다.</value>
+  </data>
+  <data name="DEBUGInnovationOnly" xml:space="preserve">
+    <value>DEBUG: 혁신만</value>
+  </data>
+  <data name="DEBUGObserveOnly" xml:space="preserve">
+    <value>DEBUG: 경과 관찰만</value>
+  </data>
+  <data name="EitherActionDefaultsToSGroundworkOn" xml:space="preserve">
+    <value>'둘 중 하나'는 {0}이(가) 중립일 때 기본적으로 [s!Groundwork]을(를) 사용합니다.</value>
+  </data>
+  <data name="EnablingThisOptionIsGenerallyMoreEfficient" xml:space="preserve">
+    <value>보통은 이 옵션을 켜는 편이 더 효율적입니다.</value>
+  </data>
+  <data name="EnablingThisUsesMoreCPButLess" xml:space="preserve">
+    <value>켜면 CP는 더 쓰지만 {0}은(는) 덜 쓰며, 비용이 큰 {0} 관련 기술을 쓰지 않아도 될 수 있습니다.</value>
+  </data>
+  <data name="EnsureXIsFinished" xml:space="preserve">
+    <value>{0} 완료 보장:</value>
+  </data>
+  <data name="ExpertRecipesHaveThisIconInThe" xml:space="preserve">
+    <value>고난도 레시피는 제작 수첩에 이 아이콘이 표시됩니다:</value>
+  </data>
+  <data name="ExSInnovationSObserveSAdvancedTouch" xml:space="preserve">
+    <value>예: [s!Innovation] → [s!Observe] → [s!AdvancedTouch].</value>
+  </data>
+  <data name="Finisher" xml:space="preserve">
+    <value>마무리</value>
+  </data>
+  <data name="FishesForCPliantAndCPrimed" xml:space="preserve">
+    <value>[c!Pliant](해당 옵션이 켜져 있으면 [c!Primed]도)을(를) 노립니다.</value>
+  </data>
+  <data name="FishesForCPliantAndPossiblyC" xml:space="preserve">
+    <value>[c!Pliant](경우에 따라 [c!Primed]도)을(를) 노립니다.</value>
+  </data>
+  <data name="ForSByregotsBlessingAsAMakeshiftS" xml:space="preserve">
+    <value>[s!ByregotsBlessing]용, 임시 [s!GreatStrides] 대용으로</value>
+  </data>
+  <data name="ForSTricksOfTradeIfReallyLowOn" xml:space="preserve">
+    <value>CP가 매우 부족할 때 [s!TricksOfTrade]용으로</value>
+  </data>
+  <data name="FreeSPreparatoryTouchRefersToS" xml:space="preserve">
+    <value>'무료' [s!PreparatoryTouch]은(는) [s!TrainedPerfection]을(를) 뜻하며, {0} 이전 단계 설정에서 켤 수 있습니다.</value>
+  </data>
+  <data name="IconInTheCraftingLog" xml:space="preserve">
+    <value>아이콘이 있는 레시피(제작 수첩).</value>
+  </data>
+  <data name="IfBeingUsedMoreThanOnceThe" xml:space="preserve">
+    <value>여러 번 사용하는 경우, 버프가 끝나면 즉시 다시 겁니다.</value>
+  </data>
+  <data name="IfDisabledActionsThatRestoreOrRequire" xml:space="preserve">
+    <value>끄면 {0}을(를) 회복하거나 {0}을(를) 소모하지 않는 기술은 {1}와(과) 관계없이 즉시 사용됩니다.</value>
+  </data>
+  <data name="IfDisabledCGoodWillBeUsed" xml:space="preserve">
+    <value>끄면 {0}이(가) 남아 있어도 [c!Good]은(는) [s!PreciseTouch] 또는 [s!TricksOfTrade](다른 설정에서 허용한 경우)에 사용됩니다.</value>
+  </data>
+  <data name="IfDisabledSManipulationWillBeUsed" xml:space="preserve">
+    <value>끄면 [s!Manipulation]은(는) {0}와(과) 관계없이 즉시 사용됩니다.</value>
+  </data>
+  <data name="IfDisabledTheSolverWillDoNothing" xml:space="preserve">
+    <value>끄면 솔버는 대신 아무것도 하지 않으며, 이 때문에 자리 비움 고난도 제작이 중단될 수 있습니다. CP나 {0}이(가) 남지 않았을 때만 발동하므로 보통은 켜도 안전합니다.</value>
+  </data>
+  <data name="IfDisabledTheSolverWillPrioritizeA" xml:space="preserve">
+    <value>끄면 솔버는 버프 기술을 우선하고 [c!Good] 턴을 {0} 또는 {1}에 사용합니다.</value>
+  </data>
+  <data name="IfThisIsDisabledSManipulationWill" xml:space="preserve">
+    <value>이 옵션을 끄면 [s!MuscleMemory] 효과 중에는 [c!Pliant]일 때만 [s!Manipulation]을(를) 사용합니다.</value>
+  </data>
+  <data name="IMPORTANTTheseAreNotAdvancedSettingsOr" xml:space="preserve">
+    <value>중요: 이것은 고급 설정이나 '숙련 사용자'용 프로필이 아닙니다. 고난도 레시피 솔버 전용입니다.</value>
+  </data>
+  <data name="IMPORTANTTheseSettingsHaveBeenSelectedFor" xml:space="preserve">
+    <value>중요: 이 설정들은 최적의 성능을 내도록 선택된 것입니다. 변경하면 솔버 성능이 크게 떨어질 수 있습니다. 사용에 따른 책임은 본인에게 있습니다.</value>
+  </data>
+  <data name="InvokedWhenSGreatStridesSByregotsBlessingWould" xml:space="preserve">
+    <value>[s!GreatStrides] + [s!ByregotsBlessing](으)로 목표에 닿을 수 있지만 [s!GreatStrides](이)나 일반 [s!Observe]에 쓸 CP가 부족할 때 발동합니다.</value>
+  </data>
+  <data name="InvokedWhenTotallyOutOfOtherOptions" xml:space="preserve">
+    <value>다른 수단이 전혀 없고 [s!ByregotsBlessing](으)로도 {0}이(가) 부족할 때 발동합니다.</value>
+  </data>
+  <data name="IshgardianRestoration" xml:space="preserve">
+    <value>이슈가르드 부흥</value>
+  </data>
+  <data name="IUnderstandLetMeIn" xml:space="preserve">
+    <value>이해했습니다. 들어가겠습니다</value>
+  </data>
+  <data name="LeftClickAProfileToEditRight" xml:space="preserve">
+    <value>프로필을 왼쪽 클릭하면 편집합니다. 오른쪽 클릭하면 편집하지 않고 선택합니다.</value>
+  </data>
+  <data name="LessEfficientThanSPreciseTouchDespiteThe" xml:space="preserve">
+    <value>품질이 크게 오르지만 [s!PreciseTouch]보다 효율이 낮습니다.</value>
+  </data>
+  <data name="LooksForCCenteredCSturdyC" xml:space="preserve">
+    <value>[c!Centered], [c!Sturdy]/[c!Robust] 또는 [c!Malleable]을(를) 기다립니다.</value>
+  </data>
+  <data name="LooksForCGoodOrCPliant" xml:space="preserve">
+    <value>[s!PreparatoryTouch]을(를) 위해 [c!Good] 또는 [c!Pliant]을(를) 기다립니다.</value>
+  </data>
+  <data name="LooksForCMalleableForSGroundwork" xml:space="preserve">
+    <value>[s!Groundwork]을(를) 위해 [c!Malleable]을(를) 기다립니다.</value>
+  </data>
+  <data name="MainRotationPreXPhase" xml:space="preserve">
+    <value>주 로테이션 - {0} 이전 단계</value>
+  </data>
+  <data name="MainRotationXPhase" xml:space="preserve">
+    <value>주 로테이션 - {0} 단계</value>
+  </data>
+  <data name="MaxOutCosmicExplorationRecipesInsteadOf" xml:space="preserve">
+    <value>우주 탐사 레시피를 3단계에서 멈추지 않고 최대까지 올리기</value>
+  </data>
+  <data name="MaxOutIshgardRestorationRecipesInsteadOf" xml:space="preserve">
+    <value>이슈가르드 부흥 레시피를 최고 단계에서 멈추지 않고 최대까지 올리기</value>
+  </data>
+  <data name="MaxUsesPerCraft" xml:space="preserve">
+    <value>제작당 최대 사용 횟수</value>
+  </data>
+  <data name="N1ForNoLimit0ToDisable" xml:space="preserve">
+    <value>(-1은 제한 없음, 0은 비활성화)</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>이름:</value>
+  </data>
+  <data name="NormallyTheSolverWillUseEachX" xml:space="preserve">
+    <value>보통 솔버는 각 {0}을(를) 상황에 맞게 {1} 또는 {2}을(를) 올리는 데 사용합니다.</value>
+  </data>
+  <data name="NumberOfSteps" xml:space="preserve">
+    <value>단계 수</value>
+  </data>
+  <data name="OnAnyOtherX" xml:space="preserve">
+    <value>그 밖의 {0}일 때</value>
+  </data>
+  <data name="OnCGoodOmenPrioritizeSObserveS" xml:space="preserve">
+    <value>[c!GoodOmen]일 때 버프가 없으면 [s!Observe] → [s!TricksOfTrade] 우선</value>
+  </data>
+  <data name="OnCPrimed" xml:space="preserve">
+    <value>[c!Primed]일 때</value>
+  </data>
+  <data name="OnlyAtXXStacks" xml:space="preserve">
+    <value>{0} 중첩이 X 이하일 때만</value>
+  </data>
+  <data name="Opener" xml:space="preserve">
+    <value>오프너</value>
+  </data>
+  <data name="OpenerAction" xml:space="preserve">
+    <value>오프너 기술:</value>
+  </data>
+  <data name="OverriddenByThePrioritizeXSettingIf" xml:space="preserve">
+    <value>'{0} 우선' 설정이 켜져 있으면 그 설정이 우선합니다.</value>
+  </data>
+  <data name="OverridePerRecipeCosmicExplorationSettings" xml:space="preserve">
+    <value>레시피별 우주 탐사 설정 덮어쓰기</value>
+  </data>
+  <data name="PreferSObserveSAdvancedTouchOverS" xml:space="preserve">
+    <value>[s!PrudentTouch]보다 [s!Observe] → [s!AdvancedTouch] 우선</value>
+  </data>
+  <data name="PrioritizeSImmaculateMendWhenMissingThisMuch" xml:space="preserve">
+    <value>{0}이(가) 이만큼 줄었을 때 [s!ImmaculateMend] 우선</value>
+  </data>
+  <data name="ProfilesLetYouSetDifferentExpertSolver" xml:space="preserve">
+    <value>프로필을 사용하면 레시피마다 다른 전문가 솔버 설정을 쓸 수 있습니다. 숙련 사용자를 위한 기능이며, 전문가 솔버는 거의 모든 경우에 '그냥 잘 작동'할 것입니다.</value>
+  </data>
+  <data name="ResetExpertSolverSettingsToDefault" xml:space="preserve">
+    <value>전문가 솔버 설정을 기본값으로 초기화</value>
+  </data>
+  <data name="ResetToArtisanDefaultExpertSettings" xml:space="preserve">
+    <value>Artisan 기본 전문가 설정으로 초기화</value>
+  </data>
+  <data name="ResetToGlobalExpertSettings" xml:space="preserve">
+    <value>전역 전문가 설정으로 초기화</value>
+  </data>
+  <data name="ReUpSManipulationWithThisMany" xml:space="preserve">
+    <value>남은 턴이 이 수일 때 [s!Manipulation] 다시 사용</value>
+  </data>
+  <data name="SavingSQuickInnovationForAnEmergencyS" xml:space="preserve">
+    <value>[s!QuickInnovation]을(를) 마무리 단계의 비상용 [s!ByregotsBlessing]을(를) 위해 아껴 두는 것이 가장 효율적이지만, 꼭 필요하지 않을 수도 있습니다.</value>
+  </data>
+  <data name="SetTo0ToDisable" xml:space="preserve">
+    <value>0으로 설정하면 비활성화됩니다.</value>
+  </data>
+  <data name="SetAfterTheSpecialOpenerAction" xml:space="preserve">
+    <value>특수 오프너 기술 후</value>
+  </data>
+  <data name="SetAfterXSteps" xml:space="preserve">
+    <value>X단계 후</value>
+  </data>
+  <data name="SetAlways" xml:space="preserve">
+    <value>항상</value>
+  </data>
+  <data name="SetAlwaysUseX" xml:space="preserve">
+    <value>항상 {0} 사용</value>
+  </data>
+  <data name="SetAtTheStartOfTheXPhase" xml:space="preserve">
+    <value>{0} 단계 시작 시</value>
+  </data>
+  <data name="SetDontUseX" xml:space="preserve">
+    <value>{0} 사용 안 함</value>
+  </data>
+  <data name="SetDontUseXJustKeepGoing" xml:space="preserve">
+    <value>{0}을(를) 쓰지 않고 그대로 진행</value>
+  </data>
+  <data name="SetDontUseXSaveForFinisher" xml:space="preserve">
+    <value>{0} 사용 안 함 (마무리용으로 아껴 둠)</value>
+  </data>
+  <data name="SetForceProgressASAPAfterOpener" xml:space="preserve">
+    <value>오프너 후 최대한 빨리 진행도 강제</value>
+  </data>
+  <data name="SetForceProgressUponReaching10XStacks" xml:space="preserve">
+    <value>{0} 10중첩에 도달하면 진행도 강제</value>
+  </data>
+  <data name="SetNever" xml:space="preserve">
+    <value>안 함</value>
+  </data>
+  <data name="SetNeverForceProgress" xml:space="preserve">
+    <value>진행도를 강제로 올리지 않음</value>
+  </data>
+  <data name="SetOnlyIfTheRecipeDoesNotHaveX" xml:space="preserve">
+    <value>레시피에 {0}이(가) 없을 때만</value>
+  </data>
+  <data name="SetOnlyUseXOnFreeX" xml:space="preserve">
+    <value>무료 {1}에만 {0} 사용</value>
+  </data>
+  <data name="SetTPEarlyEitherActionBasedOnX" xml:space="preserve">
+    <value>(초반) {0}에 따라 둘 중 하나</value>
+  </data>
+  <data name="SetTPEarlyX" xml:space="preserve">
+    <value>(초반) {0}</value>
+  </data>
+  <data name="SetTPEarlyXBuildX" xml:space="preserve">
+    <value>(초반) {0} ({1} 쌓기)</value>
+  </data>
+  <data name="SetTPLateOptimalXActionAtMaxX" xml:space="preserve">
+    <value>(후반) {1} 최대일 때 최적의 {0} 기술 ({0} 중시)</value>
+  </data>
+  <data name="SetUseXAsLongAsXIsOn" xml:space="preserve">
+    <value>{1}이(가) 걸려 있는 동안 {0} 사용</value>
+  </data>
+  <data name="SetUseXForABetterXAsLongAsXIsntOn" xml:space="preserve">
+    <value>{2}이(가) 걸려 있지 않으면 더 좋은 {1}을(를) 위해 {0} 사용</value>
+  </data>
+  <data name="SetUseXForABetterXEvenDuringX" xml:space="preserve">
+    <value>{2} 중에도 더 좋은 {1}을(를) 위해 {0} 사용</value>
+  </data>
+  <data name="SetUseXOnAnyQualityAction" xml:space="preserve">
+    <value>모든 품질 기술에 {0} 사용</value>
+  </data>
+  <data name="SetUseXRegardlessOfBuffs" xml:space="preserve">
+    <value>버프와 관계없이 {0} 사용</value>
+  </data>
+  <data name="SManipulation" xml:space="preserve">
+    <value>[s!Manipulation]</value>
+  </data>
+  <data name="SMaterialMiracleUsage" xml:space="preserve">
+    <value>[s!MaterialMiracle] 사용:</value>
+  </data>
+  <data name="SObserveThisManyTimesForBetter" xml:space="preserve">
+    <value>[s!TrainedPerfection] 중 더 좋은 {0}을(를) 위해 [s!Observe]을(를) 사용할 횟수 (0은 비활성화)</value>
+  </data>
+  <data name="SpecificallyIfASingleSIntensiveSynthesis" xml:space="preserve">
+    <value>구체적으로는, 제작 후반인데도 [s!Veneration] 없이는 [s!IntensiveSynthesis] 한 번으로 제작을 끝낼 수 없는 경우입니다.</value>
+  </data>
+  <data name="SpecificallyIfTheUpcomingCGoodSteps" xml:space="preserve">
+    <value>구체적으로는, 다가올 [c!Good] 단계의 [s!IntensiveSynthesis]이(가) [s!Veneration] 없이는 {0}을(를) 최대로 채우지 못하는 경우입니다.</value>
+  </data>
+  <data name="SRapidSynthesisWillStillBeUsedIf" xml:space="preserve">
+    <value>마지막 단계가 [c!Centered](이)면 그래도 [s!RapidSynthesis]을(를) 사용합니다.</value>
+  </data>
+  <data name="SSteadyHandWillBeUsedASAPTo" xml:space="preserve">
+    <value>[s!RapidSynthesis]을(를) 확실히 성공시키기 위해 [s!SteadyHand]을(를) 최대한 빨리 사용합니다.</value>
+  </data>
+  <data name="SVeneration" xml:space="preserve">
+    <value>[s!Veneration]</value>
+  </data>
+  <data name="TheExpertRecipeSolverIsNotAn" xml:space="preserve">
+    <value>고난도 레시피 솔버는 표준 솔버의 대안이 아닙니다. 고난도 레시피에만 사용됩니다.</value>
+  </data>
+  <data name="TheLateOptionWillTryToUse" xml:space="preserve">
+    <value>'(후반)' 옵션은 [s!Innovation]와(과) [s!GreatStrides] 효과 중에 [s!PreparatoryTouch]을(를) 사용하려고 시도합니다.</value>
+  </data>
+  <data name="TheseSettingsApplyAfterReachingMaxX" xml:space="preserve">
+    <value>이 설정들은 {0} 중첩이 최대에 도달한 뒤에 적용됩니다.</value>
+  </data>
+  <data name="TheseSettingsApplyAfterTheOpenerBut" xml:space="preserve">
+    <value>이 설정들은 오프너 이후, {0} 중첩이 최대에 도달하기 전에 적용됩니다.</value>
+  </data>
+  <data name="TheseSettingsApplyWhenCloseToMax" xml:space="preserve">
+    <value>이 설정들은 {0}이(가) 최대에 가깝거나 다른 수단이 없을 때 적용됩니다.</value>
+  </data>
+  <data name="TheSolverWillStillOnlyUseThese" xml:space="preserve">
+    <value>솔버는 여전히 알맞은 {0}일 때만 이 기술들을 사용합니다.</value>
+  </data>
+  <data name="ThisSavesXAtTheCostOf" xml:space="preserve">
+    <value>[s!MuscleMemory] 단계를 쓰는 대신 {0}을(를) 아낍니다.</value>
+  </data>
+  <data name="ThisSolverOnlyAppliesToRecipesWith" xml:space="preserve">
+    <value>이 솔버는 다음 레시피에만 적용됩니다:</value>
+  </data>
+  <data name="ThisWillTryToMaximiseQualityTo" xml:space="preserve">
+    <value>더 많은 부흥 점수를 얻기 위해 품질을 최대로 올리려고 시도합니다.</value>
+  </data>
+  <data name="UnderCGoodSInnovationSGreatStrides" xml:space="preserve">
+    <value>[c!Good] + [s!Innovation] + [s!GreatStrides]일 때</value>
+  </data>
+  <data name="UnderCSturdyCRobustSInnovation" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust] + [s!Innovation]일 때</value>
+  </data>
+  <data name="UnderSInnovationAtMaxXStacks" xml:space="preserve">
+    <value>다만 {3} 중첩이 최대이고 [s!Innovation] 효과 중일 때는 {1}을(를) 올릴 기회가 더 적습니다.</value>
+  </data>
+  <data name="UseExpertSolverProfiles" xml:space="preserve">
+    <value>전문가 솔버 프로필 사용</value>
+  </data>
+  <data name="UseSCarefulObservationToTryAndProc" xml:space="preserve">
+    <value>[s!CarefulObservation]을(를) 사용해 [c!Good]을(를) 노리기:</value>
+  </data>
+  <data name="UseSGreatStridesBeforeNonFinisherX" xml:space="preserve">
+    <value>마무리가 아닌 {0} 콤보 전에 [s!GreatStrides] 사용</value>
+  </data>
+  <data name="UseSHastyTouchAndSDaringTouch" xml:space="preserve">
+    <value>[s!HastyTouch]와(과) [s!DaringTouch] 사용:</value>
+  </data>
+  <data name="UseSHeartAndSoulToForceSPreciseTouch" xml:space="preserve">
+    <value>[s!HeartAndSoul]을(를) 사용해 [s!PreciseTouch] 강제 사용:</value>
+  </data>
+  <data name="UseSInnovationWithXXStacks" xml:space="preserve">
+    <value>{0} 중첩이 X 이상일 때 [s!Innovation] 사용 (10은 비활성화):</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimed" xml:space="preserve">
+    <value>[c!Primed]일 때 [s!Manipulation] 사용:</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimedIf" xml:space="preserve">
+    <value>회복된 {0}을(를) 효과적으로 쓸 만큼 CP가 남아 있으면 [c!Primed]일 때 [s!Manipulation] 사용</value>
+  </data>
+  <data name="UseSPreparatoryTouch" xml:space="preserve">
+    <value>[s!PreparatoryTouch] 사용:</value>
+  </data>
+  <data name="UseSQuickInnovationBeforeSReflect" xml:space="preserve">
+    <value>[s!Reflect] 전에 [s!QuickInnovation] 사용</value>
+  </data>
+  <data name="UseSQuickInnovationToFinishWhenLow" xml:space="preserve">
+    <value>CP가 부족할 때 [s!QuickInnovation](으)로 마무리</value>
+  </data>
+  <data name="UseSTrainedPerfectionOn" xml:space="preserve">
+    <value>[s!TrainedPerfection] 사용 대상:</value>
+  </data>
+  <data name="UseSVenerationDuringCGoodOmenWith" xml:space="preserve">
+    <value>{0}이(가) 크게 부족하면 [c!GoodOmen]일 때 [s!Veneration] 사용</value>
+  </data>
+  <data name="UseSVenerationWhenForcingXWith" xml:space="preserve">
+    <value>진행도가 크게 부족한 상태에서 {0}을(를) 강제로 올릴 때 [s!Veneration] 사용</value>
+  </data>
+  <data name="UseSVenerationWithLargeXDeficit" xml:space="preserve">
+    <value>{0}이(가) 크게 부족할 때 [s!Veneration] 사용</value>
+  </data>
+  <data name="UseSWasteNot" xml:space="preserve">
+    <value>[s!WasteNot] 사용:</value>
+  </data>
+  <data name="UseTheseSkillsOnlyIfSMuscleMemory" xml:space="preserve">
+    <value>[s!MuscleMemory]의 남은 단계가 이 수보다 많을 때만 이 기술들 사용:</value>
+  </data>
+  <data name="UseThisSettingToEnsureXFinishes" xml:space="preserve">
+    <value>이 설정을 사용하면 {1}이(가) 원하는 시점에 끝나도록 할 수 있습니다.</value>
+  </data>
+  <data name="When1StepLeftOnSMuscleMemory" xml:space="preserve">
+    <value>[s!MuscleMemory]이(가) 1단계 남았고 [c!Centered]이(가) 아닐 때 [s!IntensiveSynthesis] 사용 (필요하면 [s!HeartAndSoul] 경유)</value>
+  </data>
+  <data name="WhenCCentered85Success10X" xml:space="preserve">
+    <value>[c!Centered]일 때 (성공률 85%, {0} 10)</value>
+  </data>
+  <data name="WhenCGoodAndOnlySGreatStrides" xml:space="preserve">
+    <value>[c!Good]이고 [s!GreatStrides]만 걸려 있을 때:</value>
+  </data>
+  <data name="WhenCGoodAndStillWorkingOn" xml:space="preserve">
+    <value>[c!Good]이고 아직 {0}을(를) 올리는 중일 때:</value>
+  </data>
+  <data name="WhenCGoodPrioritizeSIntensiveSynthesis400" xml:space="preserve">
+    <value>[c!Good]일 때 [s!RapidSynthesis](500%)보다 [s!IntensiveSynthesis](400%) 우선</value>
+  </data>
+  <data name="WhenCGoodUseSPreciseTouch" xml:space="preserve">
+    <value>[c!Good]일 때 [s!PreciseTouch] 사용:</value>
+  </data>
+  <data name="WhenCMalleableUseSHeartAndSoulS" xml:space="preserve">
+    <value>[c!Malleable]일 때 [s!HeartAndSoul] → [s!IntensiveSynthesis] 사용 (가능한 경우)</value>
+  </data>
+  <data name="WhenCNormalOrOtherIrrelevantX" xml:space="preserve">
+    <value>[c!Normal](이)나 그 밖의 무관한 {0}일 때 [s!RapidSynthesis] 대신 [s!Observe] 사용</value>
+  </data>
+  <data name="WhenCPrimedAndSVenerationIs" xml:space="preserve">
+    <value>[c!Primed]이고 [s!Veneration]이(가) 이미 걸려 있을 때 [s!Manipulation] 사용</value>
+  </data>
+  <data name="WhenCSturdyCRobust" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust]일 때</value>
+  </data>
+  <data name="WhenCSturdyCRobust60Success" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust]일 때 (성공률 60%, {0} 5)</value>
+  </data>
+  <data name="WhenForcingXSObserveThisMany" xml:space="preserve">
+    <value>{1}을(를) 강제로 올릴 때, [s!RapidSynthesis]에 더 좋은 {0}을(를) 위해 [s!Observe]을(를) 사용할 횟수:</value>
+  </data>
+  <data name="WhenTheresNotEnoughCPToUse" xml:space="preserve">
+    <value>[s!Innovation] 및/또는 [s!GreatStrides]을(를) 쓸 CP는 부족하지만 [s!QuickInnovation](으)로 {0} 목표에 닿을 수 있을 때.</value>
+  </data>
+  <data name="WhenToStart" xml:space="preserve">
+    <value>시작 시점</value>
+  </data>
+  <data name="WhenXIsCriticalUseSObserve" xml:space="preserve">
+    <value>{0}이(가) 위험 수준일 때 [s!Manipulation]에 유리한 {1}을(를) 노려 [s!Observe] 사용</value>
+  </data>
+  <data name="WhenXIsVeryLowUseS" xml:space="preserve">
+    <value>{0}이(가) 매우 낮을 때 {0} 회복에 유리한 {1}을(를) 노려 [s!Observe] 사용</value>
+  </data>
+  <data name="WhenXStartsToRunLowAnd" xml:space="preserve">
+    <value>{0}이(가) 부족해지기 시작해 [s!RapidSynthesis]을(를) 써야 할 때:</value>
+  </data>
+  <data name="WhileTheSMuscleMemoryBuffIsActive" xml:space="preserve">
+    <value>[s!MuscleMemory] 버프 효과 중:</value>
+  </data>
+</root>

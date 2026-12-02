@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionUsage" xml:space="preserve">
+    <value>技能使用</value>
+  </data>
+  <data name="AddNewItemsToListsThisMany" xml:space="preserve">
+    <value>通过右键菜单向清单添加新物品时的添加次数</value>
+  </data>
+  <data name="ArtisanWillRequireTheConfiguredFoodManual" xml:space="preserve">
+    <value>Artisan 将要求必须有已配置的食物、指南和药品，找不到时拒绝制作。</value>
+  </data>
+  <data name="ArtisanWindows" xml:space="preserve">
+    <value>Artisan 窗口</value>
+  </data>
+  <data name="AutomaticActionExecutionMode2" xml:space="preserve">
+    <value>自动技能执行模式</value>
+  </data>
+  <data name="AutomaticallyAdjustAllSubCraftsAfterChanging" xml:space="preserve">
+    <value>更改数量后自动调整所有半成品</value>
+  </data>
+  <data name="AutomaticallyExtractMateriaFromSpiritbonded" xml:space="preserve">
+    <value>自动从精炼度已满的装备中精制魔晶石</value>
+  </data>
+  <data name="AutomaticallyRepairGear" xml:space="preserve">
+    <value>自动修理装备</value>
+  </data>
+  <data name="AutomaticallyUseEachRecommendedActionInsteadOf" xml:space="preserve">
+    <value>自动使用每个推荐技能，而不是高亮显示。</value>
+  </data>
+  <data name="Automation" xml:space="preserve">
+    <value>自动化</value>
+  </data>
+  <data name="CExcellent" xml:space="preserve">
+    <value>[c!Excellent]</value>
+  </data>
+  <data name="CGood" xml:space="preserve">
+    <value>[c!Good]</value>
+  </data>
+  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
+    <value>只有在查看过某个清单的材料表之后，列设置才会生效。</value>
+  </data>
+  <data name="Consumables" xml:space="preserve">
+    <value>消耗品</value>
+  </data>
+  <data name="DefaultConsumables" xml:space="preserve">
+    <value>默认消耗品</value>
+  </data>
+  <data name="DefaultEnableColourValidation" xml:space="preserve">
+    <value>默认：启用“颜色校验”</value>
+  </data>
+  <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
+    <value>默认：启用“仅显示 HQ 制作品”</value>
+  </data>
+  <data name="DefaultHideCategoryColumn" xml:space="preserve">
+    <value>默认：隐藏“类别”列</value>
+  </data>
+  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
+    <value>默认：隐藏“采集区域”列</value>
+  </data>
+  <data name="DefaultHideIDColumn" xml:space="preserve">
+    <value>默认：隐藏“ID”列</value>
+  </data>
+  <data name="DefaultHideInventoryColumn" xml:space="preserve">
+    <value>默认：隐藏“背包”列</value>
+  </data>
+  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
+    <value>默认：隐藏“可制作数量”列</value>
+  </data>
+  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
+    <value>默认：隐藏“尚需数量”列</value>
+  </data>
+  <data name="DefaultHideRetainersColumn" xml:space="preserve">
+    <value>默认：隐藏“雇员”列</value>
+  </data>
+  <data name="DefaultHideSourcesColumn" xml:space="preserve">
+    <value>默认：隐藏“来源”列</value>
+  </data>
+  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
+    <value>默认：隐藏“用于制作”列</value>
+  </data>
+  <data name="DelayBeforeResumingSeconds" xml:space="preserve">
+    <value>恢复前的延迟（秒）</value>
+  </data>
+  <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
+    <value>清单制作之间的延迟（秒）</value>
+  </data>
+  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
+    <value>禁用 Allagan Tools 与制作清单的集成</value>
+  </data>
+  <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
+    <value>禁用为特殊配方自动装备所需物品</value>
+  </data>
+  <data name="DisableContextMenuOptions" xml:space="preserve">
+    <value>禁用右键菜单选项</value>
+  </data>
+  <data name="DisableCustomTheme" xml:space="preserve">
+    <value>禁用自定义主题</value>
+  </data>
+  <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
+    <value>任务搜索器就绪时禁用连续制作并暂停清单</value>
+  </data>
+  <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
+    <value>无法修理时禁用连续制作</value>
+  </data>
+  <data name="DisableHighlightingBox" xml:space="preserve">
+    <value>禁用高亮框</value>
+  </data>
+  <data name="DisableRecommendationToasts" xml:space="preserve">
+    <value>禁用推荐提示弹窗</value>
+  </data>
+  <data name="DockMiniMenuPositionToCraftingLog" xml:space="preserve">
+    <value>将迷你菜单位置停靠到制作笔记</value>
+  </data>
+  <data name="DontUseConsumablesWhenLevelDifferenceWith" xml:space="preserve">
+    <value>与配方的等级差大于此值时不使用消耗品</value>
+  </data>
+  <data name="Durability" xml:space="preserve">
+    <value>耐久</value>
+  </data>
+  <data name="EnableHoverPreviewInManualMode" xml:space="preserve">
+    <value>在手动模式下启用悬停预览</value>
+  </data>
+  <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
+    <value>连续制作是指在完成一次后继续制作同一物品的功能，即“制作 X 次”。</value>
+  </data>
+  <data name="EnforceConsumables" xml:space="preserve">
+    <value>强制要求消耗品</value>
+  </data>
+  <data name="ExamplesIncludeTheIxalSocietyQuestAnd" xml:space="preserve">
+    <value>例如鸟人族友好部族任务和晓月之终途的古武工具配方。</value>
+  </data>
+  <data name="ExecutionDelayMs" xml:space="preserve">
+    <value>执行延迟（毫秒）</value>
+  </data>
+  <data name="ExpandedCraftingLogSearchBar" xml:space="preserve">
+    <value>扩展制作笔记搜索栏</value>
+  </data>
+  <data name="ExpandsTheSearchBarInTheCrafting" xml:space="preserve">
+    <value>扩展制作笔记中的搜索栏，即时显示结果。点击任意结果即可在制作笔记中打开。</value>
+  </data>
+  <data name="ExpertRecipeSolverSettings" xml:space="preserve">
+    <value>高难度配方求解器设置</value>
+  </data>
+  <data name="FetchPricesFromUniversalis" xml:space="preserve">
+    <value>从 Universalis 获取价格</value>
+  </data>
+  <data name="ForceSTricksOfTradeWhenXIs" xml:space="preserve">
+    <value>{0}为以下情况时强制使用 [s!TricksOfTrade]：</value>
+  </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>常规设置</value>
+  </data>
+  <data name="HereYouCanChangeSomeSettingsArtisan" xml:space="preserve">
+    <value>你可以在这里更改 Artisan 使用的一些设置。其中一些也可以在制作过程中切换。</value>
+  </data>
+  <data name="HideActionTooltipsInManualMode" xml:space="preserve">
+    <value>在手动模式下隐藏技能提示</value>
+  </data>
+  <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
+    <value>隐藏迷你菜单中的模拟结果</value>
+  </data>
+  <data name="HideQuestHelper" xml:space="preserve">
+    <value>隐藏任务助手</value>
+  </data>
+  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
+    <value>禁用时，每次制作将以 [s!MuscleMemory] 开始。</value>
+  </data>
+  <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
+    <value>启用后，你需要为每件物品点击按钮才能获取其价格。</value>
+  </data>
+  <data name="IfNotDisabledTheQuestHelperIs" xml:space="preserve">
+    <value>未禁用时，任务助手是一个小窗口，可为有需要的任务在制作笔记中打开指定配方、用 /say 说出指定语句或执行指定的情感动作。它只会在进行这些任务时出现。</value>
+  </data>
+  <data name="IfTheCurrentJobIsASpecialist" xml:space="preserve">
+    <value>如果当前职业是专家，这将消耗能工巧匠图纸。</value>
+  </data>
+  <data name="IngredientTableSettings" xml:space="preserve">
+    <value>材料表设置</value>
+  </data>
+  <data name="InOrderToUseArtisansManualRecommendation" xml:space="preserve">
+    <value>要使用 Artisan 的手动推荐高亮，请将你已习得的每个制作技能都放到可见的热键栏上。</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="LanguageAutomatic" xml:space="preserve">
+    <value>自动（跟随 Dalamud）</value>
+  </data>
+  <data name="LanguageHelp" xml:space="preserve">
+    <value>更改 Artisan 文本的语言，包括它显示的物品、技能和配方名称。少数直接从游戏读取的名称仍会跟随游戏客户端。</value>
+  </data>
+  <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
+    <value>锁定迷你菜单的当前位置</value>
+  </data>
+  <data name="MacroSettings" xml:space="preserve">
+    <value>宏设置</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>最大</value>
+  </data>
+  <data name="MaxSMaterialMiracleUsesPerCraft" xml:space="preserve">
+    <value>每次制作最多使用 [s!MaterialMiracle] 的次数</value>
+  </data>
+  <data name="MaxXForNonCollectableRecipes" xml:space="preserve">
+    <value>非收藏品配方的最大{0}：</value>
+  </data>
+  <data name="Misc" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="N1St" xml:space="preserve">
+    <value>第 1</value>
+  </data>
+  <data name="N2Nd" xml:space="preserve">
+    <value>第 2</value>
+  </data>
+  <data name="N3Rd" xml:space="preserve">
+    <value>第 3</value>
+  </data>
+  <data name="NativeUIReplacements" xml:space="preserve">
+    <value>原生界面替换</value>
+  </data>
+  <data name="NumberOfActionsToQueueUp" xml:space="preserve">
+    <value>要排入队列的技能数量</value>
+  </data>
+  <data name="OnceQualityHasReachedThisPercentageThe" xml:space="preserve">
+    <value>品质达到此百分比后，标准求解器将专注于进展。</value>
+  </data>
+  <data name="OnlyAppliesIfTheMacroDoesntFinish" xml:space="preserve">
+    <value>仅在宏未能完成配方时生效。Artisan 会根据配方使用标准求解器或专家求解器。</value>
+  </data>
+  <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
+    <value>仅在请求时获取价格</value>
+  </data>
+  <data name="OtherPlugins" xml:space="preserve">
+    <value>其他插件</value>
+  </data>
+  <data name="PauseListsIfUnableToRepair" xml:space="preserve">
+    <value>无法修理时暂停清单</value>
+  </data>
+  <data name="PlaySoundAfterFinishingAList" xml:space="preserve">
+    <value>清单完成后播放提示音</value>
+  </data>
+  <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
+    <value>连续制作完成后播放提示音</value>
+  </data>
+  <data name="PlaySoundOnErrors" xml:space="preserve">
+    <value>出错时播放提示音</value>
+  </data>
+  <data name="PreventArtisanFromAutoSolvingAfterMacro" xml:space="preserve">
+    <value>阻止 Artisan 在宏结束后自动求解</value>
+  </data>
+  <data name="PrioritizeNPCRepairsOverSelfRepairs" xml:space="preserve">
+    <value>优先使用 NPC 修理而非自行修理</value>
+  </data>
+  <data name="ReducingThisCanHelpSaveCP" xml:space="preserve">
+    <value>降低此值有助于节省制作力。</value>
+  </data>
+  <data name="RepairAt" xml:space="preserve">
+    <value>修理阈值：</value>
+  </data>
+  <data name="Repairs" xml:space="preserve">
+    <value>修理</value>
+  </data>
+  <data name="ReplacesTheButtonWhenNotUsingAuto" xml:space="preserve">
+    <value>未使用自动技能模式时，将执行下一个技能的按钮替换为可排入指定数量技能的按钮，类似于宏。</value>
+  </data>
+  <data name="ReplicateMacroDelay" xml:space="preserve">
+    <value>模拟宏延迟</value>
+  </data>
+  <data name="ResetAllCosmicExplorationRecipeConfigs" xml:space="preserve">
+    <value>重置所有宇宙探索配方的配置</value>
+  </data>
+  <data name="ResetMiniMenuPosition" xml:space="preserve">
+    <value>重置迷你菜单位置</value>
+  </data>
+  <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
+    <value>添加到清单后重置“添加次数”</value>
+  </data>
+  <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
+    <value>结束后恢复连续制作并继续清单</value>
+  </data>
+  <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
+    <value>每当求解器要使用 [s!Observe] 时，都会改用 [s!CarefulObservation]。</value>
+  </data>
+  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
+    <value>脚本求解器设置（当前已禁用）</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
+    <value>将新添加到清单的物品设为简易制作</value>
+  </data>
+  <data name="SetsTheScaleOfTheActionImages" xml:space="preserve">
+    <value>设置模拟器中技能图标的缩放比例。</value>
+  </data>
+  <data name="SetThisToXToDisableX" xml:space="preserve">
+    <value>设为 {0} 以禁用。
+{1}</value>
+  </data>
+  <data name="SHeartAndSoulWillBeUsedForAn" xml:space="preserve">
+    <value>[s!HeartAndSoul] 将用于提前使用 [s!PreciseTouch]。</value>
+  </data>
+  <data name="ShowLevelingCategoryCompletionInCraftingLog" xml:space="preserve">
+    <value>在制作笔记中显示等级分类的完成情况</value>
+  </data>
+  <data name="ShowOtherCategoriesCompletionInCraftingLog" xml:space="preserve">
+    <value>在制作笔记中显示其他分类的完成情况</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesIn" xml:space="preserve">
+    <value>显示每个等级分类中已完成配方的总数，全部完成时显示对勾。</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesOr" xml:space="preserve">
+    <value>显示房屋类分类和装饰品中已完成配方的总数（全部完成时显示对勾）。这些分类在原生界面中有完成标记，但与成就没有直接关联。</value>
+  </data>
+  <data name="SimulatorActionImageSize" xml:space="preserve">
+    <value>模拟器技能图标大小</value>
+  </data>
+  <data name="SimulatorUI" xml:space="preserve">
+    <value>模拟器界面</value>
+  </data>
+  <data name="SkipCraftingItemsYouAlreadyHaveEnough" xml:space="preserve">
+    <value>跳过制作数量已足够的物品</value>
+  </data>
+  <data name="SkipMacroStepIfUnableToUse" xml:space="preserve">
+    <value>无法使用技能时跳过该宏步骤</value>
+  </data>
+  <data name="Sounds" xml:space="preserve">
+    <value>声音</value>
+  </data>
+  <data name="StandardRecipeSolverSettings" xml:space="preserve">
+    <value>标准配方求解器设置</value>
+  </data>
+  <data name="StartCraftsWithSReflect" xml:space="preserve">
+    <value>以 [s!Reflect] 开始制作</value>
+  </data>
+  <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
+    <value>在最优的时机，无论此设置如何都会使用 [s!TricksOfTrade]。</value>
+  </data>
+  <data name="ThemeCopiedToClipboard" xml:space="preserve">
+    <value>主题已复制到剪贴板</value>
+  </data>
+  <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
+    <value>这些是在配方或物品上点击右键或按下方块键时，由 Artisan 添加的选项。</value>
+  </data>
+  <data name="TheseAreThePopUpsWheneverA" xml:space="preserve">
+    <value>这些是每当推荐新技能时出现的弹窗。</value>
+  </data>
+  <data name="TheseOptionsMakeTheSolverPrioritizeS" xml:space="preserve">
+    <value>这些选项会让求解器在相应的{0}下优先使用 [s!TricksOfTrade]。</value>
+  </data>
+  <data name="TheseSettingsApplyToArtisansSimulatorTab" xml:space="preserve">
+    <value>这些设置适用于 Artisan 的“模拟器”选项卡。</value>
+  </data>
+  <data name="TheseSettingsWillAutomaticallyBeAppliedWhen" xml:space="preserve">
+    <value>创建制作清单时会自动应用这些设置。</value>
+  </data>
+  <data name="TheSolverWillStopGoingForX" xml:space="preserve">
+    <value>收藏品达到此阶段后，求解器将不再继续提升{0}。具体的阶段数值因配方而异。</value>
+  </data>
+  <data name="ThisIsOnlyInvokedWhenSPreciseTouch" xml:space="preserve">
+    <value>仅在将要使用 [s!PreciseTouch] 或 [s!IntensiveSynthesis] 时触发。</value>
+  </data>
+  <data name="ThisIsTheBoxThatHighlightsThe" xml:space="preserve">
+    <value>这是手动操作时在热键栏上高亮技能的方框。</value>
+  </data>
+  <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
+    <value>此设置会让每个自动技能产生延迟，就像在使用带有 &lt;wait.2&gt; 或 &lt;wait.3&gt; 的游戏内宏一样。禁用时，你可以手动设置 Artisan 在每个技能之后等待的时间。</value>
+  </data>
+  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
+    <value>这通常对耐久较低的配方更有利。</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
+    <value>在增益效果持续期间，将标准求解器切换为专家求解器。奇迹素材是有时限的增益效果，而不是带层数的永久效果；使用标准求解器模拟配方时，会根据每个技能的动画时长估算该效果的持续时间。</value>
+  </data>
+  <data name="UISettings" xml:space="preserve">
+    <value>界面设置</value>
+  </data>
+  <data name="UseAfterThisManySteps2" xml:space="preserve">
+    <value>在经过以下步数后使用</value>
+  </data>
+  <data name="UseConsumablesForQuickSynthCrafts" xml:space="preserve">
+    <value>简易制作时使用消耗品</value>
+  </data>
+  <data name="UseConsumablesForTrialCrafts" xml:space="preserve">
+    <value>制作练习时使用消耗品</value>
+  </data>
+  <data name="UseQueueNextXButtonInsteadOf" xml:space="preserve">
+    <value>使用“排入接下来 X 个”按钮代替“执行推荐技能”按钮</value>
+  </data>
+  <data name="UseSpecialistActions" xml:space="preserve">
+    <value>使用专家技能</value>
+  </data>
+  <data name="UseSPreparatoryTouchAtOrBelowThis" xml:space="preserve">
+    <value>{0} 不超过此层数时使用 [s!PreparatoryTouch]：</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="WhenRepairingIfARepairNPCIs" xml:space="preserve">
+    <value>修理时，如果附近有修理 NPC，将尝试找 NPC 修理而不是自行修理。如果找不到 NPC 且你达到了修理所需的等级，仍会尝试自行修理。</value>
+  </data>
+  <data name="XBreakpointForCollectables" xml:space="preserve">
+    <value>收藏品的{0}阶段：</value>
+  </data>
+</root>

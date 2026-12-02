@@ -1,0 +1,287 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Add" xml:space="preserve">
+    <value>新增</value>
+  </data>
+  <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
+    <value>新增或編輯專家求解器設定檔</value>
+  </data>
+  <data name="AllowBackloadX" xml:space="preserve">
+    <value>允許「{0}後置」</value>
+  </data>
+  <data name="AllowEnsure100Reliability" xml:space="preserve">
+    <value>允許「確保 100% 可靠性」</value>
+  </data>
+  <data name="AllowSHeartAndSoul" xml:space="preserve">
+    <value>允許 [s!HeartAndSoul]</value>
+  </data>
+  <data name="AllowSpecialistActionsWhenAvailable" xml:space="preserve">
+    <value>可用時允許使用專家技能</value>
+  </data>
+  <data name="AllowSQuickInnovation" xml:space="preserve">
+    <value>允許 [s!QuickInnovation]</value>
+  </data>
+  <data name="AnAlternativeSolutionWillBeUsedGenerated" xml:space="preserve">
+    <value>開始製作時將使用/產生替代方案。</value>
+  </data>
+  <data name="ApplyToAllValidCrafts" xml:space="preserve">
+    <value>套用到所有有效的製作</value>
+  </data>
+  <data name="AutomaticallyGenerateARaphaelMacroIfA" xml:space="preserve">
+    <value>如果尚未建立有效的巨集，則自動產生 Raphael 巨集</value>
+  </data>
+  <data name="AutomaticallyGenerateOnExpertRecipes" xml:space="preserve">
+    <value>在高難度配方上自動產生</value>
+  </data>
+  <data name="AutomaticallySwitchToTheRaphaelMacroOnce" xml:space="preserve">
+    <value>Raphael 巨集建立後自動切換到該巨集</value>
+  </data>
+  <data name="AutomaticUsage" xml:space="preserve">
+    <value>自動使用</value>
+  </data>
+  <data name="BackloadProgress" xml:space="preserve">
+    <value>進展後置</value>
+  </data>
+  <data name="ByDefaultTheRaphaelGeneratorUsesEverything" xml:space="preserve">
+    <value>預設情況下 Raphael 產生器會使用全部可用資源（設定 = 0），但在配備較低的機器上，你可能需要犧牲速度來減少 CPU 佔用。</value>
+  </data>
+  <data name="ClearRaphaelMacroCacheCurrentlyXStored" xml:space="preserve">
+    <value>清除 Raphael 巨集快取（目前已儲存 {0} 個）</value>
+  </data>
+  <data name="ClickToOpenInSimulator" xml:space="preserve">
+    <value>點擊在模擬器中開啟</value>
+  </data>
+  <data name="CompilationOutputX" xml:space="preserve">
+    <value>編譯輸出：
+{0}</value>
+  </data>
+  <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
+    <value>由於等級差設定，將不會使用消耗品。</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="Disable" xml:space="preserve">
+    <value>停用</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog" xml:space="preserve">
+    <value>在製作筆記的迷你選單中啟用一個核取方塊。此設定會嘗試找到一個適用於每一步製作狀態任意排列的方案。</value>
+  </data>
+  <data name="EnablesACheckboxOnTheCraftingLog2" xml:space="preserve">
+    <value>在製作筆記的迷你選單中啟用一個核取方塊。此設定可確保先完成{0}再開始{1}。適用於簡單的高難度配方，否則大進展狀態可能會導致提前完成。</value>
+  </data>
+  <data name="EnablesCheckboxesOnTheCraftingLogMini" xml:space="preserve">
+    <value>在製作筆記的迷你選單中啟用核取方塊，允許求解器使用 {0} 與 {1}。</value>
+  </data>
+  <data name="Ensure100Reliability" xml:space="preserve">
+    <value>確保 100% 可靠性</value>
+  </data>
+  <data name="Ensure100ReliabilityIsEnabledWhichIs" xml:space="preserve">
+    <value>已啟用「確保 100% 可靠性」，這會大量佔用 CPU 與記憶體。
+因此，如果你遇到問題，將不提供任何支援。</value>
+  </data>
+  <data name="EnsuringReliabilityMayNotAlwaysWorkAnd" xml:space="preserve">
+    <value>確保可靠性並不一定有效，並且會大量佔用 CPU 與記憶體。建議至少有 16GB 以上的可用記憶體。如果開啟此項，將不提供任何支援</value>
+  </data>
+  <data name="ExpertPleaseRunThisRecipeInThe" xml:space="preserve">
+    <value>[高難度] 請在模擬器中執行此配方以查看結果。</value>
+  </data>
+  <data name="ExpertProfile" xml:space="preserve">
+    <value>專家設定檔：</value>
+  </data>
+  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
+    <value>編譯 {0} 失敗，詳情請查看記錄。</value>
+  </data>
+  <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
+    <value>Raphael 被鎖定時改用其他求解器。</value>
+  </data>
+  <data name="FindASolutionThatFinishesQualityBefore" xml:space="preserve">
+    <value>尋找在開始推進進展之前先完成品質的方案。適用於簡單的高難度配方，否則大進展狀態可能會導致提前完成。</value>
+  </data>
+  <data name="FoodUsage" xml:space="preserve">
+    <value>食物使用：</value>
+  </data>
+  <data name="Generating" xml:space="preserve">
+    <value>產生中...</value>
+  </data>
+  <data name="IfASolutionTakesLongerThanThis" xml:space="preserve">
+    <value>如果產生方案所需時間超過此分鐘數，將取消巨集的產生。</value>
+  </data>
+  <data name="ImportantNotesAnyRecipesOpenedWithArtisan" xml:space="preserve">
+    <value>重要說明：
+
+• 在變更此設定之前用 Artisan 開啟過的配方仍會使用其目前的求解器。
+• 如果停用此設定，已設為 Raphael 的配方將維持不變，直到手動變更。
+• 停用此設定時，將使用標準求解器作為預設求解器。</value>
+  </data>
+  <data name="ItIsHighlyRecommendedToDoSo" xml:space="preserve">
+    <value>強烈建議這麼做，因為這會讓製作輕鬆許多。</value>
+  </data>
+  <data name="MacroGeneration" xml:space="preserve">
+    <value>巨集產生</value>
+  </data>
+  <data name="MacroGenerationTimeoutMinutes" xml:space="preserve">
+    <value>巨集產生逾時（分鐘）</value>
+  </data>
+  <data name="ManualUsage" xml:space="preserve">
+    <value>指南使用：</value>
+  </data>
+  <data name="MaterialMiracleWillGiveInconsistentSimulator" xml:space="preserve">
+    <value>奇蹟素材會導致模擬器結果不一致。</value>
+  </data>
+  <data name="MaximumThreads0ForAll" xml:space="preserve">
+    <value>最大執行緒數（0 表示全部）</value>
+  </data>
+  <data name="MedicineUsage" xml:space="preserve">
+    <value>藥品使用：</value>
+  </data>
+  <data name="NewScriptPath" xml:space="preserve">
+    <value>新指令碼路徑</value>
+  </data>
+  <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
+    <value>尚未產生 Raphael 方案</value>
+  </data>
+  <data name="OverwriteCraftsThatAlreadyHaveAMacro" xml:space="preserve">
+    <value>覆寫已指派巨集的製作</value>
+  </data>
+  <data name="Performance" xml:space="preserve">
+    <value>效能</value>
+  </data>
+  <data name="RaphaelHasTimedOutOrCancelledBefore" xml:space="preserve">
+    <value>Raphael 在產生方案之前已逾時或被取消。製作不會開始，請重新開始此次製作。</value>
+  </data>
+  <data name="RaphaelSettingsCanAffectYourPerformanceAnd" xml:space="preserve">
+    <value>產生巨集時，Raphael 的設定會影響效能與系統記憶體用量。
+如果記憶體較少，請盡量不要變更這些設定。建議至少有 2GB 的可用記憶體。</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe" xml:space="preserve">
+    <value>Raphael 無法求解此配方。你尚未習得掌握。請先完成職業任務後再試。</value>
+  </data>
+  <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
+    <value>Raphael 無法求解此配方，可能是屬性不足。</value>
+  </data>
+  <data name="RecompileX" xml:space="preserve">
+    <value>重新編譯：{0}</value>
+  </data>
+  <data name="Solver" xml:space="preserve">
+    <value>求解器：</value>
+  </data>
+  <data name="SpecialistActionsAreEnabledThisCanSlow" xml:space="preserve">
+    <value>已啟用專家技能。這可能會大幅拖慢求解器。</value>
+  </data>
+  <data name="SquadronManual" xml:space="preserve">
+    <value>軍用指南：</value>
+  </data>
+  <data name="TheGeneratedMacroWillRequireOneCrafters" xml:space="preserve">
+    <value>產生的巨集每次製作需要一張能工巧匠圖紙。</value>
+  </data>
+  <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
+    <value>Raphael 求解器將依配方難度「最多」使用這麼多次。</value>
+  </data>
+  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
+    <value>這是一項非常進階的功能，適合希望使用 C# 建立自己的動態求解器的使用者。請前往 Github 原始碼並查看 Demoscripts 資料夾中的範例。對於為此學習 C# 的問題，不提供任何支援。</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
+    <value>此設定僅適用於帶有 [s!SteadyHand] 的任務中的宇宙探索配方。</value>
+  </data>
+  <data name="ThisWillPreventRaphaelFromBeingUsed" xml:space="preserve">
+    <value>如果 Raphael 目前被鎖定，將阻止使用它，並自動改用其他求解器。</value>
+  </data>
+  <data name="TryToFindASolutionThatWorks" xml:space="preserve">
+    <value>嘗試找到一個適用於每一步製作狀態任意排列的方案。極度佔用記憶體與 CPU，如果開啟此項，將不提供任何支援</value>
+  </data>
+  <data name="UnableToGenerateASimulatorWithoutA" xml:space="preserve">
+    <value>尚未產生 Raphael 方案，無法產生模擬器。</value>
+  </data>
+  <data name="UnableToSelectAnExpertSolverProfile" xml:space="preserve">
+    <value>無法選擇專家求解器設定檔。請從下拉選單中選擇。</value>
+  </data>
+  <data name="UnableToSelectDefaultSolverPleaseSelect" xml:space="preserve">
+    <value>無法選擇預設求解器。請從下拉選單中選擇。</value>
+  </data>
+  <data name="UnableToUseXX" xml:space="preserve">
+    <value>無法使用 {0}：{1}</value>
+  </data>
+  <data name="UseRaphaelAsDefaultSolver" xml:space="preserve">
+    <value>將 Raphael 用作預設求解器</value>
+  </data>
+  <data name="XDefault" xml:space="preserve">
+    <value>{0}（預設）</value>
+  </data>
+  <data name="XIsUnsupportedX" xml:space="preserve">
+    <value>不支援 {0} - {1}</value>
+  </data>
+  <data name="XQtyX" xml:space="preserve">
+    <value>{0}（數量：{1}）</value>
+  </data>
+  <data name="XQtyX2" xml:space="preserve">
+    <value>{0}（數量：{1}）</value>
+  </data>
+  <data name="XRaphaelSolution" xml:space="preserve">
+    <value>{0}：Raphael 方案</value>
+  </data>
+  <data name="YouCanNowGoUnlockManipulationFor" xml:space="preserve">
+    <value>你現在可以去為該職業習得掌握了。</value>
+  </data>
+  <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
+    <value>你的 {0} 不足以使用此求解器（需要 {1} 個）。</value>
+  </data>
+</root>

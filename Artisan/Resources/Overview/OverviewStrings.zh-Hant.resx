@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanAlsoHasTheAbilityToCreate" xml:space="preserve">
+    <value>Artisan 還可以建立物品清單，並自動逐一製作其中的物品。製作清單提供許多強大的工具，可簡化從材料到成品的整個流程。它也支援與 Teamcraft 之間的匯入與匯出。</value>
+  </data>
+  <data name="ArtisanByDefaultWillProvideYouWith" xml:space="preserve">
+    <value>預設情況下，Artisan 會為你提供下一步製作技能的建議。不過這個求解器並不完美，也絕對無法取代合適的裝備。除了啟用 Artisan 之外，你不需要做任何事就能使用此功能。 
+
+如果你想挑戰預設求解器無法完成的製作，Artisan 允許你建立巨集，用來取代預設求解器提供建議。Artisan 的巨集不受長度限制，能以遊戲允許的最快速度執行，還提供一些可隨時調整的額外選項。</value>
+  </data>
+  <data name="ArtisanFeaturesAnAutomaticActionExecutionMode" xml:space="preserve">
+    <value>Artisan 提供「自動技能執行模式」，它會直接採用給出的建議並替你執行技能。預設會以遊戲允許的最快速度執行，比一般巨集更快。這麼做並沒有繞過任何遊戲限制，不過你也可以視需要設定延遲。啟用此模式與 Artisan 預設產生建議的過程無關。</value>
+  </data>
+  <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
+    <value>Artisan 有一個名為「連續製作模式」的模式，說穿了就是「自動重複模式」，它會不斷為你製作同一件物品。使用方式是在遊戲內的製作筆記中選擇配方並啟用該功能。之後你的角色會在材料足夠的情況下，盡可能多次製作該物品。 
+
+其他功能應該一目了然：連續製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用暗物質修理，不支援修理 NPC。</value>
+  </data>
+  <data name="ArtisanOverview" xml:space="preserve">
+    <value>Artisan - 概覽</value>
+  </data>
+  <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
+    <value>在開始使用 Artisan 之前，我們先來了解這個外掛的運作方式。只要理解幾個關鍵點，Artisan 用起來很簡單。</value>
+  </data>
+  <data name="ByClickingTheExecuteRecommendedActionButton" xml:space="preserve">
+    <value>點擊「執行推薦技能」按鈕，就是讓外掛執行它推薦的建議。這屬於半手動，因為你仍需為每個技能點擊一次，但不必在快捷列上尋找它們。「全手動」模式則是像平常一樣按快捷列上的按鈕。預設會提供輔助：如果技能已放在快捷列上，Artisan 會將其醒目顯示。（可在設定中關閉）</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe" xml:space="preserve">
+    <value>點擊此處前往巨集選單。</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
+    <value>點擊此處前往連續製作選單。</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
+    <value>點擊此處前往製作清單選單。</value>
+  </data>
+  <data name="CraftingModes" xml:space="preserve">
+    <value>製作模式</value>
+  </data>
+  <data name="DiscordServer" xml:space="preserve">
+    <value>Discord 伺服器。</value>
+  </data>
+  <data name="GithubPage" xml:space="preserve">
+    <value>Github 頁面。</value>
+  </data>
+  <data name="GotQuestions" xml:space="preserve">
+    <value>有疑問嗎？</value>
+  </data>
+  <data name="IfYouDoNotHaveTheAutomatic" xml:space="preserve">
+    <value>如果沒有啟用自動模式，你還可以使用另外 2 種模式：「半手動模式」與「全手動」。開始製作時，「半手動模式」會出現在一個小彈出視窗中。</value>
+  </data>
+  <data name="IfYouHaveQuestionsAboutThingsNot" xml:space="preserve">
+    <value>如果你對這裡未提及的內容有疑問，可以前往我們的</value>
+  </data>
+  <data name="IWouldFirstLikeToThankYou" xml:space="preserve">
+    <value>首先感謝你下載我這個小小的製作外掛。我從 2022 年 6 月起一直持續開發 Artisan，它是我在外掛方面的代表作。</value>
+  </data>
+  <data name="OnceYouHaveCreatedAMacroYou" xml:space="preserve">
+    <value>建立巨集之後，需要將其指派給配方。使用配方視窗的下拉選單即可輕鬆完成。預設它附著在遊戲內製作筆記視窗的右上角，可在設定中取消附著。</value>
+  </data>
+  <data name="SelectAMacroYouHaveCreatedFrom" xml:space="preserve">
+    <value>從下拉選單中選擇你建立的巨集。製作該物品時，建議內容將被替換為巨集的內容。</value>
+  </data>
+  <data name="SolversMacros" xml:space="preserve">
+    <value>求解器/巨集</value>
+  </data>
+  <data name="YouCanAlsoRaiseIssuesOnOur" xml:space="preserve">
+    <value>你也可以回報問題，請前往我們的</value>
+  </data>
+</root>

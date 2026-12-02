@@ -15,14 +15,28 @@ namespace Artisan.Resources
     /// </summary>
     internal static class Localization
     {
-        /// <summary>Language code and the name shown in the settings dropdown (always in its own language).</summary>
+        /// <summary>
+        /// Language code and the name shown in the settings dropdown (always in its own language).
+        /// The codes are Dalamud's UI language codes, so "Automatic" can match them directly.
+        /// </summary>
         internal static readonly (string Code, string Name)[] SupportedLanguages =
         [
             ("en", "English"),
             ("de", "Deutsch"),
             ("fr", "Français"),
             ("ja", "日本語"),
+            ("zh", "简体中文"),
+            ("tw", "繁體中文"),
+            ("ko", "한국어"),
         ];
+
+        /// <summary>The .NET culture whose resx files hold a language, where it differs from Dalamud's code.</summary>
+        private static string CultureNameFor(string code) => code switch
+        {
+            "zh" => "zh-Hans",
+            "tw" => "zh-Hant",
+            _ => code,
+        };
 
         internal static void Init()
         {
@@ -58,7 +72,8 @@ namespace Artisan.Resources
 
         /// <summary>
         /// The game language matching <paramref name="culture"/>. Regional clients (Chinese, Korean, Traditional Chinese)
-        /// only ship their own language, so those always keep the client's language.
+        /// only ship their own language, so those always keep the client's language, and the global client keeps its
+        /// own language when Artisan is set to a language it does not ship.
         /// </summary>
         private static ClientLanguage ResolveSheetLanguage(CultureInfo culture)
         {
@@ -71,7 +86,9 @@ namespace Artisan.Resources
                 "ja" => ClientLanguage.Japanese,
                 "de" => ClientLanguage.German,
                 "fr" => ClientLanguage.French,
-                _ => ClientLanguage.English,
+                "en" => ClientLanguage.English,
+                // Chinese and Korean are not in the global client, so game data stays in the client's own language.
+                _ => client,
             };
         }
 
@@ -93,7 +110,7 @@ namespace Artisan.Resources
             foreach (var (supported, _) in SupportedLanguages)
             {
                 if (string.Equals(supported, code, StringComparison.OrdinalIgnoreCase))
-                    return CultureInfo.GetCultureInfo(supported);
+                    return CultureInfo.GetCultureInfo(CultureNameFor(supported));
             }
 
             return CultureInfo.GetCultureInfo("en");

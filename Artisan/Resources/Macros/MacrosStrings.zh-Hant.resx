@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanRecommendation" xml:space="preserve">
+    <value>Artisan 推薦</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou" xml:space="preserve">
+    <value>選擇此巨集時，如果未達到此最低作業精度，Artisan 將不會開始製作。</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou2" xml:space="preserve">
+    <value>選擇此巨集時，如果未達到此最低加工精度，Artisan 將不會開始製作。</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou3" xml:space="preserve">
+    <value>選擇此巨集時，如果未達到此最低製作力，Artisan 將不會開始製作。</value>
+  </data>
+  <data name="ArtisanXSeconds" xml:space="preserve">
+    <value>Artisan：{0} 秒</value>
+  </data>
+  <data name="Centered" xml:space="preserve">
+    <value>安定</value>
+  </data>
+  <data name="DeleteActionHoldCtrl" xml:space="preserve">
+    <value>刪除技能（按住 Ctrl）</value>
+  </data>
+  <data name="DeleteMacroHoldCtrl" xml:space="preserve">
+    <value>刪除巨集（按住 Ctrl）</value>
+  </data>
+  <data name="EstimatedMacroLength" xml:space="preserve">
+    <value>預估巨集時長</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>最高品質</value>
+  </data>
+  <data name="ExcludeOptions" xml:space="preserve">
+    <value>排除選項</value>
+  </data>
+  <data name="ExportMacro" xml:space="preserve">
+    <value>匯出巨集</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>高品質</value>
+  </data>
+  <data name="GoodOmen" xml:space="preserve">
+    <value>好兆頭</value>
+  </data>
+  <data name="IfYouGetAGoodOrExcellent" xml:space="preserve">
+    <value>如果出現高品質或最高品質狀態，且巨集正處於提升品質的步驟（比爾格的祝福除外），則會將該技能升級為集中加工。</value>
+  </data>
+  <data name="IfYouGetAGoodOrExcellent2" xml:space="preserve">
+    <value>如果出現高品質或最高品質狀態，且巨集正處於推進進展的步驟，則會將該技能升級為集中製作。</value>
+  </data>
+  <data name="ImportMacroFromClipboard" xml:space="preserve">
+    <value>從剪貼簿匯入巨集</value>
+  </data>
+  <data name="ImportMacroFromClipboardArtisanExport" xml:space="preserve">
+    <value>從剪貼簿匯入巨集（Artisan 匯出格式）</value>
+  </data>
+  <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
+    <value>插入新技能 - 與上一個相同（{0}）</value>
+  </data>
+  <data name="InsertNewActionX" xml:space="preserve">
+    <value>插入新技能（{0}）</value>
+  </data>
+  <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
+    <value>不跳過，而是替換為：</value>
+  </data>
+  <data name="MacroActions" xml:space="preserve">
+    <value>巨集技能</value>
+  </data>
+  <data name="MacroActionsLinePerAction" xml:space="preserve">
+    <value>巨集技能（每行一個技能）</value>
+  </data>
+  <data name="MacroCopiedToClipboard" xml:space="preserve">
+    <value>巨集已複製到剪貼簿。</value>
+  </data>
+  <data name="MacroEditorSelect" xml:space="preserve">
+    <value>巨集編輯器選擇</value>
+  </data>
+  <data name="MacroUpdated" xml:space="preserve">
+    <value>巨集已更新</value>
+  </data>
+  <data name="Malleable" xml:space="preserve">
+    <value>大進展</value>
+  </data>
+  <data name="MinimumControl" xml:space="preserve">
+    <value>最低加工精度</value>
+  </data>
+  <data name="MinimumCP" xml:space="preserve">
+    <value>最低製作力</value>
+  </data>
+  <data name="MinimumCraftsmanship" xml:space="preserve">
+    <value>最低作業精度</value>
+  </data>
+  <data name="NewMacro" xml:space="preserve">
+    <value>新增巨集</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>通常</value>
+  </data>
+  <data name="NormalMacroXSeconds" xml:space="preserve">
+    <value>一般巨集：{0} 秒</value>
+  </data>
+  <data name="OnceYoureAt100QualityTheMacro" xml:space="preserve">
+    <value>品質達到 100% 後，巨集將跳過所有與品質相關的技能，包括增益技能。</value>
+  </data>
+  <data name="Pliant" xml:space="preserve">
+    <value>高效</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>低品質</value>
+  </data>
+  <data name="Primed" xml:space="preserve">
+    <value>長持續</value>
+  </data>
+  <data name="RawEditor" xml:space="preserve">
+    <value>文字編輯器</value>
+  </data>
+  <data name="ReOrderAction" xml:space="preserve">
+    <value>調整技能順序</value>
+  </data>
+  <data name="ReorderMode" xml:space="preserve">
+    <value>排序模式</value>
+  </data>
+  <data name="ReorderModeClickAndDragToReorder" xml:space="preserve">
+    <value>排序模式（點擊並拖曳以調整順序）</value>
+  </data>
+  <data name="ReplaceAction" xml:space="preserve">
+    <value>替換技能</value>
+  </data>
+  <data name="Robust" xml:space="preserve">
+    <value>堅固</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="SaveAndClose" xml:space="preserve">
+    <value>儲存並關閉</value>
+  </data>
+  <data name="SelectedActionX" xml:space="preserve">
+    <value>已選技能：{0}</value>
+  </data>
+  <data name="SelectedMacroX" xml:space="preserve">
+    <value>已選巨集：{0}</value>
+  </data>
+  <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
+    <value>與另一個加工連擊類似，它會根據上一個使用的技能，在加工與精煉加工之間交替。</value>
+  </data>
+  <data name="Skip" xml:space="preserve">
+    <value>跳過</value>
+  </data>
+  <data name="SkipObservesIfNotPoor" xml:space="preserve">
+    <value>非低品質時跳過觀察</value>
+  </data>
+  <data name="SkipOnTheseConditions" xml:space="preserve">
+    <value>在以下狀態時跳過</value>
+  </data>
+  <data name="SkipQualityActionsIfAt100" xml:space="preserve">
+    <value>品質達到 100% 時跳過品質技能</value>
+  </data>
+  <data name="SkipUpgradesForThisAction" xml:space="preserve">
+    <value>此技能不進行升級</value>
+  </data>
+  <data name="Sturdy" xml:space="preserve">
+    <value>結實</value>
+  </data>
+  <data name="ThisTabWillAllowYouToAdd" xml:space="preserve">
+    <value>在此分頁中，你可以新增巨集，讓 Artisan 用它來取代自己的決策。建立新巨集後，在下方列表中點擊它即可開啟該巨集的編輯器視窗。</value>
+  </data>
+  <data name="ThisWillUseTheAppropriateStepOf" xml:space="preserve">
+    <value>根據實際使用的上一個技能，使用三段加工連擊中對應的一步。在升級品質技能或依狀態跳過時很有用。</value>
+  </data>
+  <data name="TouchCombo" xml:space="preserve">
+    <value>加工連擊</value>
+  </data>
+  <data name="TouchComboRefinedTouchRoute" xml:space="preserve">
+    <value>加工連擊（精煉加工路線）</value>
+  </data>
+  <data name="UnableToImport" xml:space="preserve">
+    <value>無法匯入。</value>
+  </data>
+  <data name="UnableToParseActionX" xml:space="preserve">
+    <value>無法解析技能：{0}</value>
+  </data>
+  <data name="UnableToParseClipboardPleaseCheckYour" xml:space="preserve">
+    <value>無法解析剪貼簿。請確認剪貼簿中包含帶有技能的有效巨集。</value>
+  </data>
+  <data name="UpgradeProgressActions" xml:space="preserve">
+    <value>升級進展技能</value>
+  </data>
+  <data name="UpgradeQualityActions" xml:space="preserve">
+    <value>升級品質技能</value>
+  </data>
+  <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
+    <value>使用對應預設求解器的推薦，即一般配方使用標準配方求解器，高難度配方使用專家配方求解器。</value>
+  </data>
+  <data name="XCPCostXIDX" xml:space="preserve">
+    <value>{0}（製作力消耗：{1}）（ID：{2}）</value>
+  </data>
+  <data name="XHasBeenSaved" xml:space="preserve">
+    <value>已儲存 {0}。</value>
+  </data>
+  <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
+    <value>你可以像一般遊戲巨集一樣直接複製/貼上巨集，也可以每行單獨列出一個技能。
+例如：
+/ac 堅信
+
+等同於
+
+堅信
+
+你還可以使用 *（星號）或「Artisan Recommendation」將 Artisan 的推薦作為一個步驟插入。</value>
+  </data>
+</root>

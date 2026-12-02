@@ -1,0 +1,315 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanHasBeenRequestedToRestartBy" xml:space="preserve">
+    <value>外部外掛要求 Artisan 重新開始。</value>
+  </data>
+  <data name="ArtisanHasBeenRequestedToStopBy" xml:space="preserve">
+    <value>外部外掛要求 Artisan 停止。</value>
+  </data>
+  <data name="ArtisanHasFailedToInitialiseAMemory" xml:space="preserve">
+    <value>由於第三方函式庫的 bug，Artisan 未能初始化記憶體掛鉤。部分功能可能無法正常運作。請重新啟動遊戲以嘗試解決。</value>
+  </data>
+  <data name="AutomaticActionExecutionMode" xml:space="preserve">
+    <value>自動技能執行模式</value>
+  </data>
+  <data name="ButtonAddedByArtisan" xml:space="preserve">
+    <value>由 Artisan 新增的按鈕。</value>
+  </data>
+  <data name="CancelQueue" xml:space="preserve">
+    <value>取消佇列</value>
+  </data>
+  <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
+    <value>背包中沒有配方所需的全部材料，無法開始連續製作。</value>
+  </data>
+  <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
+    <value>處理清單期間無法開始連續製作。</value>
+  </data>
+  <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
+    <value>未設定配方，無法開始連續製作。</value>
+  </data>
+  <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
+    <value>無法製作 {0}：所需消耗品未生效，且缺少 {1}</value>
+  </data>
+  <data name="CantCraftXRequiredItemXNot" xml:space="preserve">
+    <value>無法製作 {0}：未裝備所需物品 {1}</value>
+  </data>
+  <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
+    <value>無法製作 {0}：職業不符，需要 {1}</value>
+  </data>
+  <data name="CraftAllX" xml:space="preserve">
+    <value>全部製作（{0}）</value>
+  </data>
+  <data name="CraftingListCreated" xml:space="preserve">
+    <value>已建立製作清單</value>
+  </data>
+  <data name="CraftX" xml:space="preserve">
+    <value>製作 {0}</value>
+  </data>
+  <data name="CraftXTimes" xml:space="preserve">
+    <value>製作 X 次：</value>
+  </data>
+  <data name="DisableEndurance" xml:space="preserve">
+    <value>停用連續製作</value>
+  </data>
+  <data name="DoNextXActions" xml:space="preserve">
+    <value>執行接下來的 {0} 個技能</value>
+  </data>
+  <data name="EmergencyCancelButton" xml:space="preserve">
+    <value>緊急取消按鈕</value>
+  </data>
+  <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
+    <value>連續製作未在執行，無法停止。</value>
+  </data>
+  <data name="EnduranceModeToggle" xml:space="preserve">
+    <value>切換連續製作模式</value>
+  </data>
+  <data name="ExecuteRecommendedAction" xml:space="preserve">
+    <value>執行推薦技能</value>
+  </data>
+  <data name="ExMaxSSteadyHandUses" xml:space="preserve">
+    <value>[ex] [s!SteadyHand] 最多使用次數</value>
+  </data>
+  <data name="ExNumberOfSteps" xml:space="preserve">
+    <value>[ex] 步數</value>
+  </data>
+  <data name="ExWhenToStart" xml:space="preserve">
+    <value>[ex] 開始時機</value>
+  </data>
+  <data name="FailedToFindGearsetForX" xml:space="preserve">
+    <value>找不到 {0} 的套裝</value>
+  </data>
+  <data name="FailedToFindItemXIDX" xml:space="preserve">
+    <value>背包中找不到物品 {0}（ID：{1}）</value>
+  </data>
+  <data name="FeeshCaughtAllTheFish" xml:space="preserve">
+    <value>Feesh 已釣到所有的魚。</value>
+  </data>
+  <data name="FeeshStoppedBeforeCatchingAllTheFish" xml:space="preserve">
+    <value>Feesh 在釣到所有的魚之前停止了。</value>
+  </data>
+  <data name="FetchRecommendation" xml:space="preserve">
+    <value>取得推薦</value>
+  </data>
+  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
+    <value>使用 Artisan 期間，「Improved Crafting Log」Tweak 處於停用狀態。</value>
+  </data>
+  <data name="ListIDDoesNotExist" xml:space="preserve">
+    <value>清單 ID 不存在。</value>
+  </data>
+  <data name="MacroIDDoesNotExist" xml:space="preserve">
+    <value>巨集 ID 不存在。</value>
+  </data>
+  <data name="MissingIngredientsList" xml:space="preserve">
+    <value>缺少材料：
+- {0}</value>
+  </data>
+  <data name="NativeCraftAllCount" xml:space="preserve">
+    <value>全部製作（{0}）</value>
+  </data>
+  <data name="NativeCraftCount" xml:space="preserve">
+    <value>製作 {0}</value>
+  </data>
+  <data name="NativeCreateCraftingList" xml:space="preserve">
+    <value>建立製作清單</value>
+  </data>
+  <data name="NativeCreateListForPhase" xml:space="preserve">
+    <value>為此階段建立製作清單</value>
+  </data>
+  <data name="NativeCreateListForPhaseWithPrecrafts" xml:space="preserve">
+    <value>為此階段建立製作清單（含半成品）</value>
+  </data>
+  <data name="NativeCrystal1Restock" xml:space="preserve">
+    <value>水晶 1 補貨：{0}</value>
+  </data>
+  <data name="NativeCrystal2Restock" xml:space="preserve">
+    <value>水晶 2 補貨：{0}</value>
+  </data>
+  <data name="NativeIngredientRestock" xml:space="preserve">
+    <value>補貨：{0}</value>
+  </data>
+  <data name="NativeInstallAllaganTools" xml:space="preserve">
+    <value>請安裝並啟用 Allagan Tools 以使用僱員補貨功能。</value>
+  </data>
+  <data name="NativeRestock" xml:space="preserve">
+    <value>補貨</value>
+  </data>
+  <data name="NativeRestockCount" xml:space="preserve">
+    <value>補貨 {0}</value>
+  </data>
+  <data name="NativeRestockSummary" xml:space="preserve">
+    <value>補貨：{0}（不含水晶：{1}）</value>
+  </data>
+  <data name="NativeStarOnlySuffix" xml:space="preserve">
+    <value>（僅星級）</value>
+  </data>
+  <data name="NativeWithSubcraftsSuffix" xml:space="preserve">
+    <value>（含半成品）</value>
+  </data>
+  <data name="NotAllIngredientsForXFoundMissing" xml:space="preserve">
+    <value>找不到 {0} 的全部材料。
+缺少：{1}</value>
+  </data>
+  <data name="NotEnoughStockForXInRetainers" xml:space="preserve">
+    <value>僱員處 {0} 的庫存不足。
+需要：{1}，可用：{2}。將取出現有數量。</value>
+  </data>
+  <data name="ProcessingActionXX" xml:space="preserve">
+    <value>正在執行技能 {0}/{1}</value>
+  </data>
+  <data name="QuestHelperClickToOpenRecipe" xml:space="preserve">
+    <value>任務助手（點擊開啟配方）</value>
+  </data>
+  <data name="QuestHelperClickToSay" xml:space="preserve">
+    <value>任務助手（點擊發言）</value>
+  </data>
+  <data name="QuestHelperClickToTargetAndEmote" xml:space="preserve">
+    <value>任務助手（點擊選取目標並做情感動作）</value>
+  </data>
+  <data name="RaphaelCLINotFoundPleaseCheckYour" xml:space="preserve">
+    <value>找不到 Raphael CLI。請檢查防毒軟體，確認「raphael-cli.bin」已加入白名單，然後重新安裝 Artisan。製作不會開始。</value>
+  </data>
+  <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
+    <value>Raphael 正在生成，請稍候...</value>
+  </data>
+  <data name="RemainingCraftsX" xml:space="preserve">
+    <value>剩餘製作次數：{0}</value>
+  </data>
+  <data name="RetainerRestockAbortedX" xml:space="preserve">
+    <value>僱員補貨已中止：{0}</value>
+  </data>
+  <data name="SayX" xml:space="preserve">
+    <value>說「{0}」</value>
+  </data>
+  <data name="SemiManualMode" xml:space="preserve">
+    <value>半手動模式</value>
+  </data>
+  <data name="SetDelayMs" xml:space="preserve">
+    <value>設定延遲（毫秒）</value>
+  </data>
+  <data name="SimulatedStartingQuality" xml:space="preserve">
+    <value>模擬初期品質</value>
+  </data>
+  <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
+    <value>配方不知為何為 null。請在 Discord 上回報此問題。</value>
+  </data>
+  <data name="TargetXAndDoX" xml:space="preserve">
+    <value>選取 {0} 並做 {1}</value>
+  </data>
+  <data name="TheseSettingsAreOverriddenByYourCurrent" xml:space="preserve">
+    <value>這些設定已被目前的專家設定檔覆寫。
+停用該選項後即可為每個配方個別設定。</value>
+  </data>
+  <data name="ThisIsACurrentLevelMasterRecipe" xml:space="preserve">
+    <value>這是目前等級的秘笈配方。成功率可能不穩定，建議使用 Artisan 巨集或手動完成。</value>
+  </data>
+  <data name="ThisMissionSupportsXToConfigureIts" xml:space="preserve">
+    <value>此任務支援 {0}。要設定 Raphael 求解器對它的使用，請前往 設定 &gt; Raphael 求解器設定。</value>
+  </data>
+  <data name="ThisSettingIsOverriddenByYourCurrent" xml:space="preserve">
+    <value>此設定已被目前的專家設定檔覆寫。
+停用該選項後即可為每個配方個別設定。</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToTheExpert" xml:space="preserve">
+    <value>此設定僅適用於專家求解器。
+{0}</value>
+  </data>
+  <data name="ThisSettingOnlyAppliesToTheExpert2" xml:space="preserve">
+    <value>此設定僅適用於專家求解器。
+要變更 Raphael 求解器的使用方式，請前往 設定 &gt; Raphael 求解器設定。</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardRecipeSolver" xml:space="preserve">
+    <value>在增益效果持續期間，將標準配方求解器切換為專家求解器。
+{0}</value>
+  </data>
+  <data name="TrialCraftRepeat" xml:space="preserve">
+    <value>重複製作練習</value>
+  </data>
+  <data name="UnableToOpenEditMacrosWhilstCrafting" xml:space="preserve">
+    <value>製作期間無法開啟巨集編輯。</value>
+  </data>
+  <data name="UnableToOpenListWhilstProcessing" xml:space="preserve">
+    <value>處理期間無法開啟清單。</value>
+  </data>
+  <data name="UnableToParseIDAsANumber" xml:space="preserve">
+    <value>無法將 ID 解析為數字。</value>
+  </data>
+  <data name="UnableToRestockFromRetainersAnotherRetainer" xml:space="preserve">
+    <value>無法從僱員處補貨：另一個僱員工作仍在執行。</value>
+  </data>
+  <data name="UnableToRestockFromRetainersNoSummoning" xml:space="preserve">
+    <value>無法從僱員處補貨：範圍內沒有傳喚鈴。</value>
+  </data>
+  <data name="UnableToSetSpecifiedIngredientsProperlyDue" xml:space="preserve">
+    <value>由於材料不足，無法正確設定指定的材料。</value>
+  </data>
+  <data name="UnableToSwitchGearsets" xml:space="preserve">
+    <value>無法切換套裝。</value>
+  </data>
+  <data name="UseAfterThisManySteps" xml:space="preserve">
+    <value>在經過以下步數後使用：</value>
+  </data>
+  <data name="UseX" xml:space="preserve">
+    <value>使用 {0}</value>
+  </data>
+  <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
+    <value>警告：你啟用了 SimpleTweak 的「Auto Focus Recipe Search」。它與 Artisan 嚴重不相容，建議將其停用。</value>
+  </data>
+</root>

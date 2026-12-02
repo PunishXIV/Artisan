@@ -1,0 +1,596 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AbortCollectingFromRetainer" xml:space="preserve">
+    <value>中止从雇员处取物</value>
+  </data>
+  <data name="AddAllVisible" xml:space="preserve">
+    <value>添加所有可见项</value>
+  </data>
+  <data name="AddAllVisibleWithSubCrafts" xml:space="preserve">
+    <value>添加所有可见项（含半成品）</value>
+  </data>
+  <data name="AddedXXXToGatherChill" xml:space="preserve">
+    <value>已将 {0}x {1} 添加到 Gather &amp; Chill。</value>
+  </data>
+  <data name="AddToGatherChillList" xml:space="preserve">
+    <value>添加到 Gather &amp; Chill 清单</value>
+  </data>
+  <data name="AddToList" xml:space="preserve">
+    <value>添加到清单</value>
+  </data>
+  <data name="AddToListWithAllSubCrafts" xml:space="preserve">
+    <value>添加到清单（含所有半成品）</value>
+  </data>
+  <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
+    <value>更改数量后调整所有半成品</value>
+  </data>
+  <data name="AdjustQuantity" xml:space="preserve">
+    <value>调整数量</value>
+  </data>
+  <data name="AllItemsCopiedFromXToX" xml:space="preserve">
+    <value>已将所有物品从 {0} 复制到 {1}。</value>
+  </data>
+  <data name="ApplyToAll" xml:space="preserve">
+    <value>应用到全部</value>
+  </data>
+  <data name="ApplyToAll2" xml:space="preserve">
+    <value>应用到全部</value>
+  </data>
+  <data name="ApproximateListTimeX" xml:space="preserve">
+    <value>清单预计用时：{0}</value>
+  </data>
+  <data name="AssumeMaxStartingQualityForSimulator" xml:space="preserve">
+    <value>假定初期品质为最大值（用于模拟器）</value>
+  </data>
+  <data name="BeginCraftingList" xml:space="preserve">
+    <value>开始制作清单</value>
+  </data>
+  <data name="BuildingCraftableItemsListXX" xml:space="preserve">
+    <value>正在构建可制作物品列表：{0}/{1}</value>
+  </data>
+  <data name="BuildingRetainerCacheXX" xml:space="preserve">
+    <value>正在构建雇员缓存：{0}/{1}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CatchingXXXWithFeesh" xml:space="preserve">
+    <value>正在用 Feesh 钓 {0}x {1}。</value>
+  </data>
+  <data name="CatchWithFeesh" xml:space="preserve">
+    <value>用 Feesh 钓鱼</value>
+  </data>
+  <data name="Category" xml:space="preserve">
+    <value>类别</value>
+  </data>
+  <data name="ClearFilters" xml:space="preserve">
+    <value>清除筛选</value>
+  </data>
+  <data name="ClickingAndDraggingOnTheSpaceOn" xml:space="preserve">
+    <value>在表头各列之间的空白处（会亮起显示）点击并拖动，可以调整列的顺序。</value>
+  </data>
+  <data name="ClickToTravelToX" xml:space="preserve">
+    <value>点击前往 {0}。</value>
+  </data>
+  <data name="ClipboardIsEmpty" xml:space="preserve">
+    <value>剪贴板为空。</value>
+  </data>
+  <data name="CloseHelp" xml:space="preserve">
+    <value>关闭帮助</value>
+  </data>
+  <data name="CombinationOfInventoryCraftableHasAllRequired" xml:space="preserve">
+    <value> - 背包与可制作的物品合计可满足所有所需物品。</value>
+  </data>
+  <data name="CombinationOfRetainerInventoryHasAllRequired" xml:space="preserve">
+    <value> - 雇员与背包合计可满足所有所需物品</value>
+  </data>
+  <data name="CopyFromOtherList" xml:space="preserve">
+    <value>从其他清单复制</value>
+  </data>
+  <data name="CopyItems" xml:space="preserve">
+    <value>复制物品</value>
+  </data>
+  <data name="Crafted" xml:space="preserve">
+    <value>制作</value>
+  </data>
+  <data name="CraftedByX" xml:space="preserve">
+    <value>制作职业：{0}</value>
+  </data>
+  <data name="CraftingListsAreAFantasticWayTo" xml:space="preserve">
+    <value>制作清单是将不同的制作排入队列并逐个完成的绝佳方式。可以使用底部的按钮从 Teamcraft 导入来创建清单，也可以点击“+”图标并为清单命名。你还可以在游戏的配方菜单中右键点击物品，将其添加到当前选中的清单；如果没有选中清单，则会以它作为第一件物品创建一个新清单。</value>
+  </data>
+  <data name="CraftingX" xml:space="preserve">
+    <value>正在制作：{0}</value>
+  </data>
+  <data name="CurrentItemProgressXX" xml:space="preserve">
+    <value>当前物品进度：{0} / {1}</value>
+  </data>
+  <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
+    <value>正在获取，请稍候。</value>
+  </data>
+  <data name="DifficultyXDurabilityXQualityX" xml:space="preserve">
+    <value>难度：{0} | 耐久：{1} | 品质：{2}</value>
+  </data>
+  <data name="DontSeeAnyItemsCheckTheTable" xml:space="preserve">
+    <value>看不到任何物品？请检查表头是否有红色的标题。红色表示该列正在被筛选。右键点击表头即可清除筛选。</value>
+  </data>
+  <data name="EnableColourValidation" xml:space="preserve">
+    <value>启用颜色校验</value>
+  </data>
+  <data name="ExportList" xml:space="preserve">
+    <value>导出清单</value>
+  </data>
+  <data name="ExportRemainingIngredientsAsPlainText" xml:space="preserve">
+    <value>将剩余材料导出为纯文本</value>
+  </data>
+  <data name="ExportRequiredIngredientsAsPlainText" xml:space="preserve">
+    <value>将所需材料导出为纯文本</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingItsLog" xml:space="preserve">
+    <value>Feesh 无法开始钓鱼。原因见其日志。</value>
+  </data>
+  <data name="FeeshCouldNotStartCatchingXIts" xml:space="preserve">
+    <value>Feesh 无法开始钓 {0}。原因见其日志。</value>
+  </data>
+  <data name="FeeshIsCatchingXFish" xml:space="preserve">
+    <value>Feesh 正在钓 {0} 条鱼。</value>
+  </data>
+  <data name="FetchFromRetainer" xml:space="preserve">
+    <value>从雇员处取出</value>
+  </data>
+  <data name="FetchFromRetainerPleaseStandByA" xml:space="preserve">
+    <value>从雇员处取出（请站在传唤铃旁）</value>
+  </data>
+  <data name="FetchPrices" xml:space="preserve">
+    <value>获取价格</value>
+  </data>
+  <data name="FinalItems" xml:space="preserve">
+    <value>成品</value>
+  </data>
+  <data name="ForSomeReasonTriedToQuickSynth" xml:space="preserve">
+    <value>不知为何尝试简易制作 0 个 {0}。已跳过。</value>
+  </data>
+  <data name="GatherChillCouldNotAddX" xml:space="preserve">
+    <value>Gather &amp; Chill 无法添加 {0}。</value>
+  </data>
+  <data name="GatherChillCouldNotStartGatheringX" xml:space="preserve">
+    <value>Gather &amp; Chill 无法开始采集 {0}。</value>
+  </data>
+  <data name="Gathered" xml:space="preserve">
+    <value>采集</value>
+  </data>
+  <data name="GatheredZone" xml:space="preserve">
+    <value>采集区域</value>
+  </data>
+  <data name="GatheringXXXWithGatherChill" xml:space="preserve">
+    <value>正在用 Gather &amp; Chill 采集 {0}x {1}。</value>
+  </data>
+  <data name="GatherWithGatherbuddy" xml:space="preserve">
+    <value>用 Gatherbuddy 采集</value>
+  </data>
+  <data name="GatherWithGatherbuddyPleaseInstallGatherbuddy" xml:space="preserve">
+    <value>用 Gatherbuddy 采集（请安装 Gatherbuddy）</value>
+  </data>
+  <data name="GatherWithGatherChill" xml:space="preserve">
+    <value>用 Gather &amp; Chill 采集</value>
+  </data>
+  <data name="GuideToImportingListsStep1Open" xml:space="preserve">
+    <value>导入清单指南。
+
+第 1 步：在 Teamcraft 上打开包含你想制作的物品的清单。
+
+第 2 步：找到半成品（pre crafts）部分，点击“Copy as Text”按钮。
+
+第 3 步：粘贴到此窗口的半成品物品框中。
+
+第 4 步：对成品（final items）部分重复第 2 &amp; 3 步。
+
+第 5 步：为清单命名并点击导入。</value>
+  </data>
+  <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
+    <value>让 Feesh 钓取所有剩余的鱼。在此清单完成或删除之前，这些鱼不会被 Feesh 的背包清理功能处理。</value>
+  </data>
+  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
+    <value>按住 Shift 可从剩余切换为所需。</value>
+  </data>
+  <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
+    <value>对于可制作的材料，只显示背包和雇员处的 HQ 数量。</value>
+  </data>
+  <data name="HQCountsInventoryOnlyHelp" xml:space="preserve">
+    <value>对于可制作的材料，只显示背包中的 HQ 数量。</value>
+  </data>
+  <data name="ID" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="ImportAsQuickSynth" xml:space="preserve">
+    <value>作为简易制作导入</value>
+  </data>
+  <data name="ImportListFromClipboardArtisanExport" xml:space="preserve">
+    <value>从剪贴板导入清单（Artisan 导出格式）</value>
+  </data>
+  <data name="IncludeRetainers" xml:space="preserve">
+    <value>包含雇员</value>
+  </data>
+  <data name="Ingredient" xml:space="preserve">
+    <value>材料</value>
+  </data>
+  <data name="Ingredients" xml:space="preserve">
+    <value>材料</value>
+  </data>
+  <data name="IngredientTableIsStillPopulatingPleaseWait" xml:space="preserve">
+    <value>材料表仍在加载，请稍候。</value>
+  </data>
+  <data name="InsufficientLevelForXMovingOn" xml:space="preserve">
+    <value>{0} 的等级不足。继续下一项。</value>
+  </data>
+  <data name="InsufficientMaterialsForXMovingOn" xml:space="preserve">
+    <value>{0} 的材料不足。继续下一项。</value>
+  </data>
+  <data name="InvalidImportString" xml:space="preserve">
+    <value>导入字符串无效。</value>
+  </data>
+  <data name="ItemName" xml:space="preserve">
+    <value>物品名称</value>
+  </data>
+  <data name="ItemVendorLookup" xml:space="preserve">
+    <value>查询出售商人</value>
+  </data>
+  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
+    <value>查询出售商人（请安装 Item Vendor Location）</value>
+  </data>
+  <data name="LeftClickAListToOpenThe" xml:space="preserve">
+    <value>左键点击清单打开编辑器。右键点击清单可选中而不打开编辑器。</value>
+  </data>
+  <data name="LegendInventoryHasAllOrNotRequired" xml:space="preserve">
+    <value> - 背包中已有所有所需物品，或因已拥有使用该材料制作的成品而不再需要</value>
+  </data>
+  <data name="LegendInventoryHasAllRequiredItems" xml:space="preserve">
+    <value> - 背包中已有所有所需物品</value>
+  </data>
+  <data name="LinkCopiedToClipboard" xml:space="preserve">
+    <value>链接已复制到剪贴板</value>
+  </data>
+  <data name="ListExportedToClipboard" xml:space="preserve">
+    <value>清单已导出到剪贴板。</value>
+  </data>
+  <data name="MarketBoardLookup" xml:space="preserve">
+    <value>查询市场布告板</value>
+  </data>
+  <data name="Method" xml:space="preserve">
+    <value>方式</value>
+  </data>
+  <data name="MonsterLootLookup" xml:space="preserve">
+    <value>查询怪物掉落</value>
+  </data>
+  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
+    <value>查询怪物掉落（请安装 Monster Loot Hunter）</value>
+  </data>
+  <data name="NameCopiedToClipboard" xml:space="preserve">
+    <value>名称已复制到剪贴板</value>
+  </data>
+  <data name="NeedHelp" xml:space="preserve">
+    <value>需要帮助？</value>
+  </data>
+  <data name="NoItemsRemainingToBeCopied" xml:space="preserve">
+    <value>没有可复制的剩余物品。</value>
+  </data>
+  <data name="NoItemsRequiredToBeCopied" xml:space="preserve">
+    <value>没有可复制的所需物品。</value>
+  </data>
+  <data name="NoNeedToBuy" xml:space="preserve">
+    <value>无需购买</value>
+  </data>
+  <data name="NoRemainingFishThatFeeshCanCatch" xml:space="preserve">
+    <value>没有 Feesh 可以钓的剩余鱼类。</value>
+  </data>
+  <data name="NoRemainingItemsThatGatherChillCan" xml:space="preserve">
+    <value>没有 Gather &amp; Chill 可以采集的剩余物品。</value>
+  </data>
+  <data name="NowProcessingX" xml:space="preserve">
+    <value>正在处理：{0}</value>
+  </data>
+  <data name="NumberCraftable" xml:space="preserve">
+    <value>可制作数量</value>
+  </data>
+  <data name="NumberOfTimesToAdd" xml:space="preserve">
+    <value>添加次数</value>
+  </data>
+  <data name="OnlyRestockNonCraftedItems" xml:space="preserve">
+    <value>仅补充非制作物品</value>
+  </data>
+  <data name="OnlyShowHQCrafts" xml:space="preserve">
+    <value>仅显示 HQ 制作品</value>
+  </data>
+  <data name="OpenRecipeLog" xml:space="preserve">
+    <value>打开制作笔记</value>
+  </data>
+  <data name="OptimalWorldForBuying" xml:space="preserve">
+    <value>最佳购买服务器</value>
+  </data>
+  <data name="OverallListProgressXX" xml:space="preserve">
+    <value>清单总进度：{0} / {1}</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="PleaseAddItemsToYourListTo" xml:space="preserve">
+    <value>请向清单添加物品以填充材料选项卡。</value>
+  </data>
+  <data name="PleaseEnableAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>请启用 Allagan Tools 以使用雇员功能。</value>
+  </data>
+  <data name="PleaseInstallAllaganToolsForRetainerFeatures" xml:space="preserve">
+    <value>请安装 Allagan Tools 以使用雇员功能。</value>
+  </data>
+  <data name="PleaseRunThisRecipeInTheSimulator" xml:space="preserve">
+    <value>请在模拟器中运行此配方以查看结果。</value>
+  </data>
+  <data name="PreCraftItems" xml:space="preserve">
+    <value>半成品物品</value>
+  </data>
+  <data name="PremadeLists" xml:space="preserve">
+    <value>预制清单</value>
+  </data>
+  <data name="QuantityForSaleAllWorlds" xml:space="preserve">
+    <value>在售数量（所有服务器）</value>
+  </data>
+  <data name="QuickSynthAppliedToAllListItems" xml:space="preserve">
+    <value>已将简易制作应用到清单中的所有物品。</value>
+  </data>
+  <data name="QuickSynthesisThisItem" xml:space="preserve">
+    <value>简易制作此物品</value>
+  </data>
+  <data name="RawIngredients" xml:space="preserve">
+    <value>原材料</value>
+  </data>
+  <data name="RawIngredientsRequired" xml:space="preserve">
+    <value>所需原材料</value>
+  </data>
+  <data name="RecipeInformation" xml:space="preserve">
+    <value>配方信息</value>
+  </data>
+  <data name="Recipes" xml:space="preserve">
+    <value>配方</value>
+  </data>
+  <data name="REFRESHINGLISTQUANTITIES" xml:space="preserve">
+    <value>正在刷新清单数量</value>
+  </data>
+  <data name="RemainingItemsCopiedToClipboard" xml:space="preserve">
+    <value>剩余物品已复制到剪贴板。</value>
+  </data>
+  <data name="RemainingNeeded" xml:space="preserve">
+    <value>尚需数量</value>
+  </data>
+  <data name="ReplacesGatherChillsGatherListWithAll" xml:space="preserve">
+    <value>用所有剩余的可采集材料替换 Gather &amp; Chill 的采集清单。</value>
+  </data>
+  <data name="Required" xml:space="preserve">
+    <value>所需</value>
+  </data>
+  <data name="RequiredItemsCopiedToClipboard" xml:space="preserve">
+    <value>所需物品已复制到剪贴板。</value>
+  </data>
+  <data name="Requirements" xml:space="preserve">
+    <value>要求：</value>
+  </data>
+  <data name="RestockFromRetainers" xml:space="preserve">
+    <value>从雇员处补货</value>
+  </data>
+  <data name="RestockInventoryFromRetainers" xml:space="preserve">
+    <value>从雇员处补充背包</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="RightClickingOnAHeaderWillAllow" xml:space="preserve">
+    <value>右键点击表头可以显示/隐藏不同的列或调整列宽。</value>
+  </data>
+  <data name="RightClickingOnAnIngredientNameOpens" xml:space="preserve">
+    <value>右键点击材料名称可打开包含更多选项的菜单。</value>
+  </data>
+  <data name="RightClickToEnableThisRecipe" xml:space="preserve">
+    <value>右键点击以启用此配方。</value>
+  </data>
+  <data name="RightClickToSkipThisRecipe" xml:space="preserve">
+    <value>右键点击以跳过此配方。</value>
+  </data>
+  <data name="SearchForItem" xml:space="preserve">
+    <value>搜索物品</value>
+  </data>
+  <data name="SelectList" xml:space="preserve">
+    <value>选择清单</value>
+  </data>
+  <data name="SendRemainingToFeesh" xml:space="preserve">
+    <value>将剩余部分发送给 Feesh</value>
+  </data>
+  <data name="SendRemainingToGatherChill" xml:space="preserve">
+    <value>将剩余部分发送给 Gather &amp; Chill</value>
+  </data>
+  <data name="SentXItemsToGatherChill" xml:space="preserve">
+    <value>已向 Gather &amp; Chill 发送 {0} 件物品。</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs" xml:space="preserve">
+    <value>将新添加到清单的物品设为简易制作</value>
+  </data>
+  <data name="ShowIngredientsUsedForThis" xml:space="preserve">
+    <value>显示用于此物品的材料</value>
+  </data>
+  <data name="ShowOnlyRecipesYouHaveMaterialsFor" xml:space="preserve">
+    <value>仅显示材料齐全的配方（切换以刷新）</value>
+  </data>
+  <data name="ShowsTheCraftingRequirementsProgressNeededTo" xml:space="preserve">
+    <value>显示制作要求：完成制作所需的进展、配方的耐久，以及达到最高品质档位所需的品质目标（收藏品的情况）。如有需要，可据此选择合适的宏。</value>
+  </data>
+  <data name="SkipCraftingUnnecessaryMaterials" xml:space="preserve">
+    <value>跳过制作不需要的材料</value>
+  </data>
+  <data name="SkippingXDueToHavingEnoughIn" xml:space="preserve">
+    <value>背包中数量已足够，跳过 {0} [跳过制作数量已足够的物品]</value>
+  </data>
+  <data name="SkipUpToListAmount" xml:space="preserve">
+    <value>按清单数量跳过</value>
+  </data>
+  <data name="SomethingWentWrongCreatingTheTableTry" xml:space="preserve">
+    <value>创建表格时出现问题。要重试吗？</value>
+  </data>
+  <data name="Sort" xml:space="preserve">
+    <value>排序</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="Sources" xml:space="preserve">
+    <value>来源</value>
+  </data>
+  <data name="StartCraftingList" xml:space="preserve">
+    <value>开始制作清单</value>
+  </data>
+  <data name="StopFeesh" xml:space="preserve">
+    <value>停止 Feesh</value>
+  </data>
+  <data name="StopGatherChill" xml:space="preserve">
+    <value>停止 Gather &amp; Chill</value>
+  </data>
+  <data name="SwitchCraftedJob" xml:space="preserve">
+    <value>切换制作职业</value>
+  </data>
+  <data name="TheImportedListHasNoItemsPlease" xml:space="preserve">
+    <value>导入的清单中没有物品。请检查导入内容后重试。</value>
+  </data>
+  <data name="TheseItemsWillTryToBeAdded" xml:space="preserve">
+    <value>由于已启用默认设置，这些物品将尽量以简易制作的方式添加。</value>
+  </data>
+  <data name="ThisHasBeenReworkedHavingThisEnabled" xml:space="preserve">
+    <value>此功能已重做！启用后会调整清单中的所有数量，而不只是移除不需要的制作。现在还会在需要时添加更多制作。之后还会对清单排序，以确保在你移除了物品的情况下仍按正确顺序制作。
+
+简短说明：它会把你选中的物品视为“最终成品”，只调整该物品所需的半成品，而不会调整该物品可能被用于的其他制作。例如更改木材的数量不会更新使用该木材的制作。</value>
+  </data>
+  <data name="ThisIngredientsTableShowsYouEverythingNeeded" xml:space="preserve">
+    <value>此材料表显示制作清单中物品所需的一切。表格的基本功能包括显示背包中某种材料的数量、材料的来源、是否有可采集的区域等信息。</value>
+  </data>
+  <data name="ThisItemCannotBeQuickSynthed" xml:space="preserve">
+    <value>此物品无法简易制作。</value>
+  </data>
+  <data name="ThisWillCopy" xml:space="preserve">
+    <value>将复制：</value>
+  </data>
+  <data name="ThisWillSortYourListByRecipe" xml:space="preserve">
+    <value>这会按配方深度、然后按难度对清单排序。配方深度由有多少材料依赖于清单中的其他配方决定。
+
+例如：{0} 需要 {1}，而后者又需要 {2}，如果这些物品都在清单中，则该配方的深度为 3。
+不依赖其他配方的物品深度为 1，因此排在清单最前面，例如 {3}
+
+最后按游戏内的制作难度排序，这样应该能把相似的制作归在一起。</value>
+  </data>
+  <data name="ThisWillToggleAllItemsInThis" xml:space="preserve">
+    <value>这会将此清单中的所有物品在跳过和启用之间切换。</value>
+  </data>
+  <data name="TipFilterOnRemainingNeededAndSources" xml:space="preserve">
+    <value>提示：采集时按“尚需数量”和“来源”筛选有助于找出缺少的物品，再按采集区域排序
+可以减少赶路时间。</value>
+  </data>
+  <data name="Toggle" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="UsedInX" xml:space="preserve">
+    <value>用于：
+{0}</value>
+  </data>
+  <data name="UsedToCraft" xml:space="preserve">
+    <value>用于制作</value>
+  </data>
+  <data name="UserLists" xml:space="preserve">
+    <value>用户清单</value>
+  </data>
+  <data name="WillContinueToCraftMaterialsWhilstYour" xml:space="preserve">
+    <value>只要背包中某种材料的数量少于清单从零开始时会制作的数量，就会继续制作该材料。
+
+[配方成品数量] x [制作次数] 小于 [背包数量]。
+
+在为不在清单中的物品（例如部队工房项目）制作材料时使用此选项。
+
+这还会调整材料表的剩余列和颜色校验，不再检查该材料可能被用于的制作品。</value>
+  </data>
+  <data name="WillSkipCraftingAnyUnnecessaryMaterials" xml:space="preserve">
+    <value>将跳过制作清单所不需要的材料。</value>
+  </data>
+  <data name="YouCanClickOnTheColumnHeaders" xml:space="preserve">
+    <value>你可以点击列标题来筛选结果，既可以输入文字，也可以使用预设的筛选条件。</value>
+  </data>
+  <data name="YouCanExtendTheFunctionalityOfThe" xml:space="preserve">
+    <value>安装以下插件可以扩展表格的功能：
+- Allagan Tools（启用所有雇员功能）
+- Item Vendor Lookup
+- Gatherbuddy
+- Gather &amp; Chill（采集物品或将其添加到它的采集清单）
+- WahTools（用 Feesh 钓鱼）
+- Monster Loot Hunter</value>
+  </data>
+  <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
+    <value>你尚未启用简易制作时使用消耗品。要开启吗？</value>
+  </data>
+  <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
+    <value>你已关闭 Allagan Tools 集成。</value>
+  </data>
+</root>

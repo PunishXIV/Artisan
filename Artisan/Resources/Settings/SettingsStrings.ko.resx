@@ -1,0 +1,461 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ActionUsage" xml:space="preserve">
+    <value>기술 사용</value>
+  </data>
+  <data name="AddNewItemsToListsThisMany" xml:space="preserve">
+    <value>우클릭 메뉴에서 목록에 새 아이템을 추가할 횟수</value>
+  </data>
+  <data name="ArtisanWillRequireTheConfiguredFoodManual" xml:space="preserve">
+    <value>Artisan은 설정된 음식, 지침서, 약품을 필수로 요구하며, 찾을 수 없으면 제작하지 않습니다.</value>
+  </data>
+  <data name="ArtisanWindows" xml:space="preserve">
+    <value>Artisan 창</value>
+  </data>
+  <data name="AutomaticActionExecutionMode2" xml:space="preserve">
+    <value>자동 기술 실행 모드</value>
+  </data>
+  <data name="AutomaticallyAdjustAllSubCraftsAfterChanging" xml:space="preserve">
+    <value>수량 변경 후 모든 중간 재료 자동 조정</value>
+  </data>
+  <data name="AutomaticallyExtractMateriaFromSpiritbonded" xml:space="preserve">
+    <value>결속도가 가득 찬 장비에서 자동으로 마테리아 추출</value>
+  </data>
+  <data name="AutomaticallyRepairGear" xml:space="preserve">
+    <value>장비 자동 수리</value>
+  </data>
+  <data name="AutomaticallyUseEachRecommendedActionInsteadOf" xml:space="preserve">
+    <value>추천 기술을 강조 표시하는 대신 자동으로 사용합니다.</value>
+  </data>
+  <data name="Automation" xml:space="preserve">
+    <value>자동화</value>
+  </data>
+  <data name="CExcellent" xml:space="preserve">
+    <value>[c!Excellent]</value>
+  </data>
+  <data name="CGood" xml:space="preserve">
+    <value>[c!Good]</value>
+  </data>
+  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
+    <value>열 설정은 목록의 재료 표를 한 번이라도 본 뒤에만 적용됩니다.</value>
+  </data>
+  <data name="Consumables" xml:space="preserve">
+    <value>소모품</value>
+  </data>
+  <data name="DefaultConsumables" xml:space="preserve">
+    <value>기본 소모품</value>
+  </data>
+  <data name="DefaultEnableColourValidation" xml:space="preserve">
+    <value>기본값: '색상 검증' 켜기</value>
+  </data>
+  <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
+    <value>기본값: 'HQ 제작품만 표시' 켜기</value>
+  </data>
+  <data name="DefaultHideCategoryColumn" xml:space="preserve">
+    <value>기본값: '분류' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
+    <value>기본값: '채집 지역' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideIDColumn" xml:space="preserve">
+    <value>기본값: 'ID' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideInventoryColumn" xml:space="preserve">
+    <value>기본값: '소지품' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
+    <value>기본값: '제작 가능 수' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
+    <value>기본값: '남은 필요 수' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideRetainersColumn" xml:space="preserve">
+    <value>기본값: '집사' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideSourcesColumn" xml:space="preserve">
+    <value>기본값: '획득처' 열 숨기기</value>
+  </data>
+  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
+    <value>기본값: '사용처' 열 숨기기</value>
+  </data>
+  <data name="DelayBeforeResumingSeconds" xml:space="preserve">
+    <value>재개 전 지연 시간 (초)</value>
+  </data>
+  <data name="DelayBetweenListCraftsSeconds" xml:space="preserve">
+    <value>목록 제작 간 지연 시간 (초)</value>
+  </data>
+  <data name="DisableAllaganToolsIntegrationWithCrafting" xml:space="preserve">
+    <value>제작 목록과 Allagan Tools 연동 끄기</value>
+  </data>
+  <data name="DisableAutoEquippingRequiredItemsForSpecial" xml:space="preserve">
+    <value>특수 레시피에 필요한 아이템 자동 착용 끄기</value>
+  </data>
+  <data name="DisableContextMenuOptions" xml:space="preserve">
+    <value>우클릭 메뉴 항목 끄기</value>
+  </data>
+  <data name="DisableCustomTheme" xml:space="preserve">
+    <value>사용자 지정 테마 끄기</value>
+  </data>
+  <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
+    <value>임무 찾기 준비가 완료되면 연속 제작을 끄고 목록 일시 정지</value>
+  </data>
+  <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
+    <value>수리할 수 없으면 연속 제작 끄기</value>
+  </data>
+  <data name="DisableHighlightingBox" xml:space="preserve">
+    <value>강조 표시 상자 끄기</value>
+  </data>
+  <data name="DisableRecommendationToasts" xml:space="preserve">
+    <value>추천 알림 팝업 끄기</value>
+  </data>
+  <data name="DockMiniMenuPositionToCraftingLog" xml:space="preserve">
+    <value>미니 메뉴 위치를 제작 수첩에 고정</value>
+  </data>
+  <data name="DontUseConsumablesWhenLevelDifferenceWith" xml:space="preserve">
+    <value>레시피와의 레벨 차이가 다음보다 크면 소모품을 사용하지 않음</value>
+  </data>
+  <data name="Durability" xml:space="preserve">
+    <value>내구도</value>
+  </data>
+  <data name="EnableHoverPreviewInManualMode" xml:space="preserve">
+    <value>수동 모드에서 마우스 오버 미리 보기 켜기</value>
+  </data>
+  <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
+    <value>연속 제작은 한 번 완성한 뒤에도 같은 아이템을 계속 제작하는 기능, 즉 'X회 제작'입니다.</value>
+  </data>
+  <data name="EnforceConsumables" xml:space="preserve">
+    <value>소모품 필수</value>
+  </data>
+  <data name="ExamplesIncludeTheIxalSocietyQuestAnd" xml:space="preserve">
+    <value>예: 이크살족 우호 부족 퀘스트, 효월의 종언 유물 도구 레시피.</value>
+  </data>
+  <data name="ExecutionDelayMs" xml:space="preserve">
+    <value>실행 지연 시간 (ms)</value>
+  </data>
+  <data name="ExpandedCraftingLogSearchBar" xml:space="preserve">
+    <value>제작 수첩 검색창 확장</value>
+  </data>
+  <data name="ExpandsTheSearchBarInTheCrafting" xml:space="preserve">
+    <value>제작 수첩의 검색창을 확장해 결과를 즉시 보여 줍니다. 결과를 누르면 제작 수첩에서 열립니다.</value>
+  </data>
+  <data name="ExpertRecipeSolverSettings" xml:space="preserve">
+    <value>고난도 레시피 솔버 설정</value>
+  </data>
+  <data name="FetchPricesFromUniversalis" xml:space="preserve">
+    <value>Universalis에서 가격 가져오기</value>
+  </data>
+  <data name="ForceSTricksOfTradeWhenXIs" xml:space="preserve">
+    <value>{0}이(가) 다음일 때 [s!TricksOfTrade] 강제 사용:</value>
+  </data>
+  <data name="GeneralSettings" xml:space="preserve">
+    <value>일반 설정</value>
+  </data>
+  <data name="HereYouCanChangeSomeSettingsArtisan" xml:space="preserve">
+    <value>여기에서 Artisan이 사용하는 일부 설정을 변경할 수 있습니다. 일부는 제작 중에도 전환할 수 있습니다.</value>
+  </data>
+  <data name="HideActionTooltipsInManualMode" xml:space="preserve">
+    <value>수동 모드에서 기술 툴팁 숨기기</value>
+  </data>
+  <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
+    <value>미니 메뉴의 시뮬레이터 결과 숨기기</value>
+  </data>
+  <data name="HideQuestHelper" xml:space="preserve">
+    <value>퀘스트 도우미 숨기기</value>
+  </data>
+  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
+    <value>끄면 모든 제작을 [s!MuscleMemory](으)로 시작합니다.</value>
+  </data>
+  <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
+    <value>켜면 아이템마다 버튼을 눌러야 가격을 가져옵니다.</value>
+  </data>
+  <data name="IfNotDisabledTheQuestHelperIs" xml:space="preserve">
+    <value>끄지 않았다면, 퀘스트 도우미는 필요한 퀘스트에서 제작 수첩의 특정 레시피를 열거나, /say로 특정 문구를 말하거나, 특정 감정 표현을 실행해 주는 작은 창입니다. 해당 퀘스트를 진행 중일 때만 나타납니다.</value>
+  </data>
+  <data name="IfTheCurrentJobIsASpecialist" xml:space="preserve">
+    <value>현재 직업이 전문 장인이면 장인의 설계도를 소모합니다.</value>
+  </data>
+  <data name="IngredientTableSettings" xml:space="preserve">
+    <value>재료 표 설정</value>
+  </data>
+  <data name="InOrderToUseArtisansManualRecommendation" xml:space="preserve">
+    <value>Artisan의 수동 추천 강조 표시를 사용하려면 습득한 제작 기술을 모두 보이는 단축바에 등록해 주세요.</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="LanguageAutomatic" xml:space="preserve">
+    <value>자동 (Dalamud 따름)</value>
+  </data>
+  <data name="LanguageHelp" xml:space="preserve">
+    <value>Artisan 텍스트의 언어를 변경합니다. 표시되는 아이템, 기술, 레시피 이름도 포함됩니다. 게임에서 직접 읽어 오는 일부 이름은 계속 게임 클라이언트 언어를 따릅니다.</value>
+  </data>
+  <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
+    <value>미니 메뉴의 현재 위치 고정</value>
+  </data>
+  <data name="MacroSettings" xml:space="preserve">
+    <value>매크로 설정</value>
+  </data>
+  <data name="Max" xml:space="preserve">
+    <value>최대</value>
+  </data>
+  <data name="MaxSMaterialMiracleUsesPerCraft" xml:space="preserve">
+    <value>제작당 [s!MaterialMiracle] 최대 사용 횟수</value>
+  </data>
+  <data name="MaxXForNonCollectableRecipes" xml:space="preserve">
+    <value>소장품이 아닌 레시피의 최대 {0}:</value>
+  </data>
+  <data name="Misc" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="N1St" xml:space="preserve">
+    <value>1번째</value>
+  </data>
+  <data name="N2Nd" xml:space="preserve">
+    <value>2번째</value>
+  </data>
+  <data name="N3Rd" xml:space="preserve">
+    <value>3번째</value>
+  </data>
+  <data name="NativeUIReplacements" xml:space="preserve">
+    <value>기본 UI 대체</value>
+  </data>
+  <data name="NumberOfActionsToQueueUp" xml:space="preserve">
+    <value>대기열에 넣을 기술 수</value>
+  </data>
+  <data name="OnceQualityHasReachedThisPercentageThe" xml:space="preserve">
+    <value>품질이 이 비율에 도달하면 표준 솔버는 진행도에 집중합니다.</value>
+  </data>
+  <data name="OnlyAppliesIfTheMacroDoesntFinish" xml:space="preserve">
+    <value>매크로로 레시피가 완성되지 않을 때만 적용됩니다. Artisan은 레시피에 따라 표준 솔버 또는 전문가 솔버를 사용합니다.</value>
+  </data>
+  <data name="OnlyFetchPricesWhenRequested" xml:space="preserve">
+    <value>요청할 때만 가격 가져오기</value>
+  </data>
+  <data name="OtherPlugins" xml:space="preserve">
+    <value>다른 플러그인</value>
+  </data>
+  <data name="PauseListsIfUnableToRepair" xml:space="preserve">
+    <value>수리할 수 없으면 목록 일시 정지</value>
+  </data>
+  <data name="PlaySoundAfterFinishingAList" xml:space="preserve">
+    <value>목록 완료 후 소리 재생</value>
+  </data>
+  <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
+    <value>연속 제작 완료 후 소리 재생</value>
+  </data>
+  <data name="PlaySoundOnErrors" xml:space="preserve">
+    <value>오류 발생 시 소리 재생</value>
+  </data>
+  <data name="PreventArtisanFromAutoSolvingAfterMacro" xml:space="preserve">
+    <value>매크로가 끝난 뒤 Artisan이 자동으로 풀지 않게 하기</value>
+  </data>
+  <data name="PrioritizeNPCRepairsOverSelfRepairs" xml:space="preserve">
+    <value>직접 수리보다 NPC 수리 우선</value>
+  </data>
+  <data name="ReducingThisCanHelpSaveCP" xml:space="preserve">
+    <value>이 값을 낮추면 CP를 아끼는 데 도움이 됩니다.</value>
+  </data>
+  <data name="RepairAt" xml:space="preserve">
+    <value>수리 기준:</value>
+  </data>
+  <data name="Repairs" xml:space="preserve">
+    <value>수리</value>
+  </data>
+  <data name="ReplacesTheButtonWhenNotUsingAuto" xml:space="preserve">
+    <value>자동 기술 모드를 쓰지 않을 때, 다음 기술을 실행하는 버튼을 매크로처럼 지정한 수의 기술을 대기열에 넣는 버튼으로 바꿉니다.</value>
+  </data>
+  <data name="ReplicateMacroDelay" xml:space="preserve">
+    <value>매크로 지연 시간 재현</value>
+  </data>
+  <data name="ResetAllCosmicExplorationRecipeConfigs" xml:space="preserve">
+    <value>모든 우주 탐사 레시피 설정 초기화</value>
+  </data>
+  <data name="ResetMiniMenuPosition" xml:space="preserve">
+    <value>미니 메뉴 위치 초기화</value>
+  </data>
+  <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
+    <value>목록에 추가한 뒤 '추가할 횟수' 초기화</value>
+  </data>
+  <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
+    <value>끝난 뒤 연속 제작과 목록 재개</value>
+  </data>
+  <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
+    <value>솔버가 [s!Observe]을(를) 사용하려 할 때마다 [s!CarefulObservation]을(를) 사용합니다.</value>
+  </data>
+  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
+    <value>스크립트 솔버 설정 (현재 비활성화됨)</value>
+  </data>
+  <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
+    <value>목록에 새로 추가한 아이템을 간이 제작으로 설정</value>
+  </data>
+  <data name="SetsTheScaleOfTheActionImages" xml:space="preserve">
+    <value>시뮬레이터의 기술 이미지 크기를 설정합니다.</value>
+  </data>
+  <data name="SetThisToXToDisableX" xml:space="preserve">
+    <value>비활성화하려면 {0}(으)로 설정하세요.
+{1}</value>
+  </data>
+  <data name="SHeartAndSoulWillBeUsedForAn" xml:space="preserve">
+    <value>[s!HeartAndSoul]은(는) 이른 [s!PreciseTouch]에 사용됩니다.</value>
+  </data>
+  <data name="ShowLevelingCategoryCompletionInCraftingLog" xml:space="preserve">
+    <value>제작 수첩에 레벨별 분류 완료 현황 표시</value>
+  </data>
+  <data name="ShowOtherCategoriesCompletionInCraftingLog" xml:space="preserve">
+    <value>제작 수첩에 그 밖의 분류 완료 현황 표시</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesIn" xml:space="preserve">
+    <value>각 레벨별 분류에서 완료한 레시피의 합계를 표시하며, 모두 완료했으면 체크 표시를 보여 줍니다.</value>
+  </data>
+  <data name="ShowsATotalOfCompletedRecipesOr" xml:space="preserve">
+    <value>하우징 분류와 장식품에 대해 완료한 레시피의 합계(모두 끝났으면 체크 표시)를 보여 줍니다. 이 분류들은 기본 UI에 완료 체크 표시가 있지만 업적과 직접 연결되어 있지는 않습니다.</value>
+  </data>
+  <data name="SimulatorActionImageSize" xml:space="preserve">
+    <value>시뮬레이터 기술 이미지 크기</value>
+  </data>
+  <data name="SimulatorUI" xml:space="preserve">
+    <value>시뮬레이터 UI</value>
+  </data>
+  <data name="SkipCraftingItemsYouAlreadyHaveEnough" xml:space="preserve">
+    <value>이미 충분히 가진 아이템은 제작 건너뛰기</value>
+  </data>
+  <data name="SkipMacroStepIfUnableToUse" xml:space="preserve">
+    <value>기술을 사용할 수 없으면 매크로 단계 건너뛰기</value>
+  </data>
+  <data name="Sounds" xml:space="preserve">
+    <value>소리</value>
+  </data>
+  <data name="StandardRecipeSolverSettings" xml:space="preserve">
+    <value>표준 레시피 솔버 설정</value>
+  </data>
+  <data name="StartCraftsWithSReflect" xml:space="preserve">
+    <value>[s!Reflect](으)로 제작 시작</value>
+  </data>
+  <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
+    <value>[s!TricksOfTrade]은(는) 최적인 상황에서는 이 설정과 관계없이 사용됩니다.</value>
+  </data>
+  <data name="ThemeCopiedToClipboard" xml:space="preserve">
+    <value>테마를 클립보드에 복사했습니다</value>
+  </data>
+  <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
+    <value>레시피나 아이템을 우클릭하거나 □ 버튼을 눌렀을 때 나타나는, Artisan이 추가한 항목입니다.</value>
+  </data>
+  <data name="TheseAreThePopUpsWheneverA" xml:space="preserve">
+    <value>새 기술이 추천될 때마다 나타나는 팝업입니다.</value>
+  </data>
+  <data name="TheseOptionsMakeTheSolverPrioritizeS" xml:space="preserve">
+    <value>이 옵션들을 켜면 솔버가 해당하는 {0}일 때 [s!TricksOfTrade]을(를) 우선합니다.</value>
+  </data>
+  <data name="TheseSettingsApplyToArtisansSimulatorTab" xml:space="preserve">
+    <value>이 설정들은 Artisan의 '시뮬레이터' 탭에 적용됩니다.</value>
+  </data>
+  <data name="TheseSettingsWillAutomaticallyBeAppliedWhen" xml:space="preserve">
+    <value>이 설정들은 제작 목록을 만들 때 자동으로 적용됩니다.</value>
+  </data>
+  <data name="TheSolverWillStopGoingForX" xml:space="preserve">
+    <value>소장품이 이 단계에 도달하면 솔버는 더 이상 {0}을(를) 올리지 않습니다. 구체적인 단계 수치는 레시피마다 다릅니다.</value>
+  </data>
+  <data name="ThisIsOnlyInvokedWhenSPreciseTouch" xml:space="preserve">
+    <value>[s!PreciseTouch] 또는 [s!IntensiveSynthesis]을(를) 사용하게 될 때만 발동합니다.</value>
+  </data>
+  <data name="ThisIsTheBoxThatHighlightsThe" xml:space="preserve">
+    <value>수동 조작 시 단축바의 기술을 강조 표시하는 상자입니다.</value>
+  </data>
+  <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
+    <value>이 설정을 켜면 &lt;wait.2&gt;나 &lt;wait.3&gt;을 쓴 게임 내 매크로처럼 자동 기술마다 지연이 들어갑니다. 끄면 Artisan이 각 기술 뒤에 기다릴 시간을 직접 설정할 수 있습니다.</value>
+  </data>
+  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
+    <value>내구도가 낮은 레시피에 더 유리한 편입니다.</value>
+  </data>
+  <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
+    <value>버프가 지속되는 동안 표준 솔버를 전문가 솔버로 전환합니다. 재료의 기적은 중첩이 있는 영구 버프가 아니라 시간제 버프입니다. 표준 솔버로 레시피를 시뮬레이션할 때는 각 기술의 애니메이션 길이를 바탕으로 버프 지속 시간을 추정합니다.</value>
+  </data>
+  <data name="UISettings" xml:space="preserve">
+    <value>UI 설정</value>
+  </data>
+  <data name="UseAfterThisManySteps2" xml:space="preserve">
+    <value>다음 단계 수가 지난 뒤 사용</value>
+  </data>
+  <data name="UseConsumablesForQuickSynthCrafts" xml:space="preserve">
+    <value>간이 제작에 소모품 사용</value>
+  </data>
+  <data name="UseConsumablesForTrialCrafts" xml:space="preserve">
+    <value>제작 연습에 소모품 사용</value>
+  </data>
+  <data name="UseQueueNextXButtonInsteadOf" xml:space="preserve">
+    <value>'추천 기술 실행' 버튼 대신 '다음 X개 대기열에 추가' 버튼 사용</value>
+  </data>
+  <data name="UseSpecialistActions" xml:space="preserve">
+    <value>전문 장인 기술 사용</value>
+  </data>
+  <data name="UseSPreparatoryTouchAtOrBelowThis" xml:space="preserve">
+    <value>{0} 중첩이 이 수 이하일 때 [s!PreparatoryTouch] 사용:</value>
+  </data>
+  <data name="Volume" xml:space="preserve">
+    <value>음량</value>
+  </data>
+  <data name="WhenRepairingIfARepairNPCIs" xml:space="preserve">
+    <value>수리할 때 근처에 수리 NPC가 있으면 직접 수리하는 대신 NPC에게 수리하려고 시도합니다. NPC를 찾지 못했고 수리에 필요한 레벨을 갖췄다면 직접 수리를 시도합니다.</value>
+  </data>
+  <data name="XBreakpointForCollectables" xml:space="preserve">
+    <value>소장품의 {0} 단계:</value>
+  </data>
+</root>

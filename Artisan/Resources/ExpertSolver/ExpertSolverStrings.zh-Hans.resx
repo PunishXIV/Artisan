@@ -1,0 +1,493 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AllowFinishingWithSRapidSynthesisWhenOut" xml:space="preserve">
+    <value>别无选择时允许用 [s!RapidSynthesis] 完成制作</value>
+  </data>
+  <data name="AnExpertSolverProfileIsASnapshot" xml:space="preserve">
+    <value>专家求解器配置是一组特定专家求解器设置的快照，也可以叫“预设”。与宏一样，可以为特定的高难度配方分配不同的配置。</value>
+  </data>
+  <data name="AtThisManyXStacks10To" xml:space="preserve">
+    <value>{0} 达到此层数时（10 为禁用）</value>
+  </data>
+  <data name="ByDefaultCosmicExplorationSettingsAreTracked" xml:space="preserve">
+    <value>默认情况下，宇宙探索的设置按配方分别记录。启用此选项后将改用下方的设置。</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSInnovationTo" xml:space="preserve">
+    <value>注意：只会连续使用 [s!Innovation] 来收集状态数据。比 [s!Observe] 更快。</value>
+  </data>
+  <data name="CAUTIONWillOnlySpamSObserveAnd" xml:space="preserve">
+    <value>注意：只会连续使用 [s!Observe] 和 [s!TricksOfTrade] 来收集状态数据。</value>
+  </data>
+  <data name="DEBUGInnovationOnly" xml:space="preserve">
+    <value>DEBUG：仅改革</value>
+  </data>
+  <data name="DEBUGObserveOnly" xml:space="preserve">
+    <value>DEBUG：仅观察</value>
+  </data>
+  <data name="EitherActionDefaultsToSGroundworkOn" xml:space="preserve">
+    <value>“任一技能”在{0}为中性时默认使用 [s!Groundwork]。</value>
+  </data>
+  <data name="EnablingThisOptionIsGenerallyMoreEfficient" xml:space="preserve">
+    <value>启用此选项通常效率更高。</value>
+  </data>
+  <data name="EnablingThisUsesMoreCPButLess" xml:space="preserve">
+    <value>启用后会消耗更多制作力，但消耗更少的{0}，并可能避免使用一次与{0}相关的高消耗技能。</value>
+  </data>
+  <data name="EnsureXIsFinished" xml:space="preserve">
+    <value>确保完成{0}：</value>
+  </data>
+  <data name="ExpertRecipesHaveThisIconInThe" xml:space="preserve">
+    <value>高难度配方在制作笔记中带有此图标：</value>
+  </data>
+  <data name="ExSInnovationSObserveSAdvancedTouch" xml:space="preserve">
+    <value>例如 [s!Innovation] → [s!Observe] → [s!AdvancedTouch]。</value>
+  </data>
+  <data name="Finisher" xml:space="preserve">
+    <value>收尾</value>
+  </data>
+  <data name="FishesForCPliantAndCPrimed" xml:space="preserve">
+    <value>等待 [c!Pliant]（如果启用了相应选项，也包括 [c!Primed]）。</value>
+  </data>
+  <data name="FishesForCPliantAndPossiblyC" xml:space="preserve">
+    <value>等待 [c!Pliant]（也可能包括 [c!Primed]）。</value>
+  </data>
+  <data name="ForSByregotsBlessingAsAMakeshiftS" xml:space="preserve">
+    <value>用于 [s!ByregotsBlessing]，作为 [s!GreatStrides] 的临时替代</value>
+  </data>
+  <data name="ForSTricksOfTradeIfReallyLowOn" xml:space="preserve">
+    <value>制作力非常低时用于 [s!TricksOfTrade]</value>
+  </data>
+  <data name="FreeSPreparatoryTouchRefersToS" xml:space="preserve">
+    <value>“免费”的 [s!PreparatoryTouch] 指的是 [s!TrainedPerfection]，可在{0}前阶段的设置中启用。</value>
+  </data>
+  <data name="IconInTheCraftingLog" xml:space="preserve">
+    <value>图标的配方（制作笔记中）。</value>
+  </data>
+  <data name="IfBeingUsedMoreThanOnceThe" xml:space="preserve">
+    <value>如果使用多次，增益效果结束后会立即重新施加。</value>
+  </data>
+  <data name="IfDisabledActionsThatRestoreOrRequire" xml:space="preserve">
+    <value>禁用时，恢复{0}或不消耗{0}的技能将立即使用，不考虑{1}。</value>
+  </data>
+  <data name="IfDisabledCGoodWillBeUsed" xml:space="preserve">
+    <value>禁用时，即使还有{0}未完成，[c!Good] 也会用于 [s!PreciseTouch] 或 [s!TricksOfTrade]（如果其他设置允许）。</value>
+  </data>
+  <data name="IfDisabledSManipulationWillBeUsed" xml:space="preserve">
+    <value>禁用时，[s!Manipulation] 将立即使用，不考虑{0}。</value>
+  </data>
+  <data name="IfDisabledTheSolverWillDoNothing" xml:space="preserve">
+    <value>禁用时，求解器将什么都不做，这可能会中断挂机的高难度制作。通常可以放心启用，因为只有在制作力或{0}耗尽时才会触发。</value>
+  </data>
+  <data name="IfDisabledTheSolverWillPrioritizeA" xml:space="preserve">
+    <value>禁用时，求解器会优先使用增益技能，并把 [c!Good] 的回合用在{0}或{1}上。</value>
+  </data>
+  <data name="IfThisIsDisabledSManipulationWill" xml:space="preserve">
+    <value>如果禁用此项，在 [s!MuscleMemory] 生效期间，只会在 [c!Pliant] 时使用 [s!Manipulation]。</value>
+  </data>
+  <data name="IMPORTANTTheseAreNotAdvancedSettingsOr" xml:space="preserve">
+    <value>重要：这些不是高级设置，也不是给“高级用户”用的配置。它们仅用于高难度配方求解器。</value>
+  </data>
+  <data name="IMPORTANTTheseSettingsHaveBeenSelectedFor" xml:space="preserve">
+    <value>重要：这些设置是为获得最佳表现而选定的。更改它们可能会让求解器明显变差。风险自负。</value>
+  </data>
+  <data name="InvokedWhenSGreatStridesSByregotsBlessingWould" xml:space="preserve">
+    <value>当 [s!GreatStrides] + [s!ByregotsBlessing] 足以达成目标，但制作力不够使用 [s!GreatStrides] 或普通的 [s!Observe] 时触发。</value>
+  </data>
+  <data name="InvokedWhenTotallyOutOfOtherOptions" xml:space="preserve">
+    <value>当完全没有其他选择，且连 [s!ByregotsBlessing] 也无法提供足够的{0}时触发。</value>
+  </data>
+  <data name="IshgardianRestoration" xml:space="preserve">
+    <value>伊修加德重建</value>
+  </data>
+  <data name="IUnderstandLetMeIn" xml:space="preserve">
+    <value>我明白了，让我进去</value>
+  </data>
+  <data name="LeftClickAProfileToEditRight" xml:space="preserve">
+    <value>左键点击配置进行编辑。右键点击配置可选中而不编辑。</value>
+  </data>
+  <data name="LessEfficientThanSPreciseTouchDespiteThe" xml:space="preserve">
+    <value>尽管品质提升很大，但效率不如 [s!PreciseTouch]。</value>
+  </data>
+  <data name="LooksForCCenteredCSturdyC" xml:space="preserve">
+    <value>等待 [c!Centered]、[c!Sturdy]/[c!Robust] 或 [c!Malleable]。</value>
+  </data>
+  <data name="LooksForCGoodOrCPliant" xml:space="preserve">
+    <value>为 [s!PreparatoryTouch] 等待 [c!Good] 或 [c!Pliant]。</value>
+  </data>
+  <data name="LooksForCMalleableForSGroundwork" xml:space="preserve">
+    <value>为 [s!Groundwork] 等待 [c!Malleable]。</value>
+  </data>
+  <data name="MainRotationPreXPhase" xml:space="preserve">
+    <value>主循环 - {0}前阶段</value>
+  </data>
+  <data name="MainRotationXPhase" xml:space="preserve">
+    <value>主循环 - {0}阶段</value>
+  </data>
+  <data name="MaxOutCosmicExplorationRecipesInsteadOf" xml:space="preserve">
+    <value>将宇宙探索配方做到满，而不是只达到第三阶段</value>
+  </data>
+  <data name="MaxOutIshgardRestorationRecipesInsteadOf" xml:space="preserve">
+    <value>将伊修加德重建配方做到满，而不是只达到最高阶段</value>
+  </data>
+  <data name="MaxUsesPerCraft" xml:space="preserve">
+    <value>每次制作最多使用次数</value>
+  </data>
+  <data name="N1ForNoLimit0ToDisable" xml:space="preserve">
+    <value>（-1 为不限制，0 为禁用）</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>名称：</value>
+  </data>
+  <data name="NormallyTheSolverWillUseEachX" xml:space="preserve">
+    <value>通常，求解器会根据情况利用每个{0}来推进{1}或{2}。</value>
+  </data>
+  <data name="NumberOfSteps" xml:space="preserve">
+    <value>步数</value>
+  </data>
+  <data name="OnAnyOtherX" xml:space="preserve">
+    <value>其他任意{0}时</value>
+  </data>
+  <data name="OnCGoodOmenPrioritizeSObserveS" xml:space="preserve">
+    <value>[c!GoodOmen] 时，如果没有增益效果，优先 [s!Observe] → [s!TricksOfTrade]</value>
+  </data>
+  <data name="OnCPrimed" xml:space="preserve">
+    <value>[c!Primed] 时</value>
+  </data>
+  <data name="OnlyAtXXStacks" xml:space="preserve">
+    <value>仅在 {0} 不超过 X 层时</value>
+  </data>
+  <data name="Opener" xml:space="preserve">
+    <value>起手</value>
+  </data>
+  <data name="OpenerAction" xml:space="preserve">
+    <value>起手技能：</value>
+  </data>
+  <data name="OverriddenByThePrioritizeXSettingIf" xml:space="preserve">
+    <value>如果启用了“优先{0}”设置，则以该设置为准。</value>
+  </data>
+  <data name="OverridePerRecipeCosmicExplorationSettings" xml:space="preserve">
+    <value>覆盖按配方记录的宇宙探索设置</value>
+  </data>
+  <data name="PreferSObserveSAdvancedTouchOverS" xml:space="preserve">
+    <value>优先使用 [s!Observe] → [s!AdvancedTouch] 而非 [s!PrudentTouch]</value>
+  </data>
+  <data name="PrioritizeSImmaculateMendWhenMissingThisMuch" xml:space="preserve">
+    <value>{0}缺少这么多时优先使用 [s!ImmaculateMend]</value>
+  </data>
+  <data name="ProfilesLetYouSetDifferentExpertSolver" xml:space="preserve">
+    <value>配置可让你为不同配方设置不同的专家求解器设置。这是面向高级用户的功能——专家求解器在几乎所有情况下都应该“开箱即用”。</value>
+  </data>
+  <data name="ResetExpertSolverSettingsToDefault" xml:space="preserve">
+    <value>将专家求解器设置重置为默认值</value>
+  </data>
+  <data name="ResetToArtisanDefaultExpertSettings" xml:space="preserve">
+    <value>重置为 Artisan 默认的专家设置</value>
+  </data>
+  <data name="ResetToGlobalExpertSettings" xml:space="preserve">
+    <value>重置为全局专家设置</value>
+  </data>
+  <data name="ReUpSManipulationWithThisMany" xml:space="preserve">
+    <value>剩余这么多回合时重新使用 [s!Manipulation]</value>
+  </data>
+  <data name="SavingSQuickInnovationForAnEmergencyS" xml:space="preserve">
+    <value>把 [s!QuickInnovation] 留到收尾阶段用于应急的 [s!ByregotsBlessing] 效率最高，但不一定有必要。</value>
+  </data>
+  <data name="SetTo0ToDisable" xml:space="preserve">
+    <value>设为 0 以禁用。</value>
+  </data>
+  <data name="SetAfterTheSpecialOpenerAction" xml:space="preserve">
+    <value>在特殊起手技能之后</value>
+  </data>
+  <data name="SetAfterXSteps" xml:space="preserve">
+    <value>X 步之后</value>
+  </data>
+  <data name="SetAlways" xml:space="preserve">
+    <value>始终</value>
+  </data>
+  <data name="SetAlwaysUseX" xml:space="preserve">
+    <value>始终使用 {0}</value>
+  </data>
+  <data name="SetAtTheStartOfTheXPhase" xml:space="preserve">
+    <value>{0}阶段开始时</value>
+  </data>
+  <data name="SetDontUseX" xml:space="preserve">
+    <value>不使用 {0}</value>
+  </data>
+  <data name="SetDontUseXJustKeepGoing" xml:space="preserve">
+    <value>不使用 {0}，直接继续</value>
+  </data>
+  <data name="SetDontUseXSaveForFinisher" xml:space="preserve">
+    <value>不使用 {0}（留给收尾）</value>
+  </data>
+  <data name="SetForceProgressASAPAfterOpener" xml:space="preserve">
+    <value>起手后尽快强制推进进展</value>
+  </data>
+  <data name="SetForceProgressUponReaching10XStacks" xml:space="preserve">
+    <value>{0} 达到 10 层后强制推进进展</value>
+  </data>
+  <data name="SetNever" xml:space="preserve">
+    <value>从不</value>
+  </data>
+  <data name="SetNeverForceProgress" xml:space="preserve">
+    <value>从不强制推进进展</value>
+  </data>
+  <data name="SetOnlyIfTheRecipeDoesNotHaveX" xml:space="preserve">
+    <value>仅当配方没有 {0} 时</value>
+  </data>
+  <data name="SetOnlyUseXOnFreeX" xml:space="preserve">
+    <value>仅对免费的 {1} 使用 {0}</value>
+  </data>
+  <data name="SetTPEarlyEitherActionBasedOnX" xml:space="preserve">
+    <value>（前期）根据{0}选择任一技能</value>
+  </data>
+  <data name="SetTPEarlyX" xml:space="preserve">
+    <value>（前期）{0}</value>
+  </data>
+  <data name="SetTPEarlyXBuildX" xml:space="preserve">
+    <value>（前期）{0}（叠 {1}）</value>
+  </data>
+  <data name="SetTPLateOptimalXActionAtMaxX" xml:space="preserve">
+    <value>（后期）{1} 满层时使用最优的{0}技能（侧重{0}）</value>
+  </data>
+  <data name="SetUseXAsLongAsXIsOn" xml:space="preserve">
+    <value>只要 {1} 生效就使用 {0}</value>
+  </data>
+  <data name="SetUseXForABetterXAsLongAsXIsntOn" xml:space="preserve">
+    <value>只要 {2} 未生效，就使用 {0} 以获得更好的{1}</value>
+  </data>
+  <data name="SetUseXForABetterXEvenDuringX" xml:space="preserve">
+    <value>即使在 {2} 期间，也使用 {0} 以获得更好的{1}</value>
+  </data>
+  <data name="SetUseXOnAnyQualityAction" xml:space="preserve">
+    <value>对任意品质技能使用 {0}</value>
+  </data>
+  <data name="SetUseXRegardlessOfBuffs" xml:space="preserve">
+    <value>无论增益效果如何都使用 {0}</value>
+  </data>
+  <data name="SManipulation" xml:space="preserve">
+    <value>[s!Manipulation]</value>
+  </data>
+  <data name="SMaterialMiracleUsage" xml:space="preserve">
+    <value>[s!MaterialMiracle] 的使用：</value>
+  </data>
+  <data name="SObserveThisManyTimesForBetter" xml:space="preserve">
+    <value>在 [s!TrainedPerfection] 期间为获得更好的{0}而使用 [s!Observe] 的次数（0 为禁用）</value>
+  </data>
+  <data name="SpecificallyIfASingleSIntensiveSynthesis" xml:space="preserve">
+    <value>具体来说，是指即使到了制作后期，不使用 [s!Veneration] 的话单次 [s!IntensiveSynthesis] 也无法完成制作的情况。</value>
+  </data>
+  <data name="SpecificallyIfTheUpcomingCGoodSteps" xml:space="preserve">
+    <value>具体来说，是指接下来 [c!Good] 那一步的 [s!IntensiveSynthesis] 在没有 [s!Veneration] 时无法将{0}推满的情况。</value>
+  </data>
+  <data name="SRapidSynthesisWillStillBeUsedIf" xml:space="preserve">
+    <value>如果最后一步是 [c!Centered]，仍会使用 [s!RapidSynthesis]。</value>
+  </data>
+  <data name="SSteadyHandWillBeUsedASAPTo" xml:space="preserve">
+    <value>将尽快使用 [s!SteadyHand] 以确保 [s!RapidSynthesis] 成功。</value>
+  </data>
+  <data name="SVeneration" xml:space="preserve">
+    <value>[s!Veneration]</value>
+  </data>
+  <data name="TheExpertRecipeSolverIsNotAn" xml:space="preserve">
+    <value>高难度配方求解器不是标准求解器的替代品。它仅用于高难度配方。</value>
+  </data>
+  <data name="TheLateOptionWillTryToUse" xml:space="preserve">
+    <value>“（后期）”选项会尝试在 [s!Innovation] 和 [s!GreatStrides] 生效时使用 [s!PreparatoryTouch]。</value>
+  </data>
+  <data name="TheseSettingsApplyAfterReachingMaxX" xml:space="preserve">
+    <value>这些设置在 {0} 达到最大层数后生效。</value>
+  </data>
+  <data name="TheseSettingsApplyAfterTheOpenerBut" xml:space="preserve">
+    <value>这些设置在起手之后、{0} 达到最大层数之前生效。</value>
+  </data>
+  <data name="TheseSettingsApplyWhenCloseToMax" xml:space="preserve">
+    <value>这些设置在{0}接近上限或没有其他选择时生效。</value>
+  </data>
+  <data name="TheSolverWillStillOnlyUseThese" xml:space="preserve">
+    <value>求解器仍然只会在合适的{0}下使用这些技能。</value>
+  </data>
+  <data name="ThisSavesXAtTheCostOf" xml:space="preserve">
+    <value>这样可以节省{0}，代价是消耗 [s!MuscleMemory] 的步数。</value>
+  </data>
+  <data name="ThisSolverOnlyAppliesToRecipesWith" xml:space="preserve">
+    <value>此求解器仅适用于带有以下</value>
+  </data>
+  <data name="ThisWillTryToMaximiseQualityTo" xml:space="preserve">
+    <value>将尝试把品质做到最高，以获得更多重建技巧点。</value>
+  </data>
+  <data name="UnderCGoodSInnovationSGreatStrides" xml:space="preserve">
+    <value>在 [c!Good] + [s!Innovation] + [s!GreatStrides] 下</value>
+  </data>
+  <data name="UnderCSturdyCRobustSInnovation" xml:space="preserve">
+    <value>在 [c!Sturdy]/[c!Robust] + [s!Innovation] 下</value>
+  </data>
+  <data name="UnderSInnovationAtMaxXStacks" xml:space="preserve">
+    <value>不过，在 {3} 满层且 [s!Innovation] 生效时，推进{1}的机会会更少。</value>
+  </data>
+  <data name="UseExpertSolverProfiles" xml:space="preserve">
+    <value>使用专家求解器配置</value>
+  </data>
+  <data name="UseSCarefulObservationToTryAndProc" xml:space="preserve">
+    <value>使用 [s!CarefulObservation] 尝试触发 [c!Good]：</value>
+  </data>
+  <data name="UseSGreatStridesBeforeNonFinisherX" xml:space="preserve">
+    <value>在非收尾的{0}连击前使用 [s!GreatStrides]</value>
+  </data>
+  <data name="UseSHastyTouchAndSDaringTouch" xml:space="preserve">
+    <value>使用 [s!HastyTouch] 和 [s!DaringTouch]：</value>
+  </data>
+  <data name="UseSHeartAndSoulToForceSPreciseTouch" xml:space="preserve">
+    <value>使用 [s!HeartAndSoul] 强制使用 [s!PreciseTouch]：</value>
+  </data>
+  <data name="UseSInnovationWithXXStacks" xml:space="preserve">
+    <value>{0} 不少于 X 层时使用 [s!Innovation]（10 为禁用）：</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimed" xml:space="preserve">
+    <value>在 [c!Primed] 时使用 [s!Manipulation]：</value>
+  </data>
+  <data name="UseSManipulationDuringCPrimedIf" xml:space="preserve">
+    <value>如果剩余制作力足以有效利用恢复的{0}，则在 [c!Primed] 时使用 [s!Manipulation]</value>
+  </data>
+  <data name="UseSPreparatoryTouch" xml:space="preserve">
+    <value>使用 [s!PreparatoryTouch]：</value>
+  </data>
+  <data name="UseSQuickInnovationBeforeSReflect" xml:space="preserve">
+    <value>在 [s!Reflect] 之前使用 [s!QuickInnovation]</value>
+  </data>
+  <data name="UseSQuickInnovationToFinishWhenLow" xml:space="preserve">
+    <value>制作力不足时使用 [s!QuickInnovation] 收尾</value>
+  </data>
+  <data name="UseSTrainedPerfectionOn" xml:space="preserve">
+    <value>将 [s!TrainedPerfection] 用于：</value>
+  </data>
+  <data name="UseSVenerationDuringCGoodOmenWith" xml:space="preserve">
+    <value>{0}差距较大时，在 [c!GoodOmen] 时使用 [s!Veneration]</value>
+  </data>
+  <data name="UseSVenerationWhenForcingXWith" xml:space="preserve">
+    <value>进展差距较大并强制推进{0}时使用 [s!Veneration]</value>
+  </data>
+  <data name="UseSVenerationWithLargeXDeficit" xml:space="preserve">
+    <value>{0}差距较大时使用 [s!Veneration]</value>
+  </data>
+  <data name="UseSWasteNot" xml:space="preserve">
+    <value>使用 [s!WasteNot]：</value>
+  </data>
+  <data name="UseTheseSkillsOnlyIfSMuscleMemory" xml:space="preserve">
+    <value>仅当 [s!MuscleMemory] 剩余步数多于此值时才使用这些技能：</value>
+  </data>
+  <data name="UseThisSettingToEnsureXFinishes" xml:space="preserve">
+    <value>使用此设置可确保{1}在期望的时机完成。</value>
+  </data>
+  <data name="When1StepLeftOnSMuscleMemory" xml:space="preserve">
+    <value>当 [s!MuscleMemory] 只剩 1 步且不是 [c!Centered] 时，使用 [s!IntensiveSynthesis]（必要时通过 [s!HeartAndSoul]）</value>
+  </data>
+  <data name="WhenCCentered85Success10X" xml:space="preserve">
+    <value>[c!Centered] 时（成功率 85%，{0} 10）</value>
+  </data>
+  <data name="WhenCGoodAndOnlySGreatStrides" xml:space="preserve">
+    <value>[c!Good] 且只有 [s!GreatStrides] 生效时：</value>
+  </data>
+  <data name="WhenCGoodAndStillWorkingOn" xml:space="preserve">
+    <value>[c!Good] 且仍在推进{0}时：</value>
+  </data>
+  <data name="WhenCGoodPrioritizeSIntensiveSynthesis400" xml:space="preserve">
+    <value>[c!Good] 时，优先 [s!IntensiveSynthesis]（400%）而非 [s!RapidSynthesis]（500%）</value>
+  </data>
+  <data name="WhenCGoodUseSPreciseTouch" xml:space="preserve">
+    <value>[c!Good] 时使用 [s!PreciseTouch]：</value>
+  </data>
+  <data name="WhenCMalleableUseSHeartAndSoulS" xml:space="preserve">
+    <value>[c!Malleable] 时使用 [s!HeartAndSoul] → [s!IntensiveSynthesis]（如果可用）</value>
+  </data>
+  <data name="WhenCNormalOrOtherIrrelevantX" xml:space="preserve">
+    <value>[c!Normal] 或其他无关的{0}时，使用 [s!Observe] 而不是 [s!RapidSynthesis]</value>
+  </data>
+  <data name="WhenCPrimedAndSVenerationIs" xml:space="preserve">
+    <value>[c!Primed] 且 [s!Veneration] 已生效时，使用 [s!Manipulation]</value>
+  </data>
+  <data name="WhenCSturdyCRobust" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust] 时</value>
+  </data>
+  <data name="WhenCSturdyCRobust60Success" xml:space="preserve">
+    <value>[c!Sturdy]/[c!Robust] 时（成功率 60%，{0} 5）</value>
+  </data>
+  <data name="WhenForcingXSObserveThisMany" xml:space="preserve">
+    <value>强制推进{1}时，为了让 [s!RapidSynthesis] 获得更好的{0}而使用 [s!Observe] 的次数：</value>
+  </data>
+  <data name="WhenTheresNotEnoughCPToUse" xml:space="preserve">
+    <value>当制作力不足以使用 [s!Innovation] 和/或 [s!GreatStrides]，但 [s!QuickInnovation] 足以达成{0}目标时。</value>
+  </data>
+  <data name="WhenToStart" xml:space="preserve">
+    <value>开始时机</value>
+  </data>
+  <data name="WhenXIsCriticalUseSObserve" xml:space="preserve">
+    <value>{0}告急时，使用 [s!Observe] 尝试触发有利于 [s!Manipulation] 的{1}</value>
+  </data>
+  <data name="WhenXIsVeryLowUseS" xml:space="preserve">
+    <value>{0}非常低时，使用 [s!Observe] 触发有利于恢复{0}的{1}</value>
+  </data>
+  <data name="WhenXStartsToRunLowAnd" xml:space="preserve">
+    <value>{0}开始不足且需要使用 [s!RapidSynthesis] 时：</value>
+  </data>
+  <data name="WhileTheSMuscleMemoryBuffIsActive" xml:space="preserve">
+    <value>[s!MuscleMemory] 增益效果生效期间：</value>
+  </data>
+</root>

@@ -1,0 +1,277 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AssumeNormalConditionOnly" xml:space="preserve">
+    <value>假設只出現通常狀態</value>
+  </data>
+  <data name="AverageQualityX" xml:space="preserve">
+    <value>平均品質：{0}%</value>
+  </data>
+  <data name="AverageYieldX" xml:space="preserve">
+    <value>平均產量：{0:f3}</value>
+  </data>
+  <data name="Breakpoint1Success" xml:space="preserve">
+    <value>達成第 1 階段</value>
+  </data>
+  <data name="Breakpoint2Success" xml:space="preserve">
+    <value>達成第 2 階段</value>
+  </data>
+  <data name="Breakpoint3Success" xml:space="preserve">
+    <value>達成第 3 階段</value>
+  </data>
+  <data name="CannotUseX" xml:space="preserve">
+    <value>無法使用 {0}。</value>
+  </data>
+  <data name="ConditionXX" xml:space="preserve">
+    <value>狀態：{0} -&gt; {1}</value>
+  </data>
+  <data name="ControlXXX" xml:space="preserve">
+    <value>加工精度：{0}（{1} + {2}）</value>
+  </data>
+  <data name="CPXXX" xml:space="preserve">
+    <value>製作力：{0} / {1}（{2}%）</value>
+  </data>
+  <data name="CPXXX2" xml:space="preserve">
+    <value>製作力：{0}（{1} + {2}）</value>
+  </data>
+  <data name="CrafterStats" xml:space="preserve">
+    <value>製作屬性</value>
+  </data>
+  <data name="CraftsmanshipXXX" xml:space="preserve">
+    <value>作業精度：{0}（{1} + {2}）</value>
+  </data>
+  <data name="ExportAsMacro" xml:space="preserve">
+    <value>匯出為巨集</value>
+  </data>
+  <data name="FailureDueToDurabilityRunningOut" xml:space="preserve">
+    <value>因耐久耗盡而失敗</value>
+  </data>
+  <data name="FailureDueToLackOfQuality" xml:space="preserve">
+    <value>因品質不足而失敗</value>
+  </data>
+  <data name="Gearset" xml:space="preserve">
+    <value>套裝</value>
+  </data>
+  <data name="GearsetNameAndItemLevel" xml:space="preserve">
+    <value>{0}（品級 {1}）</value>
+  </data>
+  <data name="GenerateSolution" xml:space="preserve">
+    <value>產生方案</value>
+  </data>
+  <data name="GeneratingSolutionPleaseWait" xml:space="preserve">
+    <value>正在產生方案，請稍候。</value>
+  </data>
+  <data name="GUISim" xml:space="preserve">
+    <value>圖形模擬</value>
+  </data>
+  <data name="HQ" xml:space="preserve">
+    <value>HQ</value>
+  </data>
+  <data name="IngredientLayouts" xml:space="preserve">
+    <value>材料配置</value>
+  </data>
+  <data name="InThisSimulatorYouCanTestOut" xml:space="preserve">
+    <value>在此模擬器中，你可以針對配方測試不同的求解器並分析其表現。你可以設定 HQ 材料配置、消耗品，甚至使用哪套套裝。模擬器可以設定為隨機狀態或只使用「通常」狀態，因此實際執行的結果可能有所不同。</value>
+  </data>
+  <data name="ManipulationUnlockedX" xml:space="preserve">
+    <value>已習得掌握：{0}</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>手動...</value>
+  </data>
+  <data name="ManualMode" xml:space="preserve">
+    <value>手動模式</value>
+  </data>
+  <data name="MassSimMode" xml:space="preserve">
+    <value>批次模擬模式</value>
+  </data>
+  <data name="MasterRecipe" xml:space="preserve">
+    <value>秘笈配方</value>
+  </data>
+  <data name="Material" xml:space="preserve">
+    <value>材料</value>
+  </data>
+  <data name="MaxQuality" xml:space="preserve">
+    <value>最大品質</value>
+  </data>
+  <data name="NormalRecipe" xml:space="preserve">
+    <value>一般配方</value>
+  </data>
+  <data name="NQ" xml:space="preserve">
+    <value>NQ</value>
+  </data>
+  <data name="NumIterations" xml:space="preserve">
+    <value>迭代次數</value>
+  </data>
+  <data name="PleaseAddAGearsetForX" xml:space="preserve">
+    <value>請為 {0} 新增套裝</value>
+  </data>
+  <data name="PleaseHaveAGearsetSelectedFromAbove" xml:space="preserve">
+    <value>請先在上方選擇套裝再使用此功能。</value>
+  </data>
+  <data name="PleaseProvideANameForTheMacro" xml:space="preserve">
+    <value>請為巨集命名</value>
+  </data>
+  <data name="PleaseSelectARecipeToUseSimulator" xml:space="preserve">
+    <value>請選擇配方以使用模擬器</value>
+  </data>
+  <data name="PleaseWait" xml:space="preserve">
+    <value>請稍候...</value>
+  </data>
+  <data name="PreconfiguredMode" xml:space="preserve">
+    <value>預設組態模式</value>
+  </data>
+  <data name="QualityIQX" xml:space="preserve">
+    <value>品質（內靜：{0}）</value>
+  </data>
+  <data name="RefreshStats" xml:space="preserve">
+    <value>重新整理屬性</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>重設</value>
+  </data>
+  <data name="Restart" xml:space="preserve">
+    <value>重新開始！</value>
+  </data>
+  <data name="RestartAndSolve" xml:space="preserve">
+    <value>重新開始並求解</value>
+  </data>
+  <data name="RestartAndSolveUntil" xml:space="preserve">
+    <value>重新開始並求解直到...</value>
+  </data>
+  <data name="RestartWithSeed" xml:space="preserve">
+    <value>使用種子重新開始：</value>
+  </data>
+  <data name="Run" xml:space="preserve">
+    <value>執行！</value>
+  </data>
+  <data name="RunSimulatedSolver" xml:space="preserve">
+    <value>執行模擬求解器</value>
+  </data>
+  <data name="SelectFood" xml:space="preserve">
+    <value>選擇食物</value>
+  </data>
+  <data name="SelectGearset" xml:space="preserve">
+    <value>選擇套裝</value>
+  </data>
+  <data name="SelectMedicine" xml:space="preserve">
+    <value>選擇藥品</value>
+  </data>
+  <data name="SelectSolver" xml:space="preserve">
+    <value>選擇求解器</value>
+  </data>
+  <data name="SimulatorResultX" xml:space="preserve">
+    <value>模擬結果 - {0}</value>
+  </data>
+  <data name="SolveAll" xml:space="preserve">
+    <value>全部求解</value>
+  </data>
+  <data name="SolveNext" xml:space="preserve">
+    <value>求解下一步</value>
+  </data>
+  <data name="SolverError" xml:space="preserve">
+    <value>求解器錯誤</value>
+  </data>
+  <data name="SpecialistX" xml:space="preserve">
+    <value>專家：{0}</value>
+  </data>
+  <data name="SplendorousCosmicToolX" xml:space="preserve">
+    <value>詩想/宇宙工具：{0}</value>
+  </data>
+  <data name="StartingQualityPercent" xml:space="preserve">
+    <value>初期品質百分比</value>
+  </data>
+  <data name="StartingQualityXXXHQChance" xml:space="preserve">
+    <value>初期品質：{0} / {1}（HQ 率 {2}%，品質 {3}%）</value>
+  </data>
+  <data name="StatusXSuggestionXX" xml:space="preserve">
+    <value>狀況：{0}，建議：{1}（{2}）</value>
+  </data>
+  <data name="StopRunning" xml:space="preserve">
+    <value>停止執行</value>
+  </data>
+  <data name="SuccessSomeQuality" xml:space="preserve">
+    <value>成功，有一定品質</value>
+  </data>
+  <data name="SwitchToCustomStatMode" xml:space="preserve">
+    <value>切換到自訂屬性模式</value>
+  </data>
+  <data name="SwitchToGearsetMode" xml:space="preserve">
+    <value>切換到套裝模式</value>
+  </data>
+  <data name="ThisWillAlsoAutomaticallyAssignTheMacro" xml:space="preserve">
+    <value>這也會自動將巨集指派給此配方。</value>
+  </data>
+  <data name="TransitionProbabilityToX" xml:space="preserve">
+    <value>轉變為 {0} 的機率</value>
+  </data>
+  <data name="WarningDetectedMateriaDifference" xml:space="preserve">
+    <value>警告：偵測到魔晶石差異。請更新套裝</value>
+  </data>
+  <data name="XHasFailed" xml:space="preserve">
+    <value>{0} 失敗了</value>
+  </data>
+  <data name="XXCP" xml:space="preserve">
+    <value>{0} - {1} 製作力</value>
+  </data>
+  <data name="XXCpXDur" xml:space="preserve">
+    <value>{0}（製作力 {1}，耐久 {2}）</value>
+  </data>
+</root>

@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanAlsoHasTheAbilityToCreate" xml:space="preserve">
+    <value>Artisan은 아이템 목록을 만들어 하나씩 차례대로 자동 제작하게 할 수도 있습니다. 제작 목록에는 재료에서 완성품까지의 과정을 간소화하는 강력한 도구가 많이 있습니다. Teamcraft 가져오기와 내보내기도 지원합니다.</value>
+  </data>
+  <data name="ArtisanByDefaultWillProvideYouWith" xml:space="preserve">
+    <value>Artisan은 기본적으로 다음 제작 단계에 무엇을 해야 할지 제안해 줍니다. 다만 이 솔버는 완벽하지 않으며 적절한 장비를 대신할 수는 없습니다. Artisan을 활성화해 두는 것 외에는 이 기능을 쓰기 위해 따로 할 일이 없습니다. 
+
+기본 솔버로 제작할 수 없는 레시피에 도전한다면, 기본 솔버 대신 제안으로 사용할 매크로를 만들 수 있습니다. Artisan 매크로는 길이 제한이 없고, 게임이 허용하는 최대 속도로 실행되며, 즉석에서 조정할 수 있는 추가 옵션도 제공합니다.</value>
+  </data>
+  <data name="ArtisanFeaturesAnAutomaticActionExecutionMode" xml:space="preserve">
+    <value>Artisan에는 제공된 제안을 그대로 받아 대신 기술을 실행해 주는 '자동 기술 실행 모드'가 있습니다. 기본적으로 게임이 허용하는 최대 속도로 실행되며 일반 매크로보다 빠릅니다. 이렇게 해도 게임의 제한을 우회하는 것은 아니지만, 원한다면 지연 시간을 설정할 수 있습니다. 이 모드를 켜는 것은 Artisan이 기본적으로 제안을 만드는 과정과는 무관합니다.</value>
+  </data>
+  <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
+    <value>Artisan에는 '연속 제작 모드'라는 모드가 있습니다. 쉽게 말해 '자동 반복 모드'로, 같은 아이템을 계속 제작해 줍니다. 게임 내 제작 수첩에서 레시피를 선택하고 기능을 켜면 작동합니다. 그러면 캐릭터가 재료가 있는 만큼 해당 아이템을 계속 제작합니다. 
+
+나머지 기능은 보면 알 수 있을 것입니다. 연속 제작 모드는 제작 사이에 음식, 약품, 지침서 사용과 수리, 마테리아 추출도 관리할 수 있습니다. 수리 기능은 암흑물질 수리만 지원하며 수리 NPC는 지원하지 않습니다.</value>
+  </data>
+  <data name="ArtisanOverview" xml:space="preserve">
+    <value>Artisan - 개요</value>
+  </data>
+  <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
+    <value>Artisan을 시작하기 전에 플러그인이 어떻게 작동하는지 몇 가지 짚고 넘어가겠습니다. 핵심 요소 몇 가지만 이해하면 Artisan은 쉽게 사용할 수 있습니다.</value>
+  </data>
+  <data name="ByClickingTheExecuteRecommendedActionButton" xml:space="preserve">
+    <value>'추천 기술 실행' 버튼을 누르면 플러그인이 추천한 제안을 실행하도록 지시하게 됩니다. 기술마다 직접 눌러야 하므로 반수동으로 간주되지만, 단축바에서 기술을 찾을 필요는 없습니다. '완전 수동' 모드는 평소처럼 단축바의 버튼을 눌러 진행합니다. 기본적으로 기술이 단축바에 등록되어 있으면 Artisan이 강조 표시해 도와줍니다. (설정에서 끌 수 있습니다)</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe" xml:space="preserve">
+    <value>여기를 누르면 매크로 메뉴로 이동합니다.</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
+    <value>여기를 누르면 연속 제작 메뉴로 이동합니다.</value>
+  </data>
+  <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
+    <value>여기를 누르면 제작 목록 메뉴로 이동합니다.</value>
+  </data>
+  <data name="CraftingModes" xml:space="preserve">
+    <value>제작 모드</value>
+  </data>
+  <data name="DiscordServer" xml:space="preserve">
+    <value>Discord 서버</value>
+  </data>
+  <data name="GithubPage" xml:space="preserve">
+    <value>Github 페이지</value>
+  </data>
+  <data name="GotQuestions" xml:space="preserve">
+    <value>궁금한 점이 있나요?</value>
+  </data>
+  <data name="IfYouDoNotHaveTheAutomatic" xml:space="preserve">
+    <value>자동 모드를 켜지 않은 경우 '반수동 모드'와 '완전 수동' 2가지 모드를 더 사용할 수 있습니다. '반수동 모드'는 제작을 시작하면 작은 팝업 창에 나타납니다.</value>
+  </data>
+  <data name="IfYouHaveQuestionsAboutThingsNot" xml:space="preserve">
+    <value>여기에 설명되지 않은 내용이 궁금하다면 다음에서 질문할 수 있습니다:</value>
+  </data>
+  <data name="IWouldFirstLikeToThankYou" xml:space="preserve">
+    <value>먼저 제 작은 제작 플러그인을 내려받아 주셔서 감사합니다. 2022년 6월부터 꾸준히 Artisan을 개발해 왔으며, 제 플러그인 중 최고의 역작입니다.</value>
+  </data>
+  <data name="OnceYouHaveCreatedAMacroYou" xml:space="preserve">
+    <value>매크로를 만든 뒤에는 레시피에 지정해야 합니다. 레시피 창의 드롭다운으로 쉽게 할 수 있습니다. 기본적으로 게임 내 제작 수첩 창의 오른쪽 위에 붙어 있으며, 설정에서 분리할 수 있습니다.</value>
+  </data>
+  <data name="SelectAMacroYouHaveCreatedFrom" xml:space="preserve">
+    <value>드롭다운에서 직접 만든 매크로를 선택하세요. 이 아이템을 제작할 때 제안이 매크로 내용으로 대체됩니다.</value>
+  </data>
+  <data name="SolversMacros" xml:space="preserve">
+    <value>솔버/매크로</value>
+  </data>
+  <data name="YouCanAlsoRaiseIssuesOnOur" xml:space="preserve">
+    <value>문제는 다음에서도 제보할 수 있습니다:</value>
+  </data>
+</root>

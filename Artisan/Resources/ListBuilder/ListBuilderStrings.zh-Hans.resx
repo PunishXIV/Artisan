@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AlreadyCraftedRecipe" xml:space="preserve">
+    <value>已制作过的配方</value>
+  </data>
+  <data name="AmountResult" xml:space="preserve">
+    <value>成品数量</value>
+  </data>
+  <data name="BaseStats" xml:space="preserve">
+    <value>基础属性</value>
+  </data>
+  <data name="BuildList" xml:space="preserve">
+    <value>生成清单</value>
+  </data>
+  <data name="BuildListWithSubcrafts" xml:space="preserve">
+    <value>生成清单（含半成品）</value>
+  </data>
+  <data name="CollectableRecipe" xml:space="preserve">
+    <value>收藏品配方</value>
+  </data>
+  <data name="HQableRecipe" xml:space="preserve">
+    <value>可制作 HQ 的配方</value>
+  </data>
+  <data name="LevelBasedRecipes" xml:space="preserve">
+    <value>按等级划分的配方</value>
+  </data>
+  <data name="MaxDurability" xml:space="preserve">
+    <value>最大耐久</value>
+  </data>
+  <data name="MaxLevel" xml:space="preserve">
+    <value>最高等级</value>
+  </data>
+  <data name="MinControl" xml:space="preserve">
+    <value>最低加工精度</value>
+  </data>
+  <data name="MinCraftsmanship" xml:space="preserve">
+    <value>最低作业精度</value>
+  </data>
+  <data name="MinimumLevel" xml:space="preserve">
+    <value>最低等级</value>
+  </data>
+  <data name="NameContains" xml:space="preserve">
+    <value>名称包含</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>否</value>
+  </data>
+  <data name="PleaseGiveYourListAName" xml:space="preserve">
+    <value>请为清单命名。</value>
+  </data>
+  <data name="QuestOnlyRecipe" xml:space="preserve">
+    <value>任务专用配方</value>
+  </data>
+  <data name="RecipeFromABook" xml:space="preserve">
+    <value>秘籍配方</value>
+  </data>
+  <data name="SecondaryRecipe" xml:space="preserve">
+    <value>次要配方</value>
+  </data>
+  <data name="SelectJobS" xml:space="preserve">
+    <value>选择职业</value>
+  </data>
+  <data name="Stars" xml:space="preserve">
+    <value>星级</value>
+  </data>
+  <data name="SupportsRegEx" xml:space="preserve">
+    <value>支持正则表达式。</value>
+  </data>
+  <data name="ThisSectionIsForBuildingListsBased" xml:space="preserve">
+    <value>此部分用于根据特定条件批量生成清单，而不是逐个添加。为清单命名，在下方选择条件，然后点击“生成清单”，即可创建一个包含所有符合条件物品的新清单。如果某个类别未勾选任何复选框，则该类别视为“任意”或“全部”，但制作职业除外。</value>
+  </data>
+  <data name="XHasBeenCreated" xml:space="preserve">
+    <value>已创建 {0}。</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>是</value>
+  </data>
+  <data name="YourListHasNoItems" xml:space="preserve">
+    <value>清单中没有物品</value>
+  </data>
+  <data name="YourListIsBeingCreatedPleaseWait" xml:space="preserve">
+    <value>正在创建清单，请稍候。</value>
+  </data>
+</root>

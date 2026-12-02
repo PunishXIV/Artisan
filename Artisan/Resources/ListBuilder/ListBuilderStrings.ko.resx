@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AlreadyCraftedRecipe" xml:space="preserve">
+    <value>이미 제작한 레시피</value>
+  </data>
+  <data name="AmountResult" xml:space="preserve">
+    <value>완성 개수</value>
+  </data>
+  <data name="BaseStats" xml:space="preserve">
+    <value>기본 능력치</value>
+  </data>
+  <data name="BuildList" xml:space="preserve">
+    <value>목록 생성</value>
+  </data>
+  <data name="BuildListWithSubcrafts" xml:space="preserve">
+    <value>목록 생성 (중간 재료 포함)</value>
+  </data>
+  <data name="CollectableRecipe" xml:space="preserve">
+    <value>소장품 레시피</value>
+  </data>
+  <data name="HQableRecipe" xml:space="preserve">
+    <value>HQ 제작 가능 레시피</value>
+  </data>
+  <data name="LevelBasedRecipes" xml:space="preserve">
+    <value>레벨별 레시피</value>
+  </data>
+  <data name="MaxDurability" xml:space="preserve">
+    <value>최대 내구도</value>
+  </data>
+  <data name="MaxLevel" xml:space="preserve">
+    <value>최대 레벨</value>
+  </data>
+  <data name="MinControl" xml:space="preserve">
+    <value>최소 가공 숙련도</value>
+  </data>
+  <data name="MinCraftsmanship" xml:space="preserve">
+    <value>최소 작업 숙련도</value>
+  </data>
+  <data name="MinimumLevel" xml:space="preserve">
+    <value>최소 레벨</value>
+  </data>
+  <data name="NameContains" xml:space="preserve">
+    <value>이름에 포함</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>아니요</value>
+  </data>
+  <data name="PleaseGiveYourListAName" xml:space="preserve">
+    <value>목록 이름을 입력해 주세요.</value>
+  </data>
+  <data name="QuestOnlyRecipe" xml:space="preserve">
+    <value>퀘스트 전용 레시피</value>
+  </data>
+  <data name="RecipeFromABook" xml:space="preserve">
+    <value>비전서 레시피</value>
+  </data>
+  <data name="SecondaryRecipe" xml:space="preserve">
+    <value>보조 레시피</value>
+  </data>
+  <data name="SelectJobS" xml:space="preserve">
+    <value>직업 선택</value>
+  </data>
+  <data name="Stars" xml:space="preserve">
+    <value>별</value>
+  </data>
+  <data name="SupportsRegEx" xml:space="preserve">
+    <value>정규식을 지원합니다.</value>
+  </data>
+  <data name="ThisSectionIsForBuildingListsBased" xml:space="preserve">
+    <value>이 구역은 아이템을 하나씩 추가하는 대신 특정 조건에 따라 목록을 만드는 곳입니다. 목록 이름을 정하고 아래에서 조건을 선택한 뒤 '목록 생성'을 누르면 조건에 맞는 모든 아이템이 담긴 새 목록이 만들어집니다. 체크박스를 하나도 선택하지 않은 항목은 '아무거나' 또는 '전체'로 처리됩니다(제작 직업 선택은 제외).</value>
+  </data>
+  <data name="XHasBeenCreated" xml:space="preserve">
+    <value>{0}이(가) 생성되었습니다.</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>예</value>
+  </data>
+  <data name="YourListHasNoItems" xml:space="preserve">
+    <value>목록에 아이템이 없습니다</value>
+  </data>
+  <data name="YourListIsBeingCreatedPleaseWait" xml:space="preserve">
+    <value>목록을 만드는 중입니다. 잠시 기다려 주세요.</value>
+  </data>
+</root>

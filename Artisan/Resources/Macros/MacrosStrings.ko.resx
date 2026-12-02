@@ -1,0 +1,270 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ArtisanRecommendation" xml:space="preserve">
+    <value>Artisan 추천</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou" xml:space="preserve">
+    <value>이 매크로를 선택한 상태에서 이 최소 작업 숙련도를 충족하지 못하면 Artisan은 제작을 시작하지 않습니다.</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou2" xml:space="preserve">
+    <value>이 매크로를 선택한 상태에서 이 최소 가공 숙련도를 충족하지 못하면 Artisan은 제작을 시작하지 않습니다.</value>
+  </data>
+  <data name="ArtisanWillNotStartCraftingIfYou3" xml:space="preserve">
+    <value>이 매크로를 선택한 상태에서 이 최소 CP를 충족하지 못하면 Artisan은 제작을 시작하지 않습니다.</value>
+  </data>
+  <data name="ArtisanXSeconds" xml:space="preserve">
+    <value>Artisan: {0}초</value>
+  </data>
+  <data name="Centered" xml:space="preserve">
+    <value>안정</value>
+  </data>
+  <data name="DeleteActionHoldCtrl" xml:space="preserve">
+    <value>기술 삭제 (Ctrl 누른 채)</value>
+  </data>
+  <data name="DeleteMacroHoldCtrl" xml:space="preserve">
+    <value>매크로 삭제 (Ctrl 누른 채)</value>
+  </data>
+  <data name="EstimatedMacroLength" xml:space="preserve">
+    <value>예상 매크로 소요 시간</value>
+  </data>
+  <data name="Excellent" xml:space="preserve">
+    <value>최고품질</value>
+  </data>
+  <data name="ExcludeOptions" xml:space="preserve">
+    <value>제외 옵션</value>
+  </data>
+  <data name="ExportMacro" xml:space="preserve">
+    <value>매크로 내보내기</value>
+  </data>
+  <data name="Good" xml:space="preserve">
+    <value>고품질</value>
+  </data>
+  <data name="GoodOmen" xml:space="preserve">
+    <value>좋은 징조</value>
+  </data>
+  <data name="IfYouGetAGoodOrExcellent" xml:space="preserve">
+    <value>고품질 또는 최고품질 상태가 뜨고 매크로가 품질을 올리는 단계(비레고의 축복 제외)에 있으면 해당 기술을 집중 가공으로 업그레이드합니다.</value>
+  </data>
+  <data name="IfYouGetAGoodOrExcellent2" xml:space="preserve">
+    <value>고품질 또는 최고품질 상태가 뜨고 매크로가 진행도를 올리는 단계에 있으면 해당 기술을 집중 작업으로 업그레이드합니다.</value>
+  </data>
+  <data name="ImportMacroFromClipboard" xml:space="preserve">
+    <value>클립보드에서 매크로 가져오기</value>
+  </data>
+  <data name="ImportMacroFromClipboardArtisanExport" xml:space="preserve">
+    <value>클립보드에서 매크로 가져오기 (Artisan 내보내기 형식)</value>
+  </data>
+  <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
+    <value>새 기술 삽입 - 이전과 동일 ({0})</value>
+  </data>
+  <data name="InsertNewActionX" xml:space="preserve">
+    <value>새 기술 삽입 ({0})</value>
+  </data>
+  <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
+    <value>건너뛰는 대신 다음으로 대체:</value>
+  </data>
+  <data name="MacroActions" xml:space="preserve">
+    <value>매크로 기술</value>
+  </data>
+  <data name="MacroActionsLinePerAction" xml:space="preserve">
+    <value>매크로 기술 (한 줄에 기술 하나)</value>
+  </data>
+  <data name="MacroCopiedToClipboard" xml:space="preserve">
+    <value>매크로를 클립보드에 복사했습니다.</value>
+  </data>
+  <data name="MacroEditorSelect" xml:space="preserve">
+    <value>매크로 편집기 선택</value>
+  </data>
+  <data name="MacroUpdated" xml:space="preserve">
+    <value>매크로가 업데이트되었습니다</value>
+  </data>
+  <data name="Malleable" xml:space="preserve">
+    <value>고진행</value>
+  </data>
+  <data name="MinimumControl" xml:space="preserve">
+    <value>최소 가공 숙련도</value>
+  </data>
+  <data name="MinimumCP" xml:space="preserve">
+    <value>최소 CP</value>
+  </data>
+  <data name="MinimumCraftsmanship" xml:space="preserve">
+    <value>최소 작업 숙련도</value>
+  </data>
+  <data name="NewMacro" xml:space="preserve">
+    <value>새 매크로</value>
+  </data>
+  <data name="Normal" xml:space="preserve">
+    <value>보통</value>
+  </data>
+  <data name="NormalMacroXSeconds" xml:space="preserve">
+    <value>일반 매크로: {0}초</value>
+  </data>
+  <data name="OnceYoureAt100QualityTheMacro" xml:space="preserve">
+    <value>품질이 100%에 도달하면 매크로는 버프를 포함한 품질 관련 기술을 모두 건너뜁니다.</value>
+  </data>
+  <data name="Pliant" xml:space="preserve">
+    <value>고효율</value>
+  </data>
+  <data name="Poor" xml:space="preserve">
+    <value>저품질</value>
+  </data>
+  <data name="Primed" xml:space="preserve">
+    <value>장기 지속</value>
+  </data>
+  <data name="RawEditor" xml:space="preserve">
+    <value>텍스트 편집기</value>
+  </data>
+  <data name="ReOrderAction" xml:space="preserve">
+    <value>기술 순서 변경</value>
+  </data>
+  <data name="ReorderMode" xml:space="preserve">
+    <value>순서 변경 모드</value>
+  </data>
+  <data name="ReorderModeClickAndDragToReorder" xml:space="preserve">
+    <value>순서 변경 모드 (눌러서 끌어 순서 변경)</value>
+  </data>
+  <data name="ReplaceAction" xml:space="preserve">
+    <value>기술 교체</value>
+  </data>
+  <data name="Robust" xml:space="preserve">
+    <value>견고</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>저장</value>
+  </data>
+  <data name="SaveAndClose" xml:space="preserve">
+    <value>저장하고 닫기</value>
+  </data>
+  <data name="SelectedActionX" xml:space="preserve">
+    <value>선택한 기술: {0}</value>
+  </data>
+  <data name="SelectedMacroX" xml:space="preserve">
+    <value>선택한 매크로: {0}</value>
+  </data>
+  <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
+    <value>다른 가공 콤보와 비슷하게, 직전에 사용한 기술에 따라 가공과 세련 가공을 번갈아 사용합니다.</value>
+  </data>
+  <data name="Skip" xml:space="preserve">
+    <value>건너뛰기</value>
+  </data>
+  <data name="SkipObservesIfNotPoor" xml:space="preserve">
+    <value>저품질이 아니면 경과 관찰 건너뛰기</value>
+  </data>
+  <data name="SkipOnTheseConditions" xml:space="preserve">
+    <value>다음 상태에서 건너뛰기</value>
+  </data>
+  <data name="SkipQualityActionsIfAt100" xml:space="preserve">
+    <value>품질 100%면 품질 기술 건너뛰기</value>
+  </data>
+  <data name="SkipUpgradesForThisAction" xml:space="preserve">
+    <value>이 기술은 업그레이드하지 않음</value>
+  </data>
+  <data name="Sturdy" xml:space="preserve">
+    <value>튼튼</value>
+  </data>
+  <data name="ThisTabWillAllowYouToAdd" xml:space="preserve">
+    <value>이 탭에서는 Artisan이 자체 판단 대신 사용할 매크로를 추가할 수 있습니다. 새 매크로를 만든 뒤 아래 목록에서 눌러 해당 매크로의 편집기 창을 여세요.</value>
+  </data>
+  <data name="ThisWillUseTheAppropriateStepOf" xml:space="preserve">
+    <value>실제로 마지막에 사용한 기술에 따라 3단 가공 콤보의 알맞은 단계를 사용합니다. 품질 기술을 업그레이드하거나 상태에 따라 건너뛸 때 유용합니다.</value>
+  </data>
+  <data name="TouchCombo" xml:space="preserve">
+    <value>가공 콤보</value>
+  </data>
+  <data name="TouchComboRefinedTouchRoute" xml:space="preserve">
+    <value>가공 콤보 (세련 가공 루트)</value>
+  </data>
+  <data name="UnableToImport" xml:space="preserve">
+    <value>가져올 수 없습니다.</value>
+  </data>
+  <data name="UnableToParseActionX" xml:space="preserve">
+    <value>기술을 해석할 수 없습니다: {0}</value>
+  </data>
+  <data name="UnableToParseClipboardPleaseCheckYour" xml:space="preserve">
+    <value>클립보드를 해석할 수 없습니다. 클립보드에 기술이 들어 있는 올바른 매크로가 있는지 확인해 주세요.</value>
+  </data>
+  <data name="UpgradeProgressActions" xml:space="preserve">
+    <value>진행도 기술 업그레이드</value>
+  </data>
+  <data name="UpgradeQualityActions" xml:space="preserve">
+    <value>품질 기술 업그레이드</value>
+  </data>
+  <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
+    <value>알맞은 기본 솔버의 추천을 사용합니다. 즉 일반 레시피에는 표준 레시피 솔버, 고난도 레시피에는 전문가 레시피 솔버를 사용합니다.</value>
+  </data>
+  <data name="XCPCostXIDX" xml:space="preserve">
+    <value>{0} (CP 소모: {1}) (ID: {2})</value>
+  </data>
+  <data name="XHasBeenSaved" xml:space="preserve">
+    <value>{0}이(가) 저장되었습니다.</value>
+  </data>
+  <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
+    <value>일반 게임 매크로처럼 그대로 복사/붙여넣기 하거나, 한 줄에 기술을 하나씩 적을 수 있습니다.
+예:
+/ac 확신
+
+은 다음과 같습니다
+
+확신
+
+*(별표) 또는 'Artisan Recommendation'을 사용해 Artisan의 추천을 단계로 삽입할 수도 있습니다.</value>
+  </data>
+</root>

@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="About" xml:space="preserve">
+    <value>關於</value>
+  </data>
+  <data name="ApproximateRemainingDurationX" xml:space="preserve">
+    <value>預估剩餘時間：{0}</value>
+  </data>
+  <data name="AutoActionMode" xml:space="preserve">
+    <value>自動技能模式</value>
+  </data>
+  <data name="AutomaticallyExtractMateria" xml:space="preserve">
+    <value>自動精製魔晶石</value>
+  </data>
+  <data name="AutomaticRepairs" xml:space="preserve">
+    <value>自動修理</value>
+  </data>
+  <data name="CancelRaphaelGeneration" xml:space="preserve">
+    <value>取消 Raphael 生成</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="CosmicExploration" xml:space="preserve">
+    <value>宇宙探索</value>
+  </data>
+  <data name="CP" xml:space="preserve">
+    <value>製作力</value>
+  </data>
+  <data name="CraftingInProgressMacroSettingsWillBe" xml:space="preserve">
+    <value>正在製作中。停止製作前無法使用巨集設定。</value>
+  </data>
+  <data name="CraftingLists" xml:space="preserve">
+    <value>製作清單</value>
+  </data>
+  <data name="DEBUG" xml:space="preserve">
+    <value>DEBUG</value>
+  </data>
+  <data name="Durability2" xml:space="preserve">
+    <value>耐久</value>
+  </data>
+  <data name="Endurance" xml:space="preserve">
+    <value>連續製作</value>
+  </data>
+  <data name="ExpertProfiles" xml:space="preserve">
+    <value>專家設定檔</value>
+  </data>
+  <data name="ExpertRecipe" xml:space="preserve">
+    <value>高難度配方</value>
+  </data>
+  <data name="FCWorkshopListCreated" xml:space="preserve">
+    <value>已建立部隊工房清單</value>
+  </data>
+  <data name="FCWorkshops" xml:space="preserve">
+    <value>部隊工房</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="IfEnabledArtisanWillAutomaticallyRepairYour" xml:space="preserve">
+    <value>啟用後，當任一裝備達到設定的修理門檻時，Artisan 會自動修理你的裝備。
+
+目前裝備最低耐久度為 {0}%，在商人處修理的費用為 {1} 金幣。
+
+若無法使用暗物質修理，將嘗試尋找附近的修理 NPC。</value>
+  </data>
+  <data name="Inventory" xml:space="preserve">
+    <value>背包</value>
+  </data>
+  <data name="ListBuilder" xml:space="preserve">
+    <value>清單產生器</value>
+  </data>
+  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
+    <value>聽好了，朋友，你用的是 Dalamud staging 版，你遇到的任何問題都很可能是 Dalamud 測試版特有的，而不是 Artisan 的問題。我做這個外掛不是為了在 staging 版上運作的，所以除非問題也出現在 Dalamud 正式版中，否則別期待會有修正。</value>
+  </data>
+  <data name="ListName" xml:space="preserve">
+    <value>清單名稱</value>
+  </data>
+  <data name="ListSettings" xml:space="preserve">
+    <value>清單設定</value>
+  </data>
+  <data name="MacroName" xml:space="preserve">
+    <value>巨集名稱</value>
+  </data>
+  <data name="Macros" xml:space="preserve">
+    <value>巨集</value>
+  </data>
+  <data name="MaxSSteadyHandUsesPerCraft" xml:space="preserve">
+    <value>每次製作最多使用 [s!SteadyHand] 的次數</value>
+  </data>
+  <data name="OpenConfig" xml:space="preserve">
+    <value>開啟設定</value>
+  </data>
+  <data name="Overview" xml:space="preserve">
+    <value>概覽</value>
+  </data>
+  <data name="Progress" xml:space="preserve">
+    <value>進展</value>
+  </data>
+  <data name="RaphaelCache" xml:space="preserve">
+    <value>Raphael 快取</value>
+  </data>
+  <data name="RaphaelSolverSettings" xml:space="preserve">
+    <value>Raphael 求解器設定</value>
+  </data>
+  <data name="RecipeAssigner" xml:space="preserve">
+    <value>配方指派</value>
+  </data>
+  <data name="Retainers" xml:space="preserve">
+    <value>僱員</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>搜尋</value>
+  </data>
+  <data name="SelectRecipe" xml:space="preserve">
+    <value>選擇配方</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Simulator" xml:space="preserve">
+    <value>模擬器</value>
+  </data>
+  <data name="ThisCharacterHasNotUnlockedMateriaExtraction" xml:space="preserve">
+    <value>此角色尚未解鎖精製魔晶石。此設定將被忽略。</value>
+  </data>
+  <data name="WillAutomaticallyExtractMateriaFromAnyEquipped" xml:space="preserve">
+    <value>已裝備的裝備精煉度達到 100% 後，將自動精製魔晶石</value>
+  </data>
+  <data name="XIDX" xml:space="preserve">
+    <value>{0}（ID：{1}）</value>
+  </data>
+  <data name="YouAreThe69ThPersonTo" xml:space="preserve">
+    <value>你是第 69 個發現這個祕密的人。Nice！</value>
+  </data>
+</root>

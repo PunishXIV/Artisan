@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CraftingModeDisabledTooManyErrors" xml:space="preserve">
+    <value>由于连续出现过多错误，当前制作模式已被禁用。</value>
+  </data>
+  <data name="CraftingModePausedTooManyErrors" xml:space="preserve">
+    <value>由于连续出现过多错误，当前制作模式已暂停。</value>
+  </data>
+  <data name="CraftOnlyXTimes" xml:space="preserve">
+    <value>仅制作 X 次</value>
+  </data>
+  <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
+    <value>制作出 NQ 物品时禁用连续制作模式</value>
+  </data>
+  <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
+    <value>制作失败时禁用连续制作模式</value>
+  </data>
+  <data name="EnableEnduranceMode" xml:space="preserve">
+    <value>启用连续制作模式</value>
+  </data>
+  <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
+    <value>由于无法修理，连续制作已停止。</value>
+  </data>
+  <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
+    <value>连续制作模式是 Artisan 用来反复进行同一制作的方式，可以指定次数，也可以一直做到材料用完。它能够在装备低于一定百分比时自动修理、使用食物/药品/经验指南，并从精炼度已满的装备中精制魔晶石。请注意，这些设置独立于制作清单的设置，仅用于重复制作同一件物品。</value>
+  </data>
+  <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
+    <value>完成后退出制作姿态</value>
+  </data>
+  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
+    <value>未找到食物。正在禁用连续制作。</value>
+  </data>
+  <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
+    <value>我收到了不少消息，说连续制作模式“有 bug”，不再设置材料了。从上次更新起，连续制作的旧功能已移至一个新设置中。</value>
+  </data>
+  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
+    <value>要开始连续制作模式，请先在制作菜单中选择配方。
+连续制作模式会像自动制作一样自动重复所选配方，但在此之前会考虑食物/药品的增益效果。</value>
+  </data>
+  <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
+    <value>由于无法修理，清单已暂停。</value>
+  </data>
+  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>未找到指南。正在禁用连续制作。</value>
+  </data>
+  <data name="MaxQuantityMode" xml:space="preserve">
+    <value>最大数量模式</value>
+  </data>
+  <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
+    <value>尚未为连续制作模式设置配方。正在禁用连续制作模式。</value>
+  </data>
+  <data name="NoRecipeSelected" xml:space="preserve">
+    <value>未选择配方</value>
+  </data>
+  <data name="NumberOfTimes" xml:space="preserve">
+    <value>次数：</value>
+  </data>
+  <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
+    <value>开始前请启用最大数量模式或设置好材料。</value>
+  </data>
+  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
+    <value>未找到药品。正在禁用连续制作。</value>
+  </data>
+  <data name="ProcessingList" xml:space="preserve">
+    <value>正在处理清单...</value>
+  </data>
+  <data name="RecipeNameAndJob" xml:space="preserve">
+    <value>配方：{0} {1}</value>
+  </data>
+  <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
+    <value>其他插件尝试控制 Artisan 时出现了问题。正在禁用连续制作。</value>
+  </data>
+  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>未找到军用指南。正在禁用连续制作。</value>
+  </data>
+  <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
+    <value>此改动是为了恢复连续制作模式最初的行为。如果你不在意材料配比，请务必启用最大数量模式。</value>
+  </data>
+  <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
+    <value>无法开始制作。正在禁用连续制作。</value>
+  </data>
+  <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
+    <value>尽可能使用简易制作</value>
+  </data>
+  <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
+    <value>将为你设置材料，使可制作次数最大化。</value>
+  </data>
+  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
+    <value>你没有制作该配方所需的材料，无法开始连续制作。</value>
+  </data>
+  <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
+    <value>你制作出了非 HQ 物品。正在禁用连续制作。</value>
+  </data>
+  <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
+    <value>制作失败。正在禁用连续制作。</value>
+  </data>
+  <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
+    <value>你取消了制作。正在禁用连续制作。</value>
+  </data>
+</root>

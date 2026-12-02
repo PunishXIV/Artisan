@@ -1,0 +1,158 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="CraftingModeDisabledTooManyErrors" xml:space="preserve">
+    <value>오류가 연속으로 너무 많이 발생해 현재 제작 모드를 비활성화했습니다.</value>
+  </data>
+  <data name="CraftingModePausedTooManyErrors" xml:space="preserve">
+    <value>오류가 연속으로 너무 많이 발생해 현재 제작 모드를 일시 정지했습니다.</value>
+  </data>
+  <data name="CraftOnlyXTimes" xml:space="preserve">
+    <value>X회만 제작</value>
+  </data>
+  <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
+    <value>NQ 아이템을 제작하면 연속 제작 모드 끄기</value>
+  </data>
+  <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
+    <value>제작에 실패하면 연속 제작 모드 끄기</value>
+  </data>
+  <data name="EnableEnduranceMode" xml:space="preserve">
+    <value>연속 제작 모드 켜기</value>
+  </data>
+  <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
+    <value>수리할 수 없어 연속 제작을 중지했습니다.</value>
+  </data>
+  <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
+    <value>연속 제작 모드는 같은 제작을 정해진 횟수만큼 또는 재료가 떨어질 때까지 반복하는 Artisan의 기능입니다. 장비가 일정 비율 아래로 내려가면 자동으로 수리하고, 음식/약품/경험치 지침서를 사용하며, 결속된 장비에서 마테리아를 추출하는 기능을 모두 갖추고 있습니다. 이 설정은 제작 목록 설정과 별개이며, 한 가지 아이템을 반복 제작할 때만 쓰기 위한 것입니다.</value>
+  </data>
+  <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
+    <value>완료 후 제작 자세 해제</value>
+  </data>
+  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
+    <value>음식을 찾을 수 없습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
+    <value>연속 제작 모드가 더 이상 재료를 설정하지 않는 '버그'가 있다는 메시지를 꽤 많이 받았습니다. 지난 업데이트부터 연속 제작의 기존 기능은 새 설정으로 옮겨졌습니다.</value>
+  </data>
+  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
+    <value>연속 제작 모드로 제작을 시작하려면 먼저 제작 메뉴에서 레시피를 선택해야 합니다.
+연속 제작 모드는 자동 제작처럼 선택한 레시피를 자동으로 반복하지만, 그 전에 음식/약품 버프를 고려합니다.</value>
+  </data>
+  <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
+    <value>수리할 수 없어 목록을 일시 정지했습니다.</value>
+  </data>
+  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>지침서를 찾을 수 없습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="MaxQuantityMode" xml:space="preserve">
+    <value>최대 수량 모드</value>
+  </data>
+  <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
+    <value>연속 제작 모드에 레시피가 설정되지 않았습니다. 연속 제작 모드를 끕니다.</value>
+  </data>
+  <data name="NoRecipeSelected" xml:space="preserve">
+    <value>선택한 레시피 없음</value>
+  </data>
+  <data name="NumberOfTimes" xml:space="preserve">
+    <value>횟수:</value>
+  </data>
+  <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
+    <value>시작하기 전에 최대 수량 모드를 켜거나 재료를 설정해 주세요.</value>
+  </data>
+  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
+    <value>약품을 찾을 수 없습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="ProcessingList" xml:space="preserve">
+    <value>목록 처리 중...</value>
+  </data>
+  <data name="RecipeNameAndJob" xml:space="preserve">
+    <value>레시피: {0} {1}</value>
+  </data>
+  <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
+    <value>다른 플러그인이 Artisan을 제어하려는 중에 문제가 발생했습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
+    <value>군용 지침서를 찾을 수 없습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
+    <value>이 변경은 연속 제작 모드의 원래 동작을 되살리기 위한 것입니다. 재료 비율에 신경 쓰지 않는다면 최대 수량 모드를 꼭 켜 주세요.</value>
+  </data>
+  <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
+    <value>제작을 시작할 수 없습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
+    <value>가능하면 간이 제작 사용</value>
+  </data>
+  <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
+    <value>제작 가능 횟수가 최대가 되도록 재료를 대신 설정합니다.</value>
+  </data>
+  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
+    <value>이 레시피를 제작할 재료가 없어 연속 제작을 시작할 수 없습니다.</value>
+  </data>
+  <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
+    <value>HQ가 아닌 아이템을 제작했습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
+    <value>제작에 실패했습니다. 연속 제작을 끕니다.</value>
+  </data>
+  <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
+    <value>제작을 취소했습니다. 연속 제작을 끕니다.</value>
+  </data>
+</root>
