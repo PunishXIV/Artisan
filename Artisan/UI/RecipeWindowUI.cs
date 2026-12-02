@@ -406,7 +406,10 @@ namespace Artisan
         {
             var itemName1 = addonPtr->GetTextNodeById(4)->NodeText.GetText();
             var itemName2 = addonPtr->GetTextNodeById(6)->NodeText.GetText();
-            var project = LuminaSheets.WorkshopSequenceSheet.Values.FirstOrDefault(x => x.ResultItem.Value.Name.GetText() == itemName1 || x.ResultItem.Value.Name.GetText() == itemName2);
+            // These names are matched against the game's own window text, so they must be in the client's language rather than Artisan's.
+            var clientItems = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Item>();
+            var clientPartTypes = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.CompanyCraftType>();
+            var project = LuminaSheets.WorkshopSequenceSheet.Values.FirstOrDefault(x => clientItems.GetRowOrDefault(x.ResultItem.RowId)?.Name.GetText() is { } resultName && (resultName == itemName1 || resultName == itemName2));
             if (project.RowId == 0)
                 return;
 
@@ -416,7 +419,7 @@ namespace Artisan
             var partStep = hasSinglePart ? string.Empty : addonPtr->GetTextNodeById(13)->NodeText.GetText().Split(":").Last();
             var matchingPart = hasSinglePart
                 ? matchingParts[0]
-                : matchingParts.FirstOrDefault(x => x.Value.CompanyCraftType.Value.Name.GetText() == partStep);
+                : matchingParts.FirstOrDefault(x => clientPartTypes.GetRowOrDefault(x.Value.CompanyCraftType.RowId)?.Name.GetText() == partStep);
             if (matchingPart.RowId == 0)
                 return;
 

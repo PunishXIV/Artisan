@@ -245,7 +245,7 @@
     <value>Automatique (suivre Dalamud)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Change la langue des textes propres à Artisan. Les noms d'objets, d'actions et de recettes suivent toujours votre client de jeu.</value>
+    <value>Change la langue des textes d'Artisan, y compris les noms d'objets, d'actions et de recettes qu'il affiche. Quelques noms lus directement dans le jeu suivent toujours votre client de jeu.</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>Verrouiller la position actuelle du mini-menu</value>

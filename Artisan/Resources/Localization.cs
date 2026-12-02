@@ -1,3 +1,5 @@
+using Artisan.RawInformation;
+using Dalamud.Game;
 using ECommons.DalamudServices;
 using System;
 using System.Globalization;
@@ -40,6 +42,30 @@ namespace Artisan.Resources
 
             foreach (var property in CultureProperties.Value)
                 property.SetValue(null, culture);
+
+            // Reload the cached game sheets so item, action and recipe names match the language just applied.
+            var sheetLanguage = ResolveSheetLanguage(culture);
+            if (LuminaSheets.RecipeSheet is not null && LuminaSheets.Language != sheetLanguage)
+                LuminaSheets.Init(sheetLanguage);
+        }
+
+        /// <summary>
+        /// The game language matching <paramref name="culture"/>. Regional clients (Chinese, Korean, Traditional Chinese)
+        /// only ship their own language, so those always keep the client's language.
+        /// </summary>
+        private static ClientLanguage ResolveSheetLanguage(CultureInfo culture)
+        {
+            var client = Svc.ClientState.ClientLanguage;
+            if (client is not (ClientLanguage.Japanese or ClientLanguage.English or ClientLanguage.German or ClientLanguage.French))
+                return client;
+
+            return culture.TwoLetterISOLanguageName switch
+            {
+                "ja" => ClientLanguage.Japanese,
+                "de" => ClientLanguage.German,
+                "fr" => ClientLanguage.French,
+                _ => ClientLanguage.English,
+            };
         }
 
         /// <summary>

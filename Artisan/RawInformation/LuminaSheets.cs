@@ -1,4 +1,5 @@
 ﻿using Artisan.RawInformation.Character;
+using Dalamud.Game;
 using ECommons;
 using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
@@ -45,10 +46,19 @@ namespace Artisan.RawInformation
         public static Dictionary<uint, CompanyCraftProcess>? WorkshopProcessSheet;
         public static Dictionary<uint, CompanyCraftSequence>? WorkshopSequenceSheet;
         public static Dictionary<uint, CompanyCraftSupplyItem>? WorkshopSupplyItemSheet;
-       
-        public static void Init()
+
+        /// <summary>Language the cached sheets were loaded in. Follows Artisan's language where the game client has that language.</summary>
+        public static ClientLanguage Language { get; private set; }
+
+        private static ExcelSheet<T>? Sheet<T>() where T : struct, IExcelRow<T>
+            => Svc.Data?.GetExcelSheet<T>(Language);
+
+        /// <summary>Loads (or reloads) every cached sheet in <paramref name="language"/>, defaulting to the game client's language.</summary>
+        public static void Init(ClientLanguage? language = null)
         {
-            RecipeSheet = Svc.Data?.GetExcelSheet<Recipe>()?
+            Language = language ?? Svc.ClientState.ClientLanguage;
+
+            RecipeSheet = Sheet<Recipe>()?
            .Where(x => x.ItemResult.RowId > 0)
                 .DistinctBy(x => x.RowId)
                 .OrderBy(x => x.RecipeLevelTable.Value.ClassJobLevel)
@@ -58,75 +68,75 @@ namespace Artisan.RawInformation
             recipeLookup = RecipeSheet.Values
                 .ToLookup(x => x.ItemResult.Value.Name.ToDalamudString().ToString());
 
-            GatheringItemSheet = Svc.Data?.GetExcelSheet<GatheringItem>()?
+            GatheringItemSheet = Sheet<GatheringItem>()?
                 .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
                 .ToDictionary(i => i.RowId, i => i);
 
-            SpearfishingItemSheet = Svc.Data?.GetExcelSheet<SpearfishingItem>()?
+            SpearfishingItemSheet = Sheet<SpearfishingItem>()?
                 .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
                 .ToDictionary(i => i.RowId, i => i);
 
-            GatheringPointBaseSheet = Svc.Data?.GetExcelSheet<GatheringPointBase>()?
+            GatheringPointBaseSheet = Sheet<GatheringPointBase>()?
                .Where(x => x.GatheringLevel > 0)
                .ToDictionary(i => i.RowId, i => i);
 
-            FishParameterSheet = Svc.Data?.GetExcelSheet<FishParameter>()?
+            FishParameterSheet = Sheet<FishParameter>()?
                  .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
                  .ToDictionary(i => i.RowId, i => i);
 
-            ClassJobSheet = Svc.Data?.GetExcelSheet<ClassJob>()?
+            ClassJobSheet = Sheet<ClassJob>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ItemSheet = Svc.Data?.GetExcelSheet<Item>()?
+            ItemSheet = Sheet<Item>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ActionSheet = Svc.Data?.GetExcelSheet<Action>()?
+            ActionSheet = Sheet<Action>()?
                         .ToDictionary(i => i.RowId, i => i);
 
-            StatusSheet = Svc.Data?.GetExcelSheet<Status>()?
+            StatusSheet = Sheet<Status>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            CraftActions = Svc.Data?.GetExcelSheet<CraftAction>()?
+            CraftActions = Sheet<CraftAction>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            RecipeLevelTableSheet = Svc.Data?.GetExcelSheet<RecipeLevelTable>()?
+            RecipeLevelTableSheet = Sheet<RecipeLevelTable>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            AddonSheet = Svc.Data?.GetExcelSheet<Addon>()?
+            AddonSheet = Sheet<Addon>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            SpecialShopSheet = Svc.Data?.GetExcelSheet<SpecialShop>()?
+            SpecialShopSheet = Sheet<SpecialShop>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            LogMessageSheet = Svc.Data?.GetExcelSheet<LogMessage>()?
+            LogMessageSheet = Sheet<LogMessage>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ItemFoodSheet = Svc.Data?.GetExcelSheet<ItemFood>()?
+            ItemFoodSheet = Sheet<ItemFood>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            ENPCResidentSheet = Svc.Data?.GetExcelSheet<ENpcResident>()?
+            ENPCResidentSheet = Sheet<ENpcResident>()?
                        .Where(x => x.Singular.GetText().Length > 0)
                        .ToDictionary(i => i.RowId, i => i);
 
-            QuestSheet = Svc.Data?.GetExcelSheet<Quest>()?
+            QuestSheet = Sheet<Quest>()?
                         .Where(x => x.Id.GetText().Length > 0)
                         .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopPartSheet = Svc.Data?.GetExcelSheet<CompanyCraftPart>()?
+            WorkshopPartSheet = Sheet<CompanyCraftPart>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopProcessSheet = Svc.Data?.GetExcelSheet<CompanyCraftProcess>()?
+            WorkshopProcessSheet = Sheet<CompanyCraftProcess>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopSequenceSheet = Svc.Data?.GetExcelSheet<CompanyCraftSequence>()?
+            WorkshopSequenceSheet = Sheet<CompanyCraftSequence>()?
                        .ToDictionary(i => i.RowId, i => i);
 
-            WorkshopSupplyItemSheet = Svc.Data?.GetExcelSheet<CompanyCraftSupplyItem>()?
+            WorkshopSupplyItemSheet = Sheet<CompanyCraftSupplyItem>()?
                        .ToDictionary(i => i.RowId, i => i);
 
             BuildLookups();
 
-            Svc.Log.Debug("Lumina sheets initialized");
+            Svc.Log.Debug($"Lumina sheets initialized ({Language})");
         }
 
         private static void BuildLookups()
@@ -175,11 +185,14 @@ namespace Artisan.RawInformation
     public static class SheetExtensions
     {
         public static string NameOfAction(this Skills skill, bool raphParseEn = false)
+            => skill.NameOfAction(raphParseEn ? ClientLanguage.English : LuminaSheets.Language);
+
+        public static string NameOfAction(this Skills skill, ClientLanguage language)
         {
             if (skill == Skills.TouchCombo) return "Touch Combo";
             if (skill == Skills.TouchComboRefined) return "Touch Combo (Refined Touch Route)";
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(raphParseEn ? Dalamud.Game.ClientLanguage.English : Svc.ClientState.ClientLanguage)[id].Name.ToString() : Svc.Data.GetExcelSheet<CraftAction>(raphParseEn ? Dalamud.Game.ClientLanguage.English : Svc.ClientState.ClientLanguage)[id].Name.ToString();
+            return id == 0 ? "Artisan Recommendation" : id < 100000 ? Svc.Data.GetExcelSheet<Action>(language)[id].Name.ToString() : Svc.Data.GetExcelSheet<CraftAction>(language)[id].Name.ToString();
         }
 
         public static ushort IconOfAction(this Skills skill, ECommons.ExcelServices.Job job)
@@ -197,7 +210,7 @@ namespace Artisan.RawInformation
         public static string GetSkillDescription(this Skills skill)
         {
             var id = skill.ActionId(ECommons.ExcelServices.Job.CRP);
-            string description = id == 0 ? "" : id < 100000 ? Svc.Data.Excel.GetSheet<ActionTransient>().GetRow(id).Description.ToDalamudString().ToString() : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
+            string description = id == 0 ? "" : id < 100000 ? Svc.Data.GetExcelSheet<ActionTransient>(LuminaSheets.Language).GetRow(id).Description.ToDalamudString().ToString() : LuminaSheets.CraftActions[id].Description.ToDalamudString().ToString();
             description = skill switch
             {
                 Skills.BasicSynthesis => description.Replace($": %", $": 100%/120%").Replace($"効率：", $"効率：100/120").Replace($"Effizienz: ", $"Effizienz: 100/120"),

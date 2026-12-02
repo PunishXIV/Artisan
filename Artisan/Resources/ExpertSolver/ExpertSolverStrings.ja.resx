@@ -253,6 +253,75 @@
   <data name="SetTo0ToDisable" xml:space="preserve">
     <value>0に設定すると無効になります。</value>
   </data>
+  <data name="SetAfterTheSpecialOpenerAction" xml:space="preserve">
+    <value>特別なオープナーアクションの後</value>
+  </data>
+  <data name="SetAfterXSteps" xml:space="preserve">
+    <value>Xステップ後</value>
+  </data>
+  <data name="SetAlways" xml:space="preserve">
+    <value>常に</value>
+  </data>
+  <data name="SetAlwaysUseX" xml:space="preserve">
+    <value>常に {0} を使用</value>
+  </data>
+  <data name="SetAtTheStartOfTheXPhase" xml:space="preserve">
+    <value>{0}フェーズの開始時</value>
+  </data>
+  <data name="SetDontUseX" xml:space="preserve">
+    <value>{0} を使用しない</value>
+  </data>
+  <data name="SetDontUseXJustKeepGoing" xml:space="preserve">
+    <value>{0} を使わず、そのまま続行</value>
+  </data>
+  <data name="SetDontUseXSaveForFinisher" xml:space="preserve">
+    <value>{0} を使用しない (フィニッシュ用に温存)</value>
+  </data>
+  <data name="SetForceProgressASAPAfterOpener" xml:space="preserve">
+    <value>オープナー後できるだけ早く工数を強制的に進める</value>
+  </data>
+  <data name="SetForceProgressUponReaching10XStacks" xml:space="preserve">
+    <value>{0} が10スタックに達したら工数を強制的に進める</value>
+  </data>
+  <data name="SetNever" xml:space="preserve">
+    <value>しない</value>
+  </data>
+  <data name="SetNeverForceProgress" xml:space="preserve">
+    <value>工数を強制的に進めない</value>
+  </data>
+  <data name="SetOnlyIfTheRecipeDoesNotHaveX" xml:space="preserve">
+    <value>レシピに {0} がない場合のみ</value>
+  </data>
+  <data name="SetOnlyUseXOnFreeX" xml:space="preserve">
+    <value>無料の {1} にのみ {0} を使用</value>
+  </data>
+  <data name="SetTPEarlyEitherActionBasedOnX" xml:space="preserve">
+    <value>(前半) {0}に応じてどちらかのアクション</value>
+  </data>
+  <data name="SetTPEarlyX" xml:space="preserve">
+    <value>(前半) {0}</value>
+  </data>
+  <data name="SetTPEarlyXBuildX" xml:space="preserve">
+    <value>(前半) {0} ({1} を溜める)</value>
+  </data>
+  <data name="SetTPLateOptimalXActionAtMaxX" xml:space="preserve">
+    <value>(後半) {1} 最大時に最適な{0}アクション ({0}重視)</value>
+  </data>
+  <data name="SetUseXAsLongAsXIsOn" xml:space="preserve">
+    <value>{1} の効果中は {0} を使用</value>
+  </data>
+  <data name="SetUseXForABetterXAsLongAsXIsntOn" xml:space="preserve">
+    <value>{2} の効果中でなければ、より良い{1}のために {0} を使用</value>
+  </data>
+  <data name="SetUseXForABetterXEvenDuringX" xml:space="preserve">
+    <value>{2} の効果中でも、より良い{1}のために {0} を使用</value>
+  </data>
+  <data name="SetUseXOnAnyQualityAction" xml:space="preserve">
+    <value>どの品質アクションにも {0} を使用</value>
+  </data>
+  <data name="SetUseXRegardlessOfBuffs" xml:space="preserve">
+    <value>バフに関係なく {0} を使用</value>
+  </data>
   <data name="SManipulation" xml:space="preserve">
     <value>[s!Manipulation]</value>
   </data>

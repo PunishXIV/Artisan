@@ -245,7 +245,7 @@
     <value>自動 (Dalamudに従う)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Artisan独自のテキストの言語を変更します。アイテム、アクション、レシピの名前は常にゲームクライアントの言語に従います。</value>
+    <value>Artisanのテキストの言語を変更します。表示されるアイテム、アクション、レシピの名前も含まれます。ゲームから直接読み取る一部の名前は、引き続きゲームクライアントの言語に従います。</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>ミニメニューの現在位置を固定する</value>

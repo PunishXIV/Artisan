@@ -282,10 +282,17 @@ namespace Artisan.UI
                         continue;
                     }
 
-                    var act = Enum.GetValues(typeof(Skills)).Cast<Skills>().FirstOrDefault(s => s.NameOfAction(raphParseEN).Equals(action, StringComparison.CurrentCultureIgnoreCase));
+                    // Accept names in Artisan's language as well as the game client's, since in-game macros are always written in the latter.
+                    var clientLanguage = Svc.ClientState.ClientLanguage;
+                    var alsoClient = !raphParseEN && clientLanguage != LuminaSheets.Language;
+                    bool Matches(Skills s, Func<string, string> normalise)
+                        => normalise(s.NameOfAction(raphParseEN)).Equals(action, StringComparison.CurrentCultureIgnoreCase)
+                        || (alsoClient && normalise(s.NameOfAction(clientLanguage)).Equals(action, StringComparison.CurrentCultureIgnoreCase));
+
+                    var act = Enum.GetValues(typeof(Skills)).Cast<Skills>().FirstOrDefault(s => Matches(s, n => n));
                     if (act == default)
                     {
-                        act = Enum.GetValues(typeof(Skills)).Cast<Skills>().FirstOrDefault(s => s.NameOfAction(raphParseEN).Replace(" ", "").Replace("'", "").Equals(action, StringComparison.CurrentCultureIgnoreCase));
+                        act = Enum.GetValues(typeof(Skills)).Cast<Skills>().FirstOrDefault(s => Matches(s, n => n.Replace(" ", "").Replace("'", "")));
                         if (act == default)
                         {
                             DuoLog.Error(string.Format(MacrosStrings.UnableToParseActionX, action));

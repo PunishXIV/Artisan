@@ -253,6 +253,75 @@
   <data name="SetTo0ToDisable" xml:space="preserve">
     <value>Set to 0 to disable.</value>
   </data>
+  <data name="SetAfterTheSpecialOpenerAction" xml:space="preserve">
+    <value>After the special opener action</value>
+  </data>
+  <data name="SetAfterXSteps" xml:space="preserve">
+    <value>After X steps</value>
+  </data>
+  <data name="SetAlways" xml:space="preserve">
+    <value>Always</value>
+  </data>
+  <data name="SetAlwaysUseX" xml:space="preserve">
+    <value>Always use {0}</value>
+  </data>
+  <data name="SetAtTheStartOfTheXPhase" xml:space="preserve">
+    <value>At the start of the {0} phase</value>
+  </data>
+  <data name="SetDontUseX" xml:space="preserve">
+    <value>Don't use {0}</value>
+  </data>
+  <data name="SetDontUseXJustKeepGoing" xml:space="preserve">
+    <value>Don't use {0}, just keep going</value>
+  </data>
+  <data name="SetDontUseXSaveForFinisher" xml:space="preserve">
+    <value>Don't use {0} (save for finisher)</value>
+  </data>
+  <data name="SetForceProgressASAPAfterOpener" xml:space="preserve">
+    <value>Force progress ASAP after opener</value>
+  </data>
+  <data name="SetForceProgressUponReaching10XStacks" xml:space="preserve">
+    <value>Force progress upon reaching 10 {0} stacks</value>
+  </data>
+  <data name="SetNever" xml:space="preserve">
+    <value>Never</value>
+  </data>
+  <data name="SetNeverForceProgress" xml:space="preserve">
+    <value>Never force progress</value>
+  </data>
+  <data name="SetOnlyIfTheRecipeDoesNotHaveX" xml:space="preserve">
+    <value>Only if the recipe does not have {0}</value>
+  </data>
+  <data name="SetOnlyUseXOnFreeX" xml:space="preserve">
+    <value>Only use {0} on free {1}</value>
+  </data>
+  <data name="SetTPEarlyEitherActionBasedOnX" xml:space="preserve">
+    <value>(Early) Either action based on {0}</value>
+  </data>
+  <data name="SetTPEarlyX" xml:space="preserve">
+    <value>(Early) {0}</value>
+  </data>
+  <data name="SetTPEarlyXBuildX" xml:space="preserve">
+    <value>(Early) {0} (build {1})</value>
+  </data>
+  <data name="SetTPLateOptimalXActionAtMaxX" xml:space="preserve">
+    <value>(Late) Optimal {0} action at max {1} (focus {0})</value>
+  </data>
+  <data name="SetUseXAsLongAsXIsOn" xml:space="preserve">
+    <value>Use {0} as long as {1} is on</value>
+  </data>
+  <data name="SetUseXForABetterXAsLongAsXIsntOn" xml:space="preserve">
+    <value>Use {0} for a better {1}, as long as {2} isn't on</value>
+  </data>
+  <data name="SetUseXForABetterXEvenDuringX" xml:space="preserve">
+    <value>Use {0} for a better {1}, even during {2}</value>
+  </data>
+  <data name="SetUseXOnAnyQualityAction" xml:space="preserve">
+    <value>Use {0} on any quality action</value>
+  </data>
+  <data name="SetUseXRegardlessOfBuffs" xml:space="preserve">
+    <value>Use {0} regardless of buffs</value>
+  </data>
   <data name="SManipulation" xml:space="preserve">
     <value>[s!Manipulation]</value>
   </data>

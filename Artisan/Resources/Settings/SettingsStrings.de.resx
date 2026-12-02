@@ -245,7 +245,7 @@
     <value>Automatisch (Dalamud folgen)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Ändert die Sprache von Artisans eigenen Texten. Namen von Gegenständen, Aktionen und Rezepten richten sich immer nach deinem Spielclient.</value>
+    <value>Ändert die Sprache von Artisans Texten, einschließlich der angezeigten Namen von Gegenständen, Aktionen und Rezepten. Einige direkt aus dem Spiel gelesene Namen richten sich weiterhin nach deinem Spielclient.</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>Aktuelle Position des Mini-Menüs sperren</value>

@@ -637,11 +637,218 @@ namespace Artisan.Resources.ExpertSolver {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to After the special opener action.
+        /// </summary>
+        internal static string SetAfterTheSpecialOpenerAction {
+            get {
+                return ResourceManager.GetString("SetAfterTheSpecialOpenerAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to After X steps.
+        /// </summary>
+        internal static string SetAfterXSteps {
+            get {
+                return ResourceManager.GetString("SetAfterXSteps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always.
+        /// </summary>
+        internal static string SetAlways {
+            get {
+                return ResourceManager.GetString("SetAlways", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Always use {0}.
+        /// </summary>
+        internal static string SetAlwaysUseX {
+            get {
+                return ResourceManager.GetString("SetAlwaysUseX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to At the start of the {0} phase.
+        /// </summary>
+        internal static string SetAtTheStartOfTheXPhase {
+            get {
+                return ResourceManager.GetString("SetAtTheStartOfTheXPhase", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t use {0}.
+        /// </summary>
+        internal static string SetDontUseX {
+            get {
+                return ResourceManager.GetString("SetDontUseX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t use {0}, just keep going.
+        /// </summary>
+        internal static string SetDontUseXJustKeepGoing {
+            get {
+                return ResourceManager.GetString("SetDontUseXJustKeepGoing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Don&apos;t use {0} (save for finisher).
+        /// </summary>
+        internal static string SetDontUseXSaveForFinisher {
+            get {
+                return ResourceManager.GetString("SetDontUseXSaveForFinisher", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force progress ASAP after opener.
+        /// </summary>
+        internal static string SetForceProgressASAPAfterOpener {
+            get {
+                return ResourceManager.GetString("SetForceProgressASAPAfterOpener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Force progress upon reaching 10 {0} stacks.
+        /// </summary>
+        internal static string SetForceProgressUponReaching10XStacks {
+            get {
+                return ResourceManager.GetString("SetForceProgressUponReaching10XStacks", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Never.
+        /// </summary>
+        internal static string SetNever {
+            get {
+                return ResourceManager.GetString("SetNever", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Never force progress.
+        /// </summary>
+        internal static string SetNeverForceProgress {
+            get {
+                return ResourceManager.GetString("SetNeverForceProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only if the recipe does not have {0}.
+        /// </summary>
+        internal static string SetOnlyIfTheRecipeDoesNotHaveX {
+            get {
+                return ResourceManager.GetString("SetOnlyIfTheRecipeDoesNotHaveX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only use {0} on free {1}.
+        /// </summary>
+        internal static string SetOnlyUseXOnFreeX {
+            get {
+                return ResourceManager.GetString("SetOnlyUseXOnFreeX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Set to 0 to disable..
         /// </summary>
         internal static string SetTo0ToDisable {
             get {
                 return ResourceManager.GetString("SetTo0ToDisable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (Early) Either action based on {0}.
+        /// </summary>
+        internal static string SetTPEarlyEitherActionBasedOnX {
+            get {
+                return ResourceManager.GetString("SetTPEarlyEitherActionBasedOnX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (Early) {0}.
+        /// </summary>
+        internal static string SetTPEarlyX {
+            get {
+                return ResourceManager.GetString("SetTPEarlyX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (Early) {0} (build {1}).
+        /// </summary>
+        internal static string SetTPEarlyXBuildX {
+            get {
+                return ResourceManager.GetString("SetTPEarlyXBuildX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to (Late) Optimal {0} action at max {1} (focus {0}).
+        /// </summary>
+        internal static string SetTPLateOptimalXActionAtMaxX {
+            get {
+                return ResourceManager.GetString("SetTPLateOptimalXActionAtMaxX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use {0} as long as {1} is on.
+        /// </summary>
+        internal static string SetUseXAsLongAsXIsOn {
+            get {
+                return ResourceManager.GetString("SetUseXAsLongAsXIsOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use {0} for a better {1}, as long as {2} isn&apos;t on.
+        /// </summary>
+        internal static string SetUseXForABetterXAsLongAsXIsntOn {
+            get {
+                return ResourceManager.GetString("SetUseXForABetterXAsLongAsXIsntOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use {0} for a better {1}, even during {2}.
+        /// </summary>
+        internal static string SetUseXForABetterXEvenDuringX {
+            get {
+                return ResourceManager.GetString("SetUseXForABetterXEvenDuringX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use {0} on any quality action.
+        /// </summary>
+        internal static string SetUseXOnAnyQualityAction {
+            get {
+                return ResourceManager.GetString("SetUseXOnAnyQualityAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use {0} regardless of buffs.
+        /// </summary>
+        internal static string SetUseXRegardlessOfBuffs {
+            get {
+                return ResourceManager.GetString("SetUseXRegardlessOfBuffs", resourceCulture);
             }
         }
         

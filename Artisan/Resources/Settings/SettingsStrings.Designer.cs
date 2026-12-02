@@ -619,7 +619,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Changes the language of Artisan&apos;s own text. Names of items, actions and recipes always follow your game client..
+        ///   Looks up a localized string similar to Changes the language of Artisan&apos;s text, including the names of items, actions and recipes it shows. A few names read directly from the game still follow your game client..
         /// </summary>
         internal static string LanguageHelp {
             get {

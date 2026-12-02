@@ -253,6 +253,75 @@
   <data name="SetTo0ToDisable" xml:space="preserve">
     <value>Régler sur 0 pour désactiver.</value>
   </data>
+  <data name="SetAfterTheSpecialOpenerAction" xml:space="preserve">
+    <value>Après l'action d'ouverture spéciale</value>
+  </data>
+  <data name="SetAfterXSteps" xml:space="preserve">
+    <value>Après X étapes</value>
+  </data>
+  <data name="SetAlways" xml:space="preserve">
+    <value>Toujours</value>
+  </data>
+  <data name="SetAlwaysUseX" xml:space="preserve">
+    <value>Toujours utiliser {0}</value>
+  </data>
+  <data name="SetAtTheStartOfTheXPhase" xml:space="preserve">
+    <value>Au début de la phase {0}</value>
+  </data>
+  <data name="SetDontUseX" xml:space="preserve">
+    <value>Ne pas utiliser {0}</value>
+  </data>
+  <data name="SetDontUseXJustKeepGoing" xml:space="preserve">
+    <value>Ne pas utiliser {0}, continuer simplement</value>
+  </data>
+  <data name="SetDontUseXSaveForFinisher" xml:space="preserve">
+    <value>Ne pas utiliser {0} (garder pour la finition)</value>
+  </data>
+  <data name="SetForceProgressASAPAfterOpener" xml:space="preserve">
+    <value>Forcer la progression dès que possible après l'ouverture</value>
+  </data>
+  <data name="SetForceProgressUponReaching10XStacks" xml:space="preserve">
+    <value>Forcer la progression une fois 10 cumuls de {0} atteints</value>
+  </data>
+  <data name="SetNever" xml:space="preserve">
+    <value>Jamais</value>
+  </data>
+  <data name="SetNeverForceProgress" xml:space="preserve">
+    <value>Ne jamais forcer la progression</value>
+  </data>
+  <data name="SetOnlyIfTheRecipeDoesNotHaveX" xml:space="preserve">
+    <value>Uniquement si la recette n'a pas {0}</value>
+  </data>
+  <data name="SetOnlyUseXOnFreeX" xml:space="preserve">
+    <value>N'utiliser {0} que sur {1} gratuit</value>
+  </data>
+  <data name="SetTPEarlyEitherActionBasedOnX" xml:space="preserve">
+    <value>(Tôt) L'une ou l'autre action selon {0}</value>
+  </data>
+  <data name="SetTPEarlyX" xml:space="preserve">
+    <value>(Tôt) {0}</value>
+  </data>
+  <data name="SetTPEarlyXBuildX" xml:space="preserve">
+    <value>(Tôt) {0} (accumuler {1})</value>
+  </data>
+  <data name="SetTPLateOptimalXActionAtMaxX" xml:space="preserve">
+    <value>(Tard) Action de {0} optimale au maximum de {1} (priorité à {0})</value>
+  </data>
+  <data name="SetUseXAsLongAsXIsOn" xml:space="preserve">
+    <value>Utiliser {0} tant que {1} est actif</value>
+  </data>
+  <data name="SetUseXForABetterXAsLongAsXIsntOn" xml:space="preserve">
+    <value>Utiliser {0} pour un meilleur {1}, tant que {2} n'est pas actif</value>
+  </data>
+  <data name="SetUseXForABetterXEvenDuringX" xml:space="preserve">
+    <value>Utiliser {0} pour un meilleur {1}, même pendant {2}</value>
+  </data>
+  <data name="SetUseXOnAnyQualityAction" xml:space="preserve">
+    <value>Utiliser {0} sur n'importe quelle action de qualité</value>
+  </data>
+  <data name="SetUseXRegardlessOfBuffs" xml:space="preserve">
+    <value>Utiliser {0} quels que soient les bonus</value>
+  </data>
   <data name="SManipulation" xml:space="preserve">
     <value>[s!Manipulation]</value>
   </data>

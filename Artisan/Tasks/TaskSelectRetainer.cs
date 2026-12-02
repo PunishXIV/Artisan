@@ -170,8 +170,10 @@ internal unsafe static class RetainerHandlers
                         {
                             var label = MemoryHelper.ReadSeStringNullTerminated(new IntPtr(contextObj.String));
 
-                            if (LuminaSheets.AddonSheet[98].Text == label.TextValue) indexOfRetrieveAll = looper;
-                            if (LuminaSheets.AddonSheet[773].Text == label.TextValue) indexOfRetrieveQuantity = looper;
+                            // Compared against the game's own menu text, so this must be the client's language rather than Artisan's.
+                            var clientAddon = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Addon>();
+                            if (clientAddon.GetRow(98).Text == label.TextValue) indexOfRetrieveAll = looper;
+                            if (clientAddon.GetRow(773).Text == label.TextValue) indexOfRetrieveQuantity = looper;
 
                             looper++;
                         }
