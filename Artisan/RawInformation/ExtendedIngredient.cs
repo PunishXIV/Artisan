@@ -6,7 +6,6 @@ using ECommons;
 using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
-using OtterGui;
 using System;
 using System.Collections.Generic;
 using System.Linq;

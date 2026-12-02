@@ -109,10 +109,6 @@
   <data name="ClickToOpenInSimulator" xml:space="preserve">
     <value>눌러서 시뮬레이터에서 열기</value>
   </data>
-  <data name="CompilationOutputX" xml:space="preserve">
-    <value>컴파일 출력:
-{0}</value>
-  </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>레벨 차이 설정 때문에 소모품을 사용하지 않습니다.</value>
   </data>
@@ -146,9 +142,6 @@
   </data>
   <data name="ExpertProfile" xml:space="preserve">
     <value>전문가 프로필:</value>
-  </data>
-  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
-    <value>{0} 컴파일에 실패했습니다. 자세한 내용은 로그를 확인하세요.</value>
   </data>
   <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
     <value>Raphael이 잠겨 있으면 다른 솔버로 대체합니다.</value>
@@ -193,9 +186,6 @@
   <data name="MedicineUsage" xml:space="preserve">
     <value>약품 사용:</value>
   </data>
-  <data name="NewScriptPath" xml:space="preserve">
-    <value>새 스크립트 경로</value>
-  </data>
   <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
     <value>생성된 Raphael 솔루션 없음</value>
   </data>
@@ -218,9 +208,6 @@ RAM이 적다면 이 설정을 바꾸지 않는 것이 좋습니다. 최소 2GB�
   <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
     <value>Raphael이 이 레시피를 풀지 못했습니다. 능력치가 부족한 것 같습니다.</value>
   </data>
-  <data name="RecompileX" xml:space="preserve">
-    <value>다시 컴파일: {0}</value>
-  </data>
   <data name="Solver" xml:space="preserve">
     <value>솔버:</value>
   </data>
@@ -235,9 +222,6 @@ RAM이 적다면 이 설정을 바꾸지 않는 것이 좋습니다. 최소 2GB�
   </data>
   <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
     <value>Raphael 솔버는 레시피 난이도에 따라 '최대' 이 횟수까지 사용합니다.</value>
-  </data>
-  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
-    <value>이것은 C#으로 직접 동적 솔버를 만들고 싶은 사용자를 위한 매우 고급 기능입니다. Github 소스 코드에서 Demoscripts 폴더의 예제를 참고하세요. 이를 위한 C# 학습에 대해서는 지원하지 않습니다.</value>
   </data>
   <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
     <value>이 설정은 [s!SteadyHand]이(가) 있는 임무의 우주 탐사 레시피에만 적용됩니다.</value>

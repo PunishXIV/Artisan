@@ -23,7 +23,7 @@ using System.Threading.Tasks;
 
 namespace Artisan.CraftingLists
 {
-    internal class CraftingListUI
+    internal partial class CraftingListUI
     {
         public static unsafe InventoryManager* invManager = InventoryManager.Instance();
         public static ConcurrentDictionary<Recipe, bool> CraftableItems = new();
@@ -33,133 +33,6 @@ namespace Artisan.CraftingLists
         public static int CurrentProcessedItemIndex;
         public static int CurrentProcessedItemCount;
         public static int CurrentProcessedItemListCount;
-        private static readonly ListFolders UserListsUI = new(P.Config.NewCraftingLists);
-
-        internal static void Draw()
-        {
-            try
-            {
-                ImGui.TextWrapped(string.Format(ListsStrings.CraftingListsAreAFantasticWayTo));
-
-                ImGui.Dummy(new Vector2(0, 14f));
-                ImGui.TextWrapped(ListsStrings.LeftClickAListToOpenThe);
-
-                ImGui.Separator();
-
-                DrawListOptions();
-                ImGui.Spacing();
-            }
-            catch { }
-        }
-
-        private static void DrawListOptions()
-        {
-
-            ImGui.BeginChild("ListsSelector", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - 200f));
-
-            if (ImGui.BeginTabBar("##ListsTabBar"))
-            {
-                if (ImGui.BeginTabItem(ListsStrings.UserLists))
-                {
-                    UserListsUI.Draw(ImGui.GetContentRegionAvail().X);
-                    ImGui.EndTabItem();
-                }
-                if (ImGui.BeginTabItem(ListsStrings.PremadeLists))
-                {
-                    try
-                    {
-                        P.PremadeLists.PremadesUI?.Draw(ImGui.GetContentRegionAvail().X);
-                    }
-                    catch { }
-                    ImGui.EndTabItem();
-                }
-            }
-
-            ImGui.EndChild();
-
-            ImGui.BeginChild("ListButtons", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - 95f));
-            if (selectedList.ID != 0)
-            {
-                if (Endurance.Enable || Processing)
-                    ImGui.BeginDisabled();
-
-                if (ImGui.Button(ListsStrings.StartCraftingList, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
-                {
-                    StartList();
-                }
-
-                if (RetainerInfo.ATools)
-                {
-                    if (RetainerInfo.TM.IsBusy)
-                    {
-                        if (ImGui.Button(ListsStrings.AbortCollectingFromRetainer, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
-                        {
-                            RetainerInfo.TM.Abort();
-                        }
-                    }
-                    else
-                    {
-                        bool disable = !Player.Available ? false : RetainerInfo.GetReachableRetainerBell() == null;
-                        using (ImRaii.Disabled(disable))
-                        {
-                            if (ImGui.Button(ListsStrings.RestockInventoryFromRetainers, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
-                            {
-                                Task.Run(() => RetainerInfo.RestockFromRetainers(selectedList));
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    if (!RetainerInfo.AToolsInstalled)
-                        ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, ListsStrings.PleaseInstallAllaganToolsForRetainerFeatures);
-
-                    if (RetainerInfo.AToolsInstalled && !RetainerInfo.AToolsEnabled)
-                        ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, ListsStrings.PleaseEnableAllaganToolsForRetainerFeatures);
-                }
-
-
-                if (Endurance.Enable || Processing)
-                    ImGui.EndDisabled();
-            }
-
-            if (ImGui.Button(ListsStrings.ImportListFromClipboardArtisanExport, new Vector2(ImGui.GetContentRegionAvail().X, 30)))
-            {
-                try
-                {
-                    var clipboard = ImGui.GetClipboardText();
-                    if (clipboard != string.Empty)
-                    {
-                        if (clipboard.TryParseJson<NewCraftingList>(out var import))
-                        {
-                            import.IsPremade = false;
-                            import.SetID();
-                            import.Save(true);
-                        }
-                        else
-                        {
-                            Notify.Error(ListsStrings.InvalidImportString);
-                        }
-                    }
-                    else
-                    {
-                        Notify.Error(ListsStrings.ClipboardIsEmpty);
-                    }
-                }
-                catch (Exception ex)
-                {
-                    ex.Log();
-                }
-            }
-
-
-            ImGui.EndChild();
-
-            ImGui.BeginChild("TeamCraftSection", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - 5f), false);
-            Teamcraft.DrawTeamCraftListButtons();
-            ImGui.EndChild();
-        }
-
         public static void StartList()
         {
             CraftingListFunctions.Materials = null;

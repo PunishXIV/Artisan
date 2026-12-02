@@ -256,6 +256,12 @@
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0}이(가) 저장되었습니다.</value>
   </data>
+  <data name="XStep" xml:space="preserve">
+    <value>{0}단계</value>
+  </data>
+  <data name="XSteps" xml:space="preserve">
+    <value>{0}단계</value>
+  </data>
   <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
     <value>일반 게임 매크로처럼 그대로 복사/붙여넣기 하거나, 한 줄에 기술을 하나씩 적을 수 있습니다.
 예:
@@ -266,5 +272,71 @@
 확신
 
 *(별표) 또는 'Artisan Recommendation'을 사용해 Artisan의 추천을 단계로 삽입할 수도 있습니다.</value>
+  </data>
+  <data name="AddAction" xml:space="preserve">
+    <value>기술 추가</value>
+  </data>
+  <data name="PickerBuffs" xml:space="preserve">
+    <value>버프</value>
+  </data>
+  <data name="PickerOther" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="RawKeepsSettings" xml:space="preserve">
+    <value>바꾸지 않은 줄의 단계별 설정은 유지됩니다.</value>
+  </data>
+  <data name="SimAssumes" xml:space="preserve">
+    <value>내내 보통 상태이고 모든 기술이 성공한다고 가정하며, 해당 직업의 현재 장비로 계산합니다.</value>
+  </data>
+  <data name="SimCraftAlreadyOver" xml:space="preserve">
+    <value>이 단계 전에 제작이 이미 끝났습니다.</value>
+  </data>
+  <data name="SimMacroEndsEarly" xml:space="preserve">
+    <value>제작이 끝나기 전에 매크로가 끝납니다.</value>
+  </data>
+  <data name="SimNoRecipe" xml:space="preserve">
+    <value>레시피 없음 (CP만)</value>
+  </data>
+  <data name="SimStepSkipped" xml:space="preserve">
+    <value>이 설정에서는 건너뜁니다.</value>
+  </data>
+  <data name="SimUnknownAfterRecommendation" xml:space="preserve">
+    <value>여기서부터는 시뮬레이션하지 않습니다: 이 단계는 Artisan의 추천을 사용합니다.</value>
+  </data>
+  <data name="SimulateAgainst" xml:space="preserve">
+    <value>시뮬레이션 대상</value>
+  </data>
+  <data name="SimNotRun" xml:space="preserve">
+    <value>실행 안 됨</value>
+  </data>
+  <data name="EvApplied" xml:space="preserve">
+    <value>{0} 적용 ({1}단계)</value>
+  </data>
+  <data name="EvActive" xml:space="preserve">
+    <value>{0} 활성화</value>
+  </data>
+  <data name="EvUsedUp" xml:space="preserve">
+    <value>{0} 소모됨</value>
+  </data>
+  <data name="EvWoreOff" xml:space="preserve">
+    <value>{0} 효과 종료</value>
+  </data>
+  <data name="EvComboCp" xml:space="preserve">
+    <value>콤보: CP 소모가 {0}(으)로 감소</value>
+  </data>
+  <data name="EvComboStack" xml:space="preserve">
+    <value>콤보: {0} 중첩 추가</value>
+  </data>
+  <data name="EvHalfEfficiency" xml:space="preserve">
+    <value>효율 절반: 내구도가 소모량보다 낮음</value>
+  </data>
+  <data name="EvStoppedShort" xml:space="preserve">
+    <value>{0} 효과로 완성 1 직전에 멈춤</value>
+  </data>
+  <data name="EvCraftComplete" xml:space="preserve">
+    <value>제작 완료</value>
+  </data>
+  <data name="EvQualityMax" xml:space="preserve">
+    <value>품질 최대 도달</value>
   </data>
 </root>

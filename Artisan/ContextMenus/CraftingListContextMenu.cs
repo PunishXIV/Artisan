@@ -142,7 +142,7 @@ internal static class CraftingListContextMenu
             var ItemId = *(uint*)(recipeNoteAgent + 0x398);
             var craftTypeIndex = *(uint*)(recipeNoteAgent + 944);
 
-            if (RetainerInfo.GetRetainerItemCount(ItemId) > 0 && RetainerInfo.GetReachableRetainerBell() != null)
+            if (RetainerInfo.GetRetainerItemCount(ItemId) > 0 && UI.BellPromptWindow.BellAvailable)
             {
                 int amountToGet = 1;
                 if (LuminaSheets.RecipeSheet[Endurance.RecipeID].ItemResult.RowId != ItemId)
@@ -154,7 +154,7 @@ internal static class CraftingListContextMenu
                 menuItem.Name = "Withdraw from Retainer";
                 menuItem.PrefixChar = 'A';
                 menuItem.PrefixColor = 706;
-                menuItem.OnClicked += clickedArgs => RetainerInfo.RestockFromRetainers(ItemId, amountToGet);
+                menuItem.OnClicked += clickedArgs => UI.BellPromptWindow.Restock(() => RetainerInfo.RestockFromRetainers(ItemId, amountToGet));
 
                 args.AddMenuItem(menuItem);
             }

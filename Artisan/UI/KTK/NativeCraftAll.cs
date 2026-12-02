@@ -446,7 +446,7 @@ namespace Artisan.UI.KTK
         {
             if (RestockButton is null) return;
 
-            RestockButton.IsEnabled = RetainerInfo.GetReachableRetainerBell() != null && RetainerInfo.AToolsEnabled;
+            RestockButton.IsEnabled = UI.BellPromptWindow.BellAvailable && RetainerInfo.AToolsEnabled;
 
             var itemIds = GetSelectedRecipeItemIds();
             var crystals = itemIds.Where(IsCrystal).ToList();
@@ -560,7 +560,7 @@ namespace Artisan.UI.KTK
                 ingredients.Add((ingredient.Item.RowId, amountToWithdraw));
             }
 
-            RetainerInfo.RestockFromRetainers(ingredients);
+            UI.BellPromptWindow.Restock(() => RetainerInfo.RestockFromRetainers(ingredients));
         }
 
         private void SynthesizeX()

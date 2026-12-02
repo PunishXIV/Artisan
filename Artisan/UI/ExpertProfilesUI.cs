@@ -6,8 +6,6 @@ using Dalamud.Interface.Utility.Raii;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
-using OtterGui;
-using OtterGui.Filesystem;
 using PunishLib.ImGuiMethods;
 using System;
 using System.Linq;

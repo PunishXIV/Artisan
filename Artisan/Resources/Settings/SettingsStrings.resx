@@ -151,9 +151,6 @@
   <data name="DisableContextMenuOptions" xml:space="preserve">
     <value>Disable context menu options</value>
   </data>
-  <data name="DisableCustomTheme" xml:space="preserve">
-    <value>Disable Custom Theme</value>
-  </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
     <value>Disable Endurance and pause lists when Duty Finder is ready</value>
   </data>
@@ -340,9 +337,6 @@
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>[s!CarefulObservation] will be used whenever the solver would [s!Observe].</value>
   </data>
-  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
-    <value>Script Solver Settings (Currently Disabled)</value>
-  </data>
   <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
     <value>Set new items added to list as Quick Synth</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade] will be used regardless when it's optimal to do so.</value>
-  </data>
-  <data name="ThemeCopiedToClipboard" xml:space="preserve">
-    <value>Theme copied to clipboard</value>
   </data>
   <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
     <value>These are the Artisan-added options when you right click or press square on a recipe or item.</value>

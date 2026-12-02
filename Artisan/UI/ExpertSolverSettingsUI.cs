@@ -127,14 +127,14 @@ internal class ExpertSolverSettingsUI
         ImGui.Dummy(new Vector2(0, 5f));
         ImGui.TextWrapped(ExpertSolverStrings.IshgardianRestoration);
         ImGui.Indent();
-        changed |= ImGui.Checkbox(ExpertSolverStrings.MaxOutIshgardRestorationRecipesInsteadOf, ref s.MaxIshgardRecipes);
+        changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.MaxOutIshgardRestorationRecipesInsteadOf, ref s.MaxIshgardRecipes);
         ImGuiComponents.HelpMarker(ExpertSolverStrings.ThisWillTryToMaximiseQualityTo);
         ImGui.Unindent();
 
         ImGui.TextWrapped(CommonStrings.CosmicExploration);
         ImGui.Indent();
-        changed |= ImGui.Checkbox(ExpertSolverStrings.MaxOutCosmicExplorationRecipesInsteadOf, ref s.MaxCosmicRecipes);
-        changed |= ImGui.Checkbox(ExpertSolverStrings.OverridePerRecipeCosmicExplorationSettings + "###overrideCosmic", ref s.OverrideCosmicRecipeSettings);
+        changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.MaxOutCosmicExplorationRecipesInsteadOf, ref s.MaxCosmicRecipes);
+        changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.OverridePerRecipeCosmicExplorationSettings + "###overrideCosmic", ref s.OverrideCosmicRecipeSettings);
         ImGuiComponents.HelpMarker(ExpertSolverStrings.ByDefaultCosmicExplorationSettingsAreTracked);
         ImGui.Indent();
         if (!s.OverrideCosmicRecipeSettings) ImGui.BeginDisabled();
@@ -557,9 +557,9 @@ internal class ExpertSolverSettingsUI
 
 #if DEBUG
         ImGui.Dummy(new Vector2(0, 5f));
-        changed |= ImGui.Checkbox(ExpertSolverStrings.DEBUGObserveOnly + "###debugObserve", ref s.DebugObserveOnly);
+        changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.DEBUGObserveOnly + "###debugObserve", ref s.DebugObserveOnly);
         HelpMarkerWithIcons(ExpertSolverStrings.CAUTIONWillOnlySpamSObserveAnd);
-        changed |= ImGui.Checkbox(ExpertSolverStrings.DEBUGInnovationOnly + "###debugInnovate", ref s.DebugInnovateOnly);
+        changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.DEBUGInnovationOnly + "###debugInnovate", ref s.DebugInnovateOnly);
         HelpMarkerWithIcons(ExpertSolverStrings.CAUTIONWillOnlySpamSInnovationTo);
 #endif
 
@@ -583,7 +583,7 @@ internal class ExpertSolverSettingsUI
 
             ImGui.Dummy(new Vector2(0, 5f));
             ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.IMPORTANTTheseSettingsHaveBeenSelectedFor);
-            if (ImGui.Checkbox(ExpertSolverStrings.IUnderstandLetMeIn, ref P.Config.AcknowledgeExpertSettings))
+            if (Widgets.ToggleSwitchLabeled(ExpertSolverStrings.IUnderstandLetMeIn, ref P.Config.AcknowledgeExpertSettings))
             {
                 P.Config.Save();
             }
@@ -599,7 +599,7 @@ internal class ExpertSolverSettingsUI
                 ImGui.Indent();
                 ImGui.TextWrapped(CommonStrings.ExpertProfiles);
                 ImGui.Indent();
-                changed |= ImGui.Checkbox(ExpertSolverStrings.UseExpertSolverProfiles, ref s.EnableExpertProfiles);
+                changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.UseExpertSolverProfiles, ref s.EnableExpertProfiles);
                 ImGuiComponents.HelpMarker(ExpertSolverStrings.ProfilesLetYouSetDifferentExpertSolver);
 
                 if (s.EnableExpertProfiles)
@@ -675,7 +675,7 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
 
         ImGui.PushID(ID);
-        changed |= ImGui.Checkbox($"##{ID}", ref val);
+        changed |= Widgets.ToggleSwitchLabeled($"##{ID}", ref val);
         ImGui.SameLine(0.0f, 4.0f);
 
         DrawIconText(str, args);

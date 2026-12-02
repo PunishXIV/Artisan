@@ -433,12 +433,12 @@ namespace Artisan.CraftingLogic.Solvers
 
                 if (showReliability)
                 {
-                    ImGui.Checkbox(SolversStrings.Ensure100Reliability + $"##{keyStr}Reliability", ref P.Config.RaphaelSolverConfig.EnsureReliability);
+                    Widgets.ToggleSwitchLabeled(SolversStrings.Ensure100Reliability + $"##{keyStr}Reliability", ref P.Config.RaphaelSolverConfig.EnsureReliability);
                     ImGuiComponents.HelpMarker(SolversStrings.TryToFindASolutionThatWorks);
                 }
                 if (showBackload)
                 {
-                    ImGui.Checkbox(SolversStrings.BackloadProgress + $"##{keyStr}Progress", ref P.Config.RaphaelSolverConfig.BackloadProgress);
+                    Widgets.ToggleSwitchLabeled(SolversStrings.BackloadProgress + $"##{keyStr}Progress", ref P.Config.RaphaelSolverConfig.BackloadProgress);
                     ImGuiComponents.HelpMarker(SolversStrings.FindASolutionThatFinishesQualityBefore);
                 }
                 if (showSpecialist)
@@ -543,7 +543,6 @@ namespace Artisan.CraftingLogic.Solvers
             {
                 Svc.Log.Info($"Loaded existing Raphael cache from file ({v6cache.Keys.Count} entries)");
                 CurrentCache = v6cache;
-                P.PluginUi?.RaphaelCacheUI.Table = null;
             }
             else if (!config.RaphaelSolverCacheV5.IsEmpty && !config.RaphaelV5Converted)
             {
@@ -595,7 +594,6 @@ namespace Artisan.CraftingLogic.Solvers
                     Directory.CreateDirectory(root);
 
                 File.WriteAllText(file.FullName, json);
-                P.PluginUi.RaphaelCacheUI.Table = null;
             }
             catch (Exception e)
             {
@@ -780,7 +778,7 @@ namespace Artisan.CraftingLogic.Solvers
                 changed |= ImGui.SliderInt(SolversStrings.MaximumThreads0ForAll, ref MaximumThreads, 0, Environment.ProcessorCount);
                 ImGuiComponents.HelpMarker(SolversStrings.ByDefaultTheRaphaelGeneratorUsesEverything);
 
-                changed |= ImGui.Checkbox(SolversStrings.AllowEnsure100Reliability, ref AllowEnsureReliability);
+                changed |= Widgets.ToggleSwitchLabeled(SolversStrings.AllowEnsure100Reliability, ref AllowEnsureReliability);
                 ImGuiComponents.HelpMarker(SolversStrings.EnablesACheckboxOnTheCraftingLog);
                 ImGuiEx.TextWrapped(new System.Numerics.Vector4(255, 0, 0, 1), SolversStrings.EnsuringReliabilityMayNotAlwaysWorkAnd);
 
@@ -794,24 +792,24 @@ namespace Artisan.CraftingLogic.Solvers
                 ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SolversStrings.AutomaticallyGenerateARaphaelMacroIfA, ref AutoGenerate);
+                changed |= Widgets.ToggleSwitchLabeled(SolversStrings.AutomaticallyGenerateARaphaelMacroIfA, ref AutoGenerate);
                 if (AutoGenerate)
                 {
                     ImGui.Indent();
-                    changed |= ImGui.Checkbox(SolversStrings.AutomaticallyGenerateOnExpertRecipes, ref GenerateOnExperts);
+                    changed |= Widgets.ToggleSwitchLabeled(SolversStrings.AutomaticallyGenerateOnExpertRecipes, ref GenerateOnExperts);
                     ImGui.Unindent();
                 }
 
-                changed |= ImGui.Checkbox(SolversStrings.AutomaticallySwitchToTheRaphaelMacroOnce, ref AutoSwitch);
+                changed |= Widgets.ToggleSwitchLabeled(SolversStrings.AutomaticallySwitchToTheRaphaelMacroOnce, ref AutoSwitch);
                 if (AutoSwitch)
                 {
                     ImGui.Indent();
-                    changed |= ImGui.Checkbox(SolversStrings.ApplyToAllValidCrafts, ref AutoSwitchOnAll);
-                    changed |= ImGui.Checkbox(SolversStrings.OverwriteCraftsThatAlreadyHaveAMacro, ref AutoSwitchOverManual);
+                    changed |= Widgets.ToggleSwitchLabeled(SolversStrings.ApplyToAllValidCrafts, ref AutoSwitchOnAll);
+                    changed |= Widgets.ToggleSwitchLabeled(SolversStrings.OverwriteCraftsThatAlreadyHaveAMacro, ref AutoSwitchOverManual);
                     ImGui.Unindent();
                 }
 
-                changed |= ImGui.Checkbox(SolversStrings.UseRaphaelAsDefaultSolver, ref DefaultRaphSolver);
+                changed |= Widgets.ToggleSwitchLabeled(SolversStrings.UseRaphaelAsDefaultSolver, ref DefaultRaphSolver);
                 ImGuiComponents.HelpMarker(SolversStrings.ImportantNotesAnyRecipesOpenedWithArtisan);
 
                 ImGui.Unindent();
@@ -821,16 +819,16 @@ namespace Artisan.CraftingLogic.Solvers
                 ImGui.Indent();
 
                 ImGui.Dummy(new Vector2(0, 2f));
-                changed |= ImGui.Checkbox(string.Format(SolversStrings.AllowBackloadX, ProgressString.ToLower()), ref AllowBackloadProgress);
+                changed |= Widgets.ToggleSwitchLabeled(string.Format(SolversStrings.AllowBackloadX, ProgressString.ToLower()), ref AllowBackloadProgress);
                 ImGuiComponents.HelpMarker(string.Format(SolversStrings.EnablesACheckboxOnTheCraftingLog2, QualityString.ToLower(), ProgressString.ToLower()));
 
-                changed |= ImGui.Checkbox(SolversStrings.AllowSpecialistActionsWhenAvailable, ref ShowSpecialistSettings);
+                changed |= Widgets.ToggleSwitchLabeled(SolversStrings.AllowSpecialistActionsWhenAvailable, ref ShowSpecialistSettings);
                 ImGuiComponents.HelpMarker(string.Format(SolversStrings.EnablesCheckboxesOnTheCraftingLogMini, Skills.HeartAndSoul.NameOfAction(), Skills.QuickInnovation.NameOfAction()));
 
                 changed |= P.PluginUi.ExpertSettingsUI.SliderIntWithIcons("MaxStellarHand", ref MaxStellarHand, 0, 2, CommonStrings.MaxSSteadyHandUsesPerCraft);
                 P.PluginUi.ExpertSettingsUI.HelpMarkerWithIcons([SolversStrings.ThisSettingOnlyAppliesToCosmicExploration, SolversStrings.TheRaphaelSolverWillUseUPTO]);
 
-                changed |= ImGui.Checkbox(SolversStrings.FallbackToAnotherSolverIfRaphaelIs, ref FallbackToSolverIfRaphaelLocked);
+                changed |= Widgets.ToggleSwitchLabeled(SolversStrings.FallbackToAnotherSolverIfRaphaelIs, ref FallbackToSolverIfRaphaelLocked);
 
                 ImGuiComponents.HelpMarker(SolversStrings.ThisWillPreventRaphaelFromBeingUsed);
 

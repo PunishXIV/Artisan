@@ -109,10 +109,6 @@
   <data name="ClickToOpenInSimulator" xml:space="preserve">
     <value>クリックしてシミュレーターで開く</value>
   </data>
-  <data name="CompilationOutputX" xml:space="preserve">
-    <value>コンパイル出力:
-{0}</value>
-  </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>レベル差の設定により、消耗品は使用されません。</value>
   </data>
@@ -146,9 +142,6 @@
   </data>
   <data name="ExpertProfile" xml:space="preserve">
     <value>エキスパートプロファイル:</value>
-  </data>
-  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
-    <value>{0} のコンパイルに失敗しました。詳細はログを確認してください。</value>
   </data>
   <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
     <value>Raphaelがロックされている場合は別のソルバーにフォールバックする。</value>
@@ -193,9 +186,6 @@
   <data name="MedicineUsage" xml:space="preserve">
     <value>薬品の使用:</value>
   </data>
-  <data name="NewScriptPath" xml:space="preserve">
-    <value>新しいスクリプトのパス</value>
-  </data>
   <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
     <value>Raphaelソリューションが生成されていません</value>
   </data>
@@ -218,9 +208,6 @@ RAMが少ない場合は、これらの設定を変更しないようにして�
   <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
     <value>Raphaelはこのレシピを解けませんでした。ステータス不足の可能性があります。</value>
   </data>
-  <data name="RecompileX" xml:space="preserve">
-    <value>再コンパイル: {0}</value>
-  </data>
   <data name="Solver" xml:space="preserve">
     <value>ソルバー:</value>
   </data>
@@ -235,9 +222,6 @@ RAMが少ない場合は、これらの設定を変更しないようにして�
   </data>
   <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
     <value>Raphaelソルバーは、レシピの難易度に応じて「最大で」この回数分のチャージを使用します。</value>
-  </data>
-  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
-    <value>これは、C#で独自の動的ソルバーを作成したいユーザー向けの非常に高度な機能です。例については、GithubのソースコードにあるDemoscriptsフォルダーを参照してください。そのためのC#の学習に関するサポートは行いません。</value>
   </data>
   <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
     <value>この設定は、[s!SteadyHand] が使用できるミッションのコスモエクスプローラーのレシピにのみ適用されます。</value>

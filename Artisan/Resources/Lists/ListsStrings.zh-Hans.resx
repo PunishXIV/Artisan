@@ -593,4 +593,136 @@
   <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
     <value>你已关闭 Allagan Tools 集成。</value>
   </data>
+  <data name="NewList" xml:space="preserve">
+    <value>新建清单</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>复制</value>
+  </data>
+  <data name="DeleteListHoldCtrl" xml:space="preserve">
+    <value>删除清单（按住 Ctrl）</value>
+  </data>
+  <data name="XCopy" xml:space="preserve">
+    <value>{0}（副本）</value>
+  </data>
+  <data name="StateMissing" xml:space="preserve">
+    <value>缺少</value>
+  </data>
+  <data name="StateCraftable" xml:space="preserve">
+    <value>可制作</value>
+  </data>
+  <data name="SourceFishing" xml:space="preserve">
+    <value>钓鱼</value>
+  </data>
+  <data name="SourceVendor" xml:space="preserve">
+    <value>商店</value>
+  </data>
+  <data name="SourceMonsterDrop" xml:space="preserve">
+    <value>怪物掉落</value>
+  </data>
+  <data name="SourceUnknown" xml:space="preserve">
+    <value>未知</value>
+  </data>
+  <data name="SectionNothingNeeded" xml:space="preserve">
+    <value>无需再获取</value>
+  </data>
+  <data name="XOfYCovered" xml:space="preserve">
+    <value>已备齐 {0} / {1} 种材料</value>
+  </data>
+  <data name="SectionCraftedByList" xml:space="preserve">
+    <value>由此清单制作</value>
+  </data>
+  <data name="SectionNotOnList" xml:space="preserve">
+    <value>不在此清单中</value>
+  </data>
+  <data name="NotOnListHelp" xml:space="preserve">
+    <value>这些物品需要制作，但你的清单中没有安排制作它们。除非你自行准备或将其添加为半成品，否则清单会在需要它们的制作处停止。</value>
+  </data>
+  <data name="AddAsSubcraft" xml:space="preserve">
+    <value>添加为半成品</value>
+  </data>
+  <data name="AddAllAsSubcrafts" xml:space="preserve">
+    <value>全部添加为半成品</value>
+  </data>
+  <data name="AddMissingCrafts" xml:space="preserve">
+    <value>添加缺少的制作</value>
+  </data>
+  <data name="AlsoNeedsX" xml:space="preserve">
+    <value>制作所需材料：{0}</value>
+  </data>
+  <data name="ListCraftsX" xml:space="preserve">
+    <value>清单制作 {0} 个</value>
+  </data>
+  <data name="ShortByX" xml:space="preserve">
+    <value>缺少 {0} 个</value>
+  </data>
+  <data name="SubcraftsAddedToList" xml:space="preserve">
+    <value>已将半成品添加到清单</value>
+  </data>
+  <data name="PreflightTitle" xml:space="preserve">
+    <value>此清单可能会提前停止</value>
+  </data>
+  <data name="PreflightIntro" xml:space="preserve">
+    <value>此清单中的部分制作需要你持有数量不足、且清单不会制作的物品：</value>
+  </data>
+  <data name="StartAnyway" xml:space="preserve">
+    <value>仍然开始</value>
+  </data>
+  <data name="AddThemToTheList" xml:space="preserve">
+    <value>添加到清单</value>
+  </data>
+  <data name="PreflightCraftedHeading" xml:space="preserve">
+    <value>清单不会制作的制作品</value>
+  </data>
+  <data name="PreflightMaterialsHeading" xml:space="preserve">
+    <value>需要获取的材料</value>
+  </data>
+  <data name="SectionSupplied" xml:space="preserve">
+    <value>自行准备</value>
+  </data>
+  <data name="SupplyMyself" xml:space="preserve">
+    <value>我自行准备此物品</value>
+  </data>
+  <data name="SupplyTheseMyself" xml:space="preserve">
+    <value>这些我自行准备</value>
+  </data>
+  <data name="StopSupplyingMyself" xml:space="preserve">
+    <value>不再自行准备</value>
+  </data>
+  <data name="SuppliedHelp" xml:space="preserve">
+    <value>你已标记将自行准备这些物品，因此清单不会制作它们。</value>
+  </data>
+  <data name="PreflightRestockFixes" xml:space="preserve">
+    <value>缺少的物品雇员处都有，补充后即可解决。</value>
+  </data>
+  <data name="PreflightRestockHelps" xml:space="preserve">
+    <value>雇员处有部分缺少的物品。补充会有帮助，但无法补齐全部。</value>
+  </data>
+  <data name="RetainersHoldX" xml:space="preserve">
+    <value>雇员持有 {0}</value>
+  </data>
+  <data name="PreflightNeedBell" xml:space="preserve">
+    <value>请站在传唤铃旁以进行补充。</value>
+  </data>
+  <data name="BellPromptTitle" xml:space="preserve">
+    <value>传唤铃</value>
+  </data>
+  <data name="BellPromptText" xml:space="preserve">
+    <value>你离传唤铃太远，无法补充。最近的传唤铃距离 {0} 星码。要走过去并补充吗？</value>
+  </data>
+  <data name="WalkThere" xml:space="preserve">
+    <value>走过去</value>
+  </data>
+  <data name="WalkingToBell" xml:space="preserve">
+    <value>正在前往传唤铃...</value>
+  </data>
+  <data name="CouldNotReachBell" xml:space="preserve">
+    <value>无法到达传唤铃。</value>
+  </data>
+  <data name="RestockCoversThis" xml:space="preserve">
+    <value>补充后足够</value>
+  </data>
+  <data name="RestockLeavesXShort" xml:space="preserve">
+    <value>补充后仍缺 {0} 个</value>
+  </data>
 </root>

@@ -76,34 +76,174 @@ namespace Artisan.UI
             P.ws.AddWindow(this);
         }
 
-        public override void PreDraw()
-        {
-            if (!P.Config.DisableTheme)
-            {
-                P.Style.Push();
-                P.StylePushed = true;
-            }
+        public override void PreDraw() => Theme.PushForWindow();
 
-        }
-
-        public override void PostDraw()
-        {
-            if (P.StylePushed)
-            {
-                P.Style.Pop();
-                P.StylePushed = false;
-            }
-        }
+        public override void PostDraw() => Theme.PopForWindow();
 
         public void Dispose()
         {
 
         }
 
+        /// <summary>The sidebar pages in display order, with their icons.</summary>
+        private System.Collections.Generic.IEnumerable<(OpenWindow Window, FontAwesomeIcon Icon, string Label)> NavEntries()
+        {
+            yield return (OpenWindow.Overview, FontAwesomeIcon.Home, CommonStrings.Overview);
+            yield return (OpenWindow.Main, FontAwesomeIcon.Cog, CommonStrings.Settings);
+            yield return (OpenWindow.Endurance, FontAwesomeIcon.Redo, CommonStrings.Endurance);
+            yield return (OpenWindow.Macro, FontAwesomeIcon.ListOl, CommonStrings.Macros);
+            if (P.Config.ExpertSolverConfig.EnableExpertProfiles)
+                yield return (OpenWindow.ExpertProfiles, FontAwesomeIcon.UserCog, CommonStrings.ExpertProfiles);
+            yield return (OpenWindow.RaphaelCache, FontAwesomeIcon.Database, CommonStrings.RaphaelCache);
+            yield return (OpenWindow.Assigner, FontAwesomeIcon.Tasks, CommonStrings.RecipeAssigner);
+            yield return (OpenWindow.Lists, FontAwesomeIcon.ClipboardList, CommonStrings.CraftingLists);
+            yield return (OpenWindow.SpecialList, FontAwesomeIcon.Magic, CommonStrings.ListBuilder);
+            yield return (OpenWindow.FCWorkshop, FontAwesomeIcon.Industry, CommonStrings.FCWorkshops);
+            yield return (OpenWindow.Simulator, FontAwesomeIcon.Flask, CommonStrings.Simulator);
+            yield return (OpenWindow.About, FontAwesomeIcon.InfoCircle, CommonStrings.About);
+
+#if DEBUG
+            yield return (OpenWindow.Debug, FontAwesomeIcon.Bug, CommonStrings.DEBUG);
+#else
+            if (GenericHelpers.IsKeyPressed(Keys.LControlKey) && GenericHelpers.IsKeyPressed(Keys.LShiftKey))
+                yield return (OpenWindow.Debug, FontAwesomeIcon.Bug, CommonStrings.DEBUG);
+#endif
+        }
+
+        /// <summary>
+        ///     A fixed width that fits the longest page name in the current language, so nothing is cut off
+        ///     and the column never needs resizing.
+        /// </summary>
+        private float SidebarWidth()
+        {
+            var longest = 0f;
+            foreach (var (_, _, label) in NavEntries())
+                longest = MathF.Max(longest, ImGui.CalcTextSize(label).X);
+
+            // panel padding + row padding + icon slot + gap + label + row padding + panel padding
+            var width = Theme.Px(Theme.Space.Sm) * 2f + Theme.Px(Theme.Space.Md) * 2f + Theme.Px(22f) + Theme.Px(Theme.Space.Sm) + longest;
+            return Math.Clamp(width, Theme.Px(170f), Theme.Px(300f));
+        }
+
+        /// <summary>The sidebar's own surface: a darker rounded panel with a border and a faint top highlight.</summary>
+        private static void DrawSidebarPanel()
+        {
+            var min = ImGui.GetWindowPos();
+            var max = min + ImGui.GetWindowSize();
+            var rounding = Theme.Px(Theme.Radius.Lg);
+            var draw = ImGui.GetWindowDrawList();
+            draw.AddRectFilled(min, max, Theme.U32(Theme.Sidebar), rounding);
+
+            // A soft wash of the accent behind the header. It fades in from nothing at the top edge and
+            // back out below, so there is no hard line and nothing shows past the rounded corners.
+            var washPeak = min.Y + MathF.Min(Theme.Px(56f), (max.Y - min.Y) / 3f);
+            var washEnd = min.Y + MathF.Min(Theme.Px(170f), max.Y - min.Y);
+            var washClear = Theme.U32(Theme.Accent with { W = 0f });
+            var washFull = Theme.U32(Theme.Accent with { W = 0.08f });
+            draw.AddRectFilledMultiColor(
+                new Vector2(min.X + 1f, min.Y + 1f), new Vector2(max.X - 1f, washPeak),
+                washClear, washClear, washFull, washFull);
+            draw.AddRectFilledMultiColor(
+                new Vector2(min.X + 1f, washPeak), new Vector2(max.X - 1f, washEnd),
+                washFull, washFull, washClear, washClear);
+
+            draw.AddRect(min, max, Theme.U32(Theme.Border), rounding, ImDrawFlags.None, 1f);
+            Widgets.TopHighlight(draw, min, max, rounding);
+        }
+
+        private static bool logoHovered;
+
+        /// <summary>The logo on a soft accent halo, with the plugin name and version beneath it.</summary>
+        private static void DrawSidebarHeader()
+        {
+            var size = Theme.Px(92f);
+            var avail = ImGui.GetContentRegionAvail().X;
+            // Room above the logo for the halo, which would otherwise be clipped by the top of the panel
+            ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xl)));
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (avail - size) / 2f));
+
+            var pos = ImGui.GetCursorScreenPos();
+            var centre = pos + new Vector2(size / 2f);
+            var glow = Anim.Ease(ImGui.GetID("###ArtisanLogoGlow"), logoHovered ? 1f : 0f, 10f);
+
+            // Halo: two offset stacks of translucent discs, one per gradient end, growing on hover
+            var draw = ImGui.GetWindowDrawList();
+            const int layers = 10;
+            var offset = size * 0.10f;
+            // Never let a disc reach the panel's edges: a clipped halo shows as a hard line
+            var room = MathF.Min(centre.Y - offset - ImGui.GetWindowPos().Y, MathF.Min(centre.X - offset - ImGui.GetWindowPos().X, ImGui.GetWindowPos().X + ImGui.GetWindowSize().X - centre.X - offset)) - Theme.Px(2f);
+            var baseRadius = size * 0.18f;
+            var reach = MathF.Max(0f, MathF.Min(size * (0.34f + 0.08f * glow), room - baseRadius));
+            for (var i = layers; i >= 1; i--)
+            {
+                var radius = reach * i / layers + baseRadius;
+                var alpha = (0.022f + 0.014f * glow) * (1f - (i - 1f) / layers * 0.5f);
+                draw.AddCircleFilled(centre + new Vector2(-offset, -offset), radius, Theme.U32(Theme.AccentFrom with { W = alpha }), 48);
+                draw.AddCircleFilled(centre + new Vector2(offset, offset), radius, Theme.U32(Theme.AccentTo with { W = alpha }), 48);
+            }
+
+            var imagePath = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/artisan-icon.png");
+            if (ThreadLoadImageHandler.TryGetTextureWrap(imagePath, out var logo))
+            {
+                ImGui.Image(AccentLogo.Get(logo).Handle, new Vector2(size));
+                logoHovered = ImGui.IsItemHovered();
+                if (logoHovered)
+                {
+                    ImGui.BeginTooltip();
+                    ImGui.Text(CommonStrings.YouAreThe69ThPersonTo);
+                    ImGui.EndTooltip();
+                }
+            }
+            else
+            {
+                ImGui.Dummy(new Vector2(size));
+                logoHovered = false;
+            }
+
+            // Name, then the version as a badge, both centred
+            var name = P.Name;
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (avail - ImGui.CalcTextSize(name).X) / 2f));
+            ImGui.TextUnformatted(name);
+
+            var version = $"v{P.GetType().Assembly.GetName().Version}";
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (avail - Widgets.BadgeWidth(version)) / 2f));
+            Widgets.Badge(version);
+            ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
+        }
+
+        /// <summary>A row of preset accent colours; clicking one recolours the whole theme.</summary>
+        private static void DrawAccentSwatches()
+        {
+            var size = Theme.Px(14f);
+            var gap = Theme.Px(Theme.Space.Xs);
+            var total = Theme.AccentPresets.Length * size + (Theme.AccentPresets.Length - 1) * gap;
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (ImGui.GetContentRegionAvail().X - total) / 2f));
+            var dl = ImGui.GetWindowDrawList();
+            for (var i = 0; i < Theme.AccentPresets.Length; i++)
+            {
+                var colour = Theme.AccentPresets[i];
+                var pos = ImGui.GetCursorScreenPos();
+                if (ImGui.InvisibleButton($"###accent{i}", new Vector2(size, size)))
+                {
+                    P.Config.AccentColor = colour;
+                    P.Config.Save();
+                }
+                var selected = P.Config.AccentColor == colour;
+                var c = ImGui.IsItemHovered() ? Vector4.Lerp(colour, Vector4.One, 0.17f) : colour;
+                dl.AddCircleFilled(pos + new Vector2(size / 2f), size / 2f, Theme.U32(c));
+                if (selected)
+                    dl.AddCircle(pos + new Vector2(size / 2f), size / 2f + Theme.Px(2f), Theme.U32(Theme.Text), 0, Theme.Px(1.5f));
+                if (i < Theme.AccentPresets.Length - 1) ImGui.SameLine(0, gap);
+            }
+            ImGui.Spacing();
+        }
+
         public override void Draw()
         {
             try
             {
+                Theme.TitleBarAccent();
+
                 if (DalamudInfo.IsOnStaging())
                 {
                     var scale = ImGui.GetIO().FontGlobalScale;
@@ -128,119 +268,56 @@ namespace Artisan.UI
                 {
                     ShowEnduranceMessage();
 
-                    using (var table = ImRaii.Table($"ArtisanTableContainer", 2, ImGuiTableFlags.Resizable))
+                    using (var table = ImRaii.Table($"ArtisanTableContainer", 2, ImGuiTableFlags.NoSavedSettings))
                     {
                         if (!table)
                             return;
 
-                        ImGui.TableSetupColumn("##LeftColumn", ImGuiTableColumnFlags.WidthFixed, ImGui.GetWindowWidth() / 2);
+                        ImGui.TableSetupColumn("##LeftColumn", ImGuiTableColumnFlags.WidthFixed | ImGuiTableColumnFlags.NoResize, SidebarWidth());
+                        ImGui.TableSetupColumn("##RightColumn", ImGuiTableColumnFlags.WidthStretch);
 
                         ImGui.TableNextColumn();
 
                         var regionSize = ImGui.GetContentRegionAvail();
 
-                        ImGui.PushStyleVar(ImGuiStyleVar.SelectableTextAlign, new Vector2(0.5f, 0.5f));
-                        using (var leftChild = ImRaii.Child($"###ArtisanLeftSide", regionSize with { Y = topLeftSideHeight }, false, ImGuiWindowFlags.NoDecoration))
+                        var sidebarPad = Theme.Px(Theme.Space.Sm);
+                        ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(sidebarPad));
+                        using (var leftChild = ImRaii.Child($"###ArtisanLeftSide", regionSize with { Y = topLeftSideHeight }, false,
+                                   ImGuiWindowFlags.NoDecoration | ImGuiWindowFlags.NoScrollWithMouse | ImGuiWindowFlags.AlwaysUseWindowPadding))
                         {
-                            var imagePath = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/artisan-icon.png");
+                            DrawSidebarPanel();
+                            DrawSidebarHeader();
+                            Theme.GradientDivider();
 
-                            if (ThreadLoadImageHandler.TryGetTextureWrap(imagePath, out var logo))
+                            // The nav list scrolls on its own, so the accent swatches stay pinned to the bottom
+                            var footerHeight = Theme.Px(14f) + ImGui.GetStyle().ItemSpacing.Y * 3f + Theme.Px(1f);
+                            using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero))
+                            using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0, Theme.Px(2f))))
+                            using (var navChild = ImRaii.Child("###ArtisanNav", new Vector2(0, -footerHeight), false))
                             {
-                                ImGuiEx.LineCentered("###ArtisanLogo", () =>
+                                var navWidth = ImGui.GetContentRegionAvail().X;
+                                foreach (var (window, icon, label) in NavEntries())
                                 {
-                                    ImGui.Image(logo.Handle, new(125f.Scale(), 125f.Scale()));
-                                    if (ImGui.IsItemHovered())
-                                    {
-                                        ImGui.BeginTooltip();
-                                        ImGui.Text(CommonStrings.YouAreThe69ThPersonTo);
-                                        ImGui.EndTooltip();
-                                    }
-                                });
-
-                            }
-                            ImGui.Spacing();
-                            ImGui.Separator();
-
-                            if (ImGui.Selectable(CommonStrings.Overview, OpenWindow == OpenWindow.Overview))
-                            {
-                                OpenWindow = OpenWindow.Overview;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.Settings, OpenWindow == OpenWindow.Main))
-                            {
-                                OpenWindow = OpenWindow.Main;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.Endurance, OpenWindow == OpenWindow.Endurance))
-                            {
-                                OpenWindow = OpenWindow.Endurance;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.Macros, OpenWindow == OpenWindow.Macro))
-                            {
-                                OpenWindow = OpenWindow.Macro;
-                            }
-                            if (P.Config.ExpertSolverConfig.EnableExpertProfiles)
-                            {
-                                ImGui.Spacing();
-                                if (ImGui.Selectable(CommonStrings.ExpertProfiles, OpenWindow == OpenWindow.ExpertProfiles))
-                                {
-                                    OpenWindow = OpenWindow.ExpertProfiles;
+                                    if (Widgets.NavItem($"###nav{window}", icon, label, OpenWindow == window, navWidth))
+                                        OpenWindow = window;
                                 }
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.RaphaelCache, OpenWindow == OpenWindow.RaphaelCache))
-                            {
-                                OpenWindow = OpenWindow.RaphaelCache;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.RecipeAssigner, OpenWindow == OpenWindow.Assigner))
-                            {
-                                OpenWindow = OpenWindow.Assigner;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.CraftingLists, OpenWindow == OpenWindow.Lists))
-                            {
-                                OpenWindow = OpenWindow.Lists;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.ListBuilder, OpenWindow == OpenWindow.SpecialList))
-                            {
-                                OpenWindow = OpenWindow.SpecialList;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.FCWorkshops, OpenWindow == OpenWindow.FCWorkshop))
-                            {
-                                OpenWindow = OpenWindow.FCWorkshop;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.Simulator, OpenWindow == OpenWindow.Simulator))
-                            {
-                                OpenWindow = OpenWindow.Simulator;
-                            }
-                            ImGui.Spacing();
-                            if (ImGui.Selectable(CommonStrings.About, OpenWindow == OpenWindow.About))
-                            {
-                                OpenWindow = OpenWindow.About;
+
+                                Widgets.DrawNavIndicator();
                             }
 
-
-#if DEBUG
-                            drawDebugTab();
-#else
-                        if(GenericHelpers.IsKeyPressed(Keys.LControlKey) && GenericHelpers.IsKeyPressed(Keys.LShiftKey)) drawDebugTab();
-#endif
-                            void drawDebugTab()
+                            // A hairline above the swatches, fading out towards both edges
                             {
-                                ImGui.Spacing();
-                                if (ImGui.Selectable(CommonStrings.DEBUG, OpenWindow == OpenWindow.Debug))
-                                {
-                                    OpenWindow = OpenWindow.Debug;
-                                }
-                                ImGui.Spacing();
+                                var p = ImGui.GetCursorScreenPos();
+                                var w = ImGui.GetContentRegionAvail().X;
+                                var edge = Theme.U32(Theme.BorderStrong with { W = 0f });
+                                var mid = Theme.U32(Theme.BorderStrong);
+                                var dl = ImGui.GetWindowDrawList();
+                                dl.AddRectFilledMultiColor(p, p + new Vector2(w / 2f, Theme.Px(1f)), edge, mid, mid, edge);
+                                dl.AddRectFilledMultiColor(p + new Vector2(w / 2f, 0), p + new Vector2(w, Theme.Px(1f)), mid, edge, edge, mid);
+                                ImGui.Dummy(new Vector2(w, Theme.Px(1f)));
                             }
 
-
+                            DrawAccentSwatches();
                         }
 
                         ImGui.PopStyleVar();
@@ -259,7 +336,15 @@ namespace Artisan.UI
                                     CraftingListUI.Draw();
                                     break;
                                 case OpenWindow.About:
-                                    AboutTab.Draw("Artisan");
+                                    // Drawn by a library component, so it can't be restyled directly; a card gives it
+                                    // the same surface as the rest. No side padding: it centres its lines from the
+                                    // window's left edge, so any would put them off centre.
+                                    using (Widgets.Card("about", 0f))
+                                    {
+                                        ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Lg)));
+                                        AboutTab.Draw("Artisan");
+                                        ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Lg)));
+                                    }
                                     break;
                                 case OpenWindow.Debug:
                                     DebugTab.Draw();
@@ -308,184 +393,177 @@ namespace Artisan.UI
 
         private void DrawOverview()
         {
-            var imagePath = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/artisan.png");
-
-            if (ThreadLoadImageHandler.TryGetTextureWrap(imagePath, out var logo))
+            // Hero: the wordmark, then the welcome text
+            using (Widgets.Card("overviewHero", Theme.Space.Lg))
             {
-                ImGuiEx.LineCentered("###ArtisanTextLogo", () =>
+                var wordmark = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/artisan.png");
+                if (ThreadLoadImageHandler.TryGetTextureWrap(wordmark, out var logo) && logo.Height > 0)
                 {
-                    ImGui.Image(logo.Handle, new Vector2(logo.Width, 100f.Scale()));
-                });
+                    var height = Theme.Px(90f);
+                    var size = new Vector2(logo.Width * (height / logo.Height), height);
+                    var avail = ImGui.GetContentRegionAvail().X;
+                    if (size.X > avail) size *= avail / size.X;
+                    ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (avail - size.X) / 2f));
+                    ImGui.Image(logo.Handle, size);
+                }
+
+                Theme.GradientDivider();
+                ImGui.TextWrapped(OverviewStrings.IWouldFirstLikeToThankYou);
+                ImGui.Spacing();
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                ImGui.TextWrapped(OverviewStrings.BeforeYouGetStartedWithArtisanWe);
+                ImGui.PopStyleColor();
             }
 
-            ImGuiEx.LineCentered("###ArtisanOverview", () =>
+            using (Widgets.Card("overviewModes"))
             {
-                ImGuiEx.TextUnderlined(OverviewStrings.ArtisanOverview);
-            });
-            ImGui.Spacing();
-
-            ImGuiEx.TextWrapped(OverviewStrings.IWouldFirstLikeToThankYou);
-            ImGui.Spacing();
-            ImGuiEx.TextWrapped(OverviewStrings.BeforeYouGetStartedWithArtisanWe);
-
-            ImGui.Spacing();
-            ImGuiEx.LineCentered("###ArtisanModes", () =>
-            {
-                ImGuiEx.TextUnderlined(OverviewStrings.CraftingModes);
-            });
-            ImGui.Spacing();
-
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.ArtisanFeaturesAnAutomaticActionExecutionMode));
-
-            var automode = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/AutoMode.png");
-
-            if (ThreadLoadImageHandler.TryGetTextureWrap(automode, out var example))
-            {
-                ImGuiEx.LineCentered("###AutoModeExample", () =>
-                {
-                    ImGui.Image(example.Handle, new Vector2(example.Width, example.Height));
-                });
+                OverviewHeader(FontAwesomeIcon.Hammer, OverviewStrings.CraftingModes);
+                ImGui.TextWrapped(OverviewStrings.ArtisanFeaturesAnAutomaticActionExecutionMode);
+                OverviewImage("Images/AutoMode.png");
+                ImGui.TextWrapped(OverviewStrings.IfYouDoNotHaveTheAutomatic);
+                ImGui.TextWrapped(OverviewStrings.ByClickingTheExecuteRecommendedActionButton);
             }
 
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.IfYouDoNotHaveTheAutomatic));
-
-            var craftWindowExample = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/ThemeCraftingWindowExample.png");
-
-            if (ThreadLoadImageHandler.TryGetTextureWrap(craftWindowExample, out example))
+            using (Widgets.Card("overviewSolvers"))
             {
-                ImGuiEx.LineCentered("###CraftWindowExample", () =>
-                {
-                    ImGui.Image(example.Handle, new Vector2(example.Width, example.Height));
-                });
+                OverviewHeader(FontAwesomeIcon.ListOl, OverviewStrings.SolversMacros);
+                ImGui.TextWrapped(OverviewStrings.ArtisanByDefaultWillProvideYouWith);
+                ImGui.Spacing();
+                if (OverviewLink("macro", OverviewStrings.ClickHereToBeTakenToThe))
+                    OpenWindow = OpenWindow.Macro;
+                ImGui.Spacing();
+                ImGui.TextWrapped(OverviewStrings.OnceYouHaveCreatedAMacroYou);
+                OverviewImage("Images/RecipeWindowExample.png");
+                ImGui.TextWrapped(OverviewStrings.SelectAMacroYouHaveCreatedFrom);
             }
 
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.ByClickingTheExecuteRecommendedActionButton));
-
-            var outlineExample = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/OutlineExample.png");
-
-            if (ThreadLoadImageHandler.TryGetTextureWrap(outlineExample, out example))
+            using (Widgets.Card("overviewEndurance"))
             {
-                ImGuiEx.LineCentered("###OutlineExample", () =>
-                {
-                    ImGui.Image(example.Handle, new Vector2(example.Width, example.Height));
-                });
+                OverviewHeader(FontAwesomeIcon.Redo, CommonStrings.Endurance);
+                ImGui.TextWrapped(OverviewStrings.ArtisanHasAModeTitledEnduranceMode);
+                ImGui.Spacing();
+                if (OverviewLink("endurance", OverviewStrings.ClickHereToBeTakenToThe2))
+                    OpenWindow = OpenWindow.Endurance;
             }
 
-            ImGui.Spacing();
-            ImGuiEx.LineCentered("###ArtisanSuggestions", () =>
+            using (Widgets.Card("overviewLists"))
             {
-                ImGuiEx.TextUnderlined(OverviewStrings.SolversMacros);
-            });
-            ImGui.Spacing();
-
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.ArtisanByDefaultWillProvideYouWith));
-
-            ImGui.Spacing();
-            ImGuiEx.TextUnderlined(OverviewStrings.ClickHereToBeTakenToThe);
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            }
-            if (ImGui.IsItemClicked())
-            {
-                OpenWindow = OpenWindow.Macro;
-            }
-            ImGui.Spacing();
-            ImGuiEx.TextWrapped(OverviewStrings.OnceYouHaveCreatedAMacroYou);
-
-
-            var recipeWindowExample = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/RecipeWindowExample.png");
-
-            if (ThreadLoadImageHandler.TryGetTextureWrap(recipeWindowExample, out example))
-            {
-                ImGuiEx.LineCentered("###RecipeWindowExample", () =>
-                {
-                    ImGui.Image(example.Handle, new Vector2(example.Width, example.Height));
-                });
+                OverviewHeader(FontAwesomeIcon.ClipboardList, CommonStrings.CraftingLists);
+                ImGui.TextWrapped(OverviewStrings.ArtisanAlsoHasTheAbilityToCreate);
+                ImGui.Spacing();
+                if (OverviewLink("lists", OverviewStrings.ClickHereToBeTakenToThe3))
+                    OpenWindow = OpenWindow.Lists;
             }
 
-
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.SelectAMacroYouHaveCreatedFrom));
-
-
-            ImGui.Spacing();
-            ImGuiEx.LineCentered("###Endurance", () =>
+            using (Widgets.Card("overviewQuestions"))
             {
-                ImGuiEx.TextUnderlined(CommonStrings.Endurance);
-            });
-            ImGui.Spacing();
+                OverviewHeader(FontAwesomeIcon.QuestionCircle, OverviewStrings.GotQuestions);
 
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.ArtisanHasAModeTitledEnduranceMode));
-
-            ImGui.Spacing();
-            ImGuiEx.TextUnderlined(OverviewStrings.ClickHereToBeTakenToThe2);
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            }
-            if (ImGui.IsItemClicked())
-            {
-                OpenWindow = OpenWindow.Endurance;
-            }
-
-            ImGui.Spacing();
-            ImGuiEx.LineCentered("###Lists", () =>
-            {
-                ImGuiEx.TextUnderlined(CommonStrings.CraftingLists);
-            });
-            ImGui.Spacing();
-
-            ImGuiEx.TextWrapped(string.Format(OverviewStrings.ArtisanAlsoHasTheAbilityToCreate));
-
-            ImGui.Spacing();
-            ImGuiEx.TextUnderlined(OverviewStrings.ClickHereToBeTakenToThe3);
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-            }
-            if (ImGui.IsItemClicked())
-            {
-                OpenWindow = OpenWindow.Lists;
-            }
-
-            ImGui.Spacing();
-            ImGuiEx.LineCentered("###Questions", () =>
-            {
-                ImGuiEx.TextUnderlined(OverviewStrings.GotQuestions);
-            });
-            ImGui.Spacing();
-
-            ImGuiEx.TextWrapped(OverviewStrings.IfYouHaveQuestionsAboutThingsNot);
-            ImGui.SameLine(ImGui.GetCursorPosX(), 1.5f);
-            ImGuiEx.TextUnderlined(OverviewStrings.DiscordServer);
-            if (ImGui.IsItemHovered())
-            {
-                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-                if (ImGui.IsItemClicked())
-                {
+                ImGui.TextWrapped(OverviewStrings.IfYouHaveQuestionsAboutThingsNot);
+                if (OverviewLink("discord", OverviewStrings.DiscordServer, FontAwesomeIcon.ExternalLinkAlt))
                     Util.OpenLink("https://discord.gg/Zzrcc8kmvy");
-                }
-            }
 
-            ImGuiEx.TextWrapped(OverviewStrings.YouCanAlsoRaiseIssuesOnOur);
-            ImGui.SameLine(ImGui.GetCursorPosX(), 2f);
-            ImGuiEx.TextUnderlined(OverviewStrings.GithubPage);
-            if (ImGui.IsItemHovered())
+                ImGui.Spacing();
+                ImGui.TextWrapped(OverviewStrings.YouCanAlsoRaiseIssuesOnOur);
+                if (OverviewLink("github", OverviewStrings.GithubPage, FontAwesomeIcon.ExternalLinkAlt))
+                    Util.OpenLink("https://github.com/PunishXIV/Artisan");
+            }
+        }
+
+        /// <summary>A section title with an accent icon and a hairline beneath it.</summary>
+        private static void OverviewHeader(FontAwesomeIcon icon, string title)
+        {
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.Accent))
+            {
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(icon.ToIconString());
+            }
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted(title);
+            ImGui.Separator();
+            ImGui.Spacing();
+        }
+
+        /// <summary>
+        ///     An example screenshot, centred with a rounded border. Shown at its own size, or scaled down to fit when the window is narrower than the image.
+        /// </summary>
+        private static void OverviewImage(string relativePath)
+        {
+            var path = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, relativePath);
+            if (!ThreadLoadImageHandler.TryGetTextureWrap(path, out var image) || image.Width <= 0)
+                return;
+
+            ImGui.Spacing();
+            var size = new Vector2(image.Width, image.Height);
+            var avail = ImGui.GetContentRegionAvail().X;
+            if (size.X > avail) size *= avail / size.X;
+            ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (avail - size.X) / 2f));
+
+            var min = ImGui.GetCursorScreenPos();
+            var rounding = Theme.Px(Theme.Radius.Sm);
+            ImGui.Dummy(size);
+            var draw = ImGui.GetWindowDrawList();
+            draw.AddImageRounded(image.Handle, min, min + size, Vector2.Zero, Vector2.One, 0xFFFFFFFF, rounding);
+            draw.AddRect(min, min + size, Theme.U32(Theme.BorderStrong), rounding, ImDrawFlags.None, 1f);
+            ImGui.Spacing();
+        }
+
+        /// <summary>A line of accent-coloured text that acts as a link; true on the frame it is clicked.</summary>
+        private static bool OverviewLink(string id, string text, FontAwesomeIcon icon = FontAwesomeIcon.ArrowRight)
+        {
+            var hover = Anim.Ease(ImGui.GetID($"###overviewLink{id}"), overviewLinkHovered == id ? 1f : 0f);
+            var colour = Theme.Lerp(Theme.Accent, Theme.AccentHover, hover);
+
+            ImGui.BeginGroup();
+            using (ImRaii.PushColor(ImGuiCol.Text, colour))
+            {
+                using (ImRaii.PushFont(UiBuilder.IconFont))
+                    ImGui.TextUnformatted(icon.ToIconString());
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                ImGui.TextWrapped(text);
+            }
+            ImGui.EndGroup();
+
+            var hovered = ImGui.IsItemHovered();
+            if (hovered)
             {
                 ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-
-                if (ImGui.IsItemClicked())
-                {
-                    Util.OpenLink("https://github.com/PunishXIV/Artisan");
-                }
+                overviewLinkHovered = id;
+                var min = ImGui.GetItemRectMin();
+                var max = ImGui.GetItemRectMax();
+                ImGui.GetWindowDrawList().AddLine(new Vector2(min.X, max.Y), max, Theme.U32(colour with { W = 0.6f }), 1f);
+            }
+            else if (overviewLinkHovered == id)
+            {
+                overviewLinkHovered = null;
             }
 
+            return hovered && ImGui.IsMouseClicked(ImGuiMouseButton.Left);
         }
+
+        private static string? overviewLinkHovered;
 
         public static void DrawMainWindow()
         {
+            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
             ImGui.TextWrapped(SettingsStrings.HereYouCanChangeSomeSettingsArtisan);
-            ImGui.TextWrapped(SettingsStrings.InOrderToUseArtisansManualRecommendation);
+            ImGui.PopStyleColor();
+            ImGui.Spacing();
+
+            // The one thing worth knowing before changing anything, as an info note
+            using (Widgets.Card("settingsNote", Theme.Space.Sm, Theme.Info with { W = 0.08f }, Theme.Info with { W = 0.35f }, raised: false))
+            {
+                using (ImRaii.PushColor(ImGuiCol.Text, Theme.Info))
+                using (ImRaii.PushFont(UiBuilder.IconFont))
+                    ImGui.TextUnformatted(FontAwesomeIcon.InfoCircle.ToIconString());
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                ImGui.TextWrapped(SettingsStrings.InOrderToUseArtisansManualRecommendation);
+            }
+
+            // Nested groups are indented twice; a smaller step keeps them from eating the width
+            using var indentStep = ImRaii.PushStyle(ImGuiStyleVar.IndentSpacing, Theme.Px(12f));
             bool autoEnabled = P.Config.AutoMode;
             int maxQuality = P.Config.MaxPercentage;
             bool useSpecialist = P.Config.UseSpecialist;
@@ -494,20 +572,15 @@ namespace Artisan.UI
 
             bool changed = false;
 
-            ImGui.Dummy(new Vector2(0, 5f));
-            ImGui.Separator();
-            ImGui.Dummy(new Vector2(0, 5f));
-
-            if (ImGui.CollapsingHeader(SettingsStrings.GeneralSettings))
+            using (var settingsGeneral = Widgets.CollapsibleCard("settingsGeneral", FontAwesomeIcon.Cog, SettingsStrings.GeneralSettings))
+            if (settingsGeneral.Open)
             {
                 ImGui.Indent();
 
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(CommonStrings.AutoActionMode);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(CommonStrings.AutoActionMode);
                 ImGui.Indent();
 
-                if (ImGui.Checkbox(SettingsStrings.AutomaticActionExecutionMode2, ref autoEnabled))
+                if (Widgets.ToggleSwitchLabeled(SettingsStrings.AutomaticActionExecutionMode2, ref autoEnabled))
                 {
                     P.Config.AutoMode = autoEnabled;
                     P.Config.Save();
@@ -517,7 +590,7 @@ namespace Artisan.UI
                 if (autoEnabled)
                 {
                     ImGui.Indent();
-                    changed |= ImGui.Checkbox(SettingsStrings.ReplicateMacroDelay, ref P.Config.ReplicateMacroDelay);
+                    changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ReplicateMacroDelay, ref P.Config.ReplicateMacroDelay);
                     ImGuiComponents.HelpMarker(SettingsStrings.ThisSettingWillDelayEachAutomaticAction);
 
                     if (!P.Config.ReplicateMacroDelay)
@@ -537,16 +610,14 @@ namespace Artisan.UI
                 }
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.Consumables);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.Consumables);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.EnforceConsumables, ref P.Config.AbortIfNoFoodPot);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.EnforceConsumables, ref P.Config.AbortIfNoFoodPot);
                 ImGuiComponents.HelpMarker(SettingsStrings.ArtisanWillRequireTheConfiguredFoodManual);
 
-                changed |= ImGui.Checkbox(SettingsStrings.UseConsumablesForTrialCrafts, ref P.Config.UseConsumablesTrial);
-                changed |= ImGui.Checkbox(SettingsStrings.UseConsumablesForQuickSynthCrafts, ref P.Config.UseConsumablesQuickSynth);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseConsumablesForTrialCrafts, ref P.Config.UseConsumablesTrial);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseConsumablesForQuickSynthCrafts, ref P.Config.UseConsumablesQuickSynth);
 
                 ImGui.SetNextItemWidth(32f.Scale());
                 if (ImGui.InputInt(SettingsStrings.DontUseConsumablesWhenLevelDifferenceWith, ref P.Config.ConsumableLevelGapDifference))
@@ -579,28 +650,24 @@ namespace Artisan.UI
                 }
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.Repairs);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.Repairs);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.PrioritizeNPCRepairsOverSelfRepairs, ref P.Config.PrioritizeRepairNPC);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PrioritizeNPCRepairsOverSelfRepairs, ref P.Config.PrioritizeRepairNPC);
                 ImGuiComponents.HelpMarker(SettingsStrings.WhenRepairingIfARepairNPCIs);
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableEnduranceIfUnableToRepair, ref P.Config.DisableEnduranceNoRepair);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableEnduranceIfUnableToRepair, ref P.Config.DisableEnduranceNoRepair);
                 ImGuiComponents.HelpMarker(SettingsStrings.EnduranceIsWhatContinuesCraftingTheSame);
 
-                changed |= ImGui.Checkbox(SettingsStrings.PauseListsIfUnableToRepair, ref P.Config.DisableListsNoRepair);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PauseListsIfUnableToRepair, ref P.Config.DisableListsNoRepair);
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.Sounds);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.Sounds);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.PlaySoundAfterFinishingEndurance, ref P.Config.PlaySoundFinishEndurance);
-                changed |= ImGui.Checkbox(SettingsStrings.PlaySoundAfterFinishingAList, ref P.Config.PlaySoundFinishList);
-                changed |= ImGui.Checkbox(SettingsStrings.PlaySoundOnErrors, ref P.Config.PlaySoundError);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PlaySoundAfterFinishingEndurance, ref P.Config.PlaySoundFinishEndurance);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PlaySoundAfterFinishingAList, ref P.Config.PlaySoundFinishList);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PlaySoundOnErrors, ref P.Config.PlaySoundError);
 
                 if (P.Config.PlaySoundFinishEndurance || P.Config.PlaySoundFinishList || P.Config.PlaySoundError)
                 {
@@ -609,9 +676,7 @@ namespace Artisan.UI
                 }
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.Misc);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.Misc);
                 ImGui.Indent();
 
                 ImGui.PushItemWidth(250);
@@ -639,11 +704,11 @@ namespace Artisan.UI
                 }
                 ImGuiComponents.HelpMarker(SettingsStrings.LanguageHelp);
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableEnduranceAndPauseListsWhenDuty, ref P.Config.RequestToStopDuty);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableEnduranceAndPauseListsWhenDuty, ref P.Config.RequestToStopDuty);
 
                 if (P.Config.RequestToStopDuty)
                 {
-                    changed |= ImGui.Checkbox(SettingsStrings.ResumeEnduranceAndUnpauseListsWhenDone, ref P.Config.RequestToResumeDuty);
+                    changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ResumeEnduranceAndUnpauseListsWhenDone, ref P.Config.RequestToResumeDuty);
 
                     if (P.Config.RequestToResumeDuty)
                     {
@@ -652,7 +717,7 @@ namespace Artisan.UI
                     }
                 }
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableAutoEquippingRequiredItemsForSpecial, ref P.Config.DontEquipItems);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableAutoEquippingRequiredItemsForSpecial, ref P.Config.DontEquipItems);
                 ImGuiComponents.HelpMarker(SettingsStrings.ExamplesIncludeTheIxalSocietyQuestAnd);
 
                 ImGui.Dummy(new Vector2(0, 5f));
@@ -673,20 +738,22 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            if (ImGui.CollapsingHeader(SettingsStrings.MacroSettings))
+            using (var settingsMacro = Widgets.CollapsibleCard("settingsMacro", FontAwesomeIcon.ListOl, SettingsStrings.MacroSettings))
+            if (settingsMacro.Open)
             {
                 ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.SkipMacroStepIfUnableToUse, ref P.Config.SkipMacroStepIfUnable);
-                changed |= ImGui.Checkbox(SettingsStrings.PreventArtisanFromAutoSolvingAfterMacro, ref P.Config.DisableMacroArtisanRecommendation);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.SkipMacroStepIfUnableToUse, ref P.Config.SkipMacroStepIfUnable);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.PreventArtisanFromAutoSolvingAfterMacro, ref P.Config.DisableMacroArtisanRecommendation);
                 ImGuiComponents.HelpMarker(SettingsStrings.OnlyAppliesIfTheMacroDoesntFinish);
 
                 ImGui.Unindent();
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            if (ImGui.CollapsingHeader(SettingsStrings.StandardRecipeSolverSettings))
+            using (var settingsStandard = Widgets.CollapsibleCard("settingsStandard", FontAwesomeIcon.Calculator, SettingsStrings.StandardRecipeSolverSettings))
+            if (settingsStandard.Open)
             {
                 string ProgressString = LuminaSheets.AddonSheet[213].Text.ToString();
                 string QualityString = LuminaSheets.AddonSheet[216].Text.ToString();
@@ -694,9 +761,7 @@ namespace Artisan.UI
 
                 ImGui.Indent();
 
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.ActionUsage);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.ActionUsage);
                 ImGui.Indent();
 
                 P.PluginUi.ExpertSettingsUI.DrawIconText(SettingsStrings.ForceSTricksOfTradeWhenXIs, [ConditionString.ToLower()]);
@@ -706,13 +771,13 @@ namespace Artisan.UI
                 changed |= P.PluginUi.ExpertSettingsUI.CheckboxWithIcons("useTricksExcellent", ref P.Config.UseTricksExcellent, SettingsStrings.CExcellent);
                 ImGui.Unindent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.UseSpecialistActions, ref P.Config.UseSpecialist);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseSpecialistActions, ref P.Config.UseSpecialist);
                 P.PluginUi.ExpertSettingsUI.HelpMarkerWithIcons([SettingsStrings.IfTheCurrentJobIsASpecialist, SettingsStrings.SCarefulObservationWillBeUsedWheneverThe, SettingsStrings.SHeartAndSoulWillBeUsedForAn]);
 
                 changed |= P.PluginUi.ExpertSettingsUI.CheckboxWithIcons("useQualityStarter", ref P.Config.UseQualityStarter, SettingsStrings.StartCraftsWithSReflect);
                 P.PluginUi.ExpertSettingsUI.HelpMarkerWithIcons([SettingsStrings.ThisTendsToBeMoreFavourableFor, SettingsStrings.IfDisabledEachCraftWillStartWith]);
 
-                //if (ImGui.Checkbox("Low Stat Mode", ref P.Config.LowStatsMode))
+                //if (Widgets.ToggleSwitchLabeled("Low Stat Mode", ref P.Config.LowStatsMode))
                 //    P.Config.Save();
                 //ImGuiComponents.HelpMarker("This swaps out Waste Not II & Groundwork for Prudent Synthesis");
 
@@ -723,9 +788,7 @@ namespace Artisan.UI
                 changed |= ImGui.SliderInt($"###MaxIQStacksPrepTouch", ref P.Config.MaxIQPrepTouch, 0, 10);
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped($"{QualityString}");
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel($"{QualityString}");
                 ImGui.Indent();
 
                 ImGui.TextWrapped(string.Format(SettingsStrings.MaxXForNonCollectableRecipes, QualityString.ToLower()));
@@ -737,25 +800,25 @@ namespace Artisan.UI
                 ImGui.TextWrapped(string.Format(SettingsStrings.XBreakpointForCollectables, QualityString));
                 ImGuiComponents.HelpMarker(string.Format(SettingsStrings.TheSolverWillStopGoingForX, QualityString.ToLower()));
 
-                if (ImGui.RadioButton(SettingsStrings.N1St, P.Config.SolverCollectibleMode == 1))
+                if (Widgets.Chip("###collectableMode1", SettingsStrings.N1St, P.Config.SolverCollectibleMode == 1))
                 {
                     P.Config.SolverCollectibleMode = 1;
                     P.Config.Save();
                 }
-                ImGui.SameLine();
-                if (ImGui.RadioButton(SettingsStrings.N2Nd, P.Config.SolverCollectibleMode == 2))
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Xs));
+                if (Widgets.Chip("###collectableMode2", SettingsStrings.N2Nd, P.Config.SolverCollectibleMode == 2))
                 {
                     P.Config.SolverCollectibleMode = 2;
                     P.Config.Save();
                 }
-                ImGui.SameLine();
-                if (ImGui.RadioButton(SettingsStrings.N3Rd, P.Config.SolverCollectibleMode == 3))
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Xs));
+                if (Widgets.Chip("###collectableMode3", SettingsStrings.N3Rd, P.Config.SolverCollectibleMode == 3))
                 {
                     P.Config.SolverCollectibleMode = 3;
                     P.Config.Save();
                 }
-                ImGui.SameLine();
-                if (ImGui.RadioButton(SettingsStrings.Max, P.Config.SolverCollectibleMode == 4))
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Xs));
+                if (Widgets.Chip("###collectableMode4", SettingsStrings.Max, P.Config.SolverCollectibleMode == 4))
                 {
                     P.Config.SolverCollectibleMode = 4;
                     P.Config.Save();
@@ -765,13 +828,14 @@ namespace Artisan.UI
                 var thresholdImg = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/CollectableThresholds.png");
                 if (ThreadLoadImageHandler.TryGetTextureWrap(thresholdImg, out var img))
                 {
-                    ImGui.Image(img.Handle, new Vector2(img.Width, img.Height));
+                    var imgSize = new Vector2(img.Width, img.Height);
+                    var imgAvail = ImGui.GetContentRegionAvail().X;
+                    if (imgSize.X > imgAvail) imgSize *= imgAvail / imgSize.X;
+                    ImGui.Image(img.Handle, imgSize);
                 }
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(CommonStrings.CosmicExploration);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(CommonStrings.CosmicExploration);
                 ImGui.Indent();
 
                 ImGui.PushItemWidth(250);
@@ -789,57 +853,34 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            bool openExpert = false;
-            if (ImGui.CollapsingHeader(SettingsStrings.ExpertRecipeSolverSettings))
+            using (var settingsExpert = Widgets.CollapsibleCard("settingsExpert", FontAwesomeIcon.Star, SettingsStrings.ExpertRecipeSolverSettings, P.PluginUi.ExpertSettingsUI.expertIcon))
             {
-                openExpert = true;
-                if (P.PluginUi.ExpertSettingsUI.expertIcon is not null)
-                {
-                    ImGui.SameLine();
-                    ImGui.Image(P.PluginUi.ExpertSettingsUI.expertIcon.Handle, new(P.PluginUi.ExpertSettingsUI.expertIcon.Width * ImGuiHelpers.GlobalScale, ImGui.GetItemRectSize().Y), new(0, 0), new Vector2(1, 1), new(0.94f, 0.57f, 0f, 1f));
-                }
-                if (P.PluginUi.ExpertSettingsUI.DrawGlobalSettings(P.Config.ExpertSolverConfig))
+                if (settingsExpert.Open && P.PluginUi.ExpertSettingsUI.DrawGlobalSettings(P.Config.ExpertSolverConfig))
                     P.Config.Save();
             }
-            if (!openExpert)
-            {
-                if (P.PluginUi.ExpertSettingsUI.expertIcon is not null)
-                {
-                    ImGui.SameLine();
-                    ImGui.Image(P.PluginUi.ExpertSettingsUI.expertIcon.Handle, new(P.PluginUi.ExpertSettingsUI.expertIcon.Width * ImGuiHelpers.GlobalScale, ImGui.GetItemRectSize().Y), new(0, 0), new Vector2(1, 1), new(0.94f, 0.57f, 0f, 1f));
-                }
-            }
 
-            if (ImGui.CollapsingHeader(CommonStrings.RaphaelSolverSettings))
+            using (var settingsRaphael = Widgets.CollapsibleCard("settingsRaphael", FontAwesomeIcon.Magic, CommonStrings.RaphaelSolverSettings))
+            if (settingsRaphael.Open)
             {
                 if (P.Config.RaphaelSolverConfig.Draw())
                     P.Config.Save();
             }
 
-            using (ImRaii.Disabled())
-            {
-                if (ImGui.CollapsingHeader(SettingsStrings.ScriptSolverSettingsCurrentlyDisabled))
-                {
-                    if (P.Config.ScriptSolverConfig.Draw())
-                        P.Config.Save();
-                }
-            }
-            if (ImGui.CollapsingHeader(SettingsStrings.UISettings))
+            using (var settingsUi = Widgets.CollapsibleCard("settingsUi", FontAwesomeIcon.WindowMaximize, SettingsStrings.UISettings))
+            if (settingsUi.Open)
             {
                 ImGui.Indent();
 
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(CommonStrings.General);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(CommonStrings.General);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableHighlightingBox, ref P.Config.DisableHighlightedAction);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableHighlightingBox, ref P.Config.DisableHighlightedAction);
                 ImGuiComponents.HelpMarker(SettingsStrings.ThisIsTheBoxThatHighlightsThe);
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableRecommendationToasts, ref P.Config.DisableToasts);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableRecommendationToasts, ref P.Config.DisableToasts);
                 ImGuiComponents.HelpMarker(SettingsStrings.TheseAreThePopUpsWheneverA);
 
-                changed |= ImGui.Checkbox(SettingsStrings.UseQueueNextXButtonInsteadOf, ref P.Config.UseDoNextX);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseQueueNextXButtonInsteadOf, ref P.Config.UseDoNextX);
                 ImGuiComponents.HelpMarker(SettingsStrings.ReplacesTheButtonWhenNotUsingAuto);
 
                 if (P.Config.UseDoNextX)
@@ -850,26 +891,16 @@ namespace Artisan.UI
                     ImGui.Unindent();
                 }
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableCustomTheme, ref P.Config.DisableTheme);
-                ImGui.SameLine();
-                if (IconButtons.IconTextButton(FontAwesomeIcon.Clipboard, "Copy Theme"))
-                {
-                    ImGui.SetClipboardText("DS1H4sIAAAAAAAACq1YS3PbNhD+Kx2ePR6AeJG+xXYbH+KOJ3bHbW60REusaFGlKOXhyX/v4rEACEqumlY+ECD32/cuFn7NquyCnpOz7Cm7eM1+zy5yvfnDPL+fZTP4at7MHVntyMi5MGTwBLJn+HqWLZB46Ygbx64C5kQv/nRo8xXQ3AhZZRdCv2jdhxdHxUeqrJO3Ftslb5l5u/Fa2rfEvP0LWBkBPQiSerF1Cg7wApBn2c5wOMv2juNn9/zieH09aP63g+Kqyr1mI91mHdj5mj3UX4bEG+b5yT0fzRPoNeF1s62e2np+EuCxWc+7z5cLr1SuuCBlkTvdqBCEKmaQxCHJeZmXnFKlgMHVsmnnEZ5IyXMiFUfjwt6yCHvDSitx1212m4gHV0QURY4saMEYl6Q4rsRl18/rPuCZQ+rFJxeARwyAJb5fVmD4NBaJEK3eL331UscuAgflOcY0J5zLUioHpHmhCC0lCuSBwU23r3sfF/0N0wKdoxcGFqHezYZmHypJIkgiSCJIalc8NEM7Utb6ErWlwngt9aUoFRWSB3wilRUl5SRwISUFvhJt9lvDrMgLIjgLzK66tq0228j0H+R3W693l1UfmUd9kqA79MKn9/2sB9lPI8hbofb073vdh1BbQYRgqKzfGbTfTWVqHmnMOcXUpI6BXhzGJjEQCNULmy4x9GpZz1a3Vb8KqaIDz4RPVGZin6dlZPKDSS29baAyRqYfzVGnr0ekaaowTbEw9MLjLnfD0GGT1unHSSlKr2lRyqLA2qU5ESovi6m+lkvqYiZ1/ygxyqrgjDKF8Yr2lp1pd4R7dokhvOBUQk37TCVKQbX4TMVtyuymruKWJCURVEofClYWbNpWCQfFifDwsWnYyXXS8ZxDOI+H0uLToPzrhKg3VV8N3amt1dP/t5goW/E85pg2pB8N8sd623yr3/dNOPYVstELg9cLA8zFCJKapQpEYkPVi9CMA/L/Uv8hrk1hmg9WKKMQXyIxnGFrm6i06MkhBHlIiQ8rI0xx4k/rsLWBsWpbTmmhqFIypcvUHTRgQ859V/bbKaPf1s/dbBcfD0R6NnCWwg/dS3lB4MfQMSrnCY9EK8qEw9uUl4YdHjRQRVFTuu5mq2a9uOvrfVOH0SDHqtXxMjDfi1RA/fyyGb7G5y5KdJg8EnTXdsOHZl1vQyJJQrlCQTDsEBi80HdhO+VwrEP48hwdTRp202yHbgGzhRfu03/UCA4gjglDd44mUT2D2i4UH9coSy8mfjEYN54NfbcOOIZnn15M7YqAH5rFEmdl3eJ8r0N5E9zH0fz71nQQyN+1/zSP6yR2A/l93dazoY6n5DdyiumWc91Xi+u+2zxU/aI+Jipq2QD5tdrfgO3t2P5jcqz9gLEXAEjgFHzcMJUgr5uXyDQsNSxZtCvX81s3r1qLOw0EztC3ORiEs4vssu9W9fqn2263HqpmncFF016PqklGjh1kjQ2NUyUJH08mcIk9gSrqn+jg0XFoqeqTrmDPwQv+PDEr6wl3oljaxcRSRTCyMc/lJJ/lAcnNhMr3WWZ+ES3exrXE+HJ2yNOrowkb97A2cExdXcrYjaFToVDfGSMqnCaDa0pi/vzNMyLG/wQEyzmzfhx7KAwJUn93Fz6v5shD8B+DRAG4Oh+QHYapovAd3/OEQzuiDSdE4c8wjJHh7iiBFFozvP3+NxT8RWGlEQAA");
-                    Notify.Success(SettingsStrings.ThemeCopiedToClipboard);
-                }
-
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.ArtisanWindows);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.ArtisanWindows);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.DockMiniMenuPositionToCraftingLog, ref P.Config.LockMiniMenuR);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DockMiniMenuPositionToCraftingLog, ref P.Config.LockMiniMenuR);
 
                 ImGui.Indent();
                 if (!P.Config.LockMiniMenuR)
                 {
-                    changed |= ImGui.Checkbox(SettingsStrings.LockCurrentMiniMenuPosition, ref P.Config.PinMiniMenu);
+                    changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.LockCurrentMiniMenuPosition, ref P.Config.PinMiniMenu);
                 }
                 if (ImGui.Button(SettingsStrings.ResetMiniMenuPosition))
                 {
@@ -877,29 +908,27 @@ namespace Artisan.UI
                 }
                 ImGui.Unindent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.HideMiniMenuSimulatorResults, ref P.Config.HideRecipeWindowSimulator);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HideMiniMenuSimulatorResults, ref P.Config.HideRecipeWindowSimulator);
 
-                changed |= ImGui.Checkbox(SettingsStrings.HideQuestHelper, ref P.Config.HideQuestHelper);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HideQuestHelper, ref P.Config.HideQuestHelper);
                 ImGuiComponents.HelpMarker(SettingsStrings.IfNotDisabledTheQuestHelperIs);
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.NativeUIReplacements);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.NativeUIReplacements);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.ExpandedCraftingLogSearchBar, ref P.Config.ReplaceSearch);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ExpandedCraftingLogSearchBar, ref P.Config.ReplaceSearch);
                 ImGuiComponents.HelpMarker(SettingsStrings.ExpandsTheSearchBarInTheCrafting);
 
-                //changed |= ImGui.Checkbox("Use Native Craft-X Buttons in Recipe Log", ref P.Config.UseNativeButtons);
+                //changed |= Widgets.ToggleSwitchLabeled("Use Native Craft-X Buttons in Recipe Log", ref P.Config.UseNativeButtons);
                 //ImGuiComponents.HelpMarker("This will change the Craft-X button interface to one using native game assets.");
 
-                changed |= ImGui.Checkbox(SettingsStrings.ShowLevelingCategoryCompletionInCraftingLog, ref P.Config.ShowLevelingRecipeProgress);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ShowLevelingCategoryCompletionInCraftingLog, ref P.Config.ShowLevelingRecipeProgress);
                 ImGuiComponents.HelpMarker(SettingsStrings.ShowsATotalOfCompletedRecipesIn);
-                changed |= ImGui.Checkbox(SettingsStrings.ShowOtherCategoriesCompletionInCraftingLog, ref P.Config.ShowOtherRecipeProgress);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ShowOtherCategoriesCompletionInCraftingLog, ref P.Config.ShowOtherRecipeProgress);
                 ImGuiComponents.HelpMarker(SettingsStrings.ShowsATotalOfCompletedRecipesOr);
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableContextMenuOptions, ref P.Config.HideContextMenus);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableContextMenuOptions, ref P.Config.HideContextMenus);
                 ImGuiComponents.HelpMarker(SettingsStrings.TheseAreTheArtisanAddedOptionsWhen);
 
                 if (!P.Config.HideContextMenus)
@@ -917,26 +946,22 @@ namespace Artisan.UI
                 }
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.OtherPlugins);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.OtherPlugins);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.DisableAllaganToolsIntegrationWithCrafting, ref P.Config.DisableAllaganTools);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableAllaganToolsIntegrationWithCrafting, ref P.Config.DisableAllaganTools);
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.SimulatorUI);
+                Widgets.GroupLabel(SettingsStrings.SimulatorUI);
                 ImGuiComponents.HelpMarker(SettingsStrings.TheseSettingsApplyToArtisansSimulatorTab);
-                ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.Indent();
 
                 ImGui.PushItemWidth(250);
                 changed |= ImGui.SliderFloat(SettingsStrings.SimulatorActionImageSize, ref P.Config.SimulatorActionSize, 5f, 70f);
                 ImGuiComponents.HelpMarker(SettingsStrings.SetsTheScaleOfTheActionImages);
 
-                changed |= ImGui.Checkbox(SettingsStrings.EnableHoverPreviewInManualMode, ref P.Config.SimulatorHoverMode);
-                changed |= ImGui.Checkbox(SettingsStrings.HideActionTooltipsInManualMode, ref P.Config.DisableSimulatorActionTooltips);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.EnableHoverPreviewInManualMode, ref P.Config.SimulatorHoverMode);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HideActionTooltipsInManualMode, ref P.Config.DisableSimulatorActionTooltips);
 
                 ImGui.Unindent();
 
@@ -944,32 +969,29 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            if (ImGui.CollapsingHeader(CommonStrings.ListSettings))
+            using (var settingsList = Widgets.CollapsibleCard("settingsList", FontAwesomeIcon.ClipboardList, CommonStrings.ListSettings))
+            if (settingsList.Open)
             {
                 ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.TextWrapped(SettingsStrings.TheseSettingsWillAutomaticallyBeAppliedWhen);
 
                 ImGui.Indent();
 
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(CommonStrings.General);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(CommonStrings.General);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.SkipCraftingItemsYouAlreadyHaveEnough, ref P.Config.DefaultListSkip);
-                changed |= ImGui.Checkbox(SettingsStrings.SetNewItemsAddedToListAs2, ref P.Config.DefaultListQuickSynth);
-                changed |= ImGui.Checkbox(SettingsStrings.AutomaticallyAdjustAllSubCraftsAfterChanging, ref P.Config.DefaultAdjustQuantities);
-                changed |= ImGui.Checkbox(SettingsStrings.ResetNumberOfTimesToAddAfter, ref P.Config.ResetTimesToAdd);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.SkipCraftingItemsYouAlreadyHaveEnough, ref P.Config.DefaultListSkip);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.SetNewItemsAddedToListAs2, ref P.Config.DefaultListQuickSynth);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.AutomaticallyAdjustAllSubCraftsAfterChanging, ref P.Config.DefaultAdjustQuantities);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ResetNumberOfTimesToAddAfter, ref P.Config.ResetTimesToAdd);
 
                 ImGui.Unindent();
-                ImGui.Dummy(new Vector2(0, 2f));
-                ImGui.TextWrapped(SettingsStrings.Automation);
-                ImGui.Dummy(new Vector2(0, 2f));
+                Widgets.GroupLabel(SettingsStrings.Automation);
                 ImGui.Indent();
 
-                changed |= ImGui.Checkbox(SettingsStrings.AutomaticallyExtractMateriaFromSpiritbonded, ref P.Config.DefaultListMateria);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.AutomaticallyExtractMateriaFromSpiritbonded, ref P.Config.DefaultListMateria);
 
-                changed |= ImGui.Checkbox(SettingsStrings.AutomaticallyRepairGear, ref P.Config.DefaultListRepair);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.AutomaticallyRepairGear, ref P.Config.DefaultListRepair);
 
                 if (P.Config.DefaultListRepair)
                 {
@@ -996,25 +1018,14 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 5f));
                 if (ImGui.CollapsingHeader(SettingsStrings.IngredientTableSettings))
                 {
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, SettingsStrings.ColumnSettingsWillOnlyTakeEffectIf);
 
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideInventoryColumn, ref P.Config.DefaultHideInventoryColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideRetainersColumn, ref P.Config.DefaultHideRetainerColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideRemainingNeededColumn, ref P.Config.DefaultHideRemainingColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideSourcesColumn, ref P.Config.DefaultHideCraftableColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideNumberCraftableColumn, ref P.Config.DefaultHideCraftableCountColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideUsedToCraftColumn, ref P.Config.DefaultHideCraftItemsColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideCategoryColumn, ref P.Config.DefaultHideCategoryColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideGatheredZoneColumn, ref P.Config.DefaultHideGatherLocationColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultHideIDColumn, ref P.Config.DefaultHideIdColumn);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultEnableOnlyShowHQCrafts, ref P.Config.DefaultHQCrafts);
-                    changed |= ImGui.Checkbox(SettingsStrings.DefaultEnableColourValidation, ref P.Config.DefaultColourValidation);
+                    changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DefaultEnableOnlyShowHQCrafts, ref P.Config.DefaultHQCrafts);
 
                     ImGui.Dummy(new Vector2(0, 5f));
-                    changed |= ImGui.Checkbox(SettingsStrings.FetchPricesFromUniversalis, ref P.Config.UseUniversalis);
+                    changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.FetchPricesFromUniversalis, ref P.Config.UseUniversalis);
                     if (P.Config.UseUniversalis)
                     {
-                        changed |= ImGui.Checkbox(SettingsStrings.OnlyFetchPricesWhenRequested, ref P.Config.UniversalisOnDemand);
+                        changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.OnlyFetchPricesWhenRequested, ref P.Config.UniversalisOnDemand);
                         ImGuiComponents.HelpMarker(SettingsStrings.IfEnabledYouWillHaveToClick);
                     }
                 }

@@ -256,6 +256,12 @@
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} を保存しました。</value>
   </data>
+  <data name="XStep" xml:space="preserve">
+    <value>{0} ステップ</value>
+  </data>
+  <data name="XSteps" xml:space="preserve">
+    <value>{0} ステップ</value>
+  </data>
   <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
     <value>通常のゲーム内マクロと同じようにそのままコピー＆ペーストするか、1行に1つずつアクションを記述できます。
 例:
@@ -266,5 +272,71 @@
 確信
 
 また、*（アスタリスク）または 'Artisan Recommendation' を使用すると、Artisanの推奨をステップとして挿入できます。</value>
+  </data>
+  <data name="AddAction" xml:space="preserve">
+    <value>アクションを追加</value>
+  </data>
+  <data name="PickerBuffs" xml:space="preserve">
+    <value>バフ</value>
+  </data>
+  <data name="PickerOther" xml:space="preserve">
+    <value>その他</value>
+  </data>
+  <data name="RawKeepsSettings" xml:space="preserve">
+    <value>変更しなかった行のステップ設定は保持されます。</value>
+  </data>
+  <data name="SimAssumes" xml:space="preserve">
+    <value>常に状態が「通常」で、すべてのアクションが成功すると仮定し、そのジョブの現在の装備で計算します。</value>
+  </data>
+  <data name="SimCraftAlreadyOver" xml:space="preserve">
+    <value>このステップの前に製作が終了しています。</value>
+  </data>
+  <data name="SimMacroEndsEarly" xml:space="preserve">
+    <value>製作が完了する前にマクロが終了します。</value>
+  </data>
+  <data name="SimNoRecipe" xml:space="preserve">
+    <value>レシピなし (CPのみ)</value>
+  </data>
+  <data name="SimStepSkipped" xml:space="preserve">
+    <value>この設定ではスキップされます。</value>
+  </data>
+  <data name="SimUnknownAfterRecommendation" xml:space="preserve">
+    <value>ここから先はシミュレーションされません: このステップはArtisanの推奨を使用します。</value>
+  </data>
+  <data name="SimulateAgainst" xml:space="preserve">
+    <value>シミュレーション対象</value>
+  </data>
+  <data name="SimNotRun" xml:space="preserve">
+    <value>未実行</value>
+  </data>
+  <data name="EvApplied" xml:space="preserve">
+    <value>{0} を付与 ({1} ステップ)</value>
+  </data>
+  <data name="EvActive" xml:space="preserve">
+    <value>{0} が有効</value>
+  </data>
+  <data name="EvUsedUp" xml:space="preserve">
+    <value>{0} を消費</value>
+  </data>
+  <data name="EvWoreOff" xml:space="preserve">
+    <value>{0} が切れた</value>
+  </data>
+  <data name="EvComboCp" xml:space="preserve">
+    <value>コンボ: 消費CPが {0} に軽減</value>
+  </data>
+  <data name="EvComboStack" xml:space="preserve">
+    <value>コンボ: {0} のスタックを追加</value>
+  </data>
+  <data name="EvHalfEfficiency" xml:space="preserve">
+    <value>効率半減: 耐久が消費量を下回っています</value>
+  </data>
+  <data name="EvStoppedShort" xml:space="preserve">
+    <value>{0} により完成の1手前で止まりました</value>
+  </data>
+  <data name="EvCraftComplete" xml:space="preserve">
+    <value>製作完了</value>
+  </data>
+  <data name="EvQualityMax" xml:space="preserve">
+    <value>品質が最大に到達</value>
   </data>
 </root>

@@ -109,10 +109,6 @@
   <data name="ClickToOpenInSimulator" xml:space="preserve">
     <value>Klicken, um im Simulator zu öffnen</value>
   </data>
-  <data name="CompilationOutputX" xml:space="preserve">
-    <value>Kompilierungsausgabe:
-{0}</value>
-  </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>Verbrauchsgegenstände werden aufgrund der Einstellung zum Stufenunterschied nicht verwendet.</value>
   </data>
@@ -146,9 +142,6 @@ Daher gibt es bei Problemen keinen Support.</value>
   </data>
   <data name="ExpertProfile" xml:space="preserve">
     <value>Expertenprofil:</value>
-  </data>
-  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
-    <value>{0} konnte nicht kompiliert werden, Details siehe Log.</value>
   </data>
   <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
     <value>Auf einen anderen Solver ausweichen, wenn Raphael gesperrt ist.</value>
@@ -193,9 +186,6 @@ Daher gibt es bei Problemen keinen Support.</value>
   <data name="MedicineUsage" xml:space="preserve">
     <value>Arznei:</value>
   </data>
-  <data name="NewScriptPath" xml:space="preserve">
-    <value>Neuer Skriptpfad</value>
-  </data>
   <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
     <value>Keine Raphael-Lösung generiert</value>
   </data>
@@ -218,9 +208,6 @@ Wenn du wenig RAM hast, ändere diese Einstellungen möglichst nicht. Mindestens
   <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
     <value>Raphael konnte dieses Rezept nicht lösen, vermutlich wegen unzureichender Werte.</value>
   </data>
-  <data name="RecompileX" xml:space="preserve">
-    <value>Neu kompilieren: {0}</value>
-  </data>
   <data name="Solver" xml:space="preserve">
     <value>Solver:</value>
   </data>
@@ -235,9 +222,6 @@ Wenn du wenig RAM hast, ändere diese Einstellungen möglichst nicht. Mindestens
   </data>
   <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
     <value>Der Raphael-Solver verwendet je nach Schwierigkeit des Rezepts BIS ZU so viele Aufladungen.</value>
-  </data>
-  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
-    <value>Dies ist eine sehr fortgeschrittene Funktion für Nutzer, die mit C# ihre eigenen dynamischen Solver erstellen möchten. Bitte sieh dir den Quellcode auf Github und dort den Ordner Demoscripts für ein Beispiel an. Für das Erlernen von C# zu diesem Zweck gibt es keinen Support.</value>
   </data>
   <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
     <value>Diese Einstellung gilt nur für Rezepte der Kosmo-Erkundung bei Missionen mit [s!SteadyHand].</value>

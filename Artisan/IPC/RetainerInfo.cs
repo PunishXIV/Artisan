@@ -704,74 +704,30 @@ namespace Artisan.IPC
             return true;
         }
 
+        /// <summary>
+        ///     Brings a list's ingredients up to what the list uses. Works out what is short, then hands over
+        ///     to the planned restock above: the fewest retainer visits that cover it, each retainer opened
+        ///     once, every withdrawal checked, and the whole thing backed out cleanly if a step fails.
+        /// </summary>
         public static void RestockFromRetainers(NewCraftingList list)
         {
-            Dictionary<int, int> requiredItems = new();
-            Dictionary<uint, int> materialList = new();
-
-            Svc.Log.Debug($"Making material list");
-
-            materialList = list.ListMaterials();
-
-            Svc.Log.Debug($"Creating Fetch List");
-
-            foreach (var material in materialList.OrderByDescending(x => x.Key))
+            var requests = new List<(uint itemId, int amount)>();
+            foreach (var material in list.ListMaterials())
             {
-                Svc.Log.Debug($"{material}");
-                bool isCrafted = LuminaSheets.RecipeSheet.Values.Any(x => x.ItemResult.RowId == material.Key);
-                if (isCrafted && list.OnlyRestockNonCrafted)
+                if (list.OnlyRestockNonCrafted && CraftingListHelpers.GetIngredientRecipe(material.Key) is not null)
                     continue;
 
-                var invCount = CraftingListUI.NumberOfIngredient(material.Key);
-                if (invCount < material.Value)
-                {
-                    var diffcheck = material.Value - invCount;
-                    Svc.Log.Debug($"{material.Key} {diffcheck}");
-                    requiredItems.Add((int)material.Key, diffcheck);
-                }
-                GetRetainerItemCount(material.Key);
+                var shortBy = material.Value - CraftingListUI.NumberOfIngredient(material.Key);
+                if (shortBy > 0)
+                    requests.Add((material.Key, shortBy));
             }
 
-            if (RetainerData.SelectMany(x => x.Value).Any(x => requiredItems.Any(y => y.Key == x.Value.ItemId)))
-            {
-                Svc.Log.Debug($"Processing Retainer Data");
-                TM.Enqueue(() => Svc.Framework.Update += Tick);
-                TM.Enqueue(() => AutoRetainerIPC.Suppress());
-                TM.EnqueueBell();
-                TM.DelayNext("BellInteracted", 1000);
-                TM.Enqueue(() => Svc.Condition[ConditionFlag.OccupiedSummoningBell]);
+            Svc.Log.Debug($"[Restock] {list.Name}: {requests.Count} ingredient(s) short.");
+            if (requests.Count == 0)
+                return;
 
-                foreach (var retainer in RetainerData)
-                {
-                    if (retainer.Value.Values.Any(x => requiredItems.Any(y => y.Value > 0 && y.Key == x.ItemId && x.Quantity > 0)))
-                    {
-                        TM.Enqueue(() => RetainerListHandlers.SelectRetainerByID(retainer.Key));
-                        TM.DelayNext("WaitToSelectEntrust", 200);
-                        TM.Enqueue(() => RetainerHandlers.SelectEntrustItems());
-                        TM.DelayNext("EntrustSelected", 200);
-                        foreach (var item in requiredItems)
-                        {
-                            if (retainer.Value.Values.Any(x => x.ItemId == item.Key && x.Quantity > 0))
-                            {
-                                TM.DelayNext("SwitchItems", 200);
-                                TM.Enqueue(() =>
-                                {
-                                    ExtractItem(requiredItems, item, retainer.Key);
-                                });
-                            }
-                        }
-                        TM.DelayNext("CloseRetainer", 200);
-                        TM.Enqueue(() => RetainerHandlers.CloseAgentRetainer());
-                        TM.DelayNext("ClickQuit", 200);
-                        TM.Enqueue(() => RetainerHandlers.SelectQuit());
-                    }
-                }
-                TM.DelayNext("CloseRetainerList", 200);
-                TM.Enqueue(() => RetainerListHandlers.CloseRetainerList());
-                TM.Enqueue(() => YesAlready.Unlock());
-                TM.Enqueue(() => AutoRetainerIPC.Unsuppress());
-                TM.Enqueue(() => Svc.Framework.Update -= Tick);
-            }
+            // Callers run this off the main thread; the restock itself reads game state and must not
+            Svc.Framework.RunOnFrameworkThread(() => RestockFromRetainers(requests));
         }
 
         private static unsafe void Tick(IFramework framework)
@@ -835,6 +791,29 @@ namespace Artisan.IPC
                 }
             }
             return null;
+        }
+
+        /// <summary>The closest summoning bell the client knows about, however far away it is.</summary>
+        internal static IGameObject? GetNearestRetainerBell()
+        {
+            if (Svc.Objects.LocalPlayer is not { } player)
+                return null;
+
+            IGameObject? nearest = null;
+            var best = float.MaxValue;
+            foreach (var x in Svc.Objects)
+            {
+                if ((x.ObjectKind == ObjectKind.HousingEventObject || x.ObjectKind == ObjectKind.EventObj) && x.Name.ToString().EqualsIgnoreCaseAny(BellName, "リテイナーベル") && x.IsTargetable())
+                {
+                    var distance = Vector3.Distance(x.Position, player.Position);
+                    if (distance < best)
+                    {
+                        best = distance;
+                        nearest = x;
+                    }
+                }
+            }
+            return nearest;
         }
 
         internal static float GetValidInteractionDistance(IGameObject bell)

@@ -27,23 +27,9 @@ namespace Artisan.UI
             return true;
         }
 
-        public override void PreDraw()
-        {
-            if (!P.Config.DisableTheme)
-            {
-                P.Style.Push();
-                P.StylePushed = true;
-            }
-        }
+        public override void PreDraw() => Theme.PushForWindow();
 
-        public override void PostDraw()
-        {
-            if (P.StylePushed)
-            {
-                P.Style.Pop();
-                P.StylePushed = false;
-            }
-        }
+        public override void PostDraw() => Theme.PopForWindow();
 
         public unsafe override void Draw()
         {

@@ -100,6 +100,31 @@ public class RecipeConfig
     public uint ExpertMaxMaterialMiracleUses => TempExpertUseMaterialMiracle != null ? TempExpertUseMaterialMiracle == true ? (uint)1 : (uint)0 : TempExpertMaxMaterialMiracleUses ?? expertMaxMaterialMiracleUses;
     public uint ExpertMinimumStepsBeforeMiracle => TempExpertMinimumStepsBeforeMiracle ?? expertMinimumStepsBeforeMiracle;
 
+    /// <summary>
+    ///     Width of the label column shared by the consumable, solver and profile rows: wide enough for
+    ///     the longest label in the current language (the profile row also has an edit icon after it).
+    /// </summary>
+    private static float LabelColumnWidth()
+    {
+        var longest = 0f;
+        foreach (var label in new[] { SolversStrings.FoodUsage, SolversStrings.MedicineUsage, SolversStrings.ManualUsage, SolversStrings.SquadronManual, SolversStrings.Solver })
+            longest = MathF.Max(longest, ImGui.CalcTextSize(label).X);
+
+        var spacing = ImGui.GetStyle().ItemSpacing.X;
+        longest = MathF.Max(longest, ImGui.CalcTextSize(SolversStrings.ExpertProfile).X + spacing + ImGui.GetFontSize() * 1.25f);
+        return MathF.Max(130f.Scale(), longest + spacing * 2f);
+    }
+
+    /// <summary>
+    ///     Continues the current line at the start of the control column. Measured from where the label
+    ///     started rather than from the window edge, so it still lines up when indented or inside a table.
+    /// </summary>
+    private static void AlignToLabelColumn(float labelStart)
+    {
+        ImGui.SameLine();
+        ImGui.SetCursorPosX(labelStart + LabelColumnWidth());
+    }
+
     public float GetLargestName()
     {
         try
@@ -146,10 +171,11 @@ public class RecipeConfig
     public bool DrawFood(bool hasButton = false)
     {
         bool changed = false;
+        var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.FoodUsage);
-        ImGui.SameLine(130f.Scale());
+        AlignToLabelColumn(labelStart);
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(GetLargestName());
+        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
         if (ImGui.BeginCombo("##foodBuff", FoodName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -193,10 +219,11 @@ public class RecipeConfig
     public bool DrawPotion(bool hasButton = false)
     {
         bool changed = false;
+        var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.MedicineUsage);
-        ImGui.SameLine(130f.Scale());
+        AlignToLabelColumn(labelStart);
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(GetLargestName());
+        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
         if (ImGui.BeginCombo("##potBuff", PotionName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -240,10 +267,11 @@ public class RecipeConfig
     public bool DrawManual(bool hasButton = false)
     {
         bool changed = false;
+        var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.ManualUsage);
-        ImGui.SameLine(130f.Scale());
+        AlignToLabelColumn(labelStart);
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(GetLargestName());
+        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
         if (ImGui.BeginCombo("##manualBuff", ManualName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -275,10 +303,11 @@ public class RecipeConfig
     public bool DrawSquadronManual(bool hasButton = false)
     {
         bool changed = false;
+        var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.SquadronManual);
-        ImGui.SameLine(130f.Scale());
+        AlignToLabelColumn(labelStart);
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(GetLargestName());
+        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
         if (ImGui.BeginCombo("##squadronManualBuff", SquadronManualName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -337,8 +366,9 @@ public class RecipeConfig
         {
             ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.UnableToSelectDefaultSolverPleaseSelect);
         }
+        var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.Solver);
-        ImGui.SameLine(130f.Scale());
+        AlignToLabelColumn(labelStart);
         if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
 
         if (ImGui.BeginCombo("##solver", solver.Name))
@@ -380,6 +410,7 @@ public class RecipeConfig
                 ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.UnableToSelectAnExpertSolverProfile);
             }
 
+            var labelStart = ImGui.GetCursorPosX();
             ImGuiEx.TextV(SolversStrings.ExpertProfile);
             ImGui.SameLine();
 
@@ -393,7 +424,7 @@ public class RecipeConfig
                 P.PluginUi.OpenWindow = OpenWindow.ExpertProfiles;
                 P.PluginUi.IsOpen = true;
             }
-            ImGui.SameLine(130f.Scale());
+            AlignToLabelColumn(labelStart);
 
             if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
             if (ImGui.BeginCombo("##expertProfile", expertProfile.Name))

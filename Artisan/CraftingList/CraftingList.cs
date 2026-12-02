@@ -77,6 +77,10 @@ namespace Artisan.CraftingLists
         public bool TidyAfter = true;
 
         public bool OnlyRestockNonCrafted = false;
+
+        /// <summary>Crafted ingredients the player has said they will get themselves, so the list isn't expected to make them.</summary>
+        public HashSet<uint> SuppliedItems { get; set; } = new();
+
         public bool IsPremade { get; set; } = false;
 
         [NonSerialized]

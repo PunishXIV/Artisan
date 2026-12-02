@@ -17,7 +17,6 @@ namespace Artisan.CraftingLists
 {
     internal class PremadeLists
     {
-        public ListFolders? PremadesUI;
         public List<QuestRequiredItem> RequiredItems
         {
             get
@@ -98,7 +97,6 @@ namespace Artisan.CraftingLists
                 PremadeCraftingLists.Clear();
                 PremadeCraftingLists.AddRange(classQuests);
                 PremadeCraftingLists.AddRange(others);
-                PremadesUI = new(PremadeCraftingLists, true);
             });
         }
 

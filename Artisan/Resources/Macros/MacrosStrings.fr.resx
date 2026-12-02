@@ -256,6 +256,12 @@
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} a été enregistrée.</value>
   </data>
+  <data name="XStep" xml:space="preserve">
+    <value>{0} étape</value>
+  </data>
+  <data name="XSteps" xml:space="preserve">
+    <value>{0} étapes</value>
+  </data>
   <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
     <value>Vous pouvez soit copier/coller les macros directement comme une macro de jeu normale, soit indiquer chaque action sur sa propre ligne.
 Par exemple :
@@ -266,5 +272,71 @@ Par exemple :
 Mémoire musculaire
 
 Vous pouvez également utiliser * (astérisque) ou 'Artisan Recommendation' pour insérer la recommandation d'Artisan comme étape.</value>
+  </data>
+  <data name="AddAction" xml:space="preserve">
+    <value>Ajouter une action</value>
+  </data>
+  <data name="PickerBuffs" xml:space="preserve">
+    <value>Bonus</value>
+  </data>
+  <data name="PickerOther" xml:space="preserve">
+    <value>Autres</value>
+  </data>
+  <data name="RawKeepsSettings" xml:space="preserve">
+    <value>Les paramètres par étape sont conservés pour les lignes inchangées.</value>
+  </data>
+  <data name="SimAssumes" xml:space="preserve">
+    <value>Suppose l'état Normal en permanence et la réussite de chaque action, avec votre équipement actuel pour ce job.</value>
+  </data>
+  <data name="SimCraftAlreadyOver" xml:space="preserve">
+    <value>La fabrication est déjà terminée avant cette étape.</value>
+  </data>
+  <data name="SimMacroEndsEarly" xml:space="preserve">
+    <value>La macro se termine avant la fin de la fabrication.</value>
+  </data>
+  <data name="SimNoRecipe" xml:space="preserve">
+    <value>Aucune recette (PS uniquement)</value>
+  </data>
+  <data name="SimStepSkipped" xml:space="preserve">
+    <value>Ignorée avec ces paramètres.</value>
+  </data>
+  <data name="SimUnknownAfterRecommendation" xml:space="preserve">
+    <value>Non simulé à partir d'ici : cette étape utilise la recommandation d'Artisan.</value>
+  </data>
+  <data name="SimulateAgainst" xml:space="preserve">
+    <value>Simuler avec</value>
+  </data>
+  <data name="SimNotRun" xml:space="preserve">
+    <value>Non exécutée</value>
+  </data>
+  <data name="EvApplied" xml:space="preserve">
+    <value>{0} appliqué ({1} étapes)</value>
+  </data>
+  <data name="EvActive" xml:space="preserve">
+    <value>{0} est actif</value>
+  </data>
+  <data name="EvUsedUp" xml:space="preserve">
+    <value>{0} consommé</value>
+  </data>
+  <data name="EvWoreOff" xml:space="preserve">
+    <value>{0} a expiré</value>
+  </data>
+  <data name="EvComboCp" xml:space="preserve">
+    <value>Combo : coût en PS réduit à {0}</value>
+  </data>
+  <data name="EvComboStack" xml:space="preserve">
+    <value>Combo : cumul supplémentaire de {0}</value>
+  </data>
+  <data name="EvHalfEfficiency" xml:space="preserve">
+    <value>Efficacité réduite de moitié : la solidité est inférieure au coût</value>
+  </data>
+  <data name="EvStoppedShort" xml:space="preserve">
+    <value>{0} a retenu la fabrication à un point de la fin</value>
+  </data>
+  <data name="EvCraftComplete" xml:space="preserve">
+    <value>Fabrication terminée</value>
+  </data>
+  <data name="EvQualityMax" xml:space="preserve">
+    <value>La qualité est au maximum</value>
   </data>
 </root>

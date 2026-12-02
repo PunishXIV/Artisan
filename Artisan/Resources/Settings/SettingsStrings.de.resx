@@ -151,9 +151,6 @@
   <data name="DisableContextMenuOptions" xml:space="preserve">
     <value>Kontextmenü-Optionen deaktivieren</value>
   </data>
-  <data name="DisableCustomTheme" xml:space="preserve">
-    <value>Eigenes Design deaktivieren</value>
-  </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
     <value>Ausdauer deaktivieren und Listen pausieren, wenn die Inhaltssuche bereit ist</value>
   </data>
@@ -340,9 +337,6 @@
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>[s!CarefulObservation] wird immer dann verwendet, wenn der Solver sonst [s!Observe] einsetzen würde.</value>
   </data>
-  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
-    <value>Einstellungen des Skript-Solvers (derzeit deaktiviert)</value>
-  </data>
   <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
     <value>Neu zur Liste hinzugefügte Gegenstände als Eilsynthese festlegen</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade] wird unabhängig davon verwendet, wenn es optimal ist.</value>
-  </data>
-  <data name="ThemeCopiedToClipboard" xml:space="preserve">
-    <value>Design in die Zwischenablage kopiert</value>
   </data>
   <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
     <value>Dies sind die von Artisan hinzugefügten Optionen, wenn du bei einem Rezept oder Gegenstand rechtsklickst oder Viereck drückst.</value>

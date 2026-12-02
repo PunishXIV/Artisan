@@ -214,16 +214,6 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Compilation output:
-        ///{0}.
-        /// </summary>
-        internal static string CompilationOutputX {
-            get {
-                return ResourceManager.GetString("CompilationOutputX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Consumables will not be used due to level difference setting..
         /// </summary>
         internal static string ConsumablesWillNotBeUsedDueTo {
@@ -320,15 +310,6 @@ namespace Artisan.Resources.Solvers {
         internal static string ExpertProfile {
             get {
                 return ResourceManager.GetString("ExpertProfile", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Failed to compile {0}, see log for details..
-        /// </summary>
-        internal static string FailedToCompileXSeeLogFor {
-            get {
-                return ResourceManager.GetString("FailedToCompileXSeeLogFor", resourceCulture);
             }
         }
         
@@ -454,15 +435,6 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to New script path.
-        /// </summary>
-        internal static string NewScriptPath {
-            get {
-                return ResourceManager.GetString("NewScriptPath", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to No Raphael solution generated.
         /// </summary>
         internal static string NoRaphaelSolutionGenerated {
@@ -527,15 +499,6 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recompile: {0}.
-        /// </summary>
-        internal static string RecompileX {
-            get {
-                return ResourceManager.GetString("RecompileX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Solver:.
         /// </summary>
         internal static string Solver {
@@ -577,15 +540,6 @@ namespace Artisan.Resources.Solvers {
         internal static string TheRaphaelSolverWillUseUPTO {
             get {
                 return ResourceManager.GetString("TheRaphaelSolverWillUseUPTO", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This is a very advanced feature, aimed at users wishing to create their own dynamic solvers using C#. Please visit the github source code and view the Demoscripts folder for an example. No support will be given as to learning C# to do this..
-        /// </summary>
-        internal static string ThisIsAVeryAdvancedFeatureAimed {
-            get {
-                return ResourceManager.GetString("ThisIsAVeryAdvancedFeatureAimed", resourceCulture);
             }
         }
         

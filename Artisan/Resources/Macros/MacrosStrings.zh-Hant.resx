@@ -256,6 +256,12 @@
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>已儲存 {0}。</value>
   </data>
+  <data name="XStep" xml:space="preserve">
+    <value>{0} 步</value>
+  </data>
+  <data name="XSteps" xml:space="preserve">
+    <value>{0} 步</value>
+  </data>
   <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
     <value>你可以像一般遊戲巨集一樣直接複製/貼上巨集，也可以每行單獨列出一個技能。
 例如：
@@ -266,5 +272,71 @@
 堅信
 
 你還可以使用 *（星號）或「Artisan Recommendation」將 Artisan 的推薦作為一個步驟插入。</value>
+  </data>
+  <data name="AddAction" xml:space="preserve">
+    <value>新增技能</value>
+  </data>
+  <data name="PickerBuffs" xml:space="preserve">
+    <value>增益</value>
+  </data>
+  <data name="PickerOther" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="RawKeepsSettings" xml:space="preserve">
+    <value>未變更的行會保留其步驟設定。</value>
+  </data>
+  <data name="SimAssumes" xml:space="preserve">
+    <value>假設全程為通常狀態且每個技能都成功，並使用該職業目前的裝備計算。</value>
+  </data>
+  <data name="SimCraftAlreadyOver" xml:space="preserve">
+    <value>製作在這一步之前已經結束。</value>
+  </data>
+  <data name="SimMacroEndsEarly" xml:space="preserve">
+    <value>巨集在製作完成之前就結束了。</value>
+  </data>
+  <data name="SimNoRecipe" xml:space="preserve">
+    <value>無配方（僅製作力）</value>
+  </data>
+  <data name="SimStepSkipped" xml:space="preserve">
+    <value>依目前設定將被跳過。</value>
+  </data>
+  <data name="SimUnknownAfterRecommendation" xml:space="preserve">
+    <value>從這裡開始不再模擬：此步驟使用 Artisan 的推薦。</value>
+  </data>
+  <data name="SimulateAgainst" xml:space="preserve">
+    <value>模擬對象</value>
+  </data>
+  <data name="SimNotRun" xml:space="preserve">
+    <value>未執行</value>
+  </data>
+  <data name="EvApplied" xml:space="preserve">
+    <value>獲得 {0}（{1} 步）</value>
+  </data>
+  <data name="EvActive" xml:space="preserve">
+    <value>{0} 生效</value>
+  </data>
+  <data name="EvUsedUp" xml:space="preserve">
+    <value>{0} 已消耗</value>
+  </data>
+  <data name="EvWoreOff" xml:space="preserve">
+    <value>{0} 已結束</value>
+  </data>
+  <data name="EvComboCp" xml:space="preserve">
+    <value>連擊：製作力消耗降至 {0}</value>
+  </data>
+  <data name="EvComboStack" xml:space="preserve">
+    <value>連擊：額外獲得 1 層 {0}</value>
+  </data>
+  <data name="EvHalfEfficiency" xml:space="preserve">
+    <value>效率減半：耐久低於消耗</value>
+  </data>
+  <data name="EvStoppedShort" xml:space="preserve">
+    <value>{0} 使製作停在完成前 1 點</value>
+  </data>
+  <data name="EvCraftComplete" xml:space="preserve">
+    <value>製作完成</value>
+  </data>
+  <data name="EvQualityMax" xml:space="preserve">
+    <value>品質已達上限</value>
   </data>
 </root>

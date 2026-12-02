@@ -14,7 +14,6 @@ using ECommons.ExcelServices;
 using ECommons.ImGuiMethods;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Excel.Sheets;
-using Microsoft.CodeAnalysis;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -624,7 +623,7 @@ namespace Artisan.UI
                     while (SolveNextSimulator(_selectedCraft)) ;
                 }
                 ImGui.SameLine();
-                if (ImGui.Checkbox(SimulatorStrings.AssumeNormalConditionOnly, ref assumeNormalStatus))
+                if (Widgets.ToggleSwitchLabeled(SimulatorStrings.AssumeNormalConditionOnly, ref assumeNormalStatus))
                 {
                     _selectedCraft = Crafting.BuildCraftStateForRecipe(SimStats, Job.CRP.Add(SelectedRecipe!.Value.CraftType.RowId), SelectedRecipe!.Value);
                     _simCurSteps.Clear();

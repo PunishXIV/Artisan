@@ -593,4 +593,136 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
   <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
     <value>Du hast die Allagan-Tools-Integration deaktiviert.</value>
   </data>
+  <data name="NewList" xml:space="preserve">
+    <value>Neue Liste</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplizieren</value>
+  </data>
+  <data name="DeleteListHoldCtrl" xml:space="preserve">
+    <value>Liste löschen (Strg gedrückt halten)</value>
+  </data>
+  <data name="XCopy" xml:space="preserve">
+    <value>{0} (Kopie)</value>
+  </data>
+  <data name="StateMissing" xml:space="preserve">
+    <value>Fehlt</value>
+  </data>
+  <data name="StateCraftable" xml:space="preserve">
+    <value>Herstellbar</value>
+  </data>
+  <data name="SourceFishing" xml:space="preserve">
+    <value>Fischen</value>
+  </data>
+  <data name="SourceVendor" xml:space="preserve">
+    <value>Händler</value>
+  </data>
+  <data name="SourceMonsterDrop" xml:space="preserve">
+    <value>Monsterbeute</value>
+  </data>
+  <data name="SourceUnknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="SectionNothingNeeded" xml:space="preserve">
+    <value>Nichts mehr benötigt</value>
+  </data>
+  <data name="XOfYCovered" xml:space="preserve">
+    <value>{0} von {1} Zutaten gedeckt</value>
+  </data>
+  <data name="SectionCraftedByList" xml:space="preserve">
+    <value>Wird von dieser Liste hergestellt</value>
+  </data>
+  <data name="SectionNotOnList" xml:space="preserve">
+    <value>Nicht auf dieser Liste</value>
+  </data>
+  <data name="NotOnListHelp" xml:space="preserve">
+    <value>Diese Gegenstände werden hergestellt, stehen aber nicht zur Herstellung auf deiner Liste. Die Liste hält an, sobald eine Synthese sie benötigt, es sei denn, du besorgst sie selbst oder fügst sie als Zwischenprodukte hinzu.</value>
+  </data>
+  <data name="AddAsSubcraft" xml:space="preserve">
+    <value>Als Zwischenprodukt hinzufügen</value>
+  </data>
+  <data name="AddAllAsSubcrafts" xml:space="preserve">
+    <value>Alle als Zwischenprodukte hinzufügen</value>
+  </data>
+  <data name="AddMissingCrafts" xml:space="preserve">
+    <value>Fehlende Synthesen hinzufügen</value>
+  </data>
+  <data name="AlsoNeedsX" xml:space="preserve">
+    <value>Die Herstellung verbraucht: {0}</value>
+  </data>
+  <data name="ListCraftsX" xml:space="preserve">
+    <value>Liste stellt {0} her</value>
+  </data>
+  <data name="ShortByX" xml:space="preserve">
+    <value>{0} zu wenig</value>
+  </data>
+  <data name="SubcraftsAddedToList" xml:space="preserve">
+    <value>Zwischenprodukte zur Liste hinzugefügt</value>
+  </data>
+  <data name="PreflightTitle" xml:space="preserve">
+    <value>Diese Liste könnte vorzeitig anhalten</value>
+  </data>
+  <data name="PreflightIntro" xml:space="preserve">
+    <value>Einige Synthesen auf dieser Liste benötigen Gegenstände, von denen du nicht genug besitzt und die die Liste nicht herstellt:</value>
+  </data>
+  <data name="StartAnyway" xml:space="preserve">
+    <value>Trotzdem starten</value>
+  </data>
+  <data name="AddThemToTheList" xml:space="preserve">
+    <value>Zur Liste hinzufügen</value>
+  </data>
+  <data name="PreflightCraftedHeading" xml:space="preserve">
+    <value>Hergestellte Gegenstände, die die Liste nicht herstellt</value>
+  </data>
+  <data name="PreflightMaterialsHeading" xml:space="preserve">
+    <value>Materialien, die du beschaffen musst</value>
+  </data>
+  <data name="SectionSupplied" xml:space="preserve">
+    <value>Beschaffst du selbst</value>
+  </data>
+  <data name="SupplyMyself" xml:space="preserve">
+    <value>Beschaffe ich selbst</value>
+  </data>
+  <data name="SupplyTheseMyself" xml:space="preserve">
+    <value>Diese beschaffe ich selbst</value>
+  </data>
+  <data name="StopSupplyingMyself" xml:space="preserve">
+    <value>Nicht mehr selbst beschaffen</value>
+  </data>
+  <data name="SuppliedHelp" xml:space="preserve">
+    <value>Du hast diese Gegenstände als selbst beschafft markiert, daher wird nicht erwartet, dass die Liste sie herstellt.</value>
+  </data>
+  <data name="PreflightRestockFixes" xml:space="preserve">
+    <value>Deine Gehilfen haben alles, was fehlt. Ein Auffüllen behebt das.</value>
+  </data>
+  <data name="PreflightRestockHelps" xml:space="preserve">
+    <value>Deine Gehilfen haben einen Teil des Fehlenden. Ein Auffüllen hilft, deckt aber nicht alles ab.</value>
+  </data>
+  <data name="RetainersHoldX" xml:space="preserve">
+    <value>Gehilfen haben {0}</value>
+  </data>
+  <data name="PreflightNeedBell" xml:space="preserve">
+    <value>Stell dich an eine Krämerklingel, um aufzufüllen.</value>
+  </data>
+  <data name="BellPromptTitle" xml:space="preserve">
+    <value>Krämerklingel</value>
+  </data>
+  <data name="BellPromptText" xml:space="preserve">
+    <value>Du stehst nicht nah genug an einer Krämerklingel, um aufzufüllen. Die nächste ist {0} Yalme entfernt. Hinlaufen und auffüllen?</value>
+  </data>
+  <data name="WalkThere" xml:space="preserve">
+    <value>Hinlaufen</value>
+  </data>
+  <data name="WalkingToBell" xml:space="preserve">
+    <value>Laufe zur Krämerklingel...</value>
+  </data>
+  <data name="CouldNotReachBell" xml:space="preserve">
+    <value>Die Krämerklingel konnte nicht erreicht werden.</value>
+  </data>
+  <data name="RestockCoversThis" xml:space="preserve">
+    <value>Auffüllen deckt das ab</value>
+  </data>
+  <data name="RestockLeavesXShort" xml:space="preserve">
+    <value>Nach dem Auffüllen fehlen noch {0}</value>
+  </data>
 </root>

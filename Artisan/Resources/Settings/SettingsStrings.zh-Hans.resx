@@ -151,9 +151,6 @@
   <data name="DisableContextMenuOptions" xml:space="preserve">
     <value>禁用右键菜单选项</value>
   </data>
-  <data name="DisableCustomTheme" xml:space="preserve">
-    <value>禁用自定义主题</value>
-  </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
     <value>任务搜索器就绪时禁用连续制作并暂停清单</value>
   </data>
@@ -340,9 +337,6 @@
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>每当求解器要使用 [s!Observe] 时，都会改用 [s!CarefulObservation]。</value>
   </data>
-  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
-    <value>脚本求解器设置（当前已禁用）</value>
-  </data>
   <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
     <value>将新添加到清单的物品设为简易制作</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>在最优的时机，无论此设置如何都会使用 [s!TricksOfTrade]。</value>
-  </data>
-  <data name="ThemeCopiedToClipboard" xml:space="preserve">
-    <value>主题已复制到剪贴板</value>
   </data>
   <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
     <value>这些是在配方或物品上点击右键或按下方块键时，由 Artisan 添加的选项。</value>

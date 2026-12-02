@@ -109,10 +109,6 @@
   <data name="ClickToOpenInSimulator" xml:space="preserve">
     <value>Click to open in simulator</value>
   </data>
-  <data name="CompilationOutputX" xml:space="preserve">
-    <value>Compilation output:
-{0}</value>
-  </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>Consumables will not be used due to level difference setting.</value>
   </data>
@@ -146,9 +142,6 @@ Due to this, no support will be given if you have issues.</value>
   </data>
   <data name="ExpertProfile" xml:space="preserve">
     <value>Expert Profile:</value>
-  </data>
-  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
-    <value>Failed to compile {0}, see log for details.</value>
   </data>
   <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
     <value>Fallback to another solver if Raphael is locked.</value>
@@ -193,9 +186,6 @@ Due to this, no support will be given if you have issues.</value>
   <data name="MedicineUsage" xml:space="preserve">
     <value>Medicine Usage:</value>
   </data>
-  <data name="NewScriptPath" xml:space="preserve">
-    <value>New script path</value>
-  </data>
   <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
     <value>No Raphael solution generated</value>
   </data>
@@ -218,9 +208,6 @@ If you have low amounts of RAM, try not to change these settings. At least 2GB o
   <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
     <value>Raphael was unable to solve this recipe, likely due to insufficient stats.</value>
   </data>
-  <data name="RecompileX" xml:space="preserve">
-    <value>Recompile: {0}</value>
-  </data>
   <data name="Solver" xml:space="preserve">
     <value>Solver:</value>
   </data>
@@ -235,9 +222,6 @@ If you have low amounts of RAM, try not to change these settings. At least 2GB o
   </data>
   <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
     <value>The Raphael solver will use UP TO this many charges depending on the recipe's difficulty.</value>
-  </data>
-  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
-    <value>This is a very advanced feature, aimed at users wishing to create their own dynamic solvers using C#. Please visit the github source code and view the Demoscripts folder for an example. No support will be given as to learning C# to do this.</value>
   </data>
   <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
     <value>This setting only applies to Cosmic Exploration recipes on missions with [s!SteadyHand].</value>

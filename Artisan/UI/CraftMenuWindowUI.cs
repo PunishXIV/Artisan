@@ -45,27 +45,9 @@ namespace Artisan.UI
             return IsOpen;
         }
 
-        public override void PreDraw()
-        {
-            if (P.Config.DisableTheme)
-            {
-                return;
-            }
+        public override void PreDraw() => Theme.PushForWindow();
 
-            P.Style.Push();
-            P.StylePushed = true;
-        }
-
-        public override void PostDraw()
-        {
-            if (!P.StylePushed)
-            {
-                return;
-            }
-
-            P.Style.Pop();
-            P.StylePushed = false;
-        }
+        public override void PostDraw() => Theme.PopForWindow();
 
         public bool SolverIs(RecipeConfig config, string type)
         {
@@ -102,7 +84,7 @@ namespace Artisan.UI
                 if (foundRecipe == null && expertRecipe)
                     changed = true;
 
-                if (ImGui.Checkbox(CraftingStrings.AutomaticActionExecutionMode, ref autoMode))
+                if (Widgets.ToggleSwitchLabeled(CraftingStrings.AutomaticActionExecutionMode, ref autoMode))
                 {
                     P.Config.AutoMode = autoMode;
                     P.Config.Save();
@@ -116,7 +98,7 @@ namespace Artisan.UI
                     ImGui.BeginDisabled();
                 }
 
-                if (ImGui.Checkbox(CraftingStrings.EnduranceModeToggle, ref enable))
+                if (Widgets.ToggleSwitchLabeled(CraftingStrings.EnduranceModeToggle, ref enable))
                 {
                     Endurance.ToggleEndurance(enable);
                 }

@@ -256,6 +256,12 @@
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} has been saved.</value>
   </data>
+  <data name="XStep" xml:space="preserve">
+    <value>{0} step</value>
+  </data>
+  <data name="XSteps" xml:space="preserve">
+    <value>{0} steps</value>
+  </data>
   <data name="YouCanEitherCopyPasteMacrosDirectly" xml:space="preserve">
     <value>You can either copy/paste macros directly as you would a normal game macro, or list each action on its own per line.
 For example:
@@ -266,5 +272,71 @@ is the same as
 Muscle Memory
 
 You can also use * (asterisk) or 'Artisan Recommendation' to insert Artisan's recommendation as a step.</value>
+  </data>
+  <data name="AddAction" xml:space="preserve">
+    <value>Add Action</value>
+  </data>
+  <data name="PickerBuffs" xml:space="preserve">
+    <value>Buffs</value>
+  </data>
+  <data name="PickerOther" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="RawKeepsSettings" xml:space="preserve">
+    <value>Per-step settings are kept for lines you leave unchanged.</value>
+  </data>
+  <data name="SimAssumes" xml:space="preserve">
+    <value>Assumes the Normal condition throughout and that every action succeeds, using your current gear for that job.</value>
+  </data>
+  <data name="SimCraftAlreadyOver" xml:space="preserve">
+    <value>The craft has already ended before this step.</value>
+  </data>
+  <data name="SimMacroEndsEarly" xml:space="preserve">
+    <value>The macro ends before the craft is finished.</value>
+  </data>
+  <data name="SimNoRecipe" xml:space="preserve">
+    <value>No recipe (CP only)</value>
+  </data>
+  <data name="SimStepSkipped" xml:space="preserve">
+    <value>Skipped under these settings.</value>
+  </data>
+  <data name="SimUnknownAfterRecommendation" xml:space="preserve">
+    <value>Not simulated from here: this step uses Artisan's recommendation.</value>
+  </data>
+  <data name="SimulateAgainst" xml:space="preserve">
+    <value>Simulate against</value>
+  </data>
+  <data name="SimNotRun" xml:space="preserve">
+    <value>Not run</value>
+  </data>
+  <data name="EvApplied" xml:space="preserve">
+    <value>{0} applied ({1} steps)</value>
+  </data>
+  <data name="EvActive" xml:space="preserve">
+    <value>{0} is active</value>
+  </data>
+  <data name="EvUsedUp" xml:space="preserve">
+    <value>{0} used up</value>
+  </data>
+  <data name="EvWoreOff" xml:space="preserve">
+    <value>{0} wore off</value>
+  </data>
+  <data name="EvComboCp" xml:space="preserve">
+    <value>Combo: CP cost reduced to {0}</value>
+  </data>
+  <data name="EvComboStack" xml:space="preserve">
+    <value>Combo: extra {0} stack</value>
+  </data>
+  <data name="EvHalfEfficiency" xml:space="preserve">
+    <value>Half efficiency: durability is below the cost</value>
+  </data>
+  <data name="EvStoppedShort" xml:space="preserve">
+    <value>{0} held the craft one point short of finishing</value>
+  </data>
+  <data name="EvCraftComplete" xml:space="preserve">
+    <value>Craft complete</value>
+  </data>
+  <data name="EvQualityMax" xml:space="preserve">
+    <value>Quality is at maximum</value>
   </data>
 </root>

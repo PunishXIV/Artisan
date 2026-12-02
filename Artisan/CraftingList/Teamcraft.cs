@@ -25,27 +25,7 @@ namespace Artisan.CraftingLists
         private static bool precraftQS = false;
         private static bool finalitemQS = false;
 
-        internal static void DrawTeamCraftListButtons()
-        {
-            string labelText = "Teamcraft Lists";
-            var labelLength = ImGui.CalcTextSize(labelText);
-            ImGui.SetCursorPosX((ImGui.GetContentRegionMax().X - labelLength.X) * 0.5f);
-            ImGui.TextColored(ImGuiColors.ParsedGreen, labelText);
-            if (IconButtons.IconTextButton(Dalamud.Interface.FontAwesomeIcon.Download, "Import", new Vector2(ImGui.GetContentRegionAvail().X, 30)))
-            {
-                openImportWindow = true;
-            }
-            OpenTeamcraftImportWindow();
-            if (CraftingListUI.selectedList.ID != 0)
-            {
-                if (IconButtons.IconTextButton(Dalamud.Interface.FontAwesomeIcon.Upload, "Export", new Vector2(ImGui.GetContentRegionAvail().X, 30), true))
-                {
-                    ExportSelectedListToTC();
-                }
-            }
-        }
-
-        private static void ExportSelectedListToTC()
+        internal static void ExportSelectedListToTC()
         {
             string baseUrl = "https://ffxivteamcraft.com/import/";
             string exportItems = "";
@@ -109,12 +89,11 @@ namespace Artisan.CraftingLists
             }
         }
 
-        private static void OpenTeamcraftImportWindow()
+        internal static void DrawImportWindow()
         {
             if (!openImportWindow) return;
 
 
-            ImGui.PushStyleColor(ImGuiCol.WindowBg, new Vector4(0.2f, 0.1f, 0.2f, 1f));
             ImGui.SetNextWindowSize(new Vector2(1, 1), ImGuiCond.Appearing);
             if (ImGui.Begin("Teamcraft Import###TCImport", ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.AlwaysAutoResize))
             {
@@ -126,13 +105,13 @@ namespace Artisan.CraftingLists
                 ImGui.InputTextMultiline("###PrecraftItems", ref importListPreCraft, 5000000, new Vector2(ImGui.GetContentRegionAvail().X, 100));
 
                 if (!P.Config.DefaultListQuickSynth)
-                    ImGui.Checkbox(ListsStrings.ImportAsQuickSynth + "###ImportQSPre", ref precraftQS);
+                    Widgets.ToggleSwitchLabeled(ListsStrings.ImportAsQuickSynth + "###ImportQSPre", ref precraftQS);
                 else
                     ImGui.TextWrapped(string.Format(ListsStrings.TheseItemsWillTryToBeAdded));
                 ImGui.Text(ListsStrings.FinalItems);
                 ImGui.InputTextMultiline("###FinalItems", ref importListItems, 5000000, new Vector2(ImGui.GetContentRegionAvail().X, 100));
                 if (!P.Config.DefaultListQuickSynth)
-                    ImGui.Checkbox(ListsStrings.ImportAsQuickSynth + "###ImportQSFinal", ref finalitemQS);
+                    Widgets.ToggleSwitchLabeled(ListsStrings.ImportAsQuickSynth + "###ImportQSFinal", ref finalitemQS);
                 else
                     ImGui.TextWrapped(string.Format(ListsStrings.TheseItemsWillTryToBeAdded));
 
@@ -174,7 +153,6 @@ namespace Artisan.CraftingLists
                 }
                 ImGui.End();
             }
-            ImGui.PopStyleColor();
         }
 
         private static NewCraftingList? ParseImport(bool precraftQS, bool finalitemQS)

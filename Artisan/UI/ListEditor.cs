@@ -2,6 +2,7 @@
 
 using Autocraft;
 using CraftingLists;
+using Dalamud.Interface.Utility.Raii;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
@@ -21,9 +22,6 @@ using global::Artisan.UI.Tables;
 using IPC;
 using Lumina.Excel.Sheets;
 using Newtonsoft.Json;
-using OtterGui;
-using OtterGui.Filesystem;
-using OtterGui.Raii;
 using PunishLib.ImGuiMethods;
 using RawInformation;
 using System;
@@ -65,9 +63,8 @@ internal class ListEditor : Window, IDisposable
 
     internal string Search = string.Empty;
 
-    public IngredientTable? Table;
+    public IngredientsView? Table;
 
-    private bool ColourValidation = false;
 
     private bool HQSubcraftsOnly = false;
 
@@ -98,7 +95,6 @@ internal class ListEditor : Window, IDisposable
         NeedsToRefreshTable = true;
 
         if (P.Config.DefaultHQCrafts) HQSubcraftsOnly = true;
-        if (P.Config.DefaultColourValidation) ColourValidation = true;
     }
 
     public void GenerateTable(CancellationTokenSource source)
@@ -110,7 +106,14 @@ internal class ListEditor : Window, IDisposable
             Svc.Log.Debug($"Table list empty, aborting.");
             return;
         }
-        Table = new IngredientTable(list);
+        Table = new IngredientsView(list, SelectedList);
+    }
+
+    /// <summary>The list's recipes were changed from outside the editor: pick up the new order and ingredients.</summary>
+    public void ListChanged()
+    {
+        RecipeSelector.Items = SelectedList.Recipes.Distinct().ToList();
+        RefreshTable(null, true);
     }
 
     public void RefreshTable(object? sender, bool e)
@@ -135,23 +138,9 @@ internal class ListEditor : Window, IDisposable
         }
     }
 
-    public override void PreDraw()
-    {
-        if (!P.Config.DisableTheme)
-        {
-            P.Style.Push();
-            P.StylePushed = true;
-        }
-    }
+    public override void PreDraw() => Theme.PushForWindow();
 
-    public override void PostDraw()
-    {
-        if (P.StylePushed)
-        {
-            P.Style.Pop();
-            P.StylePushed = false;
-        }
-    }
+    public override void PostDraw() => Theme.PopForWindow();
 
     private static bool GatherBuddy =>
         DalamudReflector.TryGetDalamudPlugin("GatherBuddy", out var gb, false, true);
@@ -188,9 +177,8 @@ internal class ListEditor : Window, IDisposable
 
             if (ImGui.Button(ListsStrings.BeginCraftingList))
             {
-                CraftingListUI.selectedList = this.SelectedList;
-                CraftingListUI.StartList();
-                this.IsOpen = false;
+                if (ListPreflightWindow.Start(this.SelectedList))
+                    this.IsOpen = false;
             }
 
             if (Endurance.Enable || CraftingListUI.Processing)
@@ -215,11 +203,11 @@ internal class ListEditor : Window, IDisposable
 
                 if (ImGui.Button(ListsStrings.RestockFromRetainers))
                 {
-                    Task.Run(() => RetainerInfo.RestockFromRetainers(SelectedList));
+                    BellPromptWindow.Restock(() => Task.Run(() => RetainerInfo.RestockFromRetainers(SelectedList)));
                 }
 
                 ImGui.SameLine();
-                if (ImGui.Checkbox(ListsStrings.OnlyRestockNonCraftedItems, ref SelectedList.OnlyRestockNonCrafted))
+                if (Widgets.ToggleSwitchLabeled(ListsStrings.OnlyRestockNonCraftedItems, ref SelectedList.OnlyRestockNonCrafted))
                     P.Config.Save();
 
                 if (Endurance.Enable || CraftingListUI.Processing)
@@ -442,7 +430,7 @@ internal class ListEditor : Window, IDisposable
     {
         var showOnlyCraftable = P.Config.ShowOnlyCraftable;
 
-        if (ImGui.Checkbox("###ShowCraftableCheckbox", ref showOnlyCraftable))
+        if (Widgets.ToggleSwitchLabeled("###ShowCraftableCheckbox", ref showOnlyCraftable))
         {
             P.Config.ShowOnlyCraftable = showOnlyCraftable;
             P.Config.Save();
@@ -460,7 +448,7 @@ internal class ListEditor : Window, IDisposable
         if (P.Config.ShowOnlyCraftable && RetainerInfo.ATools)
         {
             var showOnlyCraftableRetainers = P.Config.ShowOnlyCraftableRetainers;
-            if (ImGui.Checkbox("###ShowCraftableRetainersCheckbox", ref showOnlyCraftableRetainers))
+            if (Widgets.ToggleSwitchLabeled("###ShowCraftableRetainersCheckbox", ref showOnlyCraftableRetainers))
             {
                 P.Config.ShowOnlyCraftableRetainers = showOnlyCraftableRetainers;
                 P.Config.Save();
@@ -523,7 +511,7 @@ internal class ListEditor : Window, IDisposable
 
 
         }
-        if (ImGui.Checkbox(ListsStrings.AdjustAllSubCraftsAfterChangingQuantities, ref SelectedList.TidyAfter))
+        if (Widgets.ToggleSwitchLabeled(ListsStrings.AdjustAllSubCraftsAfterChangingQuantities, ref SelectedList.TidyAfter))
             P.Config.Save();
 
         ImGuiComponents.HelpMarker(ListsStrings.ThisHasBeenReworkedHavingThisEnabled);
@@ -945,200 +933,17 @@ internal class ListEditor : Window, IDisposable
             ImGui.ProgressBar(progress, new(ImGui.GetContentRegionAvail().X, default), $"{progress * 100:f2}%");
             return;
         }
-        var legendRows = ColourValidation ? (RetainerInfo.ATools ? 3 : 2) : 0;
-        var legendRowHeight = Math.Max(23f, ImGui.GetTextLineHeight()) + ImGui.GetStyle().ItemSpacing.Y;
-        var footerHeight = ImGui.GetFrameHeightWithSpacing() + legendRows * legendRowHeight;
-        ImGui.BeginChild("###IngredientsListTable", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y - footerHeight));
-        Table._nameColumn.ShowColour = ColourValidation;
-        Table._inventoryColumn.HQOnlyCrafts = HQSubcraftsOnly;
-        Table._retainerColumn.HQOnlyCrafts = HQSubcraftsOnly;
-        Table._nameColumn.ShowHQOnly = HQSubcraftsOnly;
         var frameTimer = System.Diagnostics.Stopwatch.StartNew();
-        Table.UpdateSubcraftCounts();
-        Table.Draw(ImGui.GetTextLineHeight() + 2 * ImGui.GetStyle().CellPadding.Y);
+        Table.Draw(ref HQSubcraftsOnly);
         if (frameTimer.ElapsedMilliseconds > 50)
-            Svc.Log.Debug($"[IngredientTable] Slow frame: {frameTimer.ElapsedMilliseconds} ms for {Table.ListItems.Count} items");
-        ImGui.EndChild();
-
-        ImGui.Checkbox(ListsStrings.OnlyShowHQCrafts, ref HQSubcraftsOnly);
-
-        ImGuiComponents.HelpMarker(RetainerInfo.ATools ? ListsStrings.HQCountsInventoryAndRetainerHelp : ListsStrings.HQCountsInventoryOnlyHelp);
-
-        ImGui.SameLine();
-        ImGui.Checkbox(ListsStrings.EnableColourValidation, ref ColourValidation);
-
-        ImGui.SameLine();
-
-        if (ImGui.GetIO().KeyShift)
-        {
-            if (ImGui.Button(ListsStrings.ExportRequiredIngredientsAsPlainText))
-            {
-                StringBuilder sb = new();
-                foreach (var item in Table.ListItems.Where(x => x.Required > 0))
-                {
-                    sb.AppendLine($"{item.Required}x {item.Data.Name}");
-                }
-
-                if (!string.IsNullOrEmpty(sb.ToString()))
-                {
-                    ImGui.SetClipboardText(sb.ToString());
-                    Notify.Success(ListsStrings.RequiredItemsCopiedToClipboard);
-                }
-                else
-                {
-                    Notify.Error(ListsStrings.NoItemsRequiredToBeCopied);
-                }
-            }
-        }
-        else
-        {
-            if (ImGui.Button(ListsStrings.ExportRemainingIngredientsAsPlainText))
-            {
-                StringBuilder sb = new();
-                foreach (var item in Table.ListItems.Where(x => x.Remaining > 0))
-                {
-                    sb.AppendLine($"{item.Remaining}x {item.Data.Name}");
-                }
-
-                if (!string.IsNullOrEmpty(sb.ToString()))
-                {
-                    ImGui.SetClipboardText(sb.ToString());
-                    Notify.Success(ListsStrings.RemainingItemsCopiedToClipboard);
-                }
-                else
-                {
-                    Notify.Error(ListsStrings.NoItemsRemainingToBeCopied);
-                }
-            }
-
-            if (ImGui.IsItemHovered())
-            {
-                ImGuiEx.Tooltip(ListsStrings.HoldShiftToChangeFromRemainingTo);
-            }
-
-        }
-
-        if (GatherChill.IsEnabled())
-        {
-            ImGui.SameLine();
-            if (ImGui.Button(ListsStrings.SendRemainingToGatherChill))
-            {
-                var items = Table.ListItems
-                    .Where(x => x.Remaining > 0 && !x.Sources.Contains(1) && !Feesh.IsFish(x.Data.RowId) && GatherChill.CanGather(x.Data.RowId))
-                    .Select(x => (x.Data.RowId, x.Remaining))
-                    .ToArray();
-
-                if (items.Length > 0)
-                {
-                    var added = GatherChill.OverwriteGatherList(items);
-                    Notify.Success(string.Format(ListsStrings.SentXItemsToGatherChill, added));
-                    if (added > 0)
-                        GatherChill.OpenWindow();
-                }
-                else
-                {
-                    Notify.Error(ListsStrings.NoRemainingItemsThatGatherChillCan);
-                }
-            }
-
-            if (ImGui.IsItemHovered())
-            {
-                ImGuiEx.Tooltip(ListsStrings.ReplacesGatherChillsGatherListWithAll);
-            }
-        }
-
-        if (Feesh.IsEnabled())
-        {
-            ImGui.SameLine();
-            if (ImGui.Button(ListsStrings.SendRemainingToFeesh))
-            {
-                var items = Table.ListItems
-                    .Where(x => x.Remaining > 0 && !x.Sources.Contains(1) && Feesh.CanFish(x.Data.RowId))
-                    .Select(x => (x.Data.RowId, x.Remaining))
-                    .ToArray();
-
-                if (items.Length == 0)
-                    Notify.Error(ListsStrings.NoRemainingFishThatFeeshCanCatch);
-                else if (Feesh.CatchList(items))
-                    Notify.Success(string.Format(ListsStrings.FeeshIsCatchingXFish, items.Length));
-                else
-                    Notify.Error(ListsStrings.FeeshCouldNotStartCatchingItsLog);
-            }
-
-            if (ImGui.IsItemHovered())
-            {
-                ImGuiEx.Tooltip(ListsStrings.HasFeeshCatchAllRemainingFishThey);
-            }
-        }
-
-        ImGui.SameLine();
-        if (ImGui.Button(ListsStrings.NeedHelp))
-            ImGui.OpenPopup("HelpPopup");
-
-        if (ColourValidation)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.HealerGreen);
-            ImGui.BeginDisabled(true);
-            ImGui.Button("", new Vector2(23, 23));
-            ImGui.EndDisabled();
-            ImGui.PopStyleColor();
-            ImGui.SameLine();
-            ImGui.SetCursorPosX(ImGui.GetCursorPosX() - 7);
-            ImGui.Text(SelectedList.SkipIfEnough && SelectedList.SkipLiteral ? ListsStrings.LegendInventoryHasAllRequiredItems : ListsStrings.LegendInventoryHasAllOrNotRequired);
-
-            if (RetainerInfo.ATools)
-            {
-                ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.DalamudOrange);
-                ImGui.BeginDisabled(true);
-                ImGui.Button("", new Vector2(23, 23));
-                ImGui.EndDisabled();
-                ImGui.PopStyleColor();
-                ImGui.SameLine();
-                ImGui.SetCursorPosX(ImGui.GetCursorPosX() - 7);
-                ImGui.Text(ListsStrings.CombinationOfRetainerInventoryHasAllRequired);
-            }
-
-            ImGui.PushStyleColor(ImGuiCol.Button, ImGuiColors.ParsedBlue);
-            ImGui.BeginDisabled(true);
-            ImGui.Button("", new Vector2(23, 23));
-            ImGui.EndDisabled();
-            ImGui.PopStyleColor();
-            ImGui.SameLine();
-            ImGui.SetCursorPosX(ImGui.GetCursorPosX() - 7);
-            ImGui.Text(ListsStrings.CombinationOfInventoryCraftableHasAllRequired);
-        }
-
-
-        var windowSize = new Vector2(1024 * ImGuiHelpers.GlobalScale,
-            ImGui.GetTextLineHeightWithSpacing() * 13 + 2 * ImGui.GetFrameHeightWithSpacing());
-        ImGui.SetNextWindowSize(windowSize);
-        ImGui.SetNextWindowPos((ImGui.GetIO().DisplaySize - windowSize) / 2);
-
-        using var popup = ImRaii.Popup("HelpPopup",
-            ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoMove | ImGuiWindowFlags.NoResize | ImGuiWindowFlags.Modal);
-        if (!popup)
-            return;
-
-        ImGui.TextWrapped(ListsStrings.ThisIngredientsTableShowsYouEverythingNeeded);
-        ImGui.Dummy(new Vector2(0));
-        ImGui.BulletText(ListsStrings.YouCanClickOnTheColumnHeaders);
-        ImGui.BulletText(ListsStrings.RightClickingOnAHeaderWillAllow);
-        ImGui.BulletText(ListsStrings.RightClickingOnAnIngredientNameOpens);
-        ImGui.BulletText(ListsStrings.ClickingAndDraggingOnTheSpaceOn);
-        ImGui.BulletText(ListsStrings.DontSeeAnyItemsCheckTheTable);
-        ImGui.BulletText(ListsStrings.YouCanExtendTheFunctionalityOfThe);
-        ImGui.BulletText(ListsStrings.TipFilterOnRemainingNeededAndSources);
-
-        ImGui.SetCursorPosY(windowSize.Y - ImGui.GetFrameHeight() - ImGui.GetStyle().WindowPadding.Y);
-        if (ImGui.Button(ListsStrings.CloseHelp, -Vector2.UnitX))
-            ImGui.CloseCurrentPopup();
+            Svc.Log.Debug($"[Ingredients] Slow frame: {frameTimer.ElapsedMilliseconds} ms for {Table.ListItems.Count} items");
     }
 
     private void DrawListSettings()
     {
         ImGui.BeginChild("ListSettings", ImGui.GetContentRegionAvail(), false);
         var skipIfEnough = SelectedList.SkipIfEnough;
-        if (ImGui.Checkbox(ListsStrings.SkipCraftingUnnecessaryMaterials, ref skipIfEnough))
+        if (Widgets.ToggleSwitchLabeled(ListsStrings.SkipCraftingUnnecessaryMaterials, ref skipIfEnough))
         {
             SelectedList.SkipIfEnough = skipIfEnough;
             P.Config.Save();
@@ -1148,7 +953,7 @@ internal class ListEditor : Window, IDisposable
         if (skipIfEnough)
         {
             ImGui.Indent();
-            if (ImGui.Checkbox(ListsStrings.SkipUpToListAmount, ref SelectedList.SkipLiteral))
+            if (Widgets.ToggleSwitchLabeled(ListsStrings.SkipUpToListAmount, ref SelectedList.SkipLiteral))
             {
                 P.Config.Save();
             }
@@ -1161,7 +966,7 @@ internal class ListEditor : Window, IDisposable
             ImGui.BeginDisabled();
 
         var materia = SelectedList.Materia;
-        if (ImGui.Checkbox(CommonStrings.AutomaticallyExtractMateria, ref materia))
+        if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticallyExtractMateria, ref materia))
         {
             SelectedList.Materia = materia;
             P.Config.Save();
@@ -1177,7 +982,7 @@ internal class ListEditor : Window, IDisposable
             ImGuiComponents.HelpMarker(CommonStrings.WillAutomaticallyExtractMateriaFromAnyEquipped);
 
         var repair = SelectedList.Repair;
-        if (ImGui.Checkbox(CommonStrings.AutomaticRepairs, ref repair))
+        if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticRepairs, ref repair))
         {
             SelectedList.Repair = repair;
             P.Config.Save();
@@ -1192,7 +997,7 @@ internal class ListEditor : Window, IDisposable
                 P.Config.Save();
         }
 
-        if (ImGui.Checkbox(ListsStrings.SetNewItemsAddedToListAs, ref SelectedList.AddAsQuickSynth))
+        if (Widgets.ToggleSwitchLabeled(ListsStrings.SetNewItemsAddedToListAs, ref SelectedList.AddAsQuickSynth))
             P.Config.Save();
 
         ImGui.EndChild();
@@ -1268,7 +1073,7 @@ internal class ListEditor : Window, IDisposable
         if (recipe.CanQuickSynth)
         {
             var NQOnly = options.NQOnly;
-            if (ImGui.Checkbox(ListsStrings.QuickSynthesisThisItem, ref NQOnly))
+            if (Widgets.ToggleSwitchLabeled(ListsStrings.QuickSynthesisThisItem, ref NQOnly))
             {
                 options.NQOnly = NQOnly;
                 P.Config.Save();
@@ -1289,7 +1094,7 @@ internal class ListEditor : Window, IDisposable
 
             if (NQOnly && !P.Config.UseConsumablesQuickSynth)
             {
-                if (ImGui.Checkbox(ListsStrings.YouDoNotHaveQuickSynthConsumables, ref P.Config.UseConsumablesQuickSynth))
+                if (Widgets.ToggleSwitchLabeled(ListsStrings.YouDoNotHaveQuickSynthConsumables, ref P.Config.UseConsumablesQuickSynth))
                     P.Config.Save();
             }
         }
@@ -1495,7 +1300,7 @@ internal class ListEditor : Window, IDisposable
         ImGui.TextWrapped(string.Format(ListsStrings.DifficultyXDurabilityXQualityX, craft.CraftProgress, craft.CraftDurability, (craft.CraftCollectible ? craft.CraftQualityMin3 : craft.CraftQualityMax)));
         ImGuiComponents.HelpMarker(ListsStrings.ShowsTheCraftingRequirementsProgressNeededTo);
 
-        ImGui.Checkbox(ListsStrings.AssumeMaxStartingQualityForSimulator, ref hqSim);
+        Widgets.ToggleSwitchLabeled(ListsStrings.AssumeMaxStartingQualityForSimulator, ref hqSim);
 
         var solverHint = Simulator.SimulatorResult(recipe, config, craft, out var hintColor, hqSim);
         if (!recipe.IsExpert)
@@ -1636,130 +1441,6 @@ internal class RecipeSelector : ItemSelector<ListItem>
         Items.Move(idx1, idx2);
         if (!List.IsPremade)
             P.Config.Save();
-        return true;
-    }
-}
-
-internal class ListFolders : ItemSelector<NewCraftingList>
-{
-    protected bool Premade;
-    public ListFolders(List<NewCraftingList> source, bool premade = false)
-        : base(source, Flags.Add | Flags.Delete | Flags.Move | Flags.Filter | Flags.Duplicate)
-    {
-        CurrentIdx = -1;
-        Premade = premade;
-        if (premade)
-            ListFlags = Flags.Filter;
-    }
-
-    protected override string DeleteButtonTooltip()
-    {
-        return "Permanently delete this crafting list.\r\nHold Ctrl + Click.\r\nThis cannot be undone.";
-    }
-
-    protected override bool Filtered(int idx)
-    {
-        return Filter.Length != 0 && !Items[idx].Name.Contains(
-                   Filter,
-                   StringComparison.InvariantCultureIgnoreCase);
-    }
-
-    protected override bool OnAdd(string name)
-    {
-        var list = new NewCraftingList { Name = name };
-        list.SetID();
-        list.Save(true);
-
-        return true;
-    }
-
-    protected override bool OnDelete(int idx)
-    {
-        if (Premade) return false;
-
-        if (P.ws.Windows.TryGetFirst(
-                x => x.WindowName.Contains(CraftingListUI.selectedList.ID.ToString()) && x.GetType() == typeof(ListEditor),
-                out var window))
-        {
-            P.ws.RemoveWindow(window);
-        }
-
-        P.Config.NewCraftingLists.RemoveAt(idx);
-        P.Config.Save();
-
-        Feesh.ReleaseAll();
-
-        if (!CraftingListUI.Processing)
-            CraftingListUI.selectedList = new NewCraftingList();
-        return true;
-    }
-
-    protected override bool OnDraw(int idx, out bool changes)
-    {
-        changes = false;
-        var l = Premade ? P.PremadeLists.PremadeCraftingLists[idx] : P.Config.NewCraftingLists[idx];
-        var disabled = (CraftingListUI.Processing && CraftingListUI.selectedList.ID == l.ID) || l.Locked;
-        if (disabled)
-            ImGui.BeginDisabled();
-
-        using var id = ImRaii.PushId(idx);
-        var selected = ImGui.Selectable(string.Format(CommonStrings.XIDX, l.Name, l.ID), idx == CurrentIdx);
-        if (selected)
-        {
-            if (!P.ws.Windows.Any(x => x.WindowName.Contains(l.ID.ToString())))
-            {
-                Interface.SetupValues();
-                ListEditor editor = new(l);
-            }
-            else
-            {
-                P.ws.Windows.TryGetFirst(
-                    x => x.WindowName.Contains(l.ID.ToString()),
-                    out var window);
-                window.BringToFront();
-            }
-
-            if (!CraftingListUI.Processing)
-                CraftingListUI.selectedList = l;
-        }
-
-        if (!CraftingListUI.Processing)
-        {
-            if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
-            {
-                if (CurrentIdx == idx)
-                {
-                    CurrentIdx = -1;
-                    CraftingListUI.selectedList = new NewCraftingList();
-                }
-                else
-                {
-                    CurrentIdx = idx;
-                    CraftingListUI.selectedList = l;
-                }
-            }
-        }
-
-        if (disabled)
-            ImGui.EndDisabled();
-
-        return selected;
-    }
-
-    protected override bool OnDuplicate(string name, int idx)
-    {
-        var baseList = P.Config.NewCraftingLists[idx];
-        NewCraftingList newList = new NewCraftingList();
-        newList = baseList.JSONClone();
-        newList.Name = name;
-        newList.SetID();
-        newList.Save();
-        return true;
-    }
-
-    protected override bool OnMove(int idx1, int idx2)
-    {
-        P.Config.NewCraftingLists.Move(idx1, idx2);
         return true;
     }
 }

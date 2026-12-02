@@ -1,4 +1,7 @@
-﻿using Artisan.CraftingLists;
+﻿using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface;
+using Artisan.UI;
+using Artisan.CraftingLists;
 using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
 using Artisan.RawInformation;
@@ -101,128 +104,193 @@ namespace Artisan.Autocraft
             {
                 if (CraftingListUI.Processing)
                 {
-                    ImGui.TextWrapped(EnduranceStrings.ProcessingList);
+                    using (Widgets.Card("enduranceProcessing"))
+                    {
+                        ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                        ImGui.TextWrapped(EnduranceStrings.ProcessingList);
+                        ImGui.PopStyleColor();
+                    }
                     return;
                 }
 
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
                 ImGui.TextWrapped(EnduranceStrings.EnduranceModeIsArtisansWayToRepeat);
-                ImGui.Separator();
+                ImGui.PopStyleColor();
                 ImGui.Spacing();
 
-                if (RecipeID == 0)
-                {
-                    ImGuiEx.TextV(ImGuiColors.DalamudRed, EnduranceStrings.NoRecipeSelected);
-                }
-                else
-                {
-                    if (!CraftingListFunctions.HasItemsForRecipe(RecipeID))
-                        ImGui.BeginDisabled();
+                DrawStatusCard();
 
-                    if (ImGui.Checkbox(EnduranceStrings.EnableEnduranceMode, ref enable))
+                using (Widgets.Card("enduranceAutomation"))
+                {
+                    Widgets.SectionHeader(FontAwesomeIcon.Robot, SettingsStrings.Automation);
+
+                    bool repairs = P.Config.Repair;
+                    if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticRepairs, ref repairs))
                     {
-                        ToggleEndurance(enable);
+                        P.Config.Repair = repairs;
+                        P.Config.Save();
                     }
-
-                    if (!CraftingListFunctions.HasItemsForRecipe(RecipeID))
+                    ImGuiComponents.HelpMarker(string.Format(CommonStrings.IfEnabledArtisanWillAutomaticallyRepairYour, RepairManager.GetMinEquippedPercent(), RepairManager.GetNPCRepairPrice()));
+                    if (P.Config.Repair)
                     {
-                        ImGui.EndDisabled();
-
-                        if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                        using (SubOption())
                         {
-                            ImGui.BeginTooltip();
-                            ImGui.Text(EnduranceStrings.YouCannotStartEnduranceAsYouDo);
-                            ImGui.EndTooltip();
+                            ImGui.SetNextItemWidth(MathF.Min(Theme.Px(260f), ImGui.GetContentRegionAvail().X));
+                            int percent = P.Config.RepairPercent;
+                            if (ImGui.SliderInt("##repairp", ref percent, 10, 100, $"%d%%"))
+                            {
+                                P.Config.RepairPercent = percent;
+                                P.Config.Save();
+                            }
                         }
                     }
 
-                    ImGuiComponents.HelpMarker(EnduranceStrings.InOrderToBeginEnduranceModeCrafting);
-
-                    ImGuiEx.Text(string.Format(EnduranceStrings.RecipeNameAndJob, RecipeName, RecipeID != 0 ? $"({LuminaSheets.ClassJobSheet[LuminaSheets.RecipeSheet[RecipeID].CraftType.RowId + 8].Abbreviation})" : ""));
-                }
-
-                bool repairs = P.Config.Repair;
-                if (ImGui.Checkbox(CommonStrings.AutomaticRepairs, ref repairs))
-                {
-                    P.Config.Repair = repairs;
-                    P.Config.Save();
-                }
-                ImGuiComponents.HelpMarker(string.Format(CommonStrings.IfEnabledArtisanWillAutomaticallyRepairYour, RepairManager.GetMinEquippedPercent(), RepairManager.GetNPCRepairPrice()));
-                if (P.Config.Repair)
-                {
-                    //ImGui.SameLine();
-                    ImGui.PushItemWidth(200);
-                    int percent = P.Config.RepairPercent;
-                    if (ImGui.SliderInt("##repairp", ref percent, 10, 100, $"%d%%"))
+                    var materiaUnlocked = CharacterInfo.MateriaExtractionUnlocked();
+                    using (ImRaii.Disabled(!materiaUnlocked))
                     {
-                        P.Config.RepairPercent = percent;
+                        bool materia = P.Config.Materia;
+                        if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticallyExtractMateria, ref materia))
+                        {
+                            P.Config.Materia = materia;
+                            P.Config.Save();
+                        }
+                    }
+                    ImGuiComponents.HelpMarker(materiaUnlocked
+                        ? CommonStrings.WillAutomaticallyExtractMateriaFromAnyEquipped
+                        : CommonStrings.ThisCharacterHasNotUnlockedMateriaExtraction);
+
+                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.UseQuickSynthesisWherePossible, ref P.Config.QuickSynthMode))
+                    {
+                        P.Config.Save();
+                    }
+
+                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.MaxQuantityMode, ref P.Config.MaxQuantityMode))
+                    {
+                        P.Config.Save();
+                    }
+                    ImGuiComponents.HelpMarker(EnduranceStrings.WillSetIngredientsForYouToMaximise);
+                }
+
+                using (Widgets.Card("enduranceLimits"))
+                {
+                    Widgets.SectionHeader(FontAwesomeIcon.StopCircle, SettingsStrings.Misc);
+
+                    Widgets.ToggleSwitchLabeled(EnduranceStrings.CraftOnlyXTimes, ref P.Config.CraftingX);
+                    if (P.Config.CraftingX)
+                    {
+                        using (SubOption())
+                        {
+                            ImGui.AlignTextToFramePadding();
+                            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                            ImGui.TextUnformatted(EnduranceStrings.NumberOfTimes);
+                            ImGui.PopStyleColor();
+                            ImGui.SameLine();
+                            ImGui.SetNextItemWidth(MathF.Min(Theme.Px(160f), ImGui.GetContentRegionAvail().X));
+                            if (ImGui.InputInt("###TimesRepeat", ref P.Config.CraftX))
+                            {
+                                if (P.Config.CraftX < 0)
+                                    P.Config.CraftX = 0;
+                            }
+                        }
+                    }
+
+                    bool stopIfFail = P.Config.EnduranceStopFail;
+                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.DisableEnduranceModeUponFailedCraft, ref stopIfFail))
+                    {
+                        P.Config.EnduranceStopFail = stopIfFail;
+                        P.Config.Save();
+                    }
+
+                    bool stopIfNQ = P.Config.EnduranceStopNQ;
+                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.DisableEnduranceModeUponCraftingAnNQ, ref stopIfNQ))
+                    {
+                        P.Config.EnduranceStopNQ = stopIfNQ;
+                        P.Config.Save();
+                    }
+
+                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.ExitCraftingStanceAfterCompletion, ref P.Config.ExitCraftStanceEndurance))
+                    {
                         P.Config.Save();
                     }
                 }
+            }
+            catch { }
+        }
 
-                if (!CharacterInfo.MateriaExtractionUnlocked())
-                    ImGui.BeginDisabled();
+        /// <summary>Indents a control so it sits under the label of the toggle above it; dispose to undo.</summary>
+        private static IDisposable SubOption() =>
+            ImRaii.PushIndent(ImGui.GetFrameHeight() * 0.8f * 1.8f + Theme.Px(Theme.Space.Sm), false);
 
-                bool materia = P.Config.Materia;
-                if (ImGui.Checkbox(CommonStrings.AutomaticallyExtractMateria, ref materia))
+        /// <summary>
+        ///     The selected recipe and the main on/off switch. Tinted red with nothing selected, and ringed
+        ///     with the accent gradient while Endurance is running.
+        /// </summary>
+        private static void DrawStatusCard()
+        {
+            if (RecipeID == 0)
+            {
+                using (Widgets.Card("enduranceStatus", Theme.Space.Md, Theme.Danger with { W = 0.10f }, Theme.Danger with { W = 0.40f }, raised: false))
                 {
-                    P.Config.Materia = materia;
-                    P.Config.Save();
-                }
-
-                if (!CharacterInfo.MateriaExtractionUnlocked())
-                {
-                    ImGui.EndDisabled();
-
-                    ImGuiComponents.HelpMarker(CommonStrings.ThisCharacterHasNotUnlockedMateriaExtraction);
-                }
-                else
-                    ImGuiComponents.HelpMarker(CommonStrings.WillAutomaticallyExtractMateriaFromAnyEquipped);
-
-                ImGui.Checkbox(EnduranceStrings.CraftOnlyXTimes, ref P.Config.CraftingX);
-                if (P.Config.CraftingX)
-                {
-                    ImGui.Text(EnduranceStrings.NumberOfTimes);
-                    ImGui.SameLine();
-                    ImGui.PushItemWidth(200);
-                    if (ImGui.InputInt("###TimesRepeat", ref P.Config.CraftX))
+                    using (ImRaii.PushColor(ImGuiCol.Text, Theme.Danger))
                     {
-                        if (P.Config.CraftX < 0)
-                            P.Config.CraftX = 0;
+                        using (ImRaii.PushFont(UiBuilder.IconFont))
+                            ImGui.TextUnformatted(FontAwesomeIcon.ExclamationTriangle.ToIconString());
+                        ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                        ImGui.TextUnformatted(EnduranceStrings.NoRecipeSelected);
+                    }
+                    ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                    ImGui.TextWrapped(EnduranceStrings.InOrderToBeginEnduranceModeCrafting);
+                    ImGui.PopStyleColor();
+                }
+                return;
+            }
+
+            using (Widgets.Card("enduranceStatus", Theme.Space.Lg))
+            {
+                // Recipe name with its job as a badge
+                using (ImRaii.PushFont(UiBuilder.IconFont))
+                using (ImRaii.PushColor(ImGuiCol.Text, Theme.Accent))
+                    ImGui.TextUnformatted(FontAwesomeIcon.Hammer.ToIconString());
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                ImGui.TextUnformatted(string.Format(EnduranceStrings.RecipeNameAndJob, RecipeName, "").TrimEnd());
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                ImGui.SetCursorPosY(ImGui.GetCursorPosY() - Theme.Px(2f));
+                Widgets.Badge(LuminaSheets.ClassJobSheet[LuminaSheets.RecipeSheet[RecipeID].CraftType.RowId + 8].Abbreviation.ToString());
+
+                ImGui.Spacing();
+                ImGui.Separator();
+                ImGui.Spacing();
+
+                var hasItems = CraftingListFunctions.HasItemsForRecipe(RecipeID);
+                using (ImRaii.Disabled(!hasItems))
+                {
+                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.EnableEnduranceMode, ref enable))
+                    {
+                        ToggleEndurance(enable);
                     }
                 }
 
-                if (ImGui.Checkbox(EnduranceStrings.UseQuickSynthesisWherePossible, ref P.Config.QuickSynthMode))
+                if (!hasItems && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 {
-                    P.Config.Save();
+                    ImGui.BeginTooltip();
+                    ImGui.Text(EnduranceStrings.YouCannotStartEnduranceAsYouDo);
+                    ImGui.EndTooltip();
                 }
 
-                bool stopIfFail = P.Config.EnduranceStopFail;
-                if (ImGui.Checkbox(EnduranceStrings.DisableEnduranceModeUponFailedCraft, ref stopIfFail))
+                ImGuiComponents.HelpMarker(EnduranceStrings.InOrderToBeginEnduranceModeCrafting);
+
+                if (!hasItems)
                 {
-                    P.Config.EnduranceStopFail = stopIfFail;
-                    P.Config.Save();
+                    ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
+                    ImGui.TextWrapped(EnduranceStrings.YouCannotStartEnduranceAsYouDo);
+                    ImGui.PopStyleColor();
                 }
 
-                bool stopIfNQ = P.Config.EnduranceStopNQ;
-                if (ImGui.Checkbox(EnduranceStrings.DisableEnduranceModeUponCraftingAnNQ, ref stopIfNQ))
-                {
-                    P.Config.EnduranceStopNQ = stopIfNQ;
-                    P.Config.Save();
-                }
-
-                if (ImGui.Checkbox(EnduranceStrings.MaxQuantityMode, ref P.Config.MaxQuantityMode))
-                {
-                    P.Config.Save();
-                }
-
-                ImGuiComponents.HelpMarker(EnduranceStrings.WillSetIngredientsForYouToMaximise);
-
-                if (ImGui.Checkbox(EnduranceStrings.ExitCraftingStanceAfterCompletion, ref P.Config.ExitCraftStanceEndurance))
-                {
-                    P.Config.Save();
-                }
+                // Running: an accent ring around the card, easing in and out
+                var running = Anim.Ease(ImGui.GetID("###enduranceRunning"), Enable ? 1f : 0f, 8f);
+                var min = ImGui.GetWindowPos();
+                Widgets.GradientOutline(min, min + ImGui.GetWindowSize(), Theme.Px(Theme.Radius.Md), Theme.Px(2f), running);
             }
-            catch { }
         }
 
         internal static void DrawRecipeData()

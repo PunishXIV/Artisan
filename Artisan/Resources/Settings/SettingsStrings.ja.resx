@@ -151,9 +151,6 @@
   <data name="DisableContextMenuOptions" xml:space="preserve">
     <value>コンテキストメニューの項目を無効にする</value>
   </data>
-  <data name="DisableCustomTheme" xml:space="preserve">
-    <value>カスタムテーマを無効にする</value>
-  </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
     <value>コンテンツファインダーの突入準備が完了したら、エンデュランスを無効にしてリストを一時停止する</value>
   </data>
@@ -340,9 +337,6 @@
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>ソルバーが [s!Observe] を使う場面では、常に [s!CarefulObservation] を使用します。</value>
   </data>
-  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
-    <value>スクリプトソルバー設定 (現在無効)</value>
-  </data>
   <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
     <value>リストに追加した新しいアイテムを簡易製作に設定する</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade] は、最適な場面ではこの設定に関係なく使用されます。</value>
-  </data>
-  <data name="ThemeCopiedToClipboard" xml:space="preserve">
-    <value>テーマをクリップボードにコピーしました</value>
   </data>
   <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
     <value>レシピやアイテムを右クリックするか□ボタンを押したときに表示される、Artisanが追加した項目です。</value>

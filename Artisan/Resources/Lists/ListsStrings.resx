@@ -593,4 +593,136 @@ This will also adjust the ingredient table's remaining column and colour validat
   <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
     <value>You have turned off Allagan Tools integration.</value>
   </data>
+  <data name="NewList" xml:space="preserve">
+    <value>New List</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>Duplicate</value>
+  </data>
+  <data name="DeleteListHoldCtrl" xml:space="preserve">
+    <value>Delete List (Hold Ctrl)</value>
+  </data>
+  <data name="XCopy" xml:space="preserve">
+    <value>{0} (Copy)</value>
+  </data>
+  <data name="StateMissing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="StateCraftable" xml:space="preserve">
+    <value>Craftable</value>
+  </data>
+  <data name="SourceFishing" xml:space="preserve">
+    <value>Fishing</value>
+  </data>
+  <data name="SourceVendor" xml:space="preserve">
+    <value>Vendor</value>
+  </data>
+  <data name="SourceMonsterDrop" xml:space="preserve">
+    <value>Monster Drop</value>
+  </data>
+  <data name="SourceUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="SectionNothingNeeded" xml:space="preserve">
+    <value>Nothing more needed</value>
+  </data>
+  <data name="XOfYCovered" xml:space="preserve">
+    <value>{0} of {1} ingredients covered</value>
+  </data>
+  <data name="SectionCraftedByList" xml:space="preserve">
+    <value>Crafted by this list</value>
+  </data>
+  <data name="SectionNotOnList" xml:space="preserve">
+    <value>Not on this list</value>
+  </data>
+  <data name="NotOnListHelp" xml:space="preserve">
+    <value>These items are crafted but you do not have them on your list to make. The list will stop when it reaches a craft that needs them, unless you get them yourself or add them as sub-crafts.</value>
+  </data>
+  <data name="AddAsSubcraft" xml:space="preserve">
+    <value>Add as sub-craft</value>
+  </data>
+  <data name="AddAllAsSubcrafts" xml:space="preserve">
+    <value>Add all as sub-crafts</value>
+  </data>
+  <data name="AddMissingCrafts" xml:space="preserve">
+    <value>Add the missing crafts</value>
+  </data>
+  <data name="AlsoNeedsX" xml:space="preserve">
+    <value>Crafting these uses: {0}</value>
+  </data>
+  <data name="ListCraftsX" xml:space="preserve">
+    <value>List crafts {0}</value>
+  </data>
+  <data name="ShortByX" xml:space="preserve">
+    <value>Short by {0}</value>
+  </data>
+  <data name="SubcraftsAddedToList" xml:space="preserve">
+    <value>Sub-crafts added to the list</value>
+  </data>
+  <data name="PreflightTitle" xml:space="preserve">
+    <value>This list may stop early</value>
+  </data>
+  <data name="PreflightIntro" xml:space="preserve">
+    <value>Some crafts on this list need items that you don't have enough of and that the list doesn't make:</value>
+  </data>
+  <data name="StartAnyway" xml:space="preserve">
+    <value>Start anyway</value>
+  </data>
+  <data name="AddThemToTheList" xml:space="preserve">
+    <value>Add them to the list</value>
+  </data>
+  <data name="PreflightCraftedHeading" xml:space="preserve">
+    <value>Crafted items the list doesn't make</value>
+  </data>
+  <data name="PreflightMaterialsHeading" xml:space="preserve">
+    <value>Materials you need to obtain</value>
+  </data>
+  <data name="SectionSupplied" xml:space="preserve">
+    <value>Supplying yourself</value>
+  </data>
+  <data name="SupplyMyself" xml:space="preserve">
+    <value>I'll supply this myself</value>
+  </data>
+  <data name="SupplyTheseMyself" xml:space="preserve">
+    <value>I'll supply these myself</value>
+  </data>
+  <data name="StopSupplyingMyself" xml:space="preserve">
+    <value>Stop supplying this myself</value>
+  </data>
+  <data name="SuppliedHelp" xml:space="preserve">
+    <value>You've marked these as items you'll get yourself, so the list isn't expected to craft them.</value>
+  </data>
+  <data name="PreflightRestockFixes" xml:space="preserve">
+    <value>Your retainers hold everything that's missing. Restocking will fix this.</value>
+  </data>
+  <data name="PreflightRestockHelps" xml:space="preserve">
+    <value>Your retainers hold some of what's missing. Restocking will help, but won't cover everything.</value>
+  </data>
+  <data name="RetainersHoldX" xml:space="preserve">
+    <value>Retainers hold {0}</value>
+  </data>
+  <data name="PreflightNeedBell" xml:space="preserve">
+    <value>Stand by a summoning bell to restock.</value>
+  </data>
+  <data name="BellPromptTitle" xml:space="preserve">
+    <value>Summoning bell</value>
+  </data>
+  <data name="BellPromptText" xml:space="preserve">
+    <value>You're not close enough to a summoning bell to restock. The nearest one is {0} yalms away. Walk to it and restock?</value>
+  </data>
+  <data name="WalkThere" xml:space="preserve">
+    <value>Walk there</value>
+  </data>
+  <data name="WalkingToBell" xml:space="preserve">
+    <value>Walking to the summoning bell...</value>
+  </data>
+  <data name="CouldNotReachBell" xml:space="preserve">
+    <value>Couldn't reach the summoning bell.</value>
+  </data>
+  <data name="RestockCoversThis" xml:space="preserve">
+    <value>Restocking covers this</value>
+  </data>
+  <data name="RestockLeavesXShort" xml:space="preserve">
+    <value>Restocking leaves {0} short</value>
+  </data>
 </root>

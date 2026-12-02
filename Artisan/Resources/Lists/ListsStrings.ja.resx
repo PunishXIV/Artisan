@@ -593,4 +593,136 @@
   <data name="YouHaveTurnedOffAllaganToolsIntegration" xml:space="preserve">
     <value>Allagan Toolsとの連携をオフにしています。</value>
   </data>
+  <data name="NewList" xml:space="preserve">
+    <value>新規リスト</value>
+  </data>
+  <data name="Duplicate" xml:space="preserve">
+    <value>複製</value>
+  </data>
+  <data name="DeleteListHoldCtrl" xml:space="preserve">
+    <value>リストを削除 (Ctrl長押し)</value>
+  </data>
+  <data name="XCopy" xml:space="preserve">
+    <value>{0} (コピー)</value>
+  </data>
+  <data name="StateMissing" xml:space="preserve">
+    <value>不足</value>
+  </data>
+  <data name="StateCraftable" xml:space="preserve">
+    <value>製作可能</value>
+  </data>
+  <data name="SourceFishing" xml:space="preserve">
+    <value>釣り</value>
+  </data>
+  <data name="SourceVendor" xml:space="preserve">
+    <value>ショップ</value>
+  </data>
+  <data name="SourceMonsterDrop" xml:space="preserve">
+    <value>モンスタードロップ</value>
+  </data>
+  <data name="SourceUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="SectionNothingNeeded" xml:space="preserve">
+    <value>入手不要</value>
+  </data>
+  <data name="XOfYCovered" xml:space="preserve">
+    <value>素材 {1} 種中 {0} 種を確保</value>
+  </data>
+  <data name="SectionCraftedByList" xml:space="preserve">
+    <value>このリストで製作</value>
+  </data>
+  <data name="SectionNotOnList" xml:space="preserve">
+    <value>リストにない中間素材</value>
+  </data>
+  <data name="NotOnListHelp" xml:space="preserve">
+    <value>これらは製作品ですが、製作対象としてリストに入っていません。自分で用意するか中間素材として追加しない限り、必要とする製作に到達した時点でリストは停止します。</value>
+  </data>
+  <data name="AddAsSubcraft" xml:space="preserve">
+    <value>中間素材として追加</value>
+  </data>
+  <data name="AddAllAsSubcrafts" xml:space="preserve">
+    <value>すべて中間素材として追加</value>
+  </data>
+  <data name="AddMissingCrafts" xml:space="preserve">
+    <value>不足分の製作を追加</value>
+  </data>
+  <data name="AlsoNeedsX" xml:space="preserve">
+    <value>製作に必要な素材: {0}</value>
+  </data>
+  <data name="ListCraftsX" xml:space="preserve">
+    <value>リストで {0} 個製作</value>
+  </data>
+  <data name="ShortByX" xml:space="preserve">
+    <value>{0} 個不足</value>
+  </data>
+  <data name="SubcraftsAddedToList" xml:space="preserve">
+    <value>中間素材をリストに追加しました</value>
+  </data>
+  <data name="PreflightTitle" xml:space="preserve">
+    <value>リストが途中で停止する可能性があります</value>
+  </data>
+  <data name="PreflightIntro" xml:space="preserve">
+    <value>このリストの一部の製作には、所持数が足りず、リストでも作られないアイテムが必要です:</value>
+  </data>
+  <data name="StartAnyway" xml:space="preserve">
+    <value>このまま開始</value>
+  </data>
+  <data name="AddThemToTheList" xml:space="preserve">
+    <value>リストに追加</value>
+  </data>
+  <data name="PreflightCraftedHeading" xml:space="preserve">
+    <value>リストで作られない製作品</value>
+  </data>
+  <data name="PreflightMaterialsHeading" xml:space="preserve">
+    <value>入手が必要な素材</value>
+  </data>
+  <data name="SectionSupplied" xml:space="preserve">
+    <value>自分で用意</value>
+  </data>
+  <data name="SupplyMyself" xml:space="preserve">
+    <value>自分で用意する</value>
+  </data>
+  <data name="SupplyTheseMyself" xml:space="preserve">
+    <value>これらは自分で用意する</value>
+  </data>
+  <data name="StopSupplyingMyself" xml:space="preserve">
+    <value>自分で用意するのをやめる</value>
+  </data>
+  <data name="SuppliedHelp" xml:space="preserve">
+    <value>自分で用意するとマークしたアイテムです。リストでは製作されません。</value>
+  </data>
+  <data name="PreflightRestockFixes" xml:space="preserve">
+    <value>不足分はすべてリテイナーが所持しています。補充すれば解決します。</value>
+  </data>
+  <data name="PreflightRestockHelps" xml:space="preserve">
+    <value>不足分の一部はリテイナーが所持しています。補充すれば減りますが、すべては揃いません。</value>
+  </data>
+  <data name="RetainersHoldX" xml:space="preserve">
+    <value>リテイナー所持: {0}</value>
+  </data>
+  <data name="PreflightNeedBell" xml:space="preserve">
+    <value>補充するにはリテイナーベルの近くに立ってください。</value>
+  </data>
+  <data name="BellPromptTitle" xml:space="preserve">
+    <value>リテイナーベル</value>
+  </data>
+  <data name="BellPromptText" xml:space="preserve">
+    <value>補充するにはリテイナーベルから離れすぎています。最寄りのベルまで {0} ヤルムです。移動して補充しますか？</value>
+  </data>
+  <data name="WalkThere" xml:space="preserve">
+    <value>移動する</value>
+  </data>
+  <data name="WalkingToBell" xml:space="preserve">
+    <value>リテイナーベルへ移動中...</value>
+  </data>
+  <data name="CouldNotReachBell" xml:space="preserve">
+    <value>リテイナーベルに到達できませんでした。</value>
+  </data>
+  <data name="RestockCoversThis" xml:space="preserve">
+    <value>補充で足ります</value>
+  </data>
+  <data name="RestockLeavesXShort" xml:space="preserve">
+    <value>補充後も {0} 個不足</value>
+  </data>
 </root>

@@ -83,23 +83,9 @@ namespace Artisan.UI
             return crafting || waitingForRaph;
         }
 
-        public override void PreDraw()
-        {
-            if (!P.Config.DisableTheme)
-            {
-                P.Style.Push();
-                P.StylePushed = true;
-            }
-        }
+        public override void PreDraw() => Theme.PushForWindow();
 
-        public override void PostDraw()
-        {
-            if (P.StylePushed)
-            {
-                P.Style.Pop();
-                P.StylePushed = false;
-            }
-        }
+        public override void PostDraw() => Theme.PopForWindow();
 
         public override void Draw()
         {
@@ -136,7 +122,7 @@ namespace Artisan.UI
                 }
 
                 bool autoMode = P.Config.AutoMode;
-                if (ImGui.Checkbox(CommonStrings.AutoActionMode, ref autoMode))
+                if (Widgets.ToggleSwitchLabeled(CommonStrings.AutoActionMode, ref autoMode))
                 {
                     P.Config.AutoMode = autoMode;
                     P.Config.Save();
@@ -168,7 +154,7 @@ namespace Artisan.UI
                 }
 
                 if (!Endurance.Enable && Crafting.IsTrial)
-                    ImGui.Checkbox(CraftingStrings.TrialCraftRepeat, ref RepeatTrial);
+                    Widgets.ToggleSwitchLabeled(CraftingStrings.TrialCraftRepeat, ref RepeatTrial);
 
                 if (CraftingProcessor.ActiveSolver)
                 {

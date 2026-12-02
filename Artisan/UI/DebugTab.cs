@@ -52,8 +52,8 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.Checkbox("Debug logging", ref Debug);
-                ImGui.Checkbox("Track expert conditions", ref P.Config.DebugTrackConditionData);
+                Widgets.ToggleSwitchLabeled("Debug logging", ref Debug);
+                Widgets.ToggleSwitchLabeled("Track expert conditions", ref P.Config.DebugTrackConditionData);
                 if (ImGui.CollapsingHeader("Crafter's food"))
                 {
                     foreach (var x in ConsumableChecker.GetFood())

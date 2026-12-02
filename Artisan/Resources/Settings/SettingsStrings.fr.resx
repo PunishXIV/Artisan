@@ -151,9 +151,6 @@
   <data name="DisableContextMenuOptions" xml:space="preserve">
     <value>Désactiver les options du menu contextuel</value>
   </data>
-  <data name="DisableCustomTheme" xml:space="preserve">
-    <value>Désactiver le thème personnalisé</value>
-  </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
     <value>Désactiver Endurance et mettre les listes en pause lorsque l'outil de mission est prêt</value>
   </data>
@@ -340,9 +337,6 @@
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>[s!CarefulObservation] sera utilisé chaque fois que le solveur utiliserait [s!Observe].</value>
   </data>
-  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
-    <value>Paramètres du solveur de scripts (actuellement désactivé)</value>
-  </data>
   <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
     <value>Définir les nouveaux objets ajoutés à la liste en synthèse rapide</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade] sera utilisé dans tous les cas lorsque c'est optimal.</value>
-  </data>
-  <data name="ThemeCopiedToClipboard" xml:space="preserve">
-    <value>Thème copié dans le presse-papiers</value>
   </data>
   <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
     <value>Ce sont les options ajoutées par Artisan lorsque vous faites un clic droit ou appuyez sur carré sur une recette ou un objet.</value>

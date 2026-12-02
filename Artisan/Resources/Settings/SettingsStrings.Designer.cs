@@ -340,15 +340,6 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disable Custom Theme.
-        /// </summary>
-        internal static string DisableCustomTheme {
-            get {
-                return ResourceManager.GetString("DisableCustomTheme", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Disable Endurance and pause lists when Duty Finder is ready.
         /// </summary>
         internal static string DisableEnduranceAndPauseListsWhenDuty {
@@ -907,15 +898,6 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Script Solver Settings (Currently Disabled).
-        /// </summary>
-        internal static string ScriptSolverSettingsCurrentlyDisabled {
-            get {
-                return ResourceManager.GetString("ScriptSolverSettingsCurrentlyDisabled", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Set new items added to list as Quick Synth.
         /// </summary>
         internal static string SetNewItemsAddedToListAs2 {
@@ -1057,15 +1039,6 @@ namespace Artisan.Resources.Settings {
         internal static string STricksOfTradeWillBeUsedRegardlessWhen {
             get {
                 return ResourceManager.GetString("STricksOfTradeWillBeUsedRegardlessWhen", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Theme copied to clipboard.
-        /// </summary>
-        internal static string ThemeCopiedToClipboard {
-            get {
-                return ResourceManager.GetString("ThemeCopiedToClipboard", resourceCulture);
             }
         }
         

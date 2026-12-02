@@ -3,6 +3,8 @@ using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
+using Dalamud.Interface.Utility.Raii;
+using Dalamud.Interface;
 using Dalamud.Bindings.ImGui;
 using ECommons;
 using ECommons.DalamudServices;
@@ -39,85 +41,257 @@ namespace Artisan.UI
         {
             try
             {
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
                 ImGui.TextWrapped(MacrosStrings.ThisTabWillAllowYouToAdd);
-                ImGui.Separator();
+                ImGui.PopStyleColor();
+                ImGui.Spacing();
 
                 if (Svc.ClientState.IsLoggedIn && Crafting.CurState is not Crafting.State.IdleNormal and not Crafting.State.IdleBetween)
                 {
-                    ImGui.Text(CommonStrings.CraftingInProgressMacroSettingsWillBe);
+                    using (Widgets.Card("macrosBusy", Theme.Space.Md, Theme.Warning with { W = 0.08f }, Theme.Warning with { W = 0.35f }, raised: false))
+                    {
+                        using (ImRaii.PushColor(ImGuiCol.Text, Theme.Warning))
+                        using (ImRaii.PushFont(UiBuilder.IconFont))
+                            ImGui.TextUnformatted(FontAwesomeIcon.Hammer.ToIconString());
+                        ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                        ImGui.TextWrapped(CommonStrings.CraftingInProgressMacroSettingsWillBe);
+                    }
                     return;
                 }
-                ImGui.Spacing();
-                if (ImGui.Button(MacrosStrings.ImportMacroFromClipboard))
-                    OpenMacroNamePopup(MacroNameUse.FromClipboard);
 
-                if (ImGui.Button(MacrosStrings.ImportMacroFromClipboardArtisanExport))
+                // Create / import. The name popups are opened and drawn inside the same card: a popup only
+                // opens from the window that asked for it.
+                using (Widgets.Card("macrosActions"))
                 {
-                    try
+                    var labels = new[] { MacrosStrings.NewMacro, MacrosStrings.ImportMacroFromClipboard, MacrosStrings.ImportMacroFromClipboardArtisanExport };
+                    var icons = new[] { FontAwesomeIcon.Plus, FontAwesomeIcon.Clipboard, FontAwesomeIcon.FileImport };
+                    var gap = ImGui.GetStyle().ItemSpacing.X;
+                    var avail = ImGui.GetContentRegionAvail().X;
+                    var widest = labels.Max(l => ImGui.CalcTextSize(l).X) + Theme.Px(22f) + Theme.Px(Theme.Space.Sm) + Theme.Px(Theme.Space.Lg) * 2f;
+                    var perRow = Math.Clamp((int)((avail + gap) / (widest + gap)), 1, 3);
+                    var width = (avail - gap * (perRow - 1)) / perRow;
+
+                    for (var i = 0; i < labels.Length; i++)
                     {
-                        var import = JsonConvert.DeserializeObject<MacroSolverSettings.Macro>(ImGui.GetClipboardText());
-                        if (import != null)
+                        if (i % perRow != 0) ImGui.SameLine(0, gap);
+                        if (!ActionButton($"###macroAction{i}", icons[i], labels[i], width, primary: i == 0))
+                            continue;
+
+                        switch (i)
                         {
-                            P.Config.MacroSolverConfig.AddNewMacro(import);
-                            P.Config.Save();
+                            case 0:
+                                OpenMacroNamePopup(MacroNameUse.NewMacro);
+                                break;
+                            case 1:
+                                OpenMacroNamePopup(MacroNameUse.FromClipboard);
+                                break;
+                            case 2:
+                                try
+                                {
+                                    var import = JsonConvert.DeserializeObject<MacroSolverSettings.Macro>(ImGui.GetClipboardText());
+                                    if (import != null)
+                                    {
+                                        P.Config.MacroSolverConfig.AddNewMacro(import);
+                                        P.Config.Save();
+                                    }
+                                }
+                                catch (Exception ex)
+                                {
+                                    ex.Log();
+                                    Notify.Error(MacrosStrings.UnableToImport);
+                                }
+                                break;
                         }
                     }
-                    catch (Exception ex)
-                    {
-                        ex.Log();
-                        Notify.Error(MacrosStrings.UnableToImport);
-                    }
+
+                    DrawMacroNamePopup(MacroNameUse.FromClipboard);
+                    DrawMacroNamePopup(MacroNameUse.NewMacro);
                 }
 
-                if (ImGui.Button(MacrosStrings.NewMacro))
-                    OpenMacroNamePopup(MacroNameUse.NewMacro);
+                var macros = P.Config.MacroSolverConfig.Macros;
+                if (macros.Count == 0)
+                    return;
 
-                DrawMacroNamePopup(MacroNameUse.FromClipboard);
-                DrawMacroNamePopup(MacroNameUse.NewMacro);
+                if (macros.Count <= 1)
+                    reorderMode = false;
 
-                if (P.Config.MacroSolverConfig.Macros.Count > 0)
+                // List header: what clicking does, how many there are, and the reorder switch
+                ImGui.Spacing();
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted(reorderMode ? MacrosStrings.ReorderMode : MacrosStrings.MacroEditorSelect);
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (ImGui.GetFrameHeight() - ImGui.GetTextLineHeight() - Theme.Px(4f)) / 2f);
+                var term = search.Trim();
+                var shown = term.Length == 0 ? macros.Count : macros.Count(m => Matches(m, term));
+                Widgets.Badge(term.Length == 0 ? macros.Count.ToString() : $"{shown} / {macros.Count}", term.Length == 0 ? null : Theme.Info);
+
+                // Search by name or ID. Reordering needs the whole list in view, so it is off while searching.
+                Widgets.SearchBox("###macroSearch", CommonStrings.Search, ref search, ImGui.GetContentRegionAvail().X, 100);
+                if (macros.Count > 1 && term.Length == 0)
+                    Widgets.ToggleSwitchLabeled(MacrosStrings.ReorderModeClickAndDragToReorder, ref reorderMode);
+                else
+                    reorderMode = false;
+                Theme.GradientDivider();
+
+                using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, Theme.Px(Theme.Space.Xs))))
                 {
-                    if (P.Config.MacroSolverConfig.Macros.Count > 1)
-                        ImGui.Checkbox(MacrosStrings.ReorderModeClickAndDragToReorder, ref reorderMode);
-                    else
-                        reorderMode = false;
-
-                    if (reorderMode)
-                        ImGuiEx.CenterColumnText(MacrosStrings.ReorderMode);
-                    else
-                        ImGuiEx.CenterColumnText(MacrosStrings.MacroEditorSelect);
-
-                    if (ImGui.BeginChild("##selector", new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetContentRegionAvail().Y), true))
+                    for (int i = 0; i < macros.Count; i++)
                     {
-                        for (int i = 0; i < P.Config.MacroSolverConfig.Macros.Count; i++)
+                        var m = macros[i];
+                        if (term.Length > 0 && !Matches(m, term))
+                            continue;
+
+                        var selected = MacroRow(m, reorderMode);
+
+                        if (ImGui.IsItemActive() && !ImGui.IsItemHovered() && reorderMode)
                         {
-                            var m = P.Config.MacroSolverConfig.Macros[i];
-                            int cpCost = GetCPCost(m);
-                            var selected = ImGui.Selectable(string.Format(MacrosStrings.XCPCostXIDX, m.Name, cpCost, m.ID) + $"###{m.ID}");
-
-                            if (ImGui.IsItemActive() && !ImGui.IsItemHovered() && reorderMode)
+                            int i_next = i + (ImGui.GetMouseDragDelta(ImGuiMouseButton.Left).Y < 0f ? -1 : 1);
+                            if (i_next >= 0 && i_next < macros.Count)
                             {
-                                int i_next = i + (ImGui.GetMouseDragDelta(ImGuiMouseButton.Left).Y < 0f ? -1 : 1);
-                                if (i_next >= 0 && i_next < P.Config.MacroSolverConfig.Macros.Count)
-                                {
-                                    P.Config.MacroSolverConfig.Macros[i] = P.Config.MacroSolverConfig.Macros[i_next];
-                                    P.Config.MacroSolverConfig.Macros[i_next] = m;
-                                    P.Config.Save();
-                                    ImGui.ResetMouseDragDelta();
-                                }
-                            }
-
-                            if (selected && !reorderMode && !P.ws.Windows.Any(x => x.WindowName.Contains(m.ID.ToString())))
-                            {
-                                new MacroEditor(m);
+                                macros[i] = macros[i_next];
+                                macros[i_next] = m;
+                                P.Config.Save();
+                                ImGui.ResetMouseDragDelta();
                             }
                         }
 
+                        if (selected && !reorderMode && !P.ws.Windows.Any(x => x.WindowName.Contains(m.ID.ToString())))
+                        {
+                            new MacroEditor(m);
+                        }
                     }
-                    ImGui.EndChild();
                 }
             }
             catch { }
+        }
+
+        private static string search = string.Empty;
+
+        private static bool Matches(MacroSolverSettings.Macro macro, string term)
+            => (macro.Name ?? string.Empty).Contains(term, StringComparison.CurrentCultureIgnoreCase)
+               || macro.ID.ToString().Contains(term, StringComparison.Ordinal);
+
+        /// <summary>A button with an icon before its label. The primary one is tinted with the accent.</summary>
+        internal static bool ActionButton(string id, FontAwesomeIcon icon, string label, float width, bool primary)
+        {
+            var size = new Vector2(width, Theme.Px(34f));
+            var pos = ImGui.GetCursorScreenPos();
+            var clicked = ImGui.InvisibleButton(id, size);
+            var hovered = ImGui.IsItemHovered();
+            var held = ImGui.IsItemActive();
+            if (hovered) ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            var hoverT = Anim.ForItem(Anim.Hover, hovered);
+
+            var draw = ImGui.GetWindowDrawList();
+            var rounding = Theme.Px(Theme.Radius.Md);
+            Vector4 fg;
+            if (primary)
+            {
+                // A soft accent tint with an accent edge and text, rather than a solid block of colour
+                var fill = Theme.Accent with { W = held ? 0.30f : 0.14f + 0.10f * hoverT };
+                draw.AddRectFilled(pos, pos + size, Theme.U32(Theme.ButtonBg), rounding);
+                draw.AddRectFilled(pos, pos + size, Theme.U32(fill), rounding);
+                draw.AddRect(pos, pos + size, Theme.U32(Theme.Accent with { W = 0.45f + 0.35f * hoverT }), rounding, ImDrawFlags.None, 1f);
+                fg = Theme.Lerp(Theme.Accent, Theme.AccentHover, hoverT);
+            }
+            else
+            {
+                draw.AddRectFilled(pos, pos + size, Theme.U32(held ? Theme.ButtonActive : Theme.Lerp(Theme.ButtonBg, Theme.ButtonHover, hoverT)), rounding);
+                draw.AddRect(pos, pos + size, Theme.U32(Theme.BorderStrong), rounding, ImDrawFlags.None, 1f);
+                fg = Theme.Text;
+            }
+
+            var glyph = icon.ToIconString();
+            Vector2 glyphSize;
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+                glyphSize = ImGui.CalcTextSize(glyph);
+            var textSize = ImGui.CalcTextSize(label);
+            var gap = Theme.Px(Theme.Space.Sm);
+            var x = pos.X + MathF.Max(Theme.Px(Theme.Space.Sm), (size.X - glyphSize.X - gap - textSize.X) / 2f);
+
+            draw.PushClipRect(pos, pos + size, true);
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+                draw.AddText(new Vector2(x, pos.Y + (size.Y - glyphSize.Y) / 2f), Theme.U32(fg), glyph);
+            draw.AddText(new Vector2(x + glyphSize.X + gap, pos.Y + (size.Y - textSize.Y) / 2f), Theme.U32(fg), label);
+            draw.PopClipRect();
+
+            if (Widgets.HasNavFocus()) Widgets.FocusRing(pos, pos + size, rounding);
+            return clicked;
+        }
+
+        /// <summary>
+        ///     One macro as a full-width row: name and ID on the left, step count and CP cost as badges on
+        ///     the right. Shows a grip while reordering and an edit hint on hover otherwise. True when clicked.
+        /// </summary>
+        private static bool MacroRow(MacroSolverSettings.Macro m, bool reordering)
+        {
+            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(40f));
+            var pos = ImGui.GetCursorScreenPos();
+            var clicked = ImGui.InvisibleButton($"###{m.ID}", size);
+            var hovered = ImGui.IsItemHovered();
+            var held = ImGui.IsItemActive();
+            if (hovered) ImGui.SetMouseCursor(reordering ? ImGuiMouseCursor.ResizeNs : ImGuiMouseCursor.Hand);
+            var hoverT = Anim.ForItem(Anim.Hover, hovered || (held && reordering));
+
+            var draw = ImGui.GetWindowDrawList();
+            var rounding = Theme.Px(Theme.Radius.Md);
+            draw.AddRectFilled(pos, pos + size, Theme.U32(Theme.Lerp(Theme.Surface, Theme.SurfaceHover, hoverT)), rounding);
+            draw.AddRect(pos, pos + size, Theme.U32(Theme.Lerp(Theme.Border, Theme.BorderStrong, hoverT)), rounding, ImDrawFlags.None, 1f);
+            if (held && reordering)
+                Widgets.GradientOutline(pos, pos + size, rounding, Theme.Px(1.5f));
+
+            var pad = Theme.Px(Theme.Space.Md);
+            var textY = pos.Y + (size.Y - ImGui.GetTextLineHeight()) / 2f;
+            var x = pos.X + pad;
+
+            // Leading icon: a grip while reordering, otherwise the macro glyph
+            var lead = (reordering ? FontAwesomeIcon.GripVertical : FontAwesomeIcon.ListOl).ToIconString();
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            {
+                var g = ImGui.CalcTextSize(lead);
+                draw.AddText(new Vector2(x + (Theme.Px(18f) - g.X) / 2f, pos.Y + (size.Y - g.Y) / 2f),
+                    Theme.U32(reordering ? Theme.Lerp(Theme.TextFaint, Theme.Text, hoverT) : Theme.Lerp(Theme.TextMuted, Theme.Accent, hoverT)), lead);
+            }
+            x += Theme.Px(18f) + Theme.Px(Theme.Space.Sm);
+
+            // Right side, laid out from the edge inwards
+            var right = pos.X + size.X - pad;
+            if (!reordering)
+            {
+                var edit = FontAwesomeIcon.Pen.ToIconString();
+                using (ImRaii.PushFont(UiBuilder.IconFont))
+                {
+                    var g = ImGui.CalcTextSize(edit);
+                    right -= g.X;
+                    draw.AddText(new Vector2(right, pos.Y + (size.Y - g.Y) / 2f), Theme.U32(Theme.Text with { W = hoverT * 0.8f }), edit);
+                }
+                right -= Theme.Px(Theme.Space.Sm);
+            }
+
+            void BadgeAt(string text, Vector4 colour)
+            {
+                var padX = Theme.Px(Theme.Space.Sm);
+                var padY = Theme.Px(2f);
+                var ts = ImGui.CalcTextSize(text);
+                var bs = new Vector2(ts.X + padX * 2f, ts.Y + padY * 2f);
+                right -= bs.X;
+                var bp = new Vector2(right, pos.Y + (size.Y - bs.Y) / 2f);
+                draw.AddRectFilled(bp, bp + bs, Theme.U32(colour with { W = 0.16f }), bs.Y / 2f);
+                draw.AddText(bp + new Vector2(padX, padY), Theme.U32(colour), text);
+                right -= Theme.Px(Theme.Space.Xs);
+            }
+
+            BadgeAt($"{GetCPCost(m)} {CommonStrings.CP}", Theme.Accent);
+            BadgeAt(string.Format(m.Steps.Count == 1 ? MacrosStrings.XStep : MacrosStrings.XSteps, m.Steps.Count), Theme.Info);
+
+            // Name, then a faint ID, clipped so a long name can't run under the badges
+            draw.PushClipRect(new Vector2(x, pos.Y), new Vector2(right - Theme.Px(Theme.Space.Xs), pos.Y + size.Y), true);
+            draw.AddText(new Vector2(x, textY), Theme.U32(Theme.Text), m.Name);
+            draw.AddText(new Vector2(x + ImGui.CalcTextSize(m.Name).X + Theme.Px(Theme.Space.Sm), textY), Theme.U32(Theme.TextFaint), $"ID: {m.ID}");
+            draw.PopClipRect();
+
+            if (Widgets.HasNavFocus()) Widgets.FocusRing(pos, pos + size, rounding);
+            return clicked;
         }
 
         public static int GetCPCost(MacroSolverSettings.Macro m)

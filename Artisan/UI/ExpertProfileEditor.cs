@@ -6,8 +6,6 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
 using ECommons;
 using ECommons.ImGuiMethods;
-using OtterGui;
-using OtterGui.Filesystem;
 using PunishLib.ImGuiMethods;
 using System;
 using System.Collections.Generic;
@@ -36,23 +34,9 @@ internal class ExpertProfileEditor : Window, IDisposable
         RespectCloseHotkey = false;
     }
 
-    public override void PreDraw()
-    {
-        if (!P.Config.DisableTheme)
-        {
-            P.Style.Push();
-            P.StylePushed = true;
-        }
-    }
+    public override void PreDraw() => Theme.PushForWindow();
 
-    public override void PostDraw()
-    {
-        if (P.StylePushed)
-        {
-            P.Style.Pop();
-            P.StylePushed = false;
-        }
-    }
+    public override void PostDraw() => Theme.PopForWindow();
 
     public async override void Draw()
     {

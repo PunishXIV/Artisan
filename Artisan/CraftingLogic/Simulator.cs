@@ -201,7 +201,9 @@ public static class Simulator
         {
             if (next.Quality != step.Quality)
                 ++next.IQStacks;
-            if (action is Skills.PreciseTouch or Skills.PreparatoryTouch or Skills.Reflect or Skills.RefinedTouch)
+            // Refined Touch only gets its extra stack as a combo, i.e. straight after Basic Touch
+            if (action is Skills.PreciseTouch or Skills.PreparatoryTouch or Skills.Reflect
+                || (action == Skills.RefinedTouch && step.PrevComboAction == Skills.BasicTouch))
                 ++next.IQStacks;
             if (next.IQStacks > 10)
                 next.IQStacks = 10;
@@ -346,6 +348,8 @@ public static class Simulator
                 Skills.QuickInnovation => !craft.Specialist ? "You are not a specialist" : Crafting.DelineationCount() == 0 ? "You have run out of Delineations." : step.QuickInnoLeft == 0 ? "You don't have Quick Innovation available anymore for this craft" : step.InnovationLeft > 0 ? "You have an Innovation buff" : "",
                 Skills.MaterialMiracle => !craft.MissionHasMaterialMiracle ? "This craft cannot use Material Miracle" : step.MaterialMiracleActive ? "You already have Material Miracle active" : step.MaterialMiracleCharges == 0 ? "You have no more Material Miracle charges" : "",
                 Skills.SteadyHand => !craft.MissionHasSteadyHand ? "This craft cannot use Steady Hand" : step.SteadyHandCharges == 0 ? "You have no more Steady Hand charges" : "",
+                // Anything else can only be unusable for lack of CP or level; the CP case is named below
+                _ => "",
             };
 
             if (step.RemainingCP < GetCPCost(step, action))

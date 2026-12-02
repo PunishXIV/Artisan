@@ -151,9 +151,6 @@
   <data name="DisableContextMenuOptions" xml:space="preserve">
     <value>우클릭 메뉴 항목 끄기</value>
   </data>
-  <data name="DisableCustomTheme" xml:space="preserve">
-    <value>사용자 지정 테마 끄기</value>
-  </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
     <value>임무 찾기 준비가 완료되면 연속 제작을 끄고 목록 일시 정지</value>
   </data>
@@ -340,9 +337,6 @@
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>솔버가 [s!Observe]을(를) 사용하려 할 때마다 [s!CarefulObservation]을(를) 사용합니다.</value>
   </data>
-  <data name="ScriptSolverSettingsCurrentlyDisabled" xml:space="preserve">
-    <value>스크립트 솔버 설정 (현재 비활성화됨)</value>
-  </data>
   <data name="SetNewItemsAddedToListAs2" xml:space="preserve">
     <value>목록에 새로 추가한 아이템을 간이 제작으로 설정</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade]은(는) 최적인 상황에서는 이 설정과 관계없이 사용됩니다.</value>
-  </data>
-  <data name="ThemeCopiedToClipboard" xml:space="preserve">
-    <value>테마를 클립보드에 복사했습니다</value>
   </data>
   <data name="TheseAreTheArtisanAddedOptionsWhen" xml:space="preserve">
     <value>레시피나 아이템을 우클릭하거나 □ 버튼을 눌렀을 때 나타나는, Artisan이 추가한 항목입니다.</value>

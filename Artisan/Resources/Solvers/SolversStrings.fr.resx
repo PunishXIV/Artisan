@@ -109,10 +109,6 @@
   <data name="ClickToOpenInSimulator" xml:space="preserve">
     <value>Cliquer pour ouvrir dans le simulateur</value>
   </data>
-  <data name="CompilationOutputX" xml:space="preserve">
-    <value>Sortie de compilation :
-{0}</value>
-  </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>Les consommables ne seront pas utilisés en raison du paramètre d'écart de niveau.</value>
   </data>
@@ -146,9 +142,6 @@ Par conséquent, aucune assistance ne sera fournie en cas de problème.</value>
   </data>
   <data name="ExpertProfile" xml:space="preserve">
     <value>Profil d'expert :</value>
-  </data>
-  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
-    <value>Échec de la compilation de {0}, consultez le journal pour plus de détails.</value>
   </data>
   <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
     <value>Se rabattre sur un autre solveur si Raphael est verrouillé.</value>
@@ -193,9 +186,6 @@ Par conséquent, aucune assistance ne sera fournie en cas de problème.</value>
   <data name="MedicineUsage" xml:space="preserve">
     <value>Médicament :</value>
   </data>
-  <data name="NewScriptPath" xml:space="preserve">
-    <value>Nouveau chemin de script</value>
-  </data>
   <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
     <value>Aucune solution Raphael générée</value>
   </data>
@@ -218,9 +208,6 @@ Si vous disposez de peu de RAM, évitez de modifier ces paramètres. Au moins 2 
   <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
     <value>Raphael n'a pas pu résoudre cette recette, probablement en raison de statistiques insuffisantes.</value>
   </data>
-  <data name="RecompileX" xml:space="preserve">
-    <value>Recompiler : {0}</value>
-  </data>
   <data name="Solver" xml:space="preserve">
     <value>Solveur :</value>
   </data>
@@ -235,9 +222,6 @@ Si vous disposez de peu de RAM, évitez de modifier ces paramètres. Au moins 2 
   </data>
   <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
     <value>Le solveur Raphael utilisera JUSQU'À ce nombre de charges selon la difficulté de la recette.</value>
-  </data>
-  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
-    <value>Il s'agit d'une fonctionnalité très avancée, destinée aux utilisateurs souhaitant créer leurs propres solveurs dynamiques en C#. Veuillez consulter le code source sur Github et le dossier Demoscripts pour un exemple. Aucune assistance ne sera fournie pour l'apprentissage du C# à cette fin.</value>
   </data>
   <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
     <value>Ce paramètre ne s'applique qu'aux recettes d'exploration cosmique lors des missions avec [s!SteadyHand].</value>

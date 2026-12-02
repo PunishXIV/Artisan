@@ -15,7 +15,7 @@ namespace Artisan.UI.ImGUI
         {
             ImGui.Text(label);
             ImGui.SameLine();
-            return ImGui.Checkbox($"###{label}", ref v);
+            return Widgets.ToggleSwitchLabeled($"###{label}", ref v);
         }
 
         public static bool SliderInt(string label, ref int v, int v_min, int v_max, bool leftLabel = false)

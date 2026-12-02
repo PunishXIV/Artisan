@@ -109,10 +109,6 @@
   <data name="ClickToOpenInSimulator" xml:space="preserve">
     <value>點擊在模擬器中開啟</value>
   </data>
-  <data name="CompilationOutputX" xml:space="preserve">
-    <value>編譯輸出：
-{0}</value>
-  </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>由於等級差設定，將不會使用消耗品。</value>
   </data>
@@ -146,9 +142,6 @@
   </data>
   <data name="ExpertProfile" xml:space="preserve">
     <value>專家設定檔：</value>
-  </data>
-  <data name="FailedToCompileXSeeLogFor" xml:space="preserve">
-    <value>編譯 {0} 失敗，詳情請查看記錄。</value>
   </data>
   <data name="FallbackToAnotherSolverIfRaphaelIs" xml:space="preserve">
     <value>Raphael 被鎖定時改用其他求解器。</value>
@@ -193,9 +186,6 @@
   <data name="MedicineUsage" xml:space="preserve">
     <value>藥品使用：</value>
   </data>
-  <data name="NewScriptPath" xml:space="preserve">
-    <value>新指令碼路徑</value>
-  </data>
   <data name="NoRaphaelSolutionGenerated" xml:space="preserve">
     <value>尚未產生 Raphael 方案</value>
   </data>
@@ -218,9 +208,6 @@
   <data name="RaphaelWasUnableToSolveThisRecipe2" xml:space="preserve">
     <value>Raphael 無法求解此配方，可能是屬性不足。</value>
   </data>
-  <data name="RecompileX" xml:space="preserve">
-    <value>重新編譯：{0}</value>
-  </data>
   <data name="Solver" xml:space="preserve">
     <value>求解器：</value>
   </data>
@@ -235,9 +222,6 @@
   </data>
   <data name="TheRaphaelSolverWillUseUPTO" xml:space="preserve">
     <value>Raphael 求解器將依配方難度「最多」使用這麼多次。</value>
-  </data>
-  <data name="ThisIsAVeryAdvancedFeatureAimed" xml:space="preserve">
-    <value>這是一項非常進階的功能，適合希望使用 C# 建立自己的動態求解器的使用者。請前往 Github 原始碼並查看 Demoscripts 資料夾中的範例。對於為此學習 C# 的問題，不提供任何支援。</value>
   </data>
   <data name="ThisSettingOnlyAppliesToCosmicExploration" xml:space="preserve">
     <value>此設定僅適用於帶有 [s!SteadyHand] 的任務中的宇宙探索配方。</value>

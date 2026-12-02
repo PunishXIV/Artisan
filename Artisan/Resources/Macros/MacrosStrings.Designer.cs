@@ -61,6 +61,15 @@ namespace Artisan.Resources.Macros {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add Action.
+        /// </summary>
+        internal static string AddAction {
+            get {
+                return ResourceManager.GetString("AddAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Artisan Recommendation.
         /// </summary>
         internal static string ArtisanRecommendation {
@@ -138,6 +147,96 @@ namespace Artisan.Resources.Macros {
         internal static string EstimatedMacroLength {
             get {
                 return ResourceManager.GetString("EstimatedMacroLength", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is active.
+        /// </summary>
+        internal static string EvActive {
+            get {
+                return ResourceManager.GetString("EvActive", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} applied ({1} steps).
+        /// </summary>
+        internal static string EvApplied {
+            get {
+                return ResourceManager.GetString("EvApplied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Combo: CP cost reduced to {0}.
+        /// </summary>
+        internal static string EvComboCp {
+            get {
+                return ResourceManager.GetString("EvComboCp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Combo: extra {0} stack.
+        /// </summary>
+        internal static string EvComboStack {
+            get {
+                return ResourceManager.GetString("EvComboStack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft complete.
+        /// </summary>
+        internal static string EvCraftComplete {
+            get {
+                return ResourceManager.GetString("EvCraftComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Half efficiency: durability is below the cost.
+        /// </summary>
+        internal static string EvHalfEfficiency {
+            get {
+                return ResourceManager.GetString("EvHalfEfficiency", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quality is at maximum.
+        /// </summary>
+        internal static string EvQualityMax {
+            get {
+                return ResourceManager.GetString("EvQualityMax", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} held the craft one point short of finishing.
+        /// </summary>
+        internal static string EvStoppedShort {
+            get {
+                return ResourceManager.GetString("EvStoppedShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} used up.
+        /// </summary>
+        internal static string EvUsedUp {
+            get {
+                return ResourceManager.GetString("EvUsedUp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} wore off.
+        /// </summary>
+        internal static string EvWoreOff {
+            get {
+                return ResourceManager.GetString("EvWoreOff", resourceCulture);
             }
         }
         
@@ -367,6 +466,24 @@ namespace Artisan.Resources.Macros {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Buffs.
+        /// </summary>
+        internal static string PickerBuffs {
+            get {
+                return ResourceManager.GetString("PickerBuffs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Other.
+        /// </summary>
+        internal static string PickerOther {
+            get {
+                return ResourceManager.GetString("PickerOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Pliant.
         /// </summary>
         internal static string Pliant {
@@ -399,6 +516,15 @@ namespace Artisan.Resources.Macros {
         internal static string RawEditor {
             get {
                 return ResourceManager.GetString("RawEditor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Per-step settings are kept for lines you leave unchanged..
+        /// </summary>
+        internal static string RawKeepsSettings {
+            get {
+                return ResourceManager.GetString("RawKeepsSettings", resourceCulture);
             }
         }
         
@@ -484,11 +610,83 @@ namespace Artisan.Resources.Macros {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Assumes the Normal condition throughout and that every action succeeds, using your current gear for that job..
+        /// </summary>
+        internal static string SimAssumes {
+            get {
+                return ResourceManager.GetString("SimAssumes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The craft has already ended before this step..
+        /// </summary>
+        internal static string SimCraftAlreadyOver {
+            get {
+                return ResourceManager.GetString("SimCraftAlreadyOver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Similar to the other touch combo, this will alternate between Basic Touch &amp; Refined Touch depending on the previous action used..
         /// </summary>
         internal static string SimilarToTheOtherTouchComboThis {
             get {
                 return ResourceManager.GetString("SimilarToTheOtherTouchComboThis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The macro ends before the craft is finished..
+        /// </summary>
+        internal static string SimMacroEndsEarly {
+            get {
+                return ResourceManager.GetString("SimMacroEndsEarly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No recipe (CP only).
+        /// </summary>
+        internal static string SimNoRecipe {
+            get {
+                return ResourceManager.GetString("SimNoRecipe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not run.
+        /// </summary>
+        internal static string SimNotRun {
+            get {
+                return ResourceManager.GetString("SimNotRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skipped under these settings..
+        /// </summary>
+        internal static string SimStepSkipped {
+            get {
+                return ResourceManager.GetString("SimStepSkipped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Simulate against.
+        /// </summary>
+        internal static string SimulateAgainst {
+            get {
+                return ResourceManager.GetString("SimulateAgainst", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not simulated from here: this step uses Artisan&apos;s recommendation..
+        /// </summary>
+        internal static string SimUnknownAfterRecommendation {
+            get {
+                return ResourceManager.GetString("SimUnknownAfterRecommendation", resourceCulture);
             }
         }
         
@@ -651,6 +849,24 @@ namespace Artisan.Resources.Macros {
         internal static string XHasBeenSaved {
             get {
                 return ResourceManager.GetString("XHasBeenSaved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} step.
+        /// </summary>
+        internal static string XStep {
+            get {
+                return ResourceManager.GetString("XStep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} steps.
+        /// </summary>
+        internal static string XSteps {
+            get {
+                return ResourceManager.GetString("XSteps", resourceCulture);
             }
         }
         

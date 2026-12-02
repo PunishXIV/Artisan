@@ -57,7 +57,6 @@ namespace Artisan
         public ExpertSolverSettings ExpertSolverConfig = new(); // the global expert profile/settings
         public ExpertSolverProfiles ExpertSolverProfiles = new(); // handles all expert profiles, including the global one
         public MacroSolverSettings MacroSolverConfig = new();
-        public ScriptSolverSettings ScriptSolverConfig = new();
 
         public Dictionary<uint, RecipeConfig> RecipeConfigs = new();
 
@@ -97,7 +96,8 @@ namespace Artisan
 
         public bool MaxQuantityMode = false;
         public bool HideQuestHelper = false;
-        public bool DisableTheme = true;
+        /// <summary>The accent colour of Artisan's theme; one of <see cref="UI.Theme.AccentPresets"/> unless edited by hand.</summary>
+        public System.Numerics.Vector4 AccentColor = new(1f, 0.451f, 0.345f, 1f); // coral #FF7358
         public bool RequestToStopDuty = false;
         public bool RequestToResumeDuty = false;
         public int RequestToResumeDelay = 5;
