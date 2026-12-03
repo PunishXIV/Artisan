@@ -725,4 +725,133 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
   <data name="RestockLeavesXShort" xml:space="preserve">
     <value>Il en manquera encore {0} après réapprovisionnement</value>
   </data>
+  <data name="PreflightSpace" xml:space="preserve">
+    <value>Place dans l'inventaire : cette liste nécessite jusqu'à environ {0} emplacements libres et vous en avez {1}. Elle risque de s'arrêter quand votre inventaire sera plein.</value>
+  </data>
+  <data name="PreflightRestockSpace" xml:space="preserve">
+    <value>Le réapprovisionnement nécessite environ {0} emplacements libres et vous en avez {1}.</value>
+  </data>
+  <data name="ListHasNothingToCraft" xml:space="preserve">
+    <value>Cette liste ne contient rien à fabriquer.</value>
+  </data>
+  <data name="PreStartCheck" xml:space="preserve">
+    <value>Vérification avant démarrage</value>
+  </data>
+  <data name="EffectIngredientsDiscounted" xml:space="preserve">
+    <value>Les matériaux des sous-synthèses que vous possédez déjà ne sont pas comptés dans ce qu'il vous reste à obtenir.</value>
+  </data>
+  <data name="EffectIngredientsCounted" xml:space="preserve">
+    <value>Les matériaux des sous-synthèses sont comptés comme nécessaires même si vous possédez déjà la sous-synthèse.</value>
+  </data>
+  <data name="EffectCheckNoSkip" xml:space="preserve">
+    <value>Chaque recette est censée être fabriquée : ses matériaux sont donc signalés comme manquants même si vous possédez déjà ce qu'elle produit.</value>
+  </data>
+  <data name="EffectCheckSkipUsed" xml:space="preserve">
+    <value>Une recette est considérée comme ignorée dès que vous possédez autant de son objet que le reste de la liste en utilise. Ses matériaux ne sont alors pas signalés comme manquants.</value>
+  </data>
+  <data name="EffectCheckSkipLiteral" xml:space="preserve">
+    <value>Une recette n'est considérée comme ignorée que si vous possédez déjà tout ce qu'elle produirait. Ses matériaux ne sont alors pas signalés comme manquants.</value>
+  </data>
+  <data name="EffectSkippedNow" xml:space="preserve">
+    <value>Actuellement, {0} recettes sur {1} seraient ignorées.</value>
+  </data>
+  <data name="EffectRestockNonCrafted" xml:space="preserve">
+    <value>Vérification avant démarrage : les objets fabriqués détenus par vos servants ne sont pas considérés comme couverts par un réapprovisionnement.</value>
+  </data>
+  <data name="SettingsSkipping" xml:space="preserve">
+    <value>Ignorer</value>
+  </data>
+  <data name="SettingsUpkeep" xml:space="preserve">
+    <value>Entretien</value>
+  </data>
+  <data name="SettingsAddingRecipes" xml:space="preserve">
+    <value>Ajout de recettes</value>
+  </data>
+  <data name="RoleFinalProduct" xml:space="preserve">
+    <value>Produit final</value>
+  </data>
+  <data name="RoleSubcraftForX" xml:space="preserve">
+    <value>Sous-synthèse pour {0}</value>
+  </data>
+  <data name="MakesXUsedYKeptZ" xml:space="preserve">
+    <value>En produit {0}, {1} utilisés, {2} conservés</value>
+  </data>
+  <data name="HaveEnoughWillSkip" xml:space="preserve">
+    <value>Vous en avez déjà assez : cette recette sera ignorée</value>
+  </data>
+  <data name="SkippedRecipe" xml:space="preserve">
+    <value>Ignorée</value>
+  </data>
+  <data name="XTotal" xml:space="preserve">
+    <value>{0} au total</value>
+  </data>
+  <data name="SectionQuantity" xml:space="preserve">
+    <value>Quantité</value>
+  </data>
+  <data name="SectionSolver" xml:space="preserve">
+    <value>Solveur</value>
+  </data>
+  <data name="ApplyConsumablesToAll" xml:space="preserve">
+    <value>Appliquer les consommables à toutes les recettes</value>
+  </data>
+  <data name="ConsumablesAppliedToAll" xml:space="preserve">
+    <value>Consommables appliqués à toutes les recettes</value>
+  </data>
+  <data name="XRecipesYCrafts" xml:space="preserve">
+    <value>{0} recettes · {1} synthèses</value>
+  </data>
+  <data name="TableView" xml:space="preserve">
+    <value>Vue tableau</value>
+  </data>
+  <data name="FilterEnableAll" xml:space="preserve">
+    <value>Tout activer</value>
+  </data>
+  <data name="RightClickToClearFilters" xml:space="preserve">
+    <value>Clic droit pour effacer les filtres.</value>
+  </data>
+  <data name="FilterMissingItems" xml:space="preserve">
+    <value>Objets manquants</value>
+  </data>
+  <data name="FilterNoMissingItems" xml:space="preserve">
+    <value>Aucun objet manquant</value>
+  </data>
+  <data name="FilterNonCrystals" xml:space="preserve">
+    <value>Hors cristaux</value>
+  </data>
+  <data name="FilterCrystals" xml:space="preserve">
+    <value>Cristaux</value>
+  </data>
+  <data name="FilterGatherZone" xml:space="preserve">
+    <value>Avec zone de récolte</value>
+  </data>
+  <data name="FilterNoGatherZone" xml:space="preserve">
+    <value>Sans zone de récolte</value>
+  </data>
+  <data name="FilterTimedNode" xml:space="preserve">
+    <value>Point de récolte temporaire</value>
+  </data>
+  <data name="FilterNonTimedNode" xml:space="preserve">
+    <value>Point de récolte permanent</value>
+  </data>
+  <data name="NoListingsFound" xml:space="preserve">
+    <value>Aucune annonce trouvée</value>
+  </data>
+  <data name="CheapestWorldCostQty" xml:space="preserve">
+    <value>{0} - Coût {1}, Qté {2}</value>
+  </data>
+  <data name="XListingsYTotalItems" xml:space="preserve">
+    <value>{0} annonces - {1} objets au total</value>
+  </data>
+  <data name="AtLeastX" xml:space="preserve">
+    <value>au moins {0}</value>
+  </data>
+  <data name="LessRequiredDueToHaving" xml:space="preserve">
+    <value>{0} de moins requis car vous avez {1}x {2}</value>
+  </data>
+  <data name="LessRequiredFor" xml:space="preserve">
+    <value>{0} de moins requis pour {1}</value>
+  </data>
+  <data name="LessRequiredSubcraft" xml:space="preserve">
+    <value>└ {0} utilise {1} ; vous avez {2} {0}, donc {3}x {4} de moins sont requis.</value>
+  </data>
 </root>

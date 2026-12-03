@@ -268,4 +268,19 @@ If you have low amounts of RAM, try not to change these settings. At least 2GB o
   <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
     <value>You do not have enough {0} for this solver ({1} required).</value>
   </data>
+  <data name="StandardRecipeSolver" xml:space="preserve">
+    <value>Standard Recipe Solver</value>
+  </data>
+  <data name="ExpertRecipeSolver" xml:space="preserve">
+    <value>Expert Recipe Solver</value>
+  </data>
+  <data name="StandardSolverShort" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="RaphaelRecipeSolver" xml:space="preserve">
+    <value>Raphael Recipe Solver</value>
+  </data>
+  <data name="ProgressOnlySolver" xml:space="preserve">
+    <value>Progress Only Solver</value>
+  </data>
 </root>

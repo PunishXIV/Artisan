@@ -70,9 +70,9 @@ If you are trying to tackle a craft that the default solver cannot craft, Artisa
     <value>Artisan features an "Automatic Action Execution Mode" which merely takes the suggestions provided to it and performs the action on your behalf. By default, this will fire as fast as the game allows, which is faster than normal macros. You are not bypassing any sort of game restrictions doing this, however you can set a delay should you choose to. Enabling this has nothing to do with the suggestion making process Artisan uses by default.</value>
   </data>
   <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
-    <value>Artisan has a mode titled "Endurance Mode" which is basically a fancier way of saying "Auto-repeat mode" which will continually try to craft the same item for you. Endurance Mode works by selecting a recipe from the in-game crafting log and enabling the feature. Your character will then attempt to keep crafting that item as many times as you have materials for it. 
+    <value>Artisan has a mode titled "Repeat Crafting" which will continually try to craft the same item for you. Repeat Crafting works by selecting a recipe from the in-game crafting log and enabling the feature. Your character will then attempt to keep crafting that item as many times as you have materials for it. 
 
-The other features should hopefully be self-explanatory as Endurance Mode can also manage the usage of your food, potions, manuals, repairs and materia extraction between crafts. The repair feature only supports repairing with dark matter and does not support repair NPCs.</value>
+The other features should hopefully be self-explanatory as Repeat Crafting can also manage the usage of your food, potions, manuals, repairs and materia extraction between crafts. The repair feature only supports repairing with dark matter and does not support repair NPCs.</value>
   </data>
   <data name="ArtisanOverview" xml:space="preserve">
     <value>Artisan - Overview</value>
@@ -87,7 +87,7 @@ The other features should hopefully be self-explanatory as Endurance Mode can al
     <value>Click here to be taken to the Macro menu.</value>
   </data>
   <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
-    <value>Click here to be taken to the Endurance menu.</value>
+    <value>Click here to be taken to the Repeat Crafting menu.</value>
   </data>
   <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
     <value>Click here to be taken to the Crafting List menu.</value>

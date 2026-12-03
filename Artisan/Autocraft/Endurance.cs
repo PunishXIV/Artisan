@@ -77,16 +77,22 @@ namespace Artisan.Autocraft
             get => RecipeID == 0 ? "No Recipe Selected" : LuminaSheets.RecipeSheet[RecipeID].ItemResult.Value.Name.ToDalamudString().ToString().Trim();
         }
 
+        /// <summary>How many crafts the run in progress set out to make, when it is a "craft X times" run; 0 otherwise.</summary>
+        internal static int RunTotal;
+
         internal static void ToggleEndurance(bool enable)
         {
             if (RecipeID > 0 && enable)
             {
+                if (!Enable)
+                    RunTotal = P.Config.CraftingX ? P.Config.CraftX : 0;
                 Enable = enable;
             }
             else if (Enable)
             {
                 Svc.Log.Debug("Endurance toggled off");
                 Enable = false;
+                RunTotal = 0;
                 IPCOverride = false;
                 PreCrafting.Tasks.Clear();
             }
@@ -222,74 +228,22 @@ namespace Artisan.Autocraft
             ImRaii.PushIndent(ImGui.GetFrameHeight() * 0.8f * 1.8f + Theme.Px(Theme.Space.Sm), false);
 
         /// <summary>
-        ///     The selected recipe and the main on/off switch. Tinted red with nothing selected, and ringed
-        ///     with the accent gradient while Endurance is running.
+        ///     While a run is going: the switch to stop it, ringed with the accent gradient. Nothing at all
+        ///     otherwise, since a run is started from the crafting log and not from here.
         /// </summary>
         private static void DrawStatusCard()
         {
-            if (RecipeID == 0)
-            {
-                using (Widgets.Card("enduranceStatus", Theme.Space.Md, Theme.Danger with { W = 0.10f }, Theme.Danger with { W = 0.40f }, raised: false))
-                {
-                    using (ImRaii.PushColor(ImGuiCol.Text, Theme.Danger))
-                    {
-                        using (ImRaii.PushFont(UiBuilder.IconFont))
-                            ImGui.TextUnformatted(FontAwesomeIcon.ExclamationTriangle.ToIconString());
-                        ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
-                        ImGui.TextUnformatted(EnduranceStrings.NoRecipeSelected);
-                    }
-                    ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                    ImGui.TextWrapped(EnduranceStrings.InOrderToBeginEnduranceModeCrafting);
-                    ImGui.PopStyleColor();
-                }
+            if (!Enable)
                 return;
-            }
 
             using (Widgets.Card("enduranceStatus", Theme.Space.Lg))
             {
-                // Recipe name with its job as a badge
-                using (ImRaii.PushFont(UiBuilder.IconFont))
-                using (ImRaii.PushColor(ImGuiCol.Text, Theme.Accent))
-                    ImGui.TextUnformatted(FontAwesomeIcon.Hammer.ToIconString());
-                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
-                ImGui.TextUnformatted(string.Format(EnduranceStrings.RecipeNameAndJob, RecipeName, "").TrimEnd());
-                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
-                ImGui.SetCursorPosY(ImGui.GetCursorPosY() - Theme.Px(2f));
-                Widgets.Badge(LuminaSheets.ClassJobSheet[LuminaSheets.RecipeSheet[RecipeID].CraftType.RowId + 8].Abbreviation.ToString());
+                var stillOn = true;
+                if (Widgets.ToggleSwitchLabeled(EnduranceStrings.EnableEnduranceMode, ref stillOn) && !stillOn)
+                    ToggleEndurance(false);
 
-                ImGui.Spacing();
-                ImGui.Separator();
-                ImGui.Spacing();
-
-                var hasItems = CraftingListFunctions.HasItemsForRecipe(RecipeID);
-                using (ImRaii.Disabled(!hasItems))
-                {
-                    if (Widgets.ToggleSwitchLabeled(EnduranceStrings.EnableEnduranceMode, ref enable))
-                    {
-                        ToggleEndurance(enable);
-                    }
-                }
-
-                if (!hasItems && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                {
-                    ImGui.BeginTooltip();
-                    ImGui.Text(EnduranceStrings.YouCannotStartEnduranceAsYouDo);
-                    ImGui.EndTooltip();
-                }
-
-                ImGuiComponents.HelpMarker(EnduranceStrings.InOrderToBeginEnduranceModeCrafting);
-
-                if (!hasItems)
-                {
-                    ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
-                    ImGui.TextWrapped(EnduranceStrings.YouCannotStartEnduranceAsYouDo);
-                    ImGui.PopStyleColor();
-                }
-
-                // Running: an accent ring around the card, easing in and out
-                var running = Anim.Ease(ImGui.GetID("###enduranceRunning"), Enable ? 1f : 0f, 8f);
                 var min = ImGui.GetWindowPos();
-                Widgets.GradientOutline(min, min + ImGui.GetWindowSize(), Theme.Px(Theme.Radius.Md), Theme.Px(2f), running);
+                Widgets.GradientOutline(min, min + ImGui.GetWindowSize(), Theme.Px(Theme.Radius.Md), Theme.Px(2f), 1f);
             }
         }
 

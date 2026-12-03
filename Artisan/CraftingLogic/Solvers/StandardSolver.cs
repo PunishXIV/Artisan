@@ -8,19 +8,22 @@ namespace Artisan.CraftingLogic.Solvers
 {
     public class StandardSolverDefinition : ISolverDefinition
     {
+        /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
+        public const string EnglishName = "Standard Recipe Solver";
+
         public string MouseoverDescription { get; set; } = "This is the normal recipe solver.";
 
         public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
         {
             if (!craft.CraftExpert && (craft.CraftHQ || craft.CraftRequiredQuality > 0))
-                yield return new(this, 0, 0, "Standard Recipe Solver");
+                yield return new(this, 0, 0, SolversStrings.StandardRecipeSolver);
         }
 
         public Solver Create(CraftState craft, int flavour) => new StandardSolver();
 
         public IEnumerable<ISolverDefinition.Desc> Flavours()
         {
-            yield return new(this, 0, 0, "Standard Recipe Solver");
+            yield return new(this, 0, 0, SolversStrings.StandardRecipeSolver);
         }
     }
 

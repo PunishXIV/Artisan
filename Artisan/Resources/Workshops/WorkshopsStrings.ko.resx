@@ -124,4 +124,16 @@
   <data name="XPhaseX" xml:space="preserve">
     <value>{0} - {1}단계</value>
   </data>
+  <data name="SelectAProject" xml:space="preserve">
+    <value>프로젝트 선택</value>
+  </data>
+  <data name="XOfYMaterialsReady" xml:space="preserve">
+    <value>재료 {1}종 중 {0}종 준비됨</value>
+  </data>
+  <data name="AllMaterials" xml:space="preserve">
+    <value>전체 재료</value>
+  </data>
+  <data name="WorkshopIntro" xml:space="preserve">
+    <value>모든 자유부대 작업장 프로젝트를 살펴보고, 각 부품과 단계에 필요한 재료를 확인한 뒤 프로젝트·부품·단계를 제작 목록으로 만들 수 있습니다.</value>
+  </data>
 </root>

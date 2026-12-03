@@ -70,9 +70,9 @@ Si vous vous attaquez à une recette que le solveur par défaut ne parvient pas 
     <value>Artisan propose un "Mode d'exécution automatique des actions" qui se contente de prendre les suggestions fournies et d'exécuter l'action à votre place. Par défaut, cela se fait aussi vite que le jeu le permet, ce qui est plus rapide que les macros normales. Vous ne contournez aucune restriction du jeu en faisant cela, mais vous pouvez définir un délai si vous le souhaitez. L'activation de ce mode n'a aucun rapport avec la façon dont Artisan élabore ses suggestions par défaut.</value>
   </data>
   <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
-    <value>Artisan dispose d'un mode intitulé "Mode Endurance", ce qui est en gros une façon plus élégante de dire "mode de répétition automatique" : il essaiera continuellement de fabriquer le même objet pour vous. Le mode Endurance fonctionne en sélectionnant une recette dans le carnet d'artisanat du jeu puis en activant la fonction. Votre personnage tentera alors de fabriquer cet objet autant de fois que vos matériaux le permettent. 
+    <value>Artisan dispose d'un mode intitulé "Mode Fabrication répétée", ce qui est en gros une façon plus élégante de dire "mode de répétition automatique" : il essaiera continuellement de fabriquer le même objet pour vous. Le mode Fabrication répétée fonctionne en sélectionnant une recette dans le carnet d'artisanat du jeu puis en activant la fonction. Votre personnage tentera alors de fabriquer cet objet autant de fois que vos matériaux le permettent. 
 
-Les autres fonctions devraient être assez explicites, car le mode Endurance peut aussi gérer l'utilisation de vos repas, médicaments et manuels, les réparations et la matérialisation entre les fabrications. La fonction de réparation ne prend en charge que la réparation avec de la matière sombre et pas les PNJ réparateurs.</value>
+Les autres fonctions devraient être assez explicites, car le mode Fabrication répétée peut aussi gérer l'utilisation de vos repas, médicaments et manuels, les réparations et la matérialisation entre les fabrications. La fonction de réparation ne prend en charge que la réparation avec de la matière sombre et pas les PNJ réparateurs.</value>
   </data>
   <data name="ArtisanOverview" xml:space="preserve">
     <value>Artisan - Aperçu</value>
@@ -87,7 +87,7 @@ Les autres fonctions devraient être assez explicites, car le mode Endurance peu
     <value>Cliquez ici pour accéder au menu des macros.</value>
   </data>
   <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
-    <value>Cliquez ici pour accéder au menu Endurance.</value>
+    <value>Cliquez ici pour accéder au menu Fabrication répétée.</value>
   </data>
   <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
     <value>Cliquez ici pour accéder au menu des listes de fabrication.</value>

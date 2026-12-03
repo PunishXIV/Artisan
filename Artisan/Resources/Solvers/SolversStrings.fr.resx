@@ -268,4 +268,19 @@ Si vous disposez de peu de RAM, évitez de modifier ces paramètres. Au moins 2 
   <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
     <value>Vous n'avez pas assez de {0} pour ce solveur ({1} requis).</value>
   </data>
+  <data name="StandardRecipeSolver" xml:space="preserve">
+    <value>Solveur de recettes standard</value>
+  </data>
+  <data name="ExpertRecipeSolver" xml:space="preserve">
+    <value>Solveur de recettes avancées</value>
+  </data>
+  <data name="StandardSolverShort" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="RaphaelRecipeSolver" xml:space="preserve">
+    <value>Solveur de recettes Raphael</value>
+  </data>
+  <data name="ProgressOnlySolver" xml:space="preserve">
+    <value>Solveur de progression uniquement</value>
+  </data>
 </root>

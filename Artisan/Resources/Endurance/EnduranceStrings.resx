@@ -68,44 +68,44 @@
     <value>Craft only X times</value>
   </data>
   <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
-    <value>Disable Endurance Mode Upon Crafting an NQ item</value>
+    <value>Stop Repeat Crafting Upon Crafting an NQ item</value>
   </data>
   <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
-    <value>Disable Endurance Mode Upon Failed Craft</value>
+    <value>Stop Repeat Crafting Upon Failed Craft</value>
   </data>
   <data name="EnableEnduranceMode" xml:space="preserve">
-    <value>Enable Endurance Mode</value>
+    <value>Repeat Crafting</value>
   </data>
   <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
-    <value>Endurance has stopped due to being unable to repair.</value>
+    <value>Repeat Crafting has stopped due to being unable to repair.</value>
   </data>
   <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
-    <value>Endurance mode is Artisan's way to repeat the same craft over and over, either so many times or until you run out of materials. It has full capabilities to automatically repair your gear once a piece is under a certain percentage, use food/potions/exp manuals and extract materia from spiritbonding. Please note these settings are independent of crafting list settings, and only intended to be used to craft the one item repeatedly.</value>
+    <value>Repeat Crafting is Artisan's way to repeat the same craft over and over, either so many times or until you run out of materials. It has full capabilities to automatically repair your gear once a piece is under a certain percentage, use food/potions/exp manuals and extract materia from spiritbonding. Please note these settings are independent of crafting list settings, and only intended to be used to craft the one item repeatedly.</value>
   </data>
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>Exit Crafting Stance After Completion</value>
   </data>
   <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Food not found. Disabling Endurance.</value>
+    <value>Food not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
-    <value>I have been receiving quite a number of messages regarding "buggy" Endurance mode not setting ingredients anymore. As of the previous update, the old functionality of Endurance has been moved to a new setting.</value>
+    <value>I have been receiving quite a number of messages regarding "buggy" Repeat Crafting not setting ingredients anymore. As of the previous update, the old functionality of Repeat Crafting has been moved to a new setting.</value>
   </data>
   <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>In order to begin Endurance Mode crafting you should first select the recipe in the crafting menu.
-Endurance Mode will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so.</value>
+    <value>In order to begin Repeat Crafting you should first select the recipe in the crafting menu.
+Repeat Crafting will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so.</value>
   </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>List has been paused due to being unable to repair.</value>
   </data>
   <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Manual not found. Disabling Endurance.</value>
+    <value>Manual not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>Max Quantity Mode</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
-    <value>No recipe has been set for Endurance mode. Disabling Endurance mode.</value>
+    <value>No recipe has been set for Repeat Crafting. Stopping Repeat Crafting.</value>
   </data>
   <data name="NoRecipeSelected" xml:space="preserve">
     <value>No recipe selected</value>
@@ -117,7 +117,7 @@ Endurance Mode will automatically repeat the selected recipe similar to Auto-Cra
     <value>Please enable Max Quantity mode or set your ingredients before starting.</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Potion not found. Disabling Endurance.</value>
+    <value>Potion not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>Processing list...</value>
@@ -126,16 +126,16 @@ Endurance Mode will automatically repeat the selected recipe similar to Auto-Cra
     <value>Recipe: {0} {1}</value>
   </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
-    <value>Something has gone wrong whilst another plugin tried to control Artisan. Disabling Endurance.</value>
+    <value>Something has gone wrong whilst another plugin tried to control Artisan. Stopping Repeat Crafting.</value>
   </data>
   <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Squadron Manual not found. Disabling Endurance.</value>
+    <value>Squadron Manual not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>This change was made to bring back the very original behaviour of Endurance mode. If you do not care about your ingredient ratio, please make sure to enable Max Quantity Mode.</value>
+    <value>This change was made to bring back the very original behaviour of Repeat Crafting. If you do not care about your ingredient ratio, please make sure to enable Max Quantity Mode.</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
-    <value>Unable to start crafting. Disabling Endurance.</value>
+    <value>Unable to start crafting. Stopping Repeat Crafting.</value>
   </data>
   <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
     <value>Use Quick Synthesis where possible</value>
@@ -144,15 +144,18 @@ Endurance Mode will automatically repeat the selected recipe similar to Auto-Cra
     <value>Will set ingredients for you, to maximise the amount of crafts possible.</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>You cannot start Endurance as you do not possess ingredients to craft this recipe.</value>
+    <value>You cannot start Repeat Crafting as you do not possess ingredients to craft this recipe.</value>
   </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
-    <value>You crafted a non-HQ item. Disabling Endurance.</value>
+    <value>You crafted a non-HQ item. Stopping Repeat Crafting.</value>
   </data>
   <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
-    <value>You failed a craft. Disabling Endurance.</value>
+    <value>You failed a craft. Stopping Repeat Crafting.</value>
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
-    <value>You've cancelled a craft. Disabling Endurance.</value>
+    <value>You've cancelled a craft. Stopping Repeat Crafting.</value>
+  </data>
+  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
+    <value>Repeat Crafting is started from the crafting log: select a recipe there and use the Craft button Artisan adds beside Synthesize.</value>
   </data>
 </root>

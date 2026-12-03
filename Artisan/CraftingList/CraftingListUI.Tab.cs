@@ -441,7 +441,7 @@ namespace Artisan.CraftingLists
             // Which buttons apply right now
             var buttons = new List<(FontAwesomeIcon Icon, string Label, bool Primary, bool Enabled, Action Click)>();
             var idle = !Endurance.Enable && !Processing;
-            buttons.Add((FontAwesomeIcon.Play, ListsStrings.StartCraftingList, true, idle, () => ListPreflightWindow.Start(selectedList)));
+            buttons.Add((FontAwesomeIcon.Play, ListsStrings.StartCraftingList, true, idle && ListPlan.HasCrafts(selectedList), () => ListPreflightWindow.Start(selectedList)));
 
             if (RetainerInfo.ATools)
             {

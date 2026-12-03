@@ -152,10 +152,10 @@
     <value>コンテキストメニューの項目を無効にする</value>
   </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
-    <value>コンテンツファインダーの突入準備が完了したら、エンデュランスを無効にしてリストを一時停止する</value>
+    <value>コンテンツファインダーの突入準備が完了したら、リピート製作を無効にしてリストを一時停止する</value>
   </data>
   <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
-    <value>修理できない場合はエンデュランスを無効にする</value>
+    <value>修理できない場合はリピート製作を無効にする</value>
   </data>
   <data name="DisableHighlightingBox" xml:space="preserve">
     <value>ハイライト枠を無効にする</value>
@@ -176,7 +176,7 @@
     <value>手動モードでホバープレビューを有効にする</value>
   </data>
   <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
-    <value>エンデュランスは、1回完成させた後も同じアイテムを製作し続ける機能、つまり「X回製作」です。</value>
+    <value>リピート製作は、1回完成させた後も同じアイテムを製作し続ける機能、つまり「X回製作」です。</value>
   </data>
   <data name="EnforceConsumables" xml:space="preserve">
     <value>消耗品を必須にする</value>
@@ -296,7 +296,7 @@
     <value>リスト完了時にサウンドを再生する</value>
   </data>
   <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
-    <value>エンデュランス完了時にサウンドを再生する</value>
+    <value>リピート製作完了時にサウンドを再生する</value>
   </data>
   <data name="PlaySoundOnErrors" xml:space="preserve">
     <value>エラー時にサウンドを再生する</value>
@@ -332,7 +332,7 @@
     <value>リストに追加した後に「追加する回数」をリセットする</value>
   </data>
   <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
-    <value>終了後にエンデュランスとリストを再開する</value>
+    <value>終了後にリピート製作とリストを再開する</value>
   </data>
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>ソルバーが [s!Observe] を使う場面では、常に [s!CarefulObservation] を使用します。</value>

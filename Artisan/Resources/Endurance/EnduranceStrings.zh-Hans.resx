@@ -68,44 +68,44 @@
     <value>仅制作 X 次</value>
   </data>
   <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
-    <value>制作出 NQ 物品时禁用连续制作模式</value>
+    <value>制作出 NQ 物品时禁用重复制作模式</value>
   </data>
   <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
-    <value>制作失败时禁用连续制作模式</value>
+    <value>制作失败时禁用重复制作模式</value>
   </data>
   <data name="EnableEnduranceMode" xml:space="preserve">
-    <value>启用连续制作模式</value>
+    <value>启用重复制作模式</value>
   </data>
   <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
-    <value>由于无法修理，连续制作已停止。</value>
+    <value>由于无法修理，重复制作已停止。</value>
   </data>
   <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
-    <value>连续制作模式是 Artisan 用来反复进行同一制作的方式，可以指定次数，也可以一直做到材料用完。它能够在装备低于一定百分比时自动修理、使用食物/药品/经验指南，并从精炼度已满的装备中精制魔晶石。请注意，这些设置独立于制作清单的设置，仅用于重复制作同一件物品。</value>
+    <value>重复制作模式是 Artisan 用来反复进行同一制作的方式，可以指定次数，也可以一直做到材料用完。它能够在装备低于一定百分比时自动修理、使用食物/药品/经验指南，并从精炼度已满的装备中精制魔晶石。请注意，这些设置独立于制作清单的设置，仅用于重复制作同一件物品。</value>
   </data>
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>完成后退出制作姿态</value>
   </data>
   <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>未找到食物。正在禁用连续制作。</value>
+    <value>未找到食物。正在禁用重复制作。</value>
   </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
-    <value>我收到了不少消息，说连续制作模式“有 bug”，不再设置材料了。从上次更新起，连续制作的旧功能已移至一个新设置中。</value>
+    <value>我收到了不少消息，说重复制作模式“有 bug”，不再设置材料了。从上次更新起，重复制作的旧功能已移至一个新设置中。</value>
   </data>
   <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>要开始连续制作模式，请先在制作菜单中选择配方。
-连续制作模式会像自动制作一样自动重复所选配方，但在此之前会考虑食物/药品的增益效果。</value>
+    <value>要开始重复制作模式，请先在制作菜单中选择配方。
+重复制作模式会像自动制作一样自动重复所选配方，但在此之前会考虑食物/药品的增益效果。</value>
   </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>由于无法修理，清单已暂停。</value>
   </data>
   <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>未找到指南。正在禁用连续制作。</value>
+    <value>未找到指南。正在禁用重复制作。</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>最大数量模式</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
-    <value>尚未为连续制作模式设置配方。正在禁用连续制作模式。</value>
+    <value>尚未为重复制作模式设置配方。正在禁用重复制作模式。</value>
   </data>
   <data name="NoRecipeSelected" xml:space="preserve">
     <value>未选择配方</value>
@@ -117,7 +117,7 @@
     <value>开始前请启用最大数量模式或设置好材料。</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>未找到药品。正在禁用连续制作。</value>
+    <value>未找到药品。正在禁用重复制作。</value>
   </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>正在处理清单...</value>
@@ -126,16 +126,16 @@
     <value>配方：{0} {1}</value>
   </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
-    <value>其他插件尝试控制 Artisan 时出现了问题。正在禁用连续制作。</value>
+    <value>其他插件尝试控制 Artisan 时出现了问题。正在禁用重复制作。</value>
   </data>
   <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>未找到军用指南。正在禁用连续制作。</value>
+    <value>未找到军用指南。正在禁用重复制作。</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>此改动是为了恢复连续制作模式最初的行为。如果你不在意材料配比，请务必启用最大数量模式。</value>
+    <value>此改动是为了恢复重复制作模式最初的行为。如果你不在意材料配比，请务必启用最大数量模式。</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
-    <value>无法开始制作。正在禁用连续制作。</value>
+    <value>无法开始制作。正在禁用重复制作。</value>
   </data>
   <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
     <value>尽可能使用简易制作</value>
@@ -144,15 +144,18 @@
     <value>将为你设置材料，使可制作次数最大化。</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>你没有制作该配方所需的材料，无法开始连续制作。</value>
+    <value>你没有制作该配方所需的材料，无法开始重复制作。</value>
   </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
-    <value>你制作出了非 HQ 物品。正在禁用连续制作。</value>
+    <value>你制作出了非 HQ 物品。正在禁用重复制作。</value>
   </data>
   <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
-    <value>制作失败。正在禁用连续制作。</value>
+    <value>制作失败。正在禁用重复制作。</value>
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
-    <value>你取消了制作。正在禁用连续制作。</value>
+    <value>你取消了制作。正在禁用重复制作。</value>
+  </data>
+  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
+    <value>重复制作模式需在制作菜单中启动：选择配方后，使用 Artisan 在“开始制作”旁添加的制作按钮。</value>
   </data>
 </root>

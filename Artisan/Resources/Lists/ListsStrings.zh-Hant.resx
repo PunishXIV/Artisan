@@ -725,4 +725,133 @@
   <data name="RestockLeavesXShort" xml:space="preserve">
     <value>補充後仍缺 {0} 個</value>
   </data>
+  <data name="PreflightSpace" xml:space="preserve">
+    <value>背包空間：此清單最多約需 {0} 個空位，而你只有 {1} 個。背包裝滿時清單可能會停止。</value>
+  </data>
+  <data name="PreflightRestockSpace" xml:space="preserve">
+    <value>補充約需 {0} 個空位，而你只有 {1} 個。</value>
+  </data>
+  <data name="ListHasNothingToCraft" xml:space="preserve">
+    <value>此清單中沒有可製作的內容。</value>
+  </data>
+  <data name="PreStartCheck" xml:space="preserve">
+    <value>開始前檢查</value>
+  </data>
+  <data name="EffectIngredientsDiscounted" xml:space="preserve">
+    <value>已持有的半成品所需的材料不計入仍需取得的數量。</value>
+  </data>
+  <data name="EffectIngredientsCounted" xml:space="preserve">
+    <value>即使已持有半成品，其所需材料仍計入需求。</value>
+  </data>
+  <data name="EffectCheckNoSkip" xml:space="preserve">
+    <value>預設每個配方都會製作，因此即使你已持有成品，其材料仍會被回報為缺少。</value>
+  </data>
+  <data name="EffectCheckSkipUsed" xml:space="preserve">
+    <value>當你持有的數量達到清單其餘配方的用量時，該配方視為跳過，其材料不會被回報為缺少。</value>
+  </data>
+  <data name="EffectCheckSkipLiteral" xml:space="preserve">
+    <value>只有當你已持有該配方將製作的全部數量時，才視為跳過，其材料不會被回報為缺少。</value>
+  </data>
+  <data name="EffectSkippedNow" xml:space="preserve">
+    <value>目前 {1} 個配方中有 {0} 個會被跳過。</value>
+  </data>
+  <data name="EffectRestockNonCrafted" xml:space="preserve">
+    <value>開始前檢查：僱員持有的製作品不視為可透過補充取得。</value>
+  </data>
+  <data name="SettingsSkipping" xml:space="preserve">
+    <value>跳過</value>
+  </data>
+  <data name="SettingsUpkeep" xml:space="preserve">
+    <value>維護</value>
+  </data>
+  <data name="SettingsAddingRecipes" xml:space="preserve">
+    <value>新增配方</value>
+  </data>
+  <data name="RoleFinalProduct" xml:space="preserve">
+    <value>最終成品</value>
+  </data>
+  <data name="RoleSubcraftForX" xml:space="preserve">
+    <value>{0} 的半成品</value>
+  </data>
+  <data name="MakesXUsedYKeptZ" xml:space="preserve">
+    <value>製作 {0} 個，使用 {1} 個，剩餘 {2} 個</value>
+  </data>
+  <data name="HaveEnoughWillSkip" xml:space="preserve">
+    <value>你已持有足夠數量，將跳過此配方</value>
+  </data>
+  <data name="SkippedRecipe" xml:space="preserve">
+    <value>已跳過</value>
+  </data>
+  <data name="XTotal" xml:space="preserve">
+    <value>共 {0}</value>
+  </data>
+  <data name="SectionQuantity" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="SectionSolver" xml:space="preserve">
+    <value>求解器</value>
+  </data>
+  <data name="ApplyConsumablesToAll" xml:space="preserve">
+    <value>將消耗品套用至所有配方</value>
+  </data>
+  <data name="ConsumablesAppliedToAll" xml:space="preserve">
+    <value>已將消耗品套用至所有配方</value>
+  </data>
+  <data name="XRecipesYCrafts" xml:space="preserve">
+    <value>{0} 個配方 · {1} 次製作</value>
+  </data>
+  <data name="TableView" xml:space="preserve">
+    <value>表格檢視</value>
+  </data>
+  <data name="FilterEnableAll" xml:space="preserve">
+    <value>全部啟用</value>
+  </data>
+  <data name="RightClickToClearFilters" xml:space="preserve">
+    <value>右鍵點擊以清除篩選。</value>
+  </data>
+  <data name="FilterMissingItems" xml:space="preserve">
+    <value>缺少的物品</value>
+  </data>
+  <data name="FilterNoMissingItems" xml:space="preserve">
+    <value>不缺少的物品</value>
+  </data>
+  <data name="FilterNonCrystals" xml:space="preserve">
+    <value>非水晶</value>
+  </data>
+  <data name="FilterCrystals" xml:space="preserve">
+    <value>水晶</value>
+  </data>
+  <data name="FilterGatherZone" xml:space="preserve">
+    <value>有採集區域</value>
+  </data>
+  <data name="FilterNoGatherZone" xml:space="preserve">
+    <value>無採集區域</value>
+  </data>
+  <data name="FilterTimedNode" xml:space="preserve">
+    <value>限時採集點</value>
+  </data>
+  <data name="FilterNonTimedNode" xml:space="preserve">
+    <value>非限時採集點</value>
+  </data>
+  <data name="NoListingsFound" xml:space="preserve">
+    <value>找不到出售資訊</value>
+  </data>
+  <data name="CheapestWorldCostQty" xml:space="preserve">
+    <value>{0} - 花費 {1},數量 {2}</value>
+  </data>
+  <data name="XListingsYTotalItems" xml:space="preserve">
+    <value>{0} 筆出售資訊 - 共 {1} 個物品</value>
+  </data>
+  <data name="AtLeastX" xml:space="preserve">
+    <value>至少 {0}</value>
+  </data>
+  <data name="LessRequiredDueToHaving" xml:space="preserve">
+    <value>因持有 {1} 個 {2},所需數量減少 {0}</value>
+  </data>
+  <data name="LessRequiredFor" xml:space="preserve">
+    <value>{1} 所需數量減少 {0}</value>
+  </data>
+  <data name="LessRequiredSubcraft" xml:space="preserve">
+    <value>└ {0} 需要使用 {1},你持有 {2} 個 {0},因此 {4} 的所需數量減少 {3}。</value>
+  </data>
 </root>

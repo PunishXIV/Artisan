@@ -82,20 +82,8 @@
   <data name="ConditionXX" xml:space="preserve">
     <value>状态：{0} -&gt; {1}</value>
   </data>
-  <data name="ControlXXX" xml:space="preserve">
-    <value>加工精度：{0}（{1} + {2}）</value>
-  </data>
-  <data name="CPXXX" xml:space="preserve">
-    <value>制作力：{0} / {1}（{2}%）</value>
-  </data>
-  <data name="CPXXX2" xml:space="preserve">
-    <value>制作力：{0}（{1} + {2}）</value>
-  </data>
   <data name="CrafterStats" xml:space="preserve">
     <value>制作属性</value>
-  </data>
-  <data name="CraftsmanshipXXX" xml:space="preserve">
-    <value>作业精度：{0}（{1} + {2}）</value>
   </data>
   <data name="ExportAsMacro" xml:space="preserve">
     <value>导出为宏</value>
@@ -118,9 +106,6 @@
   <data name="GeneratingSolutionPleaseWait" xml:space="preserve">
     <value>正在生成方案，请稍候。</value>
   </data>
-  <data name="GUISim" xml:space="preserve">
-    <value>图形模拟</value>
-  </data>
   <data name="HQ" xml:space="preserve">
     <value>HQ</value>
   </data>
@@ -133,14 +118,8 @@
   <data name="ManipulationUnlockedX" xml:space="preserve">
     <value>已习得掌握：{0}</value>
   </data>
-  <data name="Manual" xml:space="preserve">
-    <value>手动...</value>
-  </data>
   <data name="ManualMode" xml:space="preserve">
     <value>手动模式</value>
-  </data>
-  <data name="MassSimMode" xml:space="preserve">
-    <value>批量模拟模式</value>
   </data>
   <data name="MasterRecipe" xml:space="preserve">
     <value>秘籍配方</value>
@@ -163,9 +142,6 @@
   <data name="PleaseAddAGearsetForX" xml:space="preserve">
     <value>请为 {0} 添加套装</value>
   </data>
-  <data name="PleaseHaveAGearsetSelectedFromAbove" xml:space="preserve">
-    <value>请先在上方选择套装再使用此功能。</value>
-  </data>
   <data name="PleaseProvideANameForTheMacro" xml:space="preserve">
     <value>请为宏命名</value>
   </data>
@@ -175,29 +151,14 @@
   <data name="PleaseWait" xml:space="preserve">
     <value>请稍候...</value>
   </data>
-  <data name="PreconfiguredMode" xml:space="preserve">
-    <value>预设模式</value>
-  </data>
   <data name="QualityIQX" xml:space="preserve">
     <value>品质（内静：{0}）</value>
-  </data>
-  <data name="RefreshStats" xml:space="preserve">
-    <value>刷新属性</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>重置</value>
   </data>
-  <data name="Restart" xml:space="preserve">
-    <value>重新开始！</value>
-  </data>
-  <data name="RestartAndSolve" xml:space="preserve">
-    <value>重新开始并求解</value>
-  </data>
   <data name="RestartAndSolveUntil" xml:space="preserve">
     <value>重新开始并求解直到...</value>
-  </data>
-  <data name="RestartWithSeed" xml:space="preserve">
-    <value>使用种子重新开始：</value>
   </data>
   <data name="Run" xml:space="preserve">
     <value>运行！</value>
@@ -217,14 +178,11 @@
   <data name="SelectSolver" xml:space="preserve">
     <value>选择求解器</value>
   </data>
-  <data name="SimulatorResultX" xml:space="preserve">
-    <value>模拟结果 - {0}</value>
-  </data>
   <data name="SolveAll" xml:space="preserve">
     <value>全部求解</value>
   </data>
   <data name="SolveNext" xml:space="preserve">
-    <value>求解下一步</value>
+    <value>下一步</value>
   </data>
   <data name="SolverError" xml:space="preserve">
     <value>求解器错误</value>
@@ -235,26 +193,14 @@
   <data name="SplendorousCosmicToolX" xml:space="preserve">
     <value>诗想/宇宙工具：{0}</value>
   </data>
-  <data name="StartingQualityPercent" xml:space="preserve">
-    <value>初期品质百分比</value>
-  </data>
   <data name="StartingQualityXXXHQChance" xml:space="preserve">
     <value>初期品质：{0} / {1}（HQ 率 {2}%，品质 {3}%）</value>
-  </data>
-  <data name="StatusXSuggestionXX" xml:space="preserve">
-    <value>状况：{0}，建议：{1}（{2}）</value>
   </data>
   <data name="StopRunning" xml:space="preserve">
     <value>停止运行</value>
   </data>
   <data name="SuccessSomeQuality" xml:space="preserve">
     <value>成功，有一定品质</value>
-  </data>
-  <data name="SwitchToCustomStatMode" xml:space="preserve">
-    <value>切换到自定义属性模式</value>
-  </data>
-  <data name="SwitchToGearsetMode" xml:space="preserve">
-    <value>切换到套装模式</value>
   </data>
   <data name="ThisWillAlsoAutomaticallyAssignTheMacro" xml:space="preserve">
     <value>这也会自动将宏分配给此配方。</value>
@@ -271,7 +217,121 @@
   <data name="XXCP" xml:space="preserve">
     <value>{0} - {1} 制作力</value>
   </data>
-  <data name="XXCpXDur" xml:space="preserve">
-    <value>{0}（制作力 {1}，耐久 {2}）</value>
+  <data name="ShowingFirstXResults" xml:space="preserve">
+    <value>仅显示前 {0} 条结果。输入文字可缩小搜索范围。</value>
+  </data>
+  <data name="UseCraftingLogRecipe" xml:space="preserve">
+    <value>使用制作笔记中选中的配方</value>
+  </data>
+  <data name="CustomStats" xml:space="preserve">
+    <value>自定义属性</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>等级</value>
+  </data>
+  <data name="SplendorousCosmicTool" xml:space="preserve">
+    <value>诗想/宇宙工具</value>
+  </data>
+  <data name="CraftInProgress" xml:space="preserve">
+    <value>制作进行中</value>
+  </data>
+  <data name="SuccessNoQualityNeeded" xml:space="preserve">
+    <value>成功，无品质要求</value>
+  </data>
+  <data name="SuccessRequiredQualityMet" xml:space="preserve">
+    <value>成功，达到所需品质</value>
+  </data>
+  <data name="SolverMode" xml:space="preserve">
+    <value>求解器模式</value>
+  </data>
+  <data name="ConditionOdds" xml:space="preserve">
+    <value>状态出现概率</value>
+  </data>
+  <data name="ResetToDefault" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="NextAction" xml:space="preserve">
+    <value>下一个技能</value>
+  </data>
+  <data name="ManualModeNote" xml:space="preserve">
+    <value>手动添加的技能必定成功，且状态保持为“{0}”。</value>
+  </data>
+  <data name="StepClickHint" xml:space="preserve">
+    <value>点击可移除此技能。右键点击可回退到此处。</value>
+  </data>
+  <data name="HQChanceX" xml:space="preserve">
+    <value>HQ 率：{0}%</value>
+  </data>
+  <data name="ExportNeedsNormal" xml:space="preserve">
+    <value>要导出求解器的运行结果，请先开启“{0}”，这样宏就不会依赖碰巧出现的状态。</value>
+  </data>
+  <data name="StepLog" xml:space="preserve">
+    <value>步骤记录</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>技能</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>备注</value>
+  </data>
+  <data name="MassSimulation" xml:space="preserve">
+    <value>批量模拟</value>
+  </data>
+  <data name="MassSimulationHelp" xml:space="preserve">
+    <value>多次运行所选求解器，并显示每种结果出现的频率。</value>
+  </data>
+  <data name="XOfXRuns" xml:space="preserve">
+    <value>{0} / {1} 次</value>
+  </data>
+  <data name="SetupChangedSinceRun" xml:space="preserve">
+    <value>这些结果生成后，设置已发生变化。</value>
+  </data>
+  <data name="QualityRangeXX" xml:space="preserve">
+    <value>品质范围：{0}% ~ {1}%</value>
+  </data>
+  <data name="AverageHQChanceX" xml:space="preserve">
+    <value>平均 HQ 率：{0}%</value>
+  </data>
+  <data name="AverageStepsX" xml:space="preserve">
+    <value>平均步数：{0}</value>
+  </data>
+  <data name="NoOutcomeFound" xml:space="preserve">
+    <value>尝试了 {0} 次，未出现该结果。</value>
+  </data>
+  <data name="ResultNoValidSolver" xml:space="preserve">
+    <value>未找到有效的求解器。</value>
+  </data>
+  <data name="ResultDidNotFinish" xml:space="preserve">
+    <value>制作未完成（求解器在完成前未能给出后续步骤）。</value>
+  </data>
+  <data name="ResultFailedDurability" xml:space="preserve">
+    <value>因耐久耗尽而制作失败。（进展：{0}%，品质：{1}%）</value>
+  </data>
+  <data name="ResultFailedMinQuality" xml:space="preserve">
+    <value>制作完成，但未达到最低品质（进展：{0}%，品质：{1}%）。</value>
+  </data>
+  <data name="ResultThreshold1" xml:space="preserve">
+    <value>制作完成，用时 {0} 秒达成第 1 阶段。</value>
+  </data>
+  <data name="ResultThreshold2" xml:space="preserve">
+    <value>制作完成，用时 {0} 秒达成第 2 阶段。</value>
+  </data>
+  <data name="ResultThreshold3" xml:space="preserve">
+    <value>制作完成，用时 {0} 秒达成第 3 阶段！</value>
+  </data>
+  <data name="ResultFullQuality" xml:space="preserve">
+    <value>制作完成，用时 {0} 秒，品质已满！</value>
+  </data>
+  <data name="ResultSomeQuality" xml:space="preserve">
+    <value>制作完成，用时 {1} 秒，但品质未满（{0}%）</value>
+  </data>
+  <data name="ResultNoQualityRequired" xml:space="preserve">
+    <value>制作完成，用时 {0} 秒，无品质要求！</value>
+  </data>
+  <data name="ResultMetQualityRequired" xml:space="preserve">
+    <value>制作完成，用时 {0} 秒，已达到最低品质要求！</value>
+  </data>
+  <data name="ResultShouldNotSee" xml:space="preserve">
+    <value>你不应该看到这条信息，请反馈此问题。</value>
   </data>
 </root>

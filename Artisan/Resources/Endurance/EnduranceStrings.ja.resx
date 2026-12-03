@@ -68,44 +68,44 @@
     <value>X回だけ製作する</value>
   </data>
   <data name="DisableEnduranceModeUponCraftingAnNQ" xml:space="preserve">
-    <value>NQアイテムを製作したらエンデュランスモードを無効にする</value>
+    <value>NQアイテムを製作したらリピート製作モードを無効にする</value>
   </data>
   <data name="DisableEnduranceModeUponFailedCraft" xml:space="preserve">
-    <value>製作に失敗したらエンデュランスモードを無効にする</value>
+    <value>製作に失敗したらリピート製作モードを無効にする</value>
   </data>
   <data name="EnableEnduranceMode" xml:space="preserve">
-    <value>エンデュランスモードを有効にする</value>
+    <value>リピート製作モードを有効にする</value>
   </data>
   <data name="EnduranceHasStoppedDueToBeingUnable" xml:space="preserve">
-    <value>修理できないため、エンデュランスを停止しました。</value>
+    <value>修理できないため、リピート製作を停止しました。</value>
   </data>
   <data name="EnduranceModeIsArtisansWayToRepeat" xml:space="preserve">
-    <value>エンデュランスモードは、同じ製作を指定回数、または素材がなくなるまで何度も繰り返すためのArtisanの機能です。装備が一定の割合を下回ったときの自動修理、食事・薬品・経験値マニュアルの使用、錬精によるマテリア精製にすべて対応しています。これらの設定は製作リストの設定とは独立しており、1つのアイテムを繰り返し製作するためだけのものである点にご注意ください。</value>
+    <value>リピート製作モードは、同じ製作を指定回数、または素材がなくなるまで何度も繰り返すためのArtisanの機能です。装備が一定の割合を下回ったときの自動修理、食事・薬品・経験値マニュアルの使用、錬精によるマテリア精製にすべて対応しています。これらの設定は製作リストの設定とは独立しており、1つのアイテムを繰り返し製作するためだけのものである点にご注意ください。</value>
   </data>
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>完了後に製作姿勢を解除する</value>
   </data>
   <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>食事が見つかりません。エンデュランスを無効にします。</value>
+    <value>食事が見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
-    <value>エンデュランスモードが素材を設定しなくなったという「不具合」について、かなり多くのメッセージをいただいています。前回のアップデートで、エンデュランスの従来の機能は新しい設定に移動しました。</value>
+    <value>リピート製作モードが素材を設定しなくなったという「不具合」について、かなり多くのメッセージをいただいています。前回のアップデートで、リピート製作の従来の機能は新しい設定に移動しました。</value>
   </data>
   <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>エンデュランスモードでの製作を開始するには、まず製作メニューでレシピを選択してください。
-エンデュランスモードは、自動製作と同様に選択したレシピを自動で繰り返しますが、その前に食事・薬品のバフを考慮します。</value>
+    <value>リピート製作モードでの製作を開始するには、まず製作メニューでレシピを選択してください。
+リピート製作モードは、自動製作と同様に選択したレシピを自動で繰り返しますが、その前に食事・薬品のバフを考慮します。</value>
   </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>修理できないため、リストを一時停止しました。</value>
   </data>
   <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>マニュアルが見つかりません。エンデュランスを無効にします。</value>
+    <value>マニュアルが見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>最大数量モード</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
-    <value>エンデュランスモードのレシピが設定されていません。エンデュランスモードを無効にします。</value>
+    <value>リピート製作モードのレシピが設定されていません。リピート製作モードを無効にします。</value>
   </data>
   <data name="NoRecipeSelected" xml:space="preserve">
     <value>レシピが選択されていません</value>
@@ -117,7 +117,7 @@
     <value>開始する前に、最大数量モードを有効にするか、素材を設定してください。</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>薬品が見つかりません。エンデュランスを無効にします。</value>
+    <value>薬品が見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>リストを処理中...</value>
@@ -126,16 +126,16 @@
     <value>レシピ: {0} {1}</value>
   </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
-    <value>別のプラグインがArtisanを操作しようとした際に問題が発生しました。エンデュランスを無効にします。</value>
+    <value>別のプラグインがArtisanを操作しようとした際に問題が発生しました。リピート製作を無効にします。</value>
   </data>
   <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>軍用マニュアルが見つかりません。エンデュランスを無効にします。</value>
+    <value>軍用マニュアルが見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>この変更は、エンデュランスモードの本来の動作に戻すために行われました。素材の比率を気にしない場合は、必ず最大数量モードを有効にしてください。</value>
+    <value>この変更は、リピート製作モードの本来の動作に戻すために行われました。素材の比率を気にしない場合は、必ず最大数量モードを有効にしてください。</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
-    <value>製作を開始できません。エンデュランスを無効にします。</value>
+    <value>製作を開始できません。リピート製作を無効にします。</value>
   </data>
   <data name="UseQuickSynthesisWherePossible" xml:space="preserve">
     <value>可能な場合は簡易製作を使用する</value>
@@ -144,15 +144,18 @@
     <value>製作可能な回数が最大になるように、素材を自動で設定します。</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>このレシピの製作に必要な素材を所持していないため、エンデュランスを開始できません。</value>
+    <value>このレシピの製作に必要な素材を所持していないため、リピート製作を開始できません。</value>
   </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
-    <value>HQではないアイテムを製作しました。エンデュランスを無効にします。</value>
+    <value>HQではないアイテムを製作しました。リピート製作を無効にします。</value>
   </data>
   <data name="YouFailedACraftDisablingEndurance" xml:space="preserve">
-    <value>製作に失敗しました。エンデュランスを無効にします。</value>
+    <value>製作に失敗しました。リピート製作を無効にします。</value>
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
-    <value>製作を中止しました。エンデュランスを無効にします。</value>
+    <value>製作を中止しました。リピート製作を無効にします。</value>
+  </data>
+  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
+    <value>リピート製作モードは製作メニューから開始します。レシピを選択し、Artisanが「製作開始」の横に追加する製作ボタンを使用してください。</value>
   </data>
 </root>

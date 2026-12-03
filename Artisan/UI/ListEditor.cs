@@ -170,9 +170,13 @@ internal class ListEditor : Window, IDisposable
     {
         try
         {
+            // Read once: starting the list flips this mid-frame, and the Begin/EndDisabled calls below must pair up
+            var busy = Endurance.Enable || CraftingListUI.Processing;
             var btn = ImGuiHelpers.GetButtonSize(ListsStrings.BeginCraftingList);
 
-            if (Endurance.Enable || CraftingListUI.Processing)
+            // Nothing to craft means nothing to start
+            var cannotStart = busy || !ListPlan.HasCrafts(SelectedList);
+            if (cannotStart)
                 ImGui.BeginDisabled();
 
             if (ImGui.Button(ListsStrings.BeginCraftingList))
@@ -181,8 +185,11 @@ internal class ListEditor : Window, IDisposable
                     this.IsOpen = false;
             }
 
-            if (Endurance.Enable || CraftingListUI.Processing)
+            if (cannotStart)
                 ImGui.EndDisabled();
+
+            if (!busy && cannotStart && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
+                ImGui.SetTooltip(ListsStrings.ListHasNothingToCraft);
 
             ImGui.SameLine();
             var export = ImGuiHelpers.GetButtonSize(ListsStrings.ExportList);
@@ -198,7 +205,7 @@ internal class ListEditor : Window, IDisposable
             {
                 ImGui.SameLine();
 
-                if (Endurance.Enable || CraftingListUI.Processing)
+                if (busy)
                     ImGui.BeginDisabled();
 
                 if (ImGui.Button(ListsStrings.RestockFromRetainers))
@@ -209,8 +216,9 @@ internal class ListEditor : Window, IDisposable
                 ImGui.SameLine();
                 if (Widgets.ToggleSwitchLabeled(ListsStrings.OnlyRestockNonCraftedItems, ref SelectedList.OnlyRestockNonCrafted))
                     P.Config.Save();
+                ImGuiComponents.HelpMarker(ListsStrings.EffectRestockNonCrafted);
 
-                if (Endurance.Enable || CraftingListUI.Processing)
+                if (busy)
                     ImGui.EndDisabled();
             }
             else
@@ -939,68 +947,138 @@ internal class ListEditor : Window, IDisposable
             Svc.Log.Debug($"[Ingredients] Slow frame: {frameTimer.ElapsedMilliseconds} ms for {Table.ListItems.Count} items");
     }
 
+    private long skippedCountedAt;
+    private (int Skipped, int Total) skippedNow;
+
+    /// <summary>A line under a setting saying what it does to another part of the list: "Ingredients: ...".</summary>
+    private static void EffectLine(FontAwesomeIcon icon, string area, string effect)
+    {
+        using (ImRaii.PushFont(UiBuilder.IconFont))
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.Accent))
+            ImGui.TextUnformatted(icon.ToIconString());
+        ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.Accent))
+            ImGui.TextUnformatted(area);
+
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+            ImGui.TextWrapped(effect);
+        ImGui.Spacing();
+    }
+
+    /// <summary>Indents what follows so that it lines up under the label of the switch above it.</summary>
+    private static IDisposable SubOption() =>
+        ImRaii.PushIndent(ImGui.GetFrameHeight() * 0.8f * 1.8f + Theme.Px(Theme.Space.Sm), false);
+
     private void DrawListSettings()
     {
-        ImGui.BeginChild("ListSettings", ImGui.GetContentRegionAvail(), false);
-        var skipIfEnough = SelectedList.SkipIfEnough;
-        if (Widgets.ToggleSwitchLabeled(ListsStrings.SkipCraftingUnnecessaryMaterials, ref skipIfEnough))
-        {
-            SelectedList.SkipIfEnough = skipIfEnough;
-            P.Config.Save();
-        }
-        ImGuiComponents.HelpMarker(ListsStrings.WillSkipCraftingAnyUnnecessaryMaterials);
+        using var scroll = ImRaii.Child("ListSettings", ImGui.GetContentRegionAvail(), false);
+        if (!scroll)
+            return;
 
-        if (skipIfEnough)
+        // ---------------------------------------------------------------- skipping
+        using (Widgets.Card("listSettingsSkipping"))
         {
-            ImGui.Indent();
-            if (Widgets.ToggleSwitchLabeled(ListsStrings.SkipUpToListAmount, ref SelectedList.SkipLiteral))
+            Widgets.SectionHeader(FontAwesomeIcon.Forward, ListsStrings.SettingsSkipping);
+
+            var skipIfEnough = SelectedList.SkipIfEnough;
+            if (Widgets.ToggleSwitchLabeled(ListsStrings.SkipCraftingUnnecessaryMaterials, ref skipIfEnough))
             {
+                SelectedList.SkipIfEnough = skipIfEnough;
+                skippedCountedAt = 0;
                 P.Config.Save();
             }
+            Widgets.HelpMarker(ListsStrings.WillSkipCraftingAnyUnnecessaryMaterials);
 
-            ImGuiComponents.HelpMarker(ListsStrings.WillContinueToCraftMaterialsWhilstYour);
-            ImGui.Unindent();
+            if (skipIfEnough)
+            {
+                using (SubOption())
+                {
+                    if (Widgets.ToggleSwitchLabeled(ListsStrings.SkipUpToListAmount, ref SelectedList.SkipLiteral))
+                    {
+                        skippedCountedAt = 0;
+                        P.Config.Save();
+                    }
+                    Widgets.HelpMarker(ListsStrings.WillContinueToCraftMaterialsWhilstYour);
+                }
+            }
+
+            // What the switches above mean for the Ingredients tab and for the check made before starting,
+            // set apart as a callout with an accent bar down its left edge
+            ImGui.Spacing();
+            var literal = skipIfEnough && SelectedList.SkipLiteral;
+            var barWidth = Theme.Px(3f);
+            var calloutStart = ImGui.GetCursorScreenPos();
+            using (ImRaii.PushIndent(barWidth + Theme.Px(Theme.Space.Md), false))
+            {
+                ImGui.BeginGroup();
+                EffectLine(FontAwesomeIcon.Boxes, ListsStrings.Ingredients, literal ? ListsStrings.EffectIngredientsCounted : ListsStrings.EffectIngredientsDiscounted);
+                EffectLine(FontAwesomeIcon.ClipboardCheck, ListsStrings.PreStartCheck, !skipIfEnough ? ListsStrings.EffectCheckNoSkip : literal ? ListsStrings.EffectCheckSkipLiteral : ListsStrings.EffectCheckSkipUsed);
+                if (skipIfEnough)
+                {
+                    // Counting means reading the inventory, so not every frame
+                    var now = Environment.TickCount64;
+                    if (now - skippedCountedAt > 1000)
+                    {
+                        skippedCountedAt = now;
+                        skippedNow = ListPlan.CountSkipped(SelectedList);
+                    }
+                    ImGui.Spacing();
+                    Widgets.Badge(string.Format(ListsStrings.EffectSkippedNow, skippedNow.Skipped, skippedNow.Total), skippedNow.Skipped > 0 ? Theme.Info : Theme.TextMuted);
+                }
+                ImGui.EndGroup();
+            }
+            var calloutEnd = ImGui.GetItemRectMax();
+            ImGui.GetWindowDrawList().AddRectFilled(calloutStart, new Vector2(calloutStart.X + barWidth, calloutEnd.Y), Theme.U32(Theme.Accent with { W = 0.7f }), barWidth / 2f);
         }
 
-        if (!CharacterInfo.MateriaExtractionUnlocked())
-            ImGui.BeginDisabled();
+        ImGui.Spacing();
 
-        var materia = SelectedList.Materia;
-        if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticallyExtractMateria, ref materia))
+        // ---------------------------------------------------------------- upkeep
+        using (Widgets.Card("listSettingsUpkeep"))
         {
-            SelectedList.Materia = materia;
-            P.Config.Save();
+            Widgets.SectionHeader(FontAwesomeIcon.Tools, ListsStrings.SettingsUpkeep);
+
+            var canExtract = CharacterInfo.MateriaExtractionUnlocked();
+            using (ImRaii.Disabled(!canExtract))
+            {
+                var materia = SelectedList.Materia;
+                if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticallyExtractMateria, ref materia))
+                {
+                    SelectedList.Materia = materia;
+                    P.Config.Save();
+                }
+            }
+            Widgets.HelpMarker(canExtract ? CommonStrings.WillAutomaticallyExtractMateriaFromAnyEquipped : CommonStrings.ThisCharacterHasNotUnlockedMateriaExtraction);
+
+            var repair = SelectedList.Repair;
+            if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticRepairs, ref repair))
+            {
+                SelectedList.Repair = repair;
+                P.Config.Save();
+            }
+            Widgets.HelpMarker(string.Format(CommonStrings.IfEnabledArtisanWillAutomaticallyRepairYour, RepairManager.GetMinEquippedPercent(), RepairManager.GetNPCRepairPrice()));
+
+            if (SelectedList.Repair)
+            {
+                using (SubOption())
+                {
+                    ImGui.SetNextItemWidth(MathF.Min(Theme.Px(260f), ImGui.GetContentRegionAvail().X));
+                    if (ImGui.SliderInt("##repairp", ref SelectedList.RepairPercent, 10, 100, "%d%%"))
+                        P.Config.Save();
+                }
+            }
         }
 
-        if (!CharacterInfo.MateriaExtractionUnlocked())
+        ImGui.Spacing();
+
+        // ---------------------------------------------------------------- adding recipes
+        using (Widgets.Card("listSettingsAdding"))
         {
-            ImGui.EndDisabled();
+            Widgets.SectionHeader(FontAwesomeIcon.Plus, ListsStrings.SettingsAddingRecipes);
 
-            ImGuiComponents.HelpMarker(CommonStrings.ThisCharacterHasNotUnlockedMateriaExtraction);
-        }
-        else
-            ImGuiComponents.HelpMarker(CommonStrings.WillAutomaticallyExtractMateriaFromAnyEquipped);
-
-        var repair = SelectedList.Repair;
-        if (Widgets.ToggleSwitchLabeled(CommonStrings.AutomaticRepairs, ref repair))
-        {
-            SelectedList.Repair = repair;
-            P.Config.Save();
-        }
-
-        ImGuiComponents.HelpMarker(string.Format(CommonStrings.IfEnabledArtisanWillAutomaticallyRepairYour, RepairManager.GetMinEquippedPercent(), RepairManager.GetNPCRepairPrice()));
-
-        if (SelectedList.Repair)
-        {
-            ImGui.PushItemWidth(200);
-            if (ImGui.SliderInt("##repairp", ref SelectedList.RepairPercent, 10, 100, "%d%%"))
+            if (Widgets.ToggleSwitchLabeled(ListsStrings.SetNewItemsAddedToListAs, ref SelectedList.AddAsQuickSynth))
                 P.Config.Save();
         }
-
-        if (Widgets.ToggleSwitchLabeled(ListsStrings.SetNewItemsAddedToListAs, ref SelectedList.AddAsQuickSynth))
-            P.Config.Save();
-
-        ImGui.EndChild();
     }
 
     private void DrawRecipes()
@@ -1009,7 +1087,12 @@ internal class ListEditor : Window, IDisposable
             DrawRecipeData();
 
         ImGui.Spacing();
-        RecipeSelector.Draw(RecipeSelector.maxSize + 16f + ImGui.GetStyle().ScrollbarSize);
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+        {
+            var active = SelectedList.Recipes.Where(x => x.Quantity > 0 && x.ListItemOptions is not { Skipping: true }).ToList();
+            ImGui.TextUnformatted(string.Format(ListsStrings.XRecipesYCrafts, active.Count, active.Sum(x => x.Quantity)));
+        }
+        RecipeSelector.Draw(MathF.Max(RecipeSelector.maxSize, Theme.Px(220f)) + 16f + ImGui.GetStyle().ScrollbarSize);
         ImGui.SameLine();
 
         if (RecipeSelector.Current?.ID > 0)
@@ -1022,13 +1105,29 @@ internal class ListEditor : Window, IDisposable
         var recipe = LuminaSheets.RecipeSheet[RecipeSelector.Current.ID];
         var count = RecipeSelector.Items[RecipeSelector.CurrentIdx].Quantity;
 
-        ImGuiEx.LineCentered(() => ImGuiEx.TextUnderlined($"{recipe.ItemResult.Value.Name}"));
+        // Which recipe this is: its icon and name, a little larger than the options beneath
+        {
+            var iconTask = P.Icons.TryLoadIconAsync(recipe.ItemResult.Value.Icon);
+            var iconSize = ImGui.GetFrameHeight();
+            if (iconTask.IsCompletedSuccessfully && iconTask.Result is { } icon)
+            {
+                ImGui.Image(icon.Handle, new Vector2(iconSize));
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            }
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextUnformatted($"{recipe.ItemResult.Value.Name}");
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (ImGui.GetFrameHeight() - ImGui.GetTextLineHeight() - Theme.Px(4f)) / 2f);
+            Widgets.Badge(LuminaSheets.ClassJobSheet[recipe.CraftType.RowId + 8].Abbreviation.ToString(), Theme.Info);
+            ImGui.Spacing();
+        }
+
+        Widgets.SectionHeader(FontAwesomeIcon.Hashtag, ListsStrings.SectionQuantity);
 
         var disabled = SelectedList.IsPremade;
 
         if (disabled)
             ImGui.BeginDisabled();
-        ImGui.TextWrapped(ListsStrings.AdjustQuantity);
         ImGuiEx.SetNextItemFullWidth(-30);
         ImGui.InputInt("###AdjustQuantity", ref count);
         if (ImGui.IsItemDeactivatedAfterEdit())
@@ -1154,6 +1253,10 @@ internal class ListEditor : Window, IDisposable
         if (disabled)
             ImGui.EndDisabled();
 
+        ImGui.Spacing();
+        ImGui.Spacing();
+        Widgets.SectionHeader(FontAwesomeIcon.Utensils, SettingsStrings.Consumables);
+
         var config = P.Config.RecipeConfigs.GetValueOrDefault(selectedListItem) ?? new();
         {
             if (config.DrawFood(true))
@@ -1175,6 +1278,7 @@ internal class ListEditor : Window, IDisposable
                 }
                 P.Config.Save();
             }
+
         }
         {
             if (config.DrawPotion(true))
@@ -1197,6 +1301,7 @@ internal class ListEditor : Window, IDisposable
                 }
                 P.Config.Save();
             }
+
         }
 
         {
@@ -1218,6 +1323,7 @@ internal class ListEditor : Window, IDisposable
                 }
                 P.Config.Save();
             }
+
         }
 
         {
@@ -1239,7 +1345,30 @@ internal class ListEditor : Window, IDisposable
                 }
                 P.Config.Save();
             }
+
         }
+
+        // One button for all four, rather than one beside each
+        if (ImGui.Button(ListsStrings.ApplyConsumablesToAll))
+        {
+            foreach (var r in SelectedList.Recipes.Distinct())
+            {
+                var o = P.Config.RecipeConfigs.GetValueOrDefault(r.ID) ?? new();
+                o.requiredFood = config.requiredFood;
+                o.requiredFoodHQ = config.requiredFoodHQ;
+                o.requiredPotion = config.requiredPotion;
+                o.requiredPotionHQ = config.requiredPotionHQ;
+                o.requiredManual = config.requiredManual;
+                o.requiredSquadronManual = config.requiredSquadronManual;
+                P.Config.RecipeConfigs[r.ID] = o;
+            }
+            P.Config.Save();
+            Notify.Success(ListsStrings.ConsumablesAppliedToAll);
+        }
+
+        ImGui.Spacing();
+        ImGui.Spacing();
+        Widgets.SectionHeader(FontAwesomeIcon.Cogs, ListsStrings.SectionSolver);
 
         var stats = CharacterStats.GetBaseStatsForClassHeuristic((Job)((uint)Job.CRP + recipe.CraftType.RowId));
         stats.AddConsumables(new(config.RequiredFood, config.RequiredFoodHQ), new(config.RequiredPotion, config.RequiredPotionHQ), CharacterInfo.FCCraftsmanshipbuff);
@@ -1350,16 +1479,16 @@ internal class RecipeSelector : ItemSelector<ListItem>
 
     public RecipeSelector(NewCraftingList list)
         : base(list.Recipes.Distinct().ToList(),
-            Flags.Add | Flags.Delete | Flags.Move)
+            Flags.Add | Flags.Delete | Flags.Move | Flags.Filter)
     {
         List = list;
         if (list.IsPremade)
-            this.ListFlags = Flags.Move;
+            this.ListFlags = Flags.Move | Flags.Filter;
     }
 
     protected override bool Filtered(int idx)
     {
-        return false;
+        return Filter.Length > 0 && !Items[idx].ID.NameOfRecipe().Contains(Filter, StringComparison.CurrentCultureIgnoreCase);
     }
 
     protected override bool OnAdd(string name)
@@ -1405,38 +1534,231 @@ internal class RecipeSelector : ItemSelector<ListItem>
         return true;
     }
 
+    // ---------------------------------------------------------------- what the rows show
+
+    /// <summary>What a row needs to know about its recipe beyond the list entry itself.</summary>
+    private sealed class RowInfo
+    {
+        public string Name = string.Empty;
+        public Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? Icon;
+        public int Makes;
+        /// <summary>How many of the result the rest of the list uses up.</summary>
+        public int Used;
+        /// <summary>The other recipes on the list this one feeds.</summary>
+        public List<string> FeedsInto = new();
+        /// <summary>How many more of the result the list needs than it makes and the player holds.</summary>
+        public int Short;
+        /// <summary>The list would skip this for already holding enough of it.</summary>
+        public bool HaveEnough;
+    }
+
+    private readonly Dictionary<uint, RowInfo> rowInfo = new();
+    private long rowInfoAt;
+    private float nameColumn, quantityColumn, totalColumn;
+
+    /// <summary>
+    ///     Reads the inventory and walks the list, so it runs twice a second rather than for every row of
+    ///     every frame. Also measures the columns, so quantities line up down the list.
+    /// </summary>
+    private void RefreshRowInfo()
+    {
+        var now = Environment.TickCount64;
+        if (now - rowInfoAt < 500 && Items.All(x => rowInfo.ContainsKey(x.ID)))
+            return;
+        rowInfoAt = now;
+
+        var materials = List.ListMaterials();
+        var skipped = ListPlan.SkippedRecipes(List);
+        var shorts = ListPlan.Examine(List).Gaps.ToDictionary(x => x.Item.RowId, x => x.Short);
+
+        rowInfo.Clear();
+        nameColumn = quantityColumn = totalColumn = 0f;
+        foreach (var entry in Items)
+        {
+            if (!LuminaSheets.RecipeSheet!.TryGetValue(entry.ID, out var recipe))
+                continue;
+
+            var result = recipe.ItemResult.RowId;
+            var item = recipe.ItemResult.Value;
+            var iconTask = P.Icons.TryLoadIconAsync(item.Icon);
+            var info = new RowInfo
+            {
+                Name = entry.ID.NameOfRecipe(),
+                Icon = iconTask.IsCompletedSuccessfully ? iconTask.Result : null,
+                Makes = entry.Quantity * recipe.AmountResult,
+                Used = materials.TryGetValue(result, out var used) ? used : 0,
+                Short = shorts.TryGetValue(result, out var shortBy) ? shortBy : 0,
+                HaveEnough = skipped.Contains(entry.ID),
+            };
+            foreach (var other in List.Recipes)
+            {
+                if (other.ID == entry.ID || other.Quantity <= 0 || other.ListItemOptions is { Skipping: true })
+                    continue;
+                if (LuminaSheets.RecipeSheet.TryGetValue(other.ID, out var otherRecipe) && otherRecipe.Ingredients().Any(x => x.Amount > 0 && x.Item.RowId == result))
+                    info.FeedsInto.Add(other.ID.NameOfRecipe());
+            }
+            rowInfo[entry.ID] = info;
+
+            nameColumn = MathF.Max(nameColumn, ImGui.CalcTextSize(info.Name).X);
+            quantityColumn = MathF.Max(quantityColumn, ImGui.CalcTextSize($"\u00d7{entry.Quantity}").X);
+            if (info.Makes != entry.Quantity)
+                totalColumn = MathF.Max(totalColumn, ImGui.CalcTextSize(string.Format(ListsStrings.XTotal, info.Makes)).X);
+        }
+
+        maxSize = ImGui.GetTextLineHeight() + nameColumn + quantityColumn + totalColumn + ImGui.GetTextLineHeight() * 2f + Theme.Px(Theme.Space.Sm) * 5f;
+    }
+
+    /// <summary>
+    ///     One line per recipe: icon, name, then the quantity in a column of its own with the total made
+    ///     beside it when that differs. A healthy row is plain; colour only appears when something is worth
+    ///     a look (skipped, short, or already covered). Everything else is in the tooltip.
+    /// </summary>
     protected override bool OnDraw(int idx, out bool changes)
     {
         changes = false;
-        var ItemId = Items[idx];
-        var itemCount = ItemId.Quantity;
-        var yield = LuminaSheets.RecipeSheet[ItemId.ID].AmountResult * itemCount;
-        var label =
-            $"{idx + 1}. {ItemId.ID.NameOfRecipe()} x{itemCount}{(yield != itemCount ? $" ({yield} total)" : string.Empty)}";
-        maxSize = ImGui.CalcTextSize(label).X > maxSize ? ImGui.CalcTextSize(label).X : maxSize;
-
-        if (ItemId.ListItemOptions is null)
+        var entry = Items[idx];
+        if (entry.ListItemOptions is null)
         {
-            ItemId.ListItemOptions = new();
+            entry.ListItemOptions = new();
             P.Config.Save();
         }
 
-        using (var col = ImRaii.PushColor(ImGuiCol.Text, itemCount == 0 || ItemId.ListItemOptions.Skipping ? ImGuiColors.DalamudRed : ImGuiColors.DalamudWhite))
+        RefreshRowInfo();
+        rowInfo.TryGetValue(entry.ID, out var info);
+        info ??= new RowInfo { Name = entry.ID.NameOfRecipe() };
+
+        var skipping = entry.ListItemOptions.Skipping;
+        var empty = entry.Quantity == 0;
+        var line = ImGui.GetTextLineHeight();
+        var gap = Theme.Px(Theme.Space.Sm);
+
+        var pos = ImGui.GetCursorScreenPos();
+        var width = ImGui.GetContentRegionAvail().X;
+        var clicked = ImGui.Selectable("###row", idx == CurrentIdx, ImGuiSelectableFlags.None, new Vector2(width, line));
+        var hovered = ImGui.IsItemHovered();
+        var rightClicked = ImGui.IsItemClicked(ImGuiMouseButton.Right);
+
+        var draw = ImGui.GetWindowDrawList();
+        var right = pos.X + width;
+
+        // Far right: the skip control, which only shows on the row under the pointer
+        var skipSlot = new Vector2(right - line, pos.Y);
+        var overSkip = hovered && ImGui.IsMouseHoveringRect(skipSlot, skipSlot + new Vector2(line, line));
+        if (hovered || skipping)
         {
-            var res = ImGui.Selectable(label, idx == CurrentIdx);
-            ImGuiEx.Tooltip(ItemId.ListItemOptions.Skipping ? ListsStrings.RightClickToEnableThisRecipe : ListsStrings.RightClickToSkipThisRecipe);
-            if (ImGui.IsItemClicked(ImGuiMouseButton.Right))
+            var glyph = (skipping ? FontAwesomeIcon.Ban : FontAwesomeIcon.Forward).ToIconString();
+            using (ImRaii.PushFont(UiBuilder.IconFont))
             {
-                ItemId.ListItemOptions.Skipping = !ItemId.ListItemOptions.Skipping;
-                changes = true;
-                P.Config.Save();
+                var g = ImGui.CalcTextSize(glyph);
+                var scale = MathF.Min(1f, (line - 2f) / MathF.Max(1f, g.Y));
+                draw.AddText(UiBuilder.IconFont, ImGui.GetFontSize() * scale, skipSlot + (new Vector2(line, line) - g * scale) / 2f,
+                    Theme.U32(skipping ? Theme.Danger : overSkip ? Theme.Text : Theme.TextMuted), glyph);
             }
-            return res;
         }
+
+        // Next to it: a dot when the list makes too few of this
+        var dotSlot = skipSlot.X - gap - line / 2f;
+        if (info.Short > 0 && !skipping)
+            draw.AddCircleFilled(new Vector2(dotSlot + line / 4f, pos.Y + line / 2f), line * 0.22f, Theme.U32(Theme.Warning));
+
+        // Then the total made (when it isn't simply the quantity) and the quantity, each in its own column
+        var totalRight = dotSlot - gap;
+        if (info.Makes != entry.Quantity && !empty)
+        {
+            var total = string.Format(ListsStrings.XTotal, info.Makes);
+            draw.AddText(new Vector2(totalRight - totalColumn, pos.Y), Theme.U32(Theme.TextMuted), total);
+        }
+        var quantityRight = totalRight - totalColumn - (totalColumn > 0f ? gap : 0f);
+        var quantity = $"\u00d7{entry.Quantity}";
+        var quantityColour = empty || skipping ? Theme.TextMuted : info.HaveEnough ? Theme.Success : Theme.Text;
+        draw.AddText(new Vector2(quantityRight - ImGui.CalcTextSize(quantity).X, pos.Y), Theme.U32(quantityColour), quantity);
+
+        // Left: icon and name, clipped so a long name can't run under the numbers
+        var x = pos.X + Theme.Px(2f);
+        if (info.Icon is not null)
+            draw.AddImage(info.Icon.Handle, new Vector2(x, pos.Y), new Vector2(x + line, pos.Y + line), Vector2.Zero, Vector2.One,
+                Theme.U32(new Vector4(1f, 1f, 1f, skipping ? 0.4f : 1f)));
+        x += line + gap;
+
+        var nameRight = quantityRight - quantityColumn - gap;
+        draw.PushClipRect(new Vector2(x, pos.Y), new Vector2(MathF.Max(x, nameRight), pos.Y + line), true);
+        draw.AddText(new Vector2(x, pos.Y), Theme.U32(skipping ? Theme.TextMuted : Theme.Text), info.Name);
+        if (skipping)
+        {
+            var nameWidth = ImGui.CalcTextSize(info.Name).X;
+            draw.AddLine(new Vector2(x, pos.Y + line / 2f), new Vector2(x + nameWidth, pos.Y + line / 2f), Theme.U32(Theme.TextMuted), 1f);
+        }
+        draw.PopClipRect();
+
+        if (hovered)
+            DrawRowTooltip(entry, info, skipping, overSkip);
+
+        // A click on the skip control (or a right click anywhere) toggles skipping instead of selecting
+        if (rightClicked || (clicked && overSkip))
+        {
+            entry.ListItemOptions.Skipping = !skipping;
+            rowInfoAt = 0;
+            changes = true;
+            P.Config.Save();
+            return false;
+        }
+
+        return clicked;
+    }
+
+    private static void DrawRowTooltip(ListItem entry, RowInfo info, bool skipping, bool overSkip)
+    {
+        using var tt = ImRaii.Tooltip();
+        using var wrap = ImRaii.TextWrapPos(ImGui.GetFontSize() * 28f);
+
+        if (overSkip)
+        {
+            ImGui.TextUnformatted(skipping ? ListsStrings.RightClickToEnableThisRecipe : ListsStrings.RightClickToSkipThisRecipe);
+            return;
+        }
+
+        ImGui.TextUnformatted(info.Name);
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+        {
+            // What the recipe is on the list for
+            ImGui.TextUnformatted(info.FeedsInto.Count == 0
+                ? ListsStrings.RoleFinalProduct
+                : string.Format(ListsStrings.RoleSubcraftForX, string.Join(", ", info.FeedsInto)));
+
+            if (info.FeedsInto.Count > 0 && entry.Quantity > 0)
+                ImGui.TextUnformatted(string.Format(ListsStrings.MakesXUsedYKeptZ, info.Makes, Math.Min(info.Used, info.Makes), Math.Max(0, info.Makes - info.Used)));
+        }
+
+        if (skipping)
+        {
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.Danger))
+                ImGui.TextUnformatted(ListsStrings.SkippedRecipe);
+        }
+        else
+        {
+            if (info.Short > 0)
+            {
+                using (ImRaii.PushColor(ImGuiCol.Text, Theme.Warning))
+                    ImGui.TextUnformatted(string.Format(ListsStrings.ShortByX, info.Short));
+            }
+            if (info.HaveEnough)
+            {
+                using (ImRaii.PushColor(ImGuiCol.Text, Theme.Success))
+                    ImGui.TextUnformatted(ListsStrings.HaveEnoughWillSkip);
+            }
+        }
+
+        ImGui.Separator();
+        using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+            ImGui.TextUnformatted(skipping ? ListsStrings.RightClickToEnableThisRecipe : ListsStrings.RightClickToSkipThisRecipe);
     }
 
     protected override bool OnMove(int idx1, int idx2)
     {
+        // With rows hidden by the search, "the next row" isn't the one the player sees
+        if (Filter.Length > 0)
+            return false;
+
         List.Recipes.Move(idx1, idx2);
         Items.Move(idx1, idx2);
         if (!List.IsPremade)

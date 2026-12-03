@@ -112,9 +112,6 @@
   <data name="RecipeFromABook" xml:space="preserve">
     <value>秘籍配方</value>
   </data>
-  <data name="SecondaryRecipe" xml:space="preserve">
-    <value>次要配方</value>
-  </data>
   <data name="SelectJobS" xml:space="preserve">
     <value>选择职业</value>
   </data>

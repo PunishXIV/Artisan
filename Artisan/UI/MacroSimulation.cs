@@ -158,7 +158,7 @@ internal sealed class MacroSimulation
     ///     What stands out about a step, worked out by comparing the state before and after it: combos
     ///     that paid off, buffs gained, used or wasted, and the craft reaching an end.
     /// </summary>
-    private static List<SimEvent> DescribeEvents(CraftState craft, StepState before, StepState after, Skills action)
+    internal static List<SimEvent> DescribeEvents(CraftState craft, StepState before, StepState after, Skills action)
     {
         var events = new List<SimEvent>();
         void Add(string text, EventTone tone = EventTone.Neutral) => events.Add(new(text, tone));

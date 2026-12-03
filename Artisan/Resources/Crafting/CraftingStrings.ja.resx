@@ -77,13 +77,13 @@
     <value>キューをキャンセル</value>
   </data>
   <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
-    <value>レシピに必要な素材が所持品にすべて揃っていないため、エンデュランスを開始できません。</value>
+    <value>レシピに必要な素材が所持品にすべて揃っていないため、リピート製作を開始できません。</value>
   </data>
   <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
-    <value>リストの処理中はエンデュランスを開始できません。</value>
+    <value>リストの処理中はリピート製作を開始できません。</value>
   </data>
   <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
-    <value>レシピを設定しないとエンデュランスを開始できません。</value>
+    <value>レシピを設定しないとリピート製作を開始できません。</value>
   </data>
   <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
     <value>{0} を製作できません: 必要な消耗品の効果がなく、{1} が不足しています</value>
@@ -107,7 +107,7 @@
     <value>X回製作:</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
-    <value>エンデュランスを無効にする</value>
+    <value>リピート製作を無効にする</value>
   </data>
   <data name="DoNextXActions" xml:space="preserve">
     <value>次の {0} アクションを実行</value>
@@ -116,10 +116,10 @@
     <value>緊急キャンセルボタン</value>
   </data>
   <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
-    <value>エンデュランスは実行されていないため、停止できません。</value>
+    <value>リピート製作は実行されていないため、停止できません。</value>
   </data>
   <data name="EnduranceModeToggle" xml:space="preserve">
-    <value>エンデュランスモード切り替え</value>
+    <value>リピート製作モード切り替え</value>
   </data>
   <data name="ExecuteRecommendedAction" xml:space="preserve">
     <value>推奨アクションを実行</value>
@@ -311,5 +311,14 @@ Raphaelソルバーでの使用を変更するには、設定 &gt; Raphaelソル
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>警告: SimpleTweakの「Auto Focus Recipe Search」が有効になっています。これはArtisanとの互換性が非常に低いため、無効にすることをおすすめします。</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>自動</value>
+  </data>
+  <data name="ModeSemiManual" xml:space="preserve">
+    <value>半手動</value>
+  </data>
+  <data name="CraftXOfY" xml:space="preserve">
+    <value>製作 {0} / {1}</value>
   </data>
 </root>

@@ -83,8 +83,8 @@ public unsafe class Artisan : IDalamudPlugin
             "/artisan lists <ID> start → Starts specific list by ID.\n" +
             "/artisan macros → Open Macros.\n" +
             "/artisan macros <ID> → Opens specific macro by ID.\n" +
-            "/artisan endurance → Open Endurance.\n" +
-            "/artisan endurance start|stop → Starts or stops endurance mode.\n" +
+            "/artisan repeat → Open Repeat Crafting.\n" +
+            "/artisan repeat start|stop → Starts or stops Repeat Crafting (also works as /artisan endurance).\n" +
             "/artisan settings → Open Settings.\n" +
             "/artisan workshops → Open FC Workshops.\n" +
             "/artisan builder → Open List Builder.\n" +
@@ -385,7 +385,7 @@ public unsafe class Artisan : IDalamudPlugin
                 }
             }
 
-            if (firstArg.ToLower() == "endurance")
+            if (firstArg.ToLower() is "endurance" or "repeat")
             {
                 if (subcommands[1].ToLower() is "start")
                 {
@@ -432,7 +432,7 @@ public unsafe class Artisan : IDalamudPlugin
         PluginUi.OpenWindow = firstArg.ToLower() switch
         {
             "lists" => OpenWindow.Lists,
-            "endurance" => OpenWindow.Endurance,
+            "endurance" or "repeat" => OpenWindow.Endurance,
             "settings" => OpenWindow.Main,
             "macros" => OpenWindow.Macro,
             "builder" => OpenWindow.SpecialList,

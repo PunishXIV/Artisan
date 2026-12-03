@@ -98,7 +98,7 @@
     <value>耐久</value>
   </data>
   <data name="Endurance" xml:space="preserve">
-    <value>连续制作</value>
+    <value>重复制作</value>
   </data>
   <data name="ExpertProfiles" xml:space="preserve">
     <value>专家配置</value>

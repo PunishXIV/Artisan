@@ -152,10 +152,10 @@
     <value>Disable context menu options</value>
   </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
-    <value>Disable Endurance and pause lists when Duty Finder is ready</value>
+    <value>Stop Repeat Crafting and pause lists when Duty Finder is ready</value>
   </data>
   <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
-    <value>Disable Endurance if unable to repair</value>
+    <value>Stop Repeat Crafting if unable to repair</value>
   </data>
   <data name="DisableHighlightingBox" xml:space="preserve">
     <value>Disable highlighting box</value>
@@ -176,7 +176,7 @@
     <value>Enable hover preview in manual mode</value>
   </data>
   <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
-    <value>Endurance is what continues crafting the same item after finishing it once, i.e. "Craft X".</value>
+    <value>Repeat Crafting is what continues crafting the same item after finishing it once, i.e. "Craft X".</value>
   </data>
   <data name="EnforceConsumables" xml:space="preserve">
     <value>Enforce consumables</value>
@@ -296,7 +296,7 @@
     <value>Play sound after finishing a list</value>
   </data>
   <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
-    <value>Play sound after finishing Endurance</value>
+    <value>Play sound after finishing Repeat Crafting</value>
   </data>
   <data name="PlaySoundOnErrors" xml:space="preserve">
     <value>Play sound on errors</value>
@@ -332,7 +332,7 @@
     <value>Reset "Number of Times to Add" after adding to list</value>
   </data>
   <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
-    <value>Resume Endurance and unpause lists when done</value>
+    <value>Resume Repeat Crafting and unpause lists when done</value>
   </data>
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>[s!CarefulObservation] will be used whenever the solver would [s!Observe].</value>

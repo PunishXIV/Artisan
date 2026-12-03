@@ -223,15 +223,6 @@ namespace Artisan.Resources.ListBuilder {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Secondary Recipe.
-        /// </summary>
-        internal static string SecondaryRecipe {
-            get {
-                return ResourceManager.GetString("SecondaryRecipe", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Select Job(s).
         /// </summary>
         internal static string SelectJobS {

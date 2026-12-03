@@ -124,4 +124,16 @@
   <data name="XPhaseX" xml:space="preserve">
     <value>{0} - Phase {1}</value>
   </data>
+  <data name="SelectAProject" xml:space="preserve">
+    <value>Choisir un projet</value>
+  </data>
+  <data name="XOfYMaterialsReady" xml:space="preserve">
+    <value>{0} matériaux prêts sur {1}</value>
+  </data>
+  <data name="AllMaterials" xml:space="preserve">
+    <value>Tous les matériaux</value>
+  </data>
+  <data name="WorkshopIntro" xml:space="preserve">
+    <value>Parcourez tous les projets d'atelier de compagnie, voyez ce que chaque partie et chaque phase nécessite, et transformez un projet, une partie ou une phase en liste d'artisanat.</value>
+  </data>
 </root>

@@ -268,4 +268,19 @@
   <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
     <value>你的 {0} 不足以使用此求解器（需要 {1} 个）。</value>
   </data>
+  <data name="StandardRecipeSolver" xml:space="preserve">
+    <value>标准配方求解器</value>
+  </data>
+  <data name="ExpertRecipeSolver" xml:space="preserve">
+    <value>高难度配方求解器</value>
+  </data>
+  <data name="StandardSolverShort" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="RaphaelRecipeSolver" xml:space="preserve">
+    <value>Raphael 配方求解器</value>
+  </data>
+  <data name="ProgressOnlySolver" xml:space="preserve">
+    <value>仅进展求解器</value>
+  </data>
 </root>

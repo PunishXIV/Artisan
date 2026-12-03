@@ -152,10 +152,10 @@
     <value>禁用右键菜单选项</value>
   </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
-    <value>任务搜索器就绪时禁用连续制作并暂停清单</value>
+    <value>任务搜索器就绪时禁用重复制作并暂停清单</value>
   </data>
   <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
-    <value>无法修理时禁用连续制作</value>
+    <value>无法修理时禁用重复制作</value>
   </data>
   <data name="DisableHighlightingBox" xml:space="preserve">
     <value>禁用高亮框</value>
@@ -176,7 +176,7 @@
     <value>在手动模式下启用悬停预览</value>
   </data>
   <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
-    <value>连续制作是指在完成一次后继续制作同一物品的功能，即“制作 X 次”。</value>
+    <value>重复制作是指在完成一次后继续制作同一物品的功能，即“制作 X 次”。</value>
   </data>
   <data name="EnforceConsumables" xml:space="preserve">
     <value>强制要求消耗品</value>
@@ -296,7 +296,7 @@
     <value>清单完成后播放提示音</value>
   </data>
   <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
-    <value>连续制作完成后播放提示音</value>
+    <value>重复制作完成后播放提示音</value>
   </data>
   <data name="PlaySoundOnErrors" xml:space="preserve">
     <value>出错时播放提示音</value>
@@ -332,7 +332,7 @@
     <value>添加到清单后重置“添加次数”</value>
   </data>
   <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
-    <value>结束后恢复连续制作并继续清单</value>
+    <value>结束后恢复重复制作并继续清单</value>
   </data>
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>每当求解器要使用 [s!Observe] 时，都会改用 [s!CarefulObservation]。</value>

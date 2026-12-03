@@ -70,9 +70,9 @@ Wenn du ein Rezept angehen möchtest, das der Standard-Solver nicht schafft, kan
     <value>Artisan verfügt über einen "Automatischen Aktionsausführungsmodus", der einfach die erhaltenen Vorschläge übernimmt und die Aktion für dich ausführt. Standardmäßig geschieht dies so schnell, wie das Spiel es erlaubt, also schneller als normale Makros. Du umgehst damit keinerlei Spielbeschränkungen, kannst aber auf Wunsch eine Verzögerung einstellen. Das Aktivieren dieses Modus hat nichts mit der Art zu tun, wie Artisan standardmäßig Vorschläge erstellt.</value>
   </data>
   <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
-    <value>Artisan hat einen Modus namens "Ausdauermodus", was im Grunde nur eine schickere Bezeichnung für "automatischer Wiederholungsmodus" ist: Er versucht fortlaufend, denselben Gegenstand für dich herzustellen. Für den Ausdauermodus wählst du ein Rezept im Handwerker-Notizbuch des Spiels aus und aktivierst die Funktion. Dein Charakter versucht dann, diesen Gegenstand so oft herzustellen, wie deine Materialien reichen. 
+    <value>Artisan hat einen Modus namens "Serienherstellungsmodus", was im Grunde nur eine schickere Bezeichnung für "automatischer Wiederholungsmodus" ist: Er versucht fortlaufend, denselben Gegenstand für dich herzustellen. Für den Serienherstellungsmodus wählst du ein Rezept im Handwerker-Notizbuch des Spiels aus und aktivierst die Funktion. Dein Charakter versucht dann, diesen Gegenstand so oft herzustellen, wie deine Materialien reichen. 
 
-Die übrigen Funktionen sollten hoffentlich selbsterklärend sein, denn der Ausdauermodus kann zwischen den Herstellungen auch die Verwendung von Gerichten, Arzneien und Leitfäden sowie Reparaturen und die Materia-Extraktion übernehmen. Die Reparaturfunktion unterstützt nur Reparaturen mit Dunkelmaterie und keine Reparatur-NPCs.</value>
+Die übrigen Funktionen sollten hoffentlich selbsterklärend sein, denn der Serienherstellungsmodus kann zwischen den Herstellungen auch die Verwendung von Gerichten, Arzneien und Leitfäden sowie Reparaturen und die Materia-Extraktion übernehmen. Die Reparaturfunktion unterstützt nur Reparaturen mit Dunkelmaterie und keine Reparatur-NPCs.</value>
   </data>
   <data name="ArtisanOverview" xml:space="preserve">
     <value>Artisan - Übersicht</value>
@@ -87,7 +87,7 @@ Die übrigen Funktionen sollten hoffentlich selbsterklärend sein, denn der Ausd
     <value>Klicke hier, um zum Makro-Menü zu gelangen.</value>
   </data>
   <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
-    <value>Klicke hier, um zum Ausdauer-Menü zu gelangen.</value>
+    <value>Klicke hier, um zum Serienherstellungs-Menü zu gelangen.</value>
   </data>
   <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
     <value>Klicke hier, um zum Herstellungslisten-Menü zu gelangen.</value>

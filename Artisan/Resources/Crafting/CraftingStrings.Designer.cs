@@ -805,5 +805,32 @@ namespace Artisan.Resources.Crafting {
                 return ResourceManager.GetString("WarningYouHaveTheAutoFocusRecipe", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto.
+        /// </summary>
+        internal static string ModeAuto {
+            get {
+                return ResourceManager.GetString("ModeAuto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Semi-manual.
+        /// </summary>
+        internal static string ModeSemiManual {
+            get {
+                return ResourceManager.GetString("ModeSemiManual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft {0} of {1}.
+        /// </summary>
+        internal static string CraftXOfY {
+            get {
+                return ResourceManager.GetString("CraftXOfY", resourceCulture);
+            }
+        }
     }
 }

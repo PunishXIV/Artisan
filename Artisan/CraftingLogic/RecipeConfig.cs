@@ -145,7 +145,7 @@ public class RecipeConfig
     public bool Draw(uint recipeId)
     {
         var recipe = LuminaSheets.RecipeSheet[recipeId];
-        ImGuiEx.LineCentered($"###RecipeName{recipeId}", () => { ImGuiEx.TextUnderlined($"{recipe.ItemResult.Value.Name.ToDalamudString().ToString()}"); });
+        DrawRecipeHeader(recipe);
         var config = this;
         var stats = CharacterStats.GetBaseStatsForClassHeuristic((Job)((uint)Job.CRP + recipe.CraftType.RowId));
         stats.AddConsumables(new(config.RequiredFood, config.RequiredFoodHQ), new(config.RequiredPotion, config.RequiredPotionHQ), CharacterInfo.FCCraftsmanshipbuff);
@@ -154,18 +154,51 @@ public class RecipeConfig
             craft.InitialQuality = Simulator.GetStartingQuality(recipe, false, craft.StatLevel);
         var liveStats = Player.ClassJob.RowId == craft.Recipe.CraftType.RowId + 8;
         bool changed = false;
+        Widgets.GroupLabel(SettingsStrings.Consumables);
         changed |= DrawFood();
         changed |= DrawPotion();
         changed |= DrawManual();
         changed |= DrawSquadronManual();
+        Widgets.GroupLabel(SolversStrings.Solver.TrimEnd(':', '：', ' '));
         changed |= DrawSolver(craft, liveStats: liveStats);
         if (P.Config.ExpertSolverConfig.EnableExpertProfiles)
             changed |= DrawExpertProfiles(craft);
         DrawWarnings(craft);
         RaphaelCache.DrawRaphaelDropdown(craft, liveStats);
-        ImGui.Separator();
+        Widgets.GroupLabel(CommonStrings.Simulator);
         DrawSimulator(craft);
         return changed;
+    }
+
+    /// <summary>The recipe's icon and name over an accent rule. Drawn without a width of its own, so an auto-sized window can still shrink.</summary>
+    private static void DrawRecipeHeader(Recipe recipe)
+    {
+        var name = recipe.ItemResult.Value.Name.ToDalamudString().ToString();
+        var height = ImGui.GetFrameHeight();
+        var pos = ImGui.GetCursorScreenPos();
+        var draw = ImGui.GetWindowDrawList();
+        var x = pos.X;
+
+        try
+        {
+            if (P.Icons.TryLoadIconAsync(recipe.ItemResult.Value.Icon).Result is { } icon)
+            {
+                draw.AddImageRounded(icon.Handle, new Vector2(x, pos.Y), new Vector2(x + height, pos.Y + height), Vector2.Zero, Vector2.One, 0xFFFFFFFF, Theme.Px(Theme.Radius.Sm));
+                x += height + Theme.Px(Theme.Space.Sm);
+            }
+        }
+        catch { }
+
+        draw.AddText(new Vector2(x, pos.Y + (height - ImGui.GetTextLineHeight()) / 2f), Theme.U32(Theme.Text), name);
+        // Only the name's width counts towards the window's
+        ImGui.Dummy(new Vector2(x - pos.X + ImGui.CalcTextSize(name).X, height));
+
+        var rule = ImGui.GetCursorScreenPos();
+        var width = ImGui.GetContentRegionAvail().X;
+        var from = Theme.U32(Theme.AccentFrom);
+        var to = Theme.U32(Theme.AccentTo with { W = 0f });
+        draw.AddRectFilledMultiColor(rule, rule + new Vector2(width, Theme.Px(1.5f)), from, to, to, from);
+        ImGui.Dummy(new Vector2(0, Theme.Px(1.5f)));
     }
 
     public bool DrawFood(bool hasButton = false)
@@ -473,15 +506,15 @@ public class RecipeConfig
             var solverHint = Simulator.SimulatorResult(recipe, config, craft, out var hintColor);
             var solver = CraftingProcessor.GetSolverForRecipe(config, craft);
 
-            if (solver.Name != "Expert Recipe Solver")
+            if (solver.Def is not ExpertSolverDefinition)
             {
-                if (craft.MissionHasMaterialMiracle && solver.Name == "Standard Recipe Solver" && P.Config.StandardMMUses > 0)
+                if (craft.MissionHasMaterialMiracle && solver.Def is StandardSolverDefinition && P.Config.StandardMMUses > 0)
                     ImGuiEx.TextCentered(SolversStrings.MaterialMiracleWillGiveInconsistentSimulator);
                 else
-                    if (solver.Name == "Raphael Recipe Solver" && !RaphaelCache.HasSolution(craft, out _))
+                    if (solver.Def is RaphaelSolverDefintion && !RaphaelCache.HasSolution(craft, out _))
                         ImGuiEx.TextCentered(SolversStrings.UnableToGenerateASimulatorWithoutA);
                     else
-                        ImGuiEx.TextCentered(hintColor, $"[{solver.Name.Split(' ')[0].Trim(":")}] {solverHint}");
+                        ImGuiEx.TextCentered(hintColor, $"[{(solver.Def is StandardSolverDefinition ? SolversStrings.StandardSolverShort : solver.Def is RaphaelSolverDefintion ? "Raphael" : solver.Def is ProgressOnlySolverDefinition ? CommonStrings.Progress : solver.Name.Split(' ')[0].Trim(":"))}] {solverHint}");
             }
             else
                 ImGuiEx.TextCentered(SolversStrings.ExpertPleaseRunThisRecipeInThe);
@@ -490,39 +523,7 @@ public class RecipeConfig
             {
                 P.PluginUi.OpenWindow = OpenWindow.Simulator;
                 P.PluginUi.IsOpen = true;
-                SimulatorUI.SelectedRecipe = recipe;
-                SimulatorUI.ResetSim();
-                if (config.PotionEnabled)
-                {
-                    SimulatorUI.SimMedicine ??= new();
-                    SimulatorUI.SimMedicine.Id = config.RequiredPotion;
-                    SimulatorUI.SimMedicine.ConsumableHQ = config.RequiredPotionHQ;
-                    SimulatorUI.SimMedicine.Stats = new ConsumableStats(config.RequiredPotion, config.RequiredPotionHQ);
-                }
-                if (config.FoodEnabled)
-                {
-                    SimulatorUI.SimFood ??= new();
-                    SimulatorUI.SimFood.Id = config.RequiredFood;
-                    SimulatorUI.SimFood.ConsumableHQ = config.RequiredFoodHQ;
-                    SimulatorUI.SimFood.Stats = new ConsumableStats(config.RequiredFood, config.RequiredFoodHQ);
-                }
-
-                foreach (ref var gs in RaptureGearsetModule.Instance()->Entries)
-                {
-                    if ((Job)gs.ClassJob == (Job)((uint)Job.CRP + recipe.CraftType.RowId))
-                    {
-                        if (SimulatorUI.SimGS is null || (Job)SimulatorUI.SimGS.Value.ClassJob != (Job)((uint)Job.CRP + recipe.CraftType.RowId))
-                        {
-                            SimulatorUI.SimGS = gs;
-                        }
-
-                        if (SimulatorUI.SimGS.Value.ItemLevel < gs.ItemLevel)
-                            SimulatorUI.SimGS = gs;
-                    }
-                }
-
-                var rawSolver = CraftingProcessor.GetSolverForRecipe(config, craft);
-                SimulatorUI._selectedSolver = new(rawSolver.Name, rawSolver.Def.Create(craft, rawSolver.Flavour));
+                SimulatorUI.OpenFor(recipe, config);
             }
 
             if (ImGui.IsItemHovered())

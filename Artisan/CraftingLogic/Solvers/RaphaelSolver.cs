@@ -27,6 +27,9 @@ namespace Artisan.CraftingLogic.Solvers
 {
     public class RaphaelSolverDefintion : ISolverDefinition
     {
+        /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
+        public const string EnglishName = "Raphael Recipe Solver";
+
         public Solver Create(CraftState craft, int flavour)
         {
             if (craft.StatLevel < 7)
@@ -41,12 +44,12 @@ namespace Artisan.CraftingLogic.Solvers
 
         public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
         {
-            yield return new(this, 3, 2, $"Raphael Recipe Solver", craft.StatLevel < 7 ? $"Does not work before unlocking {Skills.MastersMend.NameOfAction()}. Please use Standard Recipe Solver" : "");
+            yield return new(this, 3, 2, SolversStrings.RaphaelRecipeSolver, craft.StatLevel < 7 ? $"Does not work before unlocking {Skills.MastersMend.NameOfAction()}. Please use Standard Recipe Solver" : "");
         }
 
         public IEnumerable<ISolverDefinition.Desc> Flavours()
         {
-            yield return new(this, 3, 2, $"Raphael Recipe Solver");
+            yield return new(this, 3, 2, SolversStrings.RaphaelRecipeSolver);
         }
     }
 
@@ -252,7 +255,7 @@ namespace Artisan.CraftingLogic.Solvers
                         Svc.Log.Debug($"Skipping auto-switch for recipe {craft.Recipe.RowId} - Raphael solver not unlocked");
                         return;
                     }
-                    var nopt = CraftingProcessor.GetAvailableSolversForRecipe(craft, true).FirstOrNull(x => x.Name == $"Raphael Recipe Solver");
+                    var nopt = CraftingProcessor.GetAvailableSolversForRecipe(craft, true).FirstOrNull(x => x.Def is RaphaelSolverDefintion);
                     if (nopt is { } opt)
                     {
                         if (autoSwitchOk(craft.Recipe.RowId))
@@ -271,7 +274,7 @@ namespace Artisan.CraftingLogic.Solvers
                 {
                     var crafts = AllValidCrafts(key).ToList();
                     Svc.Log.Information($"Applying solver to {crafts.Count} recipes.");
-                    var nopt = CraftingProcessor.GetAvailableSolversForRecipe(craft, true).FirstOrNull(x => x.Name == $"Raphael Recipe Solver");
+                    var nopt = CraftingProcessor.GetAvailableSolversForRecipe(craft, true).FirstOrNull(x => x.Def is RaphaelSolverDefintion);
                     if (nopt is { } opt)
                     {
                         var config = P.Config.RecipeConfigs.GetValueOrDefault(craft.Recipe.RowId) ?? new();

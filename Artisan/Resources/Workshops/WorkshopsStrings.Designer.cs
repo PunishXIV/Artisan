@@ -257,5 +257,41 @@ namespace Artisan.Resources.Workshops {
                 return ResourceManager.GetString("XPhaseX", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a project.
+        /// </summary>
+        internal static string SelectAProject {
+            get {
+                return ResourceManager.GetString("SelectAProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} materials ready.
+        /// </summary>
+        internal static string XOfYMaterialsReady {
+            get {
+                return ResourceManager.GetString("XOfYMaterialsReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to All materials.
+        /// </summary>
+        internal static string AllMaterials {
+            get {
+                return ResourceManager.GetString("AllMaterials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Browse every Free Company Workshop project, see what each part and phase needs, and turn a project, part or phase into a crafting list..
+        /// </summary>
+        internal static string WorkshopIntro {
+            get {
+                return ResourceManager.GetString("WorkshopIntro", resourceCulture);
+            }
+        }
     }
 }

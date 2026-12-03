@@ -152,10 +152,10 @@
     <value>Kontextmenü-Optionen deaktivieren</value>
   </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
-    <value>Ausdauer deaktivieren und Listen pausieren, wenn die Inhaltssuche bereit ist</value>
+    <value>Serienherstellung deaktivieren und Listen pausieren, wenn die Inhaltssuche bereit ist</value>
   </data>
   <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
-    <value>Ausdauer deaktivieren, wenn keine Reparatur möglich ist</value>
+    <value>Serienherstellung deaktivieren, wenn keine Reparatur möglich ist</value>
   </data>
   <data name="DisableHighlightingBox" xml:space="preserve">
     <value>Hervorhebungsrahmen deaktivieren</value>
@@ -176,7 +176,7 @@
     <value>Vorschau beim Überfahren im manuellen Modus aktivieren</value>
   </data>
   <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
-    <value>Ausdauer sorgt dafür, dass derselbe Gegenstand nach einmaliger Fertigstellung weiter hergestellt wird, also "X-mal herstellen".</value>
+    <value>Serienherstellung sorgt dafür, dass derselbe Gegenstand nach einmaliger Fertigstellung weiter hergestellt wird, also "X-mal herstellen".</value>
   </data>
   <data name="EnforceConsumables" xml:space="preserve">
     <value>Verbrauchsgegenstände erzwingen</value>
@@ -296,7 +296,7 @@
     <value>Ton nach Abschluss einer Liste abspielen</value>
   </data>
   <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
-    <value>Ton nach Abschluss von Ausdauer abspielen</value>
+    <value>Ton nach Abschluss der Serienherstellung abspielen</value>
   </data>
   <data name="PlaySoundOnErrors" xml:space="preserve">
     <value>Ton bei Fehlern abspielen</value>
@@ -332,7 +332,7 @@
     <value>"Anzahl der Hinzufügungen" nach dem Hinzufügen zur Liste zurücksetzen</value>
   </data>
   <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
-    <value>Ausdauer und Listen danach fortsetzen</value>
+    <value>Serienherstellung und Listen danach fortsetzen</value>
   </data>
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>[s!CarefulObservation] wird immer dann verwendet, wenn der Solver sonst [s!Observe] einsetzen würde.</value>

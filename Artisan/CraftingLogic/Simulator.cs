@@ -129,27 +129,30 @@ public static class Simulator
     {
         hintColor = ImGuiColors.DalamudWhite;
         var solver = CraftingProcessor.GetSolverForRecipe(config, craft).CreateSolver(craft);
-        if (solver == null) return "No valid solver found.";
+        if (solver == null) return SimulatorStrings.ResultNoValidSolver;
         var startingQuality = GetStartingQuality(recipe, assumeMaxStartingQuality, craft.StatLevel);
         var time = SolverUtils.EstimateCraftTime(solver, craft, startingQuality);
         var result = SolverUtils.SimulateSolverExecution(solver, craft, startingQuality);
         var status = result != null ? Status(craft, result) : CraftStatus.InProgress;
         var hq = result != null ? Calculations.GetHQChance((float)result.Quality / craft.CraftQualityMax * 100) : 0;
 
+        string Percent(int value, int max) => ((float)value / max * 100).ToString("f0");
+        var seconds = time.TotalSeconds.ToString("f0");
+
         string solverHint = status switch
         {
-            CraftStatus.InProgress => "Craft did not finish (solver failed to return any more steps before finishing).",
-            CraftStatus.FailedDurability => $"Craft failed due to durability shortage. (P: {(float)result.Progress / craft.CraftProgress * 100:f0}%, Q: {(float)result.Quality / craft.CraftQualityMax * 100:f0}%)",
-            CraftStatus.FailedMinQuality => $"Craft completed but didn't meet minimum quality(P: {(float)result.Progress / craft.CraftProgress * 100:f0}%, Q: {(float)result.Quality / craft.CraftQualityMax * 100:f0}%).",
-            CraftStatus.SucceededQ1 => $"Craft completed and managed to hit 1st quality threshold in {time.TotalSeconds:f0}s.",
-            CraftStatus.SucceededQ2 => $"Craft completed and managed to hit 2nd quality threshold in {time.TotalSeconds:f0}s.",
-            CraftStatus.SucceededQ3 => $"Craft completed and managed to hit 3rd quality threshold in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededMaxQuality => $"Craft completed with full quality in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededSomeQuality => $"Craft completed but didn't max out quality ({hq}%) in {time.TotalSeconds:f0}s",
-            CraftStatus.SucceededNoQualityReq => $"Craft completed, no quality required in {time.TotalSeconds:f0}s!",
-            CraftStatus.SucceededMetQualityReq => $"Craft completed and minimum quality required met in {time.TotalSeconds:f0}s!",
-            CraftStatus.Count => "You shouldn't be able to see this. Report it please.",
-            _ => "You shouldn't be able to see this. Report it please.",
+            CraftStatus.InProgress => SimulatorStrings.ResultDidNotFinish,
+            CraftStatus.FailedDurability => string.Format(SimulatorStrings.ResultFailedDurability, Percent(result!.Progress, craft.CraftProgress), Percent(result.Quality, craft.CraftQualityMax)),
+            CraftStatus.FailedMinQuality => string.Format(SimulatorStrings.ResultFailedMinQuality, Percent(result!.Progress, craft.CraftProgress), Percent(result.Quality, craft.CraftQualityMax)),
+            CraftStatus.SucceededQ1 => string.Format(SimulatorStrings.ResultThreshold1, seconds),
+            CraftStatus.SucceededQ2 => string.Format(SimulatorStrings.ResultThreshold2, seconds),
+            CraftStatus.SucceededQ3 => string.Format(SimulatorStrings.ResultThreshold3, seconds),
+            CraftStatus.SucceededMaxQuality => string.Format(SimulatorStrings.ResultFullQuality, seconds),
+            CraftStatus.SucceededSomeQuality => string.Format(SimulatorStrings.ResultSomeQuality, hq, seconds),
+            CraftStatus.SucceededNoQualityReq => string.Format(SimulatorStrings.ResultNoQualityRequired, seconds),
+            CraftStatus.SucceededMetQualityReq => string.Format(SimulatorStrings.ResultMetQualityRequired, seconds),
+            CraftStatus.Count => SimulatorStrings.ResultShouldNotSee,
+            _ => SimulatorStrings.ResultShouldNotSee,
         };
 
 

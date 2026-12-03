@@ -348,5 +348,14 @@ namespace Artisan.Resources.Endurance {
                 return ResourceManager.GetString("YouveCancelledACraftDisablingEndurance", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Endurance is started from the crafting log: select a recipe there and use the Craft button Artisan adds beside Synthesize..
+        /// </summary>
+        internal static string StartEnduranceFromCraftingLog {
+            get {
+                return ResourceManager.GetString("StartEnduranceFromCraftingLog", resourceCulture);
+            }
+        }
     }
 }

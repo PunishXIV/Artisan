@@ -70,9 +70,9 @@
     <value>Artisan에는 제공된 제안을 그대로 받아 대신 기술을 실행해 주는 '자동 기술 실행 모드'가 있습니다. 기본적으로 게임이 허용하는 최대 속도로 실행되며 일반 매크로보다 빠릅니다. 이렇게 해도 게임의 제한을 우회하는 것은 아니지만, 원한다면 지연 시간을 설정할 수 있습니다. 이 모드를 켜는 것은 Artisan이 기본적으로 제안을 만드는 과정과는 무관합니다.</value>
   </data>
   <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
-    <value>Artisan에는 '연속 제작 모드'라는 모드가 있습니다. 쉽게 말해 '자동 반복 모드'로, 같은 아이템을 계속 제작해 줍니다. 게임 내 제작 수첩에서 레시피를 선택하고 기능을 켜면 작동합니다. 그러면 캐릭터가 재료가 있는 만큼 해당 아이템을 계속 제작합니다. 
+    <value>Artisan에는 '반복 제작 모드'라는 모드가 있습니다. 쉽게 말해 '자동 반복 모드'로, 같은 아이템을 계속 제작해 줍니다. 게임 내 제작 수첩에서 레시피를 선택하고 기능을 켜면 작동합니다. 그러면 캐릭터가 재료가 있는 만큼 해당 아이템을 계속 제작합니다. 
 
-나머지 기능은 보면 알 수 있을 것입니다. 연속 제작 모드는 제작 사이에 음식, 약품, 지침서 사용과 수리, 마테리아 추출도 관리할 수 있습니다. 수리 기능은 암흑물질 수리만 지원하며 수리 NPC는 지원하지 않습니다.</value>
+나머지 기능은 보면 알 수 있을 것입니다. 반복 제작 모드는 제작 사이에 음식, 약품, 지침서 사용과 수리, 마테리아 추출도 관리할 수 있습니다. 수리 기능은 암흑물질 수리만 지원하며 수리 NPC는 지원하지 않습니다.</value>
   </data>
   <data name="ArtisanOverview" xml:space="preserve">
     <value>Artisan - 개요</value>
@@ -87,7 +87,7 @@
     <value>여기를 누르면 매크로 메뉴로 이동합니다.</value>
   </data>
   <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
-    <value>여기를 누르면 연속 제작 메뉴로 이동합니다.</value>
+    <value>여기를 누르면 반복 제작 메뉴로 이동합니다.</value>
   </data>
   <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
     <value>여기를 누르면 제작 목록 메뉴로 이동합니다.</value>

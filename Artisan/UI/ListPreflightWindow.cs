@@ -30,6 +30,9 @@ namespace Artisan.UI
         /// <summary>How many of each item would still be missing once a restock had been done.</summary>
         private Dictionary<uint, int> shortAfterRestock = new();
 
+        /// <summary>Inventory slots the list (and a restock) will want, against how many are free.</summary>
+        private int slotsNeeded, restockSlots, freeSlots;
+
         public ListPreflightWindow() : base("###ArtisanListPreflight", ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse)
         {
             instance = this;
@@ -38,11 +41,29 @@ namespace Artisan.UI
         }
 
         /// <summary>Starts the list, unless it has gaps, in which case the player is asked first. True if it started.</summary>
-        public static bool Start(NewCraftingList list)
+        public static bool Start(NewCraftingList list) => Start(list, false);
+
+        /// <summary>Runs the check and shows the warning whatever it finds, without ever starting the list. For debugging.</summary>
+        public static void Preview(NewCraftingList list) => Start(list, true);
+
+        /// <summary>Set while the window was opened by <see cref="Preview"/>: nothing in it may start the list.</summary>
+        private bool previewOnly;
+
+        private static bool Start(NewCraftingList list, bool preview)
         {
             StopWatchingRestock();
-            var gaps = instance is null ? new() : ListPlan.FindGaps(list);
-            if (gaps.Count == 0)
+
+            // A list with nothing to craft would start and finish in the same breath
+            if (!preview && !ListPlan.HasCrafts(list))
+            {
+                Notify.Error(ListsStrings.ListHasNothingToCraft);
+                return false;
+            }
+
+            var plan = instance is null ? default : ListPlan.Examine(list);
+            var gaps = plan.Gaps ?? new();
+            var free = ListPlan.FreeInventorySlots();
+            if (!preview && gaps.Count == 0 && plan.SlotsNeeded <= free)
             {
                 Begin(list);
                 return true;
@@ -50,6 +71,10 @@ namespace Artisan.UI
 
             instance!.list = list;
             instance.gaps = gaps;
+            instance.previewOnly = preview;
+            instance.freeSlots = free;
+            instance.slotsNeeded = plan.SlotsNeeded;
+            instance.restockSlots = 0;
             instance.onRetainers.Clear();
             instance.shortAfterRestock.Clear();
             instance.restockHelps = instance.restockFixes = false;
@@ -63,11 +88,18 @@ namespace Artisan.UI
 
                 if (instance.onRetainers.Count > 0)
                 {
-                    var after = ListPlan.FindGaps(list, afterRestock: true);
+                    var afterPlan = ListPlan.Examine(list, afterRestock: true);
+                    var after = afterPlan.Gaps;
                     foreach (var left in after)
                         instance.shortAfterRestock[left.Item.RowId] = left.Short;
                     instance.restockFixes = after.Count == 0;
                     instance.restockHelps = after.Sum(x => x.Short) < gaps.Sum(x => x.Short);
+                    if (instance.restockHelps)
+                    {
+                        // Restocking is the suggested way forward, so size the inventory for it
+                        instance.slotsNeeded = afterPlan.SlotsNeeded;
+                        instance.restockSlots = afterPlan.RestockSlots;
+                    }
                 }
             }
             instance.WindowName = $"{ListsStrings.PreflightTitle}###ArtisanListPreflight";
@@ -170,8 +202,11 @@ namespace Artisan.UI
             }
 
             ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + Theme.Px(460f));
-            ImGui.TextUnformatted(ListsStrings.PreflightIntro);
-            ImGui.Spacing();
+            if (gaps.Count > 0)
+            {
+                ImGui.TextUnformatted(ListsStrings.PreflightIntro);
+                ImGui.Spacing();
+            }
 
             var crafted = gaps.Where(x => x.CanBeCrafted).ToList();
             var materials = gaps.Where(x => !x.CanBeCrafted).ToList();
@@ -179,12 +214,26 @@ namespace Artisan.UI
             // Long lists scroll rather than growing the window off the screen
             var lineHeight = ImGui.GetTextLineHeightWithSpacing();
             var lines = gaps.Count * 2 + gaps.Count(x => onRetainers.ContainsKey(x.Item.RowId)) + crafted.Count(x => x.OnList) + (crafted.Count > 0 ? 1.5f : 0f) + (materials.Count > 0 ? 1.5f : 0f);
+            if (gaps.Count > 0)
             using (ImRaii.Child("###preflightGaps", new System.Numerics.Vector2(Theme.Px(480f), System.MathF.Min(lines * lineHeight, Theme.Px(380f))), false))
             {
                 ImGui.PushTextWrapPos(Theme.Px(460f));
                 DrawGroup(ListsStrings.PreflightCraftedHeading, crafted);
                 DrawGroup(ListsStrings.PreflightMaterialsHeading, materials);
                 ImGui.PopTextWrapPos();
+            }
+            if (previewOnly)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                ImGui.TextUnformatted($"[Debug preview] {gaps.Count} item(s) short · needs {slotsNeeded} slot(s), restock {restockSlots}, {freeSlots} free"
+                    + (gaps.Count == 0 && slotsNeeded <= freeSlots ? " · the list would start without a warning" : string.Empty));
+                ImGui.PopStyleColor();
+            }
+            if (slotsNeeded > freeSlots)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
+                ImGui.TextUnformatted(string.Format(ListsStrings.PreflightSpace, slotsNeeded, freeSlots));
+                ImGui.PopStyleColor();
             }
             ImGui.PopTextWrapPos();
 
@@ -194,12 +243,21 @@ namespace Artisan.UI
 
             var busy = Endurance.Enable || CraftingListUI.Processing;
 
+            // Only crafted items that aren't on the list and that a restock wouldn't cover get added
+            var addable = crafted.Any(x => !x.OnList && (onRetainers.Count == 0 || shortAfterRestock.GetValueOrDefault(x.Item.RowId) > 0));
+
             if (restockHelps)
             {
                 ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + Theme.Px(460f));
                 ImGui.PushStyleColor(ImGuiCol.Text, restockFixes ? Theme.Success : Theme.Info);
                 ImGui.TextUnformatted(restockFixes ? ListsStrings.PreflightRestockFixes : ListsStrings.PreflightRestockHelps);
                 ImGui.PopStyleColor();
+                if (restockSlots > freeSlots)
+                {
+                    ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
+                    ImGui.TextUnformatted(string.Format(ListsStrings.PreflightRestockSpace, restockSlots, freeSlots));
+                    ImGui.PopStyleColor();
+                }
 
                 var bellInReach = BellPromptWindow.BellAvailable;
                 if (!bellInReach)
@@ -216,27 +274,28 @@ namespace Artisan.UI
                     {
                         var target = list;
                         BellPromptWindow.Restock(() => System.Threading.Tasks.Task.Run(() => RetainerInfo.RestockFromRetainers(target)));
-                        StartAfterRestock(target);
+                        if (!previewOnly)
+                            StartAfterRestock(target);
                         IsOpen = false;
                     }
                 }
                 ImGui.Spacing();
             }
 
-            if (crafted.Count > 0)
+            if (addable)
             using (ImRaii.Disabled(list.IsPremade))
             {
                 if (ImGui.Button(ListsStrings.AddAllAsSubcrafts))
                 {
-                    ListPlan.AddCrafts(list, crafted.Select(x => (x.Item.RowId, x.Short)));
+                    ListPlan.AddMissingCrafts(list);
                     Notify.Success(ListsStrings.SubcraftsAddedToList);
                     IsOpen = false;
                 }
             }
 
-            if (crafted.Count > 0)
+            if (addable)
                 ImGui.SameLine();
-            using (ImRaii.Disabled(busy))
+            using (ImRaii.Disabled(busy || previewOnly))
             {
                 if (ImGui.Button(ListsStrings.StartAnyway))
                 {

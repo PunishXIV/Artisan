@@ -48,12 +48,41 @@ namespace Artisan.UI
         public static int DebugValue = 1;
         static int NQMats, HQMats = 0;
 
+        private static int preflightListIndex;
+
         internal static void Draw()
         {
             try
             {
                 Widgets.ToggleSwitchLabeled("Debug logging", ref Debug);
                 Widgets.ToggleSwitchLabeled("Track expert conditions", ref P.Config.DebugTrackConditionData);
+                if (ImGui.CollapsingHeader("List pre-start check"))
+                {
+                    var lists = P.Config.NewCraftingLists;
+                    if (lists.Count == 0)
+                    {
+                        ImGuiEx.Text("No crafting lists.");
+                    }
+                    else
+                    {
+                        if (preflightListIndex >= lists.Count) preflightListIndex = 0;
+                        ImGui.SetNextItemWidth(300f * Dalamud.Interface.Utility.ImGuiHelpers.GlobalScale);
+                        if (ImGui.BeginCombo("###debugPreflightList", $"{lists[preflightListIndex].Name} (ID {lists[preflightListIndex].ID})"))
+                        {
+                            for (var i = 0; i < lists.Count; i++)
+                            {
+                                if (ImGui.Selectable($"{lists[i].Name} (ID {lists[i].ID})###debugPreflight{i}", i == preflightListIndex))
+                                    preflightListIndex = i;
+                            }
+                            ImGui.EndCombo();
+                        }
+
+                        ImGui.SameLine();
+                        if (ImGui.Button("Run check and show warning"))
+                            ListPreflightWindow.Preview(lists[preflightListIndex]);
+                        ImGuiEx.Text("Opens the warning window even if nothing is wrong. The list is never started.");
+                    }
+                }
                 if (ImGui.CollapsingHeader("Crafter's food"))
                 {
                     foreach (var x in ConsumableChecker.GetFood())

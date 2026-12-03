@@ -77,13 +77,13 @@
     <value>Annuler la file d'attente</value>
   </data>
   <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
-    <value>Impossible de démarrer Endurance car vous ne possédez pas tous les ingrédients de votre recette dans votre inventaire.</value>
+    <value>Impossible de démarrer la fabrication répétée car vous ne possédez pas tous les ingrédients de votre recette dans votre inventaire.</value>
   </data>
   <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
-    <value>Impossible de démarrer Endurance pendant le traitement d'une liste.</value>
+    <value>Impossible de démarrer la fabrication répétée pendant le traitement d'une liste.</value>
   </data>
   <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
-    <value>Impossible de démarrer Endurance sans définir de recette.</value>
+    <value>Impossible de démarrer la fabrication répétée sans définir de recette.</value>
   </data>
   <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
     <value>Impossible de fabriquer {0} : les consommables requis ne sont pas actifs et il manque {1}</value>
@@ -107,7 +107,7 @@
     <value>Fabriquer X fois :</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
-    <value>Désactiver Endurance</value>
+    <value>Désactiver la fabrication répétée</value>
   </data>
   <data name="DoNextXActions" xml:space="preserve">
     <value>Exécuter les {0} prochaines actions</value>
@@ -116,10 +116,10 @@
     <value>Bouton d'annulation d'urgence</value>
   </data>
   <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
-    <value>Endurance n'est pas en cours d'exécution et ne peut donc pas être arrêté.</value>
+    <value>La fabrication répétée n'est pas en cours d'exécution et ne peut donc pas être arrêtée.</value>
   </data>
   <data name="EnduranceModeToggle" xml:space="preserve">
-    <value>Activer/désactiver le mode Endurance</value>
+    <value>Activer/désactiver le mode Fabrication répétée</value>
   </data>
   <data name="ExecuteRecommendedAction" xml:space="preserve">
     <value>Exécuter l'action recommandée</value>
@@ -311,5 +311,14 @@ Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; 
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>Attention : le SimpleTweak "Auto Focus Recipe Search" est activé. Il est fortement incompatible avec Artisan et il est recommandé de le désactiver.</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="ModeSemiManual" xml:space="preserve">
+    <value>Semi-manuel</value>
+  </data>
+  <data name="CraftXOfY" xml:space="preserve">
+    <value>Fabrication {0} sur {1}</value>
   </data>
 </root>

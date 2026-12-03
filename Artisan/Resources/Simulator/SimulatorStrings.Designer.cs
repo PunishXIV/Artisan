@@ -133,47 +133,11 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Control: {0} ({1} + {2}).
-        /// </summary>
-        internal static string ControlXXX {
-            get {
-                return ResourceManager.GetString("ControlXXX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to CP: {0} / {1} ({2}%).
-        /// </summary>
-        internal static string CPXXX {
-            get {
-                return ResourceManager.GetString("CPXXX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to CP: {0} ({1} + {2}).
-        /// </summary>
-        internal static string CPXXX2 {
-            get {
-                return ResourceManager.GetString("CPXXX2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Crafter Stats.
         /// </summary>
         internal static string CrafterStats {
             get {
                 return ResourceManager.GetString("CrafterStats", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Craftsmanship: {0} ({1} + {2}).
-        /// </summary>
-        internal static string CraftsmanshipXXX {
-            get {
-                return ResourceManager.GetString("CraftsmanshipXXX", resourceCulture);
             }
         }
         
@@ -241,15 +205,6 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to GUI Sim.
-        /// </summary>
-        internal static string GUISim {
-            get {
-                return ResourceManager.GetString("GUISim", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to HQ.
         /// </summary>
         internal static string HQ {
@@ -286,29 +241,11 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Manual....
-        /// </summary>
-        internal static string Manual {
-            get {
-                return ResourceManager.GetString("Manual", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Manual Mode.
         /// </summary>
         internal static string ManualMode {
             get {
                 return ResourceManager.GetString("ManualMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Mass Sim Mode.
-        /// </summary>
-        internal static string MassSimMode {
-            get {
-                return ResourceManager.GetString("MassSimMode", resourceCulture);
             }
         }
         
@@ -376,15 +313,6 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Please have a gearset selected from above to use this feature..
-        /// </summary>
-        internal static string PleaseHaveAGearsetSelectedFromAbove {
-            get {
-                return ResourceManager.GetString("PleaseHaveAGearsetSelectedFromAbove", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Please provide a name for the macro.
         /// </summary>
         internal static string PleaseProvideANameForTheMacro {
@@ -412,29 +340,11 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Preconfigured Mode.
-        /// </summary>
-        internal static string PreconfiguredMode {
-            get {
-                return ResourceManager.GetString("PreconfiguredMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Quality (IQ: {0}).
         /// </summary>
         internal static string QualityIQX {
             get {
                 return ResourceManager.GetString("QualityIQX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Refresh stats.
-        /// </summary>
-        internal static string RefreshStats {
-            get {
-                return ResourceManager.GetString("RefreshStats", resourceCulture);
             }
         }
         
@@ -448,38 +358,11 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Restart!.
-        /// </summary>
-        internal static string Restart {
-            get {
-                return ResourceManager.GetString("Restart", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restart and solve.
-        /// </summary>
-        internal static string RestartAndSolve {
-            get {
-                return ResourceManager.GetString("RestartAndSolve", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Restart and solve until....
         /// </summary>
         internal static string RestartAndSolveUntil {
             get {
                 return ResourceManager.GetString("RestartAndSolveUntil", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restart with seed:.
-        /// </summary>
-        internal static string RestartWithSeed {
-            get {
-                return ResourceManager.GetString("RestartWithSeed", resourceCulture);
             }
         }
         
@@ -538,15 +421,6 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Simulator Result - {0}.
-        /// </summary>
-        internal static string SimulatorResultX {
-            get {
-                return ResourceManager.GetString("SimulatorResultX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Solve all.
         /// </summary>
         internal static string SolveAll {
@@ -556,7 +430,7 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Solve next.
+        ///   Looks up a localized string similar to Next Step.
         /// </summary>
         internal static string SolveNext {
             get {
@@ -592,29 +466,11 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Starting quality percent.
-        /// </summary>
-        internal static string StartingQualityPercent {
-            get {
-                return ResourceManager.GetString("StartingQualityPercent", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Starting Quality: {0} / {1} ({2}% HQ chance, {3}% quality).
         /// </summary>
         internal static string StartingQualityXXXHQChance {
             get {
                 return ResourceManager.GetString("StartingQualityXXXHQChance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Status: {0}, Suggestion: {1} ({2}).
-        /// </summary>
-        internal static string StatusXSuggestionXX {
-            get {
-                return ResourceManager.GetString("StatusXSuggestionXX", resourceCulture);
             }
         }
         
@@ -633,24 +489,6 @@ namespace Artisan.Resources.Simulator {
         internal static string SuccessSomeQuality {
             get {
                 return ResourceManager.GetString("SuccessSomeQuality", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Switch to Custom Stat Mode.
-        /// </summary>
-        internal static string SwitchToCustomStatMode {
-            get {
-                return ResourceManager.GetString("SwitchToCustomStatMode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Switch to Gearset Mode.
-        /// </summary>
-        internal static string SwitchToGearsetMode {
-            get {
-                return ResourceManager.GetString("SwitchToGearsetMode", resourceCulture);
             }
         }
         
@@ -700,11 +538,353 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} ({1}cp, {2}dur).
+        ///   Looks up a localized string similar to Showing the first {0} matches. Type to narrow the search..
         /// </summary>
-        internal static string XXCpXDur {
+        internal static string ShowingFirstXResults {
             get {
-                return ResourceManager.GetString("XXCpXDur", resourceCulture);
+                return ResourceManager.GetString("ShowingFirstXResults", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use the recipe selected in the Crafting Log.
+        /// </summary>
+        internal static string UseCraftingLogRecipe {
+            get {
+                return ResourceManager.GetString("UseCraftingLogRecipe", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Custom Stats.
+        /// </summary>
+        internal static string CustomStats {
+            get {
+                return ResourceManager.GetString("CustomStats", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Level.
+        /// </summary>
+        internal static string Level {
+            get {
+                return ResourceManager.GetString("Level", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Splendorous/Cosmic Tool.
+        /// </summary>
+        internal static string SplendorousCosmicTool {
+            get {
+                return ResourceManager.GetString("SplendorousCosmicTool", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft in progress.
+        /// </summary>
+        internal static string CraftInProgress {
+            get {
+                return ResourceManager.GetString("CraftInProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success, no quality required.
+        /// </summary>
+        internal static string SuccessNoQualityNeeded {
+            get {
+                return ResourceManager.GetString("SuccessNoQualityNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Success, required quality met.
+        /// </summary>
+        internal static string SuccessRequiredQualityMet {
+            get {
+                return ResourceManager.GetString("SuccessRequiredQualityMet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Solver Mode.
+        /// </summary>
+        internal static string SolverMode {
+            get {
+                return ResourceManager.GetString("SolverMode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Condition odds.
+        /// </summary>
+        internal static string ConditionOdds {
+            get {
+                return ResourceManager.GetString("ConditionOdds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset to default.
+        /// </summary>
+        internal static string ResetToDefault {
+            get {
+                return ResourceManager.GetString("ResetToDefault", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Next action.
+        /// </summary>
+        internal static string NextAction {
+            get {
+                return ResourceManager.GetString("NextAction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Actions you add by hand always succeed and leave the condition at {0}..
+        /// </summary>
+        internal static string ManualModeNote {
+            get {
+                return ResourceManager.GetString("ManualModeNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Click to remove this action. Right-click to rewind to here..
+        /// </summary>
+        internal static string StepClickHint {
+            get {
+                return ResourceManager.GetString("StepClickHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HQ chance: {0}%.
+        /// </summary>
+        internal static string HQChanceX {
+            get {
+                return ResourceManager.GetString("HQChanceX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To export a solver run, turn on "{0}" first, so the macro doesn't rely on lucky conditions..
+        /// </summary>
+        internal static string ExportNeedsNormal {
+            get {
+                return ResourceManager.GetString("ExportNeedsNormal", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Step Log.
+        /// </summary>
+        internal static string StepLog {
+            get {
+                return ResourceManager.GetString("StepLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Action.
+        /// </summary>
+        internal static string Action {
+            get {
+                return ResourceManager.GetString("Action", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Note.
+        /// </summary>
+        internal static string Note {
+            get {
+                return ResourceManager.GetString("Note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Mass Simulation.
+        /// </summary>
+        internal static string MassSimulation {
+            get {
+                return ResourceManager.GetString("MassSimulation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Runs the selected solver many times over and shows how often each outcome comes up..
+        /// </summary>
+        internal static string MassSimulationHelp {
+            get {
+                return ResourceManager.GetString("MassSimulationHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} / {1} runs.
+        /// </summary>
+        internal static string XOfXRuns {
+            get {
+                return ResourceManager.GetString("XOfXRuns", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The setup has changed since these runs were made..
+        /// </summary>
+        internal static string SetupChangedSinceRun {
+            get {
+                return ResourceManager.GetString("SetupChangedSinceRun", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quality range: {0}% to {1}%.
+        /// </summary>
+        internal static string QualityRangeXX {
+            get {
+                return ResourceManager.GetString("QualityRangeXX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average HQ chance: {0}%.
+        /// </summary>
+        internal static string AverageHQChanceX {
+            get {
+                return ResourceManager.GetString("AverageHQChanceX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Average steps: {0}.
+        /// </summary>
+        internal static string AverageStepsX {
+            get {
+                return ResourceManager.GetString("AverageStepsX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No run with that outcome turned up in {0} attempts..
+        /// </summary>
+        internal static string NoOutcomeFound {
+            get {
+                return ResourceManager.GetString("NoOutcomeFound", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No valid solver found..
+        /// </summary>
+        internal static string ResultNoValidSolver {
+            get {
+                return ResourceManager.GetString("ResultNoValidSolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft did not finish (solver failed to return any more steps before finishing)..
+        /// </summary>
+        internal static string ResultDidNotFinish {
+            get {
+                return ResourceManager.GetString("ResultDidNotFinish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft failed due to durability shortage. (P: {0}%, Q: {1}%).
+        /// </summary>
+        internal static string ResultFailedDurability {
+            get {
+                return ResourceManager.GetString("ResultFailedDurability", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed but didn't meet minimum quality (P: {0}%, Q: {1}%)..
+        /// </summary>
+        internal static string ResultFailedMinQuality {
+            get {
+                return ResourceManager.GetString("ResultFailedMinQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed and managed to hit 1st quality threshold in {0}s..
+        /// </summary>
+        internal static string ResultThreshold1 {
+            get {
+                return ResourceManager.GetString("ResultThreshold1", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed and managed to hit 2nd quality threshold in {0}s..
+        /// </summary>
+        internal static string ResultThreshold2 {
+            get {
+                return ResourceManager.GetString("ResultThreshold2", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed and managed to hit 3rd quality threshold in {0}s!.
+        /// </summary>
+        internal static string ResultThreshold3 {
+            get {
+                return ResourceManager.GetString("ResultThreshold3", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed with full quality in {0}s!.
+        /// </summary>
+        internal static string ResultFullQuality {
+            get {
+                return ResourceManager.GetString("ResultFullQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed but didn't max out quality ({0}%) in {1}s.
+        /// </summary>
+        internal static string ResultSomeQuality {
+            get {
+                return ResourceManager.GetString("ResultSomeQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed, no quality required in {0}s!.
+        /// </summary>
+        internal static string ResultNoQualityRequired {
+            get {
+                return ResourceManager.GetString("ResultNoQualityRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craft completed and minimum quality required met in {0}s!.
+        /// </summary>
+        internal static string ResultMetQualityRequired {
+            get {
+                return ResourceManager.GetString("ResultMetQualityRequired", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You shouldn't be able to see this. Report it please..
+        /// </summary>
+        internal static string ResultShouldNotSee {
+            get {
+                return ResourceManager.GetString("ResultShouldNotSee", resourceCulture);
             }
         }
     }

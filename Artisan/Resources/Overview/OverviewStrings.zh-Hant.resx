@@ -70,9 +70,9 @@
     <value>Artisan 提供「自動技能執行模式」，它會直接採用給出的建議並替你執行技能。預設會以遊戲允許的最快速度執行，比一般巨集更快。這麼做並沒有繞過任何遊戲限制，不過你也可以視需要設定延遲。啟用此模式與 Artisan 預設產生建議的過程無關。</value>
   </data>
   <data name="ArtisanHasAModeTitledEnduranceMode" xml:space="preserve">
-    <value>Artisan 有一個名為「連續製作模式」的模式，說穿了就是「自動重複模式」，它會不斷為你製作同一件物品。使用方式是在遊戲內的製作筆記中選擇配方並啟用該功能。之後你的角色會在材料足夠的情況下，盡可能多次製作該物品。 
+    <value>Artisan 有一個名為「重複製作模式」的模式，說穿了就是「自動重複模式」，它會不斷為你製作同一件物品。使用方式是在遊戲內的製作筆記中選擇配方並啟用該功能。之後你的角色會在材料足夠的情況下，盡可能多次製作該物品。 
 
-其他功能應該一目了然：連續製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用暗物質修理，不支援修理 NPC。</value>
+其他功能應該一目了然：重複製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用暗物質修理，不支援修理 NPC。</value>
   </data>
   <data name="ArtisanOverview" xml:space="preserve">
     <value>Artisan - 概覽</value>
@@ -87,7 +87,7 @@
     <value>點擊此處前往巨集選單。</value>
   </data>
   <data name="ClickHereToBeTakenToThe2" xml:space="preserve">
-    <value>點擊此處前往連續製作選單。</value>
+    <value>點擊此處前往重複製作選單。</value>
   </data>
   <data name="ClickHereToBeTakenToThe3" xml:space="preserve">
     <value>點擊此處前往製作清單選單。</value>

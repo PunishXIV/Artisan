@@ -123,8 +123,8 @@ namespace Artisan.UI
                 {
                     if (ListFlags.HasFlag(Flags.Filter))
                     {
-                        ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-                        ImGui.InputTextWithHint("###filter", CommonStrings.Search, ref Filter, 100);
+                        Widgets.SearchBox("###filter", CommonStrings.Search, ref Filter, ImGui.GetContentRegionAvail().X, 100);
+                        ImGui.Spacing();
                     }
 
                     DrawRows();

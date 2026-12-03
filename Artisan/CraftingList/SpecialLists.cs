@@ -32,7 +32,6 @@ namespace Artisan.CraftingLists
         private static Dictionary<int, bool> isExpert = new Dictionary<int, bool>() { [1] = false, [2] = false };
         private static Dictionary<int, bool> hasToBeUnlocked = new Dictionary<int, bool>() { [1] = false, [2] = false };
         private static Dictionary<int, bool> questRecipe = new Dictionary<int, bool>() { [1] = false, [2] = false };
-        private static Dictionary<int, bool> isSecondary = new Dictionary<int, bool>() { [1] = false, [2] = false };
         private static Dictionary<int, bool> alreadyCrafted = new Dictionary<int, bool>() { [1] = false, [2] = false };
         private static Dictionary<int, bool> isLevelBased = new Dictionary<int, bool>() { [1] = false, [2] = false };
         private static Dictionary<int, bool> isCollectable = new Dictionary<int, bool>() { [1] = false, [2] = false };
@@ -127,7 +126,6 @@ namespace Artisan.CraftingLists
                         YesNo("book", ListBuilderStrings.RecipeFromABook, hasToBeUnlocked);
                         YesNo("quest", ListBuilderStrings.QuestOnlyRecipe, questRecipe);
                         YesNo("expert", CommonStrings.ExpertRecipe, isExpert);
-                        YesNo("secondary", ListBuilderStrings.SecondaryRecipe, isSecondary);
                     }
                 }
 
@@ -425,24 +423,6 @@ namespace Artisan.CraftingLists
                         else
                         {
                             recipes.RemoveAll(x => x.Quest.RowId == 0);
-                        }
-                    }
-                }
-            }
-
-            if (isSecondary.Any(x => x.Value))
-            {
-                foreach (var v in isSecondary)
-                {
-                    if (!v.Value)
-                    {
-                        if (v.Key == 1)
-                        {
-                            recipes.RemoveAll(x => x.IsSecondary);
-                        }
-                        else
-                        {
-                            recipes.RemoveAll(x => !x.IsSecondary);
                         }
                     }
                 }

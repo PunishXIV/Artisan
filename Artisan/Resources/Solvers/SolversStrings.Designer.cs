@@ -677,5 +677,50 @@ namespace Artisan.Resources.Solvers {
                 return ResourceManager.GetString("YouDoNotHaveEnoughXFor", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard Recipe Solver.
+        /// </summary>
+        internal static string StandardRecipeSolver {
+            get {
+                return ResourceManager.GetString("StandardRecipeSolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expert Recipe Solver.
+        /// </summary>
+        internal static string ExpertRecipeSolver {
+            get {
+                return ResourceManager.GetString("ExpertRecipeSolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard.
+        /// </summary>
+        internal static string StandardSolverShort {
+            get {
+                return ResourceManager.GetString("StandardSolverShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raphael Recipe Solver.
+        /// </summary>
+        internal static string RaphaelRecipeSolver {
+            get {
+                return ResourceManager.GetString("RaphaelRecipeSolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress Only Solver.
+        /// </summary>
+        internal static string ProgressOnlySolver {
+            get {
+                return ResourceManager.GetString("ProgressOnlySolver", resourceCulture);
+            }
+        }
     }
 }

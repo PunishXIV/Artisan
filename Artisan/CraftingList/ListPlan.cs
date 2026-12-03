@@ -23,6 +23,61 @@ namespace Artisan.CraftingLists
             public bool OnList => ListMakes > 0;
         }
 
+        /// <summary>Whether the list has anything to craft: at least one recipe with a quantity that isn't being skipped.</summary>
+        public static bool HasCrafts(NewCraftingList list) => list.Recipes.Any(x => x.Quantity > 0 && x.ListItemOptions is not { Skipping: true });
+
+        /// <summary>
+        ///     How many of the list's recipes would be skipped right now for already holding enough of what
+        ///     they make, out of how many it has. Uses the same rule as the list itself when it runs.
+        /// </summary>
+        public static (int Skipped, int Total) CountSkipped(NewCraftingList list)
+        {
+            var materials = list.ListMaterials();
+            int skipped = 0, total = 0;
+            foreach (var entry in list.Recipes)
+            {
+                if (entry.Quantity <= 0 || entry.ListItemOptions is { Skipping: true })
+                    continue;
+                if (!LuminaSheets.RecipeSheet!.TryGetValue(entry.ID, out var recipe))
+                    continue;
+
+                total++;
+                if (!list.SkipIfEnough)
+                    continue;
+
+                var result = recipe.ItemResult.RowId;
+                var wanted = !list.SkipLiteral && materials.TryGetValue(result, out var used) ? used : entry.Quantity * recipe.AmountResult;
+                if (wanted <= CraftingListUI.NumberOfIngredient(result))
+                    skipped++;
+            }
+
+            return (skipped, total);
+        }
+
+        /// <summary>The recipes the list would skip right now for already holding enough of what they make.</summary>
+        public static HashSet<uint> SkippedRecipes(NewCraftingList list)
+        {
+            var skipped = new HashSet<uint>();
+            if (!list.SkipIfEnough)
+                return skipped;
+
+            var materials = list.ListMaterials();
+            foreach (var entry in list.Recipes)
+            {
+                if (entry.Quantity <= 0 || entry.ListItemOptions is { Skipping: true })
+                    continue;
+                if (!LuminaSheets.RecipeSheet!.TryGetValue(entry.ID, out var recipe))
+                    continue;
+
+                var result = recipe.ItemResult.RowId;
+                var wanted = !list.SkipLiteral && materials.TryGetValue(result, out var used) ? used : entry.Quantity * recipe.AmountResult;
+                if (wanted <= CraftingListUI.NumberOfIngredient(result))
+                    skipped.Add(entry.ID);
+            }
+
+            return skipped;
+        }
+
         /// <summary>How many of an item the list's own (unskipped) recipes produce.</summary>
         public static int AmountMadeByList(NewCraftingList list, uint itemId)
         {
@@ -43,10 +98,39 @@ namespace Artisan.CraftingLists
         ///     list would skip for already having enough of the result are skipped here too.
         /// </summary>
         /// <param name="afterRestock">Count what a restock from retainers would bring into the inventory as already there.</param>
-        public static List<Gap> FindGaps(NewCraftingList list, bool afterRestock = false)
+        public static List<Gap> FindGaps(NewCraftingList list, bool afterRestock = false) => Examine(list, afterRestock).Gaps;
+
+        /// <summary>What walking through a list turned up.</summary>
+        /// <param name="Gaps">Ingredients that run out.</param>
+        /// <param name="SlotsNeeded">The most extra inventory slots in use at any point, compared with now.</param>
+        /// <param name="RestockSlots">The extra slots a restock from retainers takes up before the list starts.</param>
+        public readonly record struct Result(List<Gap> Gaps, int SlotsNeeded, int RestockSlots);
+
+        /// <summary>Empty slots in the player's main inventory.</summary>
+        public static unsafe int FreeInventorySlots()
+        {
+            var manager = FFXIVClientStructs.FFXIV.Client.Game.InventoryManager.Instance();
+            return manager is null ? 0 : (int)manager->GetEmptySlotsInBag();
+        }
+
+        /// <summary>How many inventory slots a number of an item fills, stacked as tightly as it can be. Crystals live elsewhere.</summary>
+        private static int SlotsFor(uint itemId, int count)
+        {
+            if (count <= 0 || !LuminaSheets.ItemSheet!.TryGetValue(itemId, out var item) || item.ItemUICategory.RowId == 59)
+                return 0;
+
+            var stack = Math.Max(1, (int)item.StackSize);
+            return (count + stack - 1) / stack;
+        }
+
+        /// <param name="afterRestock">Count what a restock from retainers would bring into the inventory as already there.</param>
+        public static Result Examine(NewCraftingList list, bool afterRestock = false)
         {
             var materials = list.ListMaterials();
             var onHand = new Dictionary<uint, int>();
+            // What was actually held before anything happened, to measure inventory space against
+            var held0 = new Dictionary<uint, int>();
+            int ExtraSlots() => onHand.Sum(x => SlotsFor(x.Key, x.Value) - SlotsFor(x.Key, held0[x.Key]));
 
             // A restock tops each of the list's ingredients up to what the list uses, as far as the retainers can
             int Restocked(uint itemId, int held)
@@ -63,8 +147,18 @@ namespace Artisan.CraftingLists
                 if (onHand.TryGetValue(itemId, out var n))
                     return n;
                 var held = CraftingListUI.NumberOfIngredient(itemId);
+                held0[itemId] = held;
                 return onHand[itemId] = held + Restocked(itemId, held);
             }
+
+            // The restock happens before the first craft, so its items are all in the inventory at once
+            if (afterRestock)
+            {
+                foreach (var itemId in materials.Keys)
+                    OnHand(itemId);
+            }
+            var restockSlots = ExtraSlots();
+            var peakSlots = Math.Max(0, restockSlots);
 
             var shortages = new Dictionary<uint, (int Short, List<uint> UsedBy)>();
 
@@ -100,11 +194,16 @@ namespace Artisan.CraftingLists
 
                 // Assume the craft goes ahead, so one shortage isn't reported again for everything made from it
                 onHand[result] = OnHand(result) + produced;
+
+                // Fullest at the end of each recipe: its ingredients are at their lowest but its products are all made
+                peakSlots = Math.Max(peakSlots, ExtraSlots());
             }
 
-            return shortages
+            var gaps = shortages
                 .Select(x => new Gap(LuminaSheets.ItemSheet![x.Key], x.Value.Short, CraftingListHelpers.GetIngredientRecipe(x.Key) is not null && !list.SuppliedItems.Contains(x.Key), AmountMadeByList(list, x.Key), x.Value.UsedBy))
                 .OrderBy(x => x.Item.Name.ToString()).ToList();
+
+            return new Result(gaps, peakSlots, Math.Max(0, restockSlots));
         }
 
         /// <summary>The recipe that would be used to make an item for this list: the one already on it, if any.</summary>
@@ -127,6 +226,56 @@ namespace Artisan.CraftingLists
             var crafts = (int)Math.Ceiling(amount / (double)recipe.AmountResult);
             return string.Join(", ", recipe.Ingredients().Where(x => x.Amount > 0 && x.Item.RowId != 0)
                 .Select(x => $"{x.Amount * crafts} {LuminaSheets.ItemSheet![x.Item.RowId].Name}"));
+        }
+
+        /// <summary>
+        ///     Adds only the crafts the list has no other way of getting: crafted items it runs short of
+        ///     that aren't on the list at all and that a restock from retainers wouldn't cover. Nothing is
+        ///     added for intermediates the player already holds. Adding a craft can leave the list short of
+        ///     that craft's own crafted ingredients, so the list is re-examined until nothing more qualifies.
+        ///     Returns how many items had crafts added.
+        /// </summary>
+        public static int AddMissingCrafts(NewCraftingList list)
+        {
+            // Each item is added once, so a list that can't be put in a craftable order can't grow without end
+            var added = new HashSet<uint>();
+            for (var pass = 0; pass < 12; pass++)
+            {
+                var missing = Examine(list, afterRestock: IPC.RetainerInfo.ATools).Gaps
+                    .Where(x => x.CanBeCrafted && !x.OnList && x.Short > 0 && !added.Contains(x.Item.RowId)).ToList();
+                if (missing.Count == 0)
+                    break;
+
+                foreach (var gap in missing)
+                {
+                    if (RecipeFor(list, gap.Item.RowId) is not { } recipe)
+                        continue;
+
+                    var crafts = (int)Math.Ceiling(gap.Short / (double)recipe.AmountResult);
+                    var entry = list.Recipes.FirstOrDefault(x => x.ID == recipe.RowId);
+                    if (entry is null)
+                    {
+                        entry = new ListItem { ID = recipe.RowId, Quantity = 0 };
+                        entry.ListItemOptions ??= new ListItemOptions();
+                        entry.ListItemOptions.NQOnly = list.AddAsQuickSynth;
+                        list.Recipes.Add(entry);
+                    }
+                    entry.Quantity += crafts;
+                    added.Add(gap.Item.RowId);
+                }
+
+                // The next look depends on the order: a sub-craft has to come before what it feeds
+                list.SortList();
+            }
+
+            if (added.Count == 0)
+                return 0;
+
+            P.Config.Save();
+            foreach (var editor in P.ws.Windows.OfType<UI.ListEditor>().Where(x => x.SelectedList == list).ToList())
+                editor.ListChanged();
+
+            return added.Count;
         }
 
         /// <summary>

@@ -8,7 +8,6 @@ using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using Dalamud.Interface.Windowing;
 using ECommons.ImGuiMethods;
@@ -45,9 +44,23 @@ namespace Artisan.UI
             return IsOpen;
         }
 
-        public override void PreDraw() => Theme.PushForWindow();
+        private ImGuiDir _menuButtonSide;
 
-        public override void PostDraw() => Theme.PopForWindow();
+        // Dalamud draws its menu icon hard against the collapse arrow and has no spacing to adjust, so for
+        // this window the arrow goes to the left end of the title bar instead, well away from it.
+        public override void PreDraw()
+        {
+            Theme.PushForWindow();
+            var style = ImGui.GetStyle();
+            _menuButtonSide = style.WindowMenuButtonPosition;
+            style.WindowMenuButtonPosition = ImGuiDir.Left;
+        }
+
+        public override void PostDraw()
+        {
+            ImGui.GetStyle().WindowMenuButtonPosition = _menuButtonSide;
+            Theme.PopForWindow();
+        }
 
         public bool SolverIs(RecipeConfig config, string type)
         {
@@ -74,6 +87,8 @@ namespace Artisan.UI
                 {
                     return;
                 }
+                Theme.TitleBarAccent();
+
                 var changed = false;
                 var foundRecipe = P.Config.RecipeConfigs.GetValueOrDefault(Endurance.RecipeID);
                 var config = foundRecipe ?? new();
@@ -93,25 +108,25 @@ namespace Artisan.UI
                 var enable = Endurance.Enable;
                 var recipe = LuminaSheets.RecipeSheet!.First(x => x.Key == Endurance.RecipeID).Value;
 
-                if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID) && !Endurance.Enable)
+                // Endurance is started with the native Craft button in the crafting log; from here it can only be stopped
+                if (enable && Widgets.ToggleSwitchLabeled(CraftingStrings.EnduranceModeToggle, ref enable) && !enable)
                 {
-                    ImGui.BeginDisabled();
-                }
-
-                if (Widgets.ToggleSwitchLabeled(CraftingStrings.EnduranceModeToggle, ref enable))
-                {
-                    Endurance.ToggleEndurance(enable);
+                    Endurance.ToggleEndurance(false);
                 }
 
                 if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID) && !Endurance.Enable)
                 {
-                    ImGui.EndDisabled();
-                    ImGuiEx.Text(ImGuiColors.DalamudYellow, string.Format(CraftingStrings.MissingIngredientsList, string.Join("\r\n- ", PreCrafting.MissingIngredients(recipe))));
+                    ImGuiEx.Text(Theme.Warning, string.Format(CraftingStrings.MissingIngredientsList, string.Join("\r\n- ", PreCrafting.MissingIngredients(recipe))));
                 }
 
                 ExpertProfile profile = CraftingProcessor.GetExpertProfileForRecipe(config);
                 ExpertSolverSettings expCfg = profile.ID == 0 ? P.Config.ExpertSolverConfig : profile.Settings;
-                if (Crafting.MaterialMiracleCharges() > 0 && (SolverIs(config, "standard") || SolverIs(config, "expert")))
+
+                var miracleSettings = Crafting.MaterialMiracleCharges() > 0 && (SolverIs(config, "standard") || SolverIs(config, "expert"));
+                if (miracleSettings || Crafting.SteadyHandCharges() > 0)
+                    Widgets.GroupLabel(CommonStrings.CosmicExploration);
+
+                if (miracleSettings)
                 {
                     int maxMiracles = SolverIs(config, "expert") ? expCfg.OverrideCosmicRecipeSettings ? expCfg.MaxMaterialMiracleUses : (int)config.ExpertMaxMaterialMiracleUses : P.Config.StandardMMUses;
                     int delayMatMiracle = SolverIs(config, "expert") ? expCfg.OverrideCosmicRecipeSettings ? expCfg.MinimumStepsBeforeMiracle : (int)config.ExpertMinimumStepsBeforeMiracle : P.Config.StandardMMSteps;
@@ -233,7 +248,7 @@ namespace Artisan.UI
 
                 if (SimpleTweaks.IsFocusTweakEnabled())
                 {
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudRed, string.Format(CraftingStrings.WarningYouHaveTheAutoFocusRecipe));
+                    ImGuiEx.TextWrapped(Theme.Danger, string.Format(CraftingStrings.WarningYouHaveTheAutoFocusRecipe));
                 }
 
                 if (Endurance.RecipeID == 0)

@@ -82,20 +82,8 @@
   <data name="ConditionXX" xml:space="preserve">
     <value>Zustand: {0} -&gt; {1}</value>
   </data>
-  <data name="ControlXXX" xml:space="preserve">
-    <value>Kontrolle: {0} ({1} + {2})</value>
-  </data>
-  <data name="CPXXX" xml:space="preserve">
-    <value>HP: {0} / {1} ({2}%)</value>
-  </data>
-  <data name="CPXXX2" xml:space="preserve">
-    <value>HP: {0} ({1} + {2})</value>
-  </data>
   <data name="CrafterStats" xml:space="preserve">
     <value>Handwerkerwerte</value>
-  </data>
-  <data name="CraftsmanshipXXX" xml:space="preserve">
-    <value>Kunstfertigkeit: {0} ({1} + {2})</value>
   </data>
   <data name="ExportAsMacro" xml:space="preserve">
     <value>Als Makro exportieren</value>
@@ -118,9 +106,6 @@
   <data name="GeneratingSolutionPleaseWait" xml:space="preserve">
     <value>Lösung wird generiert, bitte warten.</value>
   </data>
-  <data name="GUISim" xml:space="preserve">
-    <value>GUI-Sim</value>
-  </data>
   <data name="HQ" xml:space="preserve">
     <value>HQ</value>
   </data>
@@ -133,14 +118,8 @@
   <data name="ManipulationUnlockedX" xml:space="preserve">
     <value>Manipulation freigeschaltet: {0}</value>
   </data>
-  <data name="Manual" xml:space="preserve">
-    <value>Manuell...</value>
-  </data>
   <data name="ManualMode" xml:space="preserve">
     <value>Manueller Modus</value>
-  </data>
-  <data name="MassSimMode" xml:space="preserve">
-    <value>Massensimulationsmodus</value>
   </data>
   <data name="MasterRecipe" xml:space="preserve">
     <value>Meisterrezept</value>
@@ -163,9 +142,6 @@
   <data name="PleaseAddAGearsetForX" xml:space="preserve">
     <value>Bitte füge ein Ausrüstungsset für {0} hinzu</value>
   </data>
-  <data name="PleaseHaveAGearsetSelectedFromAbove" xml:space="preserve">
-    <value>Bitte wähle oben ein Ausrüstungsset aus, um diese Funktion zu nutzen.</value>
-  </data>
   <data name="PleaseProvideANameForTheMacro" xml:space="preserve">
     <value>Bitte gib einen Namen für das Makro an</value>
   </data>
@@ -175,29 +151,14 @@
   <data name="PleaseWait" xml:space="preserve">
     <value>Bitte warten...</value>
   </data>
-  <data name="PreconfiguredMode" xml:space="preserve">
-    <value>Vorkonfigurierter Modus</value>
-  </data>
   <data name="QualityIQX" xml:space="preserve">
     <value>Qualität (IQ: {0})</value>
-  </data>
-  <data name="RefreshStats" xml:space="preserve">
-    <value>Werte aktualisieren</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>Zurücksetzen</value>
   </data>
-  <data name="Restart" xml:space="preserve">
-    <value>Neu starten!</value>
-  </data>
-  <data name="RestartAndSolve" xml:space="preserve">
-    <value>Neu starten und lösen</value>
-  </data>
   <data name="RestartAndSolveUntil" xml:space="preserve">
     <value>Neu starten und lösen bis...</value>
-  </data>
-  <data name="RestartWithSeed" xml:space="preserve">
-    <value>Mit Seed neu starten:</value>
   </data>
   <data name="Run" xml:space="preserve">
     <value>Start!</value>
@@ -217,14 +178,11 @@
   <data name="SelectSolver" xml:space="preserve">
     <value>Solver auswählen</value>
   </data>
-  <data name="SimulatorResultX" xml:space="preserve">
-    <value>Simulatorergebnis - {0}</value>
-  </data>
   <data name="SolveAll" xml:space="preserve">
     <value>Alles lösen</value>
   </data>
   <data name="SolveNext" xml:space="preserve">
-    <value>Nächsten Schritt lösen</value>
+    <value>Nächster Schritt</value>
   </data>
   <data name="SolverError" xml:space="preserve">
     <value>Solver-Fehler</value>
@@ -235,26 +193,14 @@
   <data name="SplendorousCosmicToolX" xml:space="preserve">
     <value>Prachtvolles/Kosmisches Werkzeug: {0}</value>
   </data>
-  <data name="StartingQualityPercent" xml:space="preserve">
-    <value>Startqualität in Prozent</value>
-  </data>
   <data name="StartingQualityXXXHQChance" xml:space="preserve">
     <value>Startqualität: {0} / {1} ({2}% HQ-Chance, {3}% Qualität)</value>
-  </data>
-  <data name="StatusXSuggestionXX" xml:space="preserve">
-    <value>Status: {0}, Vorschlag: {1} ({2})</value>
   </data>
   <data name="StopRunning" xml:space="preserve">
     <value>Ausführung stoppen</value>
   </data>
   <data name="SuccessSomeQuality" xml:space="preserve">
     <value>Erfolg, etwas Qualität</value>
-  </data>
-  <data name="SwitchToCustomStatMode" xml:space="preserve">
-    <value>Zum Modus mit eigenen Werten wechseln</value>
-  </data>
-  <data name="SwitchToGearsetMode" xml:space="preserve">
-    <value>Zum Ausrüstungsset-Modus wechseln</value>
   </data>
   <data name="ThisWillAlsoAutomaticallyAssignTheMacro" xml:space="preserve">
     <value>Dadurch wird das Makro auch automatisch diesem Rezept zugewiesen.</value>
@@ -271,7 +217,121 @@
   <data name="XXCP" xml:space="preserve">
     <value>{0} - {1} HP</value>
   </data>
-  <data name="XXCpXDur" xml:space="preserve">
-    <value>{0} ({1} HP, {2} Belastb.)</value>
+  <data name="ShowingFirstXResults" xml:space="preserve">
+    <value>Die ersten {0} Treffer werden angezeigt. Tippe, um die Suche einzugrenzen.</value>
+  </data>
+  <data name="UseCraftingLogRecipe" xml:space="preserve">
+    <value>Das im Handwerker-Notizbuch ausgewählte Rezept verwenden</value>
+  </data>
+  <data name="CustomStats" xml:space="preserve">
+    <value>Eigene Werte</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>Stufe</value>
+  </data>
+  <data name="SplendorousCosmicTool" xml:space="preserve">
+    <value>Prachtvolles/Kosmisches Werkzeug</value>
+  </data>
+  <data name="CraftInProgress" xml:space="preserve">
+    <value>Herstellung läuft</value>
+  </data>
+  <data name="SuccessNoQualityNeeded" xml:space="preserve">
+    <value>Erfolg, keine Qualität erforderlich</value>
+  </data>
+  <data name="SuccessRequiredQualityMet" xml:space="preserve">
+    <value>Erfolg, erforderliche Qualität erreicht</value>
+  </data>
+  <data name="SolverMode" xml:space="preserve">
+    <value>Solver-Modus</value>
+  </data>
+  <data name="ConditionOdds" xml:space="preserve">
+    <value>Zustandswahrscheinlichkeiten</value>
+  </data>
+  <data name="ResetToDefault" xml:space="preserve">
+    <value>Auf Standard zurücksetzen</value>
+  </data>
+  <data name="NextAction" xml:space="preserve">
+    <value>Nächste Aktion</value>
+  </data>
+  <data name="ManualModeNote" xml:space="preserve">
+    <value>Von Hand hinzugefügte Aktionen gelingen immer und lassen den Zustand auf {0}.</value>
+  </data>
+  <data name="StepClickHint" xml:space="preserve">
+    <value>Klicken, um diese Aktion zu entfernen. Rechtsklick, um bis hierher zurückzuspulen.</value>
+  </data>
+  <data name="HQChanceX" xml:space="preserve">
+    <value>HQ-Chance: {0}%</value>
+  </data>
+  <data name="ExportNeedsNormal" xml:space="preserve">
+    <value>Um einen Solver-Durchlauf zu exportieren, aktiviere zuerst "{0}", damit das Makro nicht von glücklichen Zuständen abhängt.</value>
+  </data>
+  <data name="StepLog" xml:space="preserve">
+    <value>Schrittprotokoll</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Aktion</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Hinweis</value>
+  </data>
+  <data name="MassSimulation" xml:space="preserve">
+    <value>Massensimulation</value>
+  </data>
+  <data name="MassSimulationHelp" xml:space="preserve">
+    <value>Führt den gewählten Solver viele Male aus und zeigt, wie oft jedes Ergebnis eintritt.</value>
+  </data>
+  <data name="XOfXRuns" xml:space="preserve">
+    <value>{0} / {1} Durchläufe</value>
+  </data>
+  <data name="SetupChangedSinceRun" xml:space="preserve">
+    <value>Die Einstellungen wurden seit diesen Durchläufen geändert.</value>
+  </data>
+  <data name="QualityRangeXX" xml:space="preserve">
+    <value>Qualitätsbereich: {0}% bis {1}%</value>
+  </data>
+  <data name="AverageHQChanceX" xml:space="preserve">
+    <value>Durchschnittliche HQ-Chance: {0}%</value>
+  </data>
+  <data name="AverageStepsX" xml:space="preserve">
+    <value>Durchschnittliche Schritte: {0}</value>
+  </data>
+  <data name="NoOutcomeFound" xml:space="preserve">
+    <value>In {0} Versuchen gab es keinen Durchlauf mit diesem Ergebnis.</value>
+  </data>
+  <data name="ResultNoValidSolver" xml:space="preserve">
+    <value>Kein gültiger Solver gefunden.</value>
+  </data>
+  <data name="ResultDidNotFinish" xml:space="preserve">
+    <value>Herstellung nicht abgeschlossen (der Solver lieferte vor dem Abschluss keine weiteren Schritte).</value>
+  </data>
+  <data name="ResultFailedDurability" xml:space="preserve">
+    <value>Herstellung wegen fehlender Belastbarkeit fehlgeschlagen. (Fortschritt: {0}%, Qualität: {1}%)</value>
+  </data>
+  <data name="ResultFailedMinQuality" xml:space="preserve">
+    <value>Herstellung abgeschlossen, aber Mindestqualität nicht erreicht (Fortschritt: {0}%, Qualität: {1}%).</value>
+  </data>
+  <data name="ResultThreshold1" xml:space="preserve">
+    <value>Herstellung abgeschlossen und Schwellenwert 1 in {0} s erreicht.</value>
+  </data>
+  <data name="ResultThreshold2" xml:space="preserve">
+    <value>Herstellung abgeschlossen und Schwellenwert 2 in {0} s erreicht.</value>
+  </data>
+  <data name="ResultThreshold3" xml:space="preserve">
+    <value>Herstellung abgeschlossen und Schwellenwert 3 in {0} s erreicht!</value>
+  </data>
+  <data name="ResultFullQuality" xml:space="preserve">
+    <value>Herstellung mit voller Qualität in {0} s abgeschlossen!</value>
+  </data>
+  <data name="ResultSomeQuality" xml:space="preserve">
+    <value>Herstellung in {1} s abgeschlossen, aber Qualität nicht maximiert ({0}%)</value>
+  </data>
+  <data name="ResultNoQualityRequired" xml:space="preserve">
+    <value>Herstellung in {0} s abgeschlossen, keine Qualität erforderlich!</value>
+  </data>
+  <data name="ResultMetQualityRequired" xml:space="preserve">
+    <value>Herstellung in {0} s abgeschlossen und erforderliche Mindestqualität erreicht!</value>
+  </data>
+  <data name="ResultShouldNotSee" xml:space="preserve">
+    <value>Das solltest du eigentlich nicht sehen können. Bitte melde es.</value>
   </data>
 </root>

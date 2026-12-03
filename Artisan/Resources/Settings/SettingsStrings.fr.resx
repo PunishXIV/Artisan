@@ -152,10 +152,10 @@
     <value>Désactiver les options du menu contextuel</value>
   </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
-    <value>Désactiver Endurance et mettre les listes en pause lorsque l'outil de mission est prêt</value>
+    <value>Désactiver la fabrication répétée et mettre les listes en pause lorsque l'outil de mission est prêt</value>
   </data>
   <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
-    <value>Désactiver Endurance si la réparation est impossible</value>
+    <value>Désactiver la fabrication répétée si la réparation est impossible</value>
   </data>
   <data name="DisableHighlightingBox" xml:space="preserve">
     <value>Désactiver le cadre de surbrillance</value>
@@ -176,7 +176,7 @@
     <value>Activer l'aperçu au survol en mode manuel</value>
   </data>
   <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
-    <value>Endurance est ce qui continue à fabriquer le même objet après l'avoir terminé une fois, c.-à-d. "Fabriquer X fois".</value>
+    <value>La fabrication répétée est ce qui continue à fabriquer le même objet après l'avoir terminé une fois, c.-à-d. "Fabriquer X fois".</value>
   </data>
   <data name="EnforceConsumables" xml:space="preserve">
     <value>Imposer les consommables</value>
@@ -296,7 +296,7 @@
     <value>Jouer un son à la fin d'une liste</value>
   </data>
   <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
-    <value>Jouer un son à la fin d'Endurance</value>
+    <value>Jouer un son à la fin de la fabrication répétée</value>
   </data>
   <data name="PlaySoundOnErrors" xml:space="preserve">
     <value>Jouer un son en cas d'erreur</value>
@@ -332,7 +332,7 @@
     <value>Réinitialiser "Nombre de fois à ajouter" après l'ajout à la liste</value>
   </data>
   <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
-    <value>Reprendre Endurance et les listes une fois terminé</value>
+    <value>Reprendre la fabrication répétée et les listes une fois terminé</value>
   </data>
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>[s!CarefulObservation] sera utilisé chaque fois que le solveur utiliserait [s!Observe].</value>

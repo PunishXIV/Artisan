@@ -268,4 +268,19 @@ RAMが少ない場合は、これらの設定を変更しないようにして�
   <data name="YouDoNotHaveEnoughXFor" xml:space="preserve">
     <value>このソルバーに必要な {0} が足りません ({1} 個必要)。</value>
   </data>
+  <data name="StandardRecipeSolver" xml:space="preserve">
+    <value>標準レシピソルバー</value>
+  </data>
+  <data name="ExpertRecipeSolver" xml:space="preserve">
+    <value>高難易度レシピ用ソルバー</value>
+  </data>
+  <data name="StandardSolverShort" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="RaphaelRecipeSolver" xml:space="preserve">
+    <value>Raphaelレシピソルバー</value>
+  </data>
+  <data name="ProgressOnlySolver" xml:space="preserve">
+    <value>工数のみソルバー</value>
+  </data>
 </root>

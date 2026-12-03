@@ -5,16 +5,19 @@ namespace Artisan.CraftingLogic.Solvers
 {
     public class ProgressOnlySolverDefinition : ISolverDefinition
     {
+        /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
+        public const string EnglishName = "Progress Only Solver";
+
         public Solver Create(CraftState craft, int flavour) => new ProgressOnlySolver();
 
         public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
         {
-            yield return new(this, 0, 1, "Progress Only Solver");
+            yield return new(this, 0, 1, SolversStrings.ProgressOnlySolver);
         }
 
         public IEnumerable<ISolverDefinition.Desc> Flavours()
         {
-            yield return new(this, 0, 1, "Progress Only Solver");
+            yield return new(this, 0, 1, SolversStrings.ProgressOnlySolver);
         }
     }
 

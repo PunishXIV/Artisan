@@ -149,6 +149,11 @@ namespace Artisan
         public bool DefaultHideGatherLocationColumn = false;
         public bool DefaultHideIdColumn = false;
 
+        /// <summary>Show the list editor's ingredients as the classic table rather than grouped cards.</summary>
+        public bool IngredientsTableView = false;
+        /// <summary>Show only the header and status card in the window shown while crafting.</summary>
+        public bool CraftingWindowCompact = false;
+
         public bool DefaultColourValidation = false;
         public bool DefaultHQCrafts = false;
 

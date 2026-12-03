@@ -77,13 +77,13 @@
     <value>Cancel Queue</value>
   </data>
   <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
-    <value>Cannot start endurance as you do not possess all ingredients for your recipe in your inventory.</value>
+    <value>Cannot start Repeat Crafting as you do not possess all ingredients for your recipe in your inventory.</value>
   </data>
   <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
-    <value>Cannot start endurance whilst processing a list.</value>
+    <value>Cannot start Repeat Crafting whilst processing a list.</value>
   </data>
   <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
-    <value>Cannot start endurance without setting a recipe.</value>
+    <value>Cannot start Repeat Crafting without setting a recipe.</value>
   </data>
   <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
     <value>Can't craft {0}: required consumables not up and missing {1}</value>
@@ -107,7 +107,7 @@
     <value>Craft X Times:</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
-    <value>Disable Endurance</value>
+    <value>Stop Repeating</value>
   </data>
   <data name="DoNextXActions" xml:space="preserve">
     <value>Do Next {0} Actions</value>
@@ -116,10 +116,10 @@
     <value>Emergency Cancel Button</value>
   </data>
   <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
-    <value>Endurance is not running so cannot be stopped.</value>
+    <value>Repeat Crafting is not running so cannot be stopped.</value>
   </data>
   <data name="EnduranceModeToggle" xml:space="preserve">
-    <value>Endurance Mode Toggle</value>
+    <value>Repeat Crafting</value>
   </data>
   <data name="ExecuteRecommendedAction" xml:space="preserve">
     <value>Execute recommended action</value>
@@ -311,5 +311,14 @@ To change Raphael solver usage, go to Settings &gt; Raphael Solver Settings.</va
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>Warning: You have the "Auto Focus Recipe Search" SimpleTweak enabled. This is highly incompatible with Artisan and is recommended to disable it.</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="ModeSemiManual" xml:space="preserve">
+    <value>Semi-manual</value>
+  </data>
+  <data name="CraftXOfY" xml:space="preserve">
+    <value>Craft {0} of {1}</value>
   </data>
 </root>

@@ -725,4 +725,133 @@ This will also adjust the ingredient table's remaining column and colour validat
   <data name="RestockLeavesXShort" xml:space="preserve">
     <value>Restocking leaves {0} short</value>
   </data>
+  <data name="PreflightSpace" xml:space="preserve">
+    <value>Inventory space: this list needs about {0} free slots at its fullest, and you have {1}. It may stop when your inventory fills up.</value>
+  </data>
+  <data name="PreflightRestockSpace" xml:space="preserve">
+    <value>Restocking needs about {0} free slots, and you have {1}.</value>
+  </data>
+  <data name="ListHasNothingToCraft" xml:space="preserve">
+    <value>This list has nothing to craft.</value>
+  </data>
+  <data name="PreStartCheck" xml:space="preserve">
+    <value>Pre-start check</value>
+  </data>
+  <data name="EffectIngredientsDiscounted" xml:space="preserve">
+    <value>Materials for sub-crafts you already hold are left out of what you still need.</value>
+  </data>
+  <data name="EffectIngredientsCounted" xml:space="preserve">
+    <value>Materials for sub-crafts are counted as needed even if you already hold the sub-craft.</value>
+  </data>
+  <data name="EffectCheckNoSkip" xml:space="preserve">
+    <value>Every recipe is expected to be crafted, so its materials are reported as missing even if you already hold what it makes.</value>
+  </data>
+  <data name="EffectCheckSkipUsed" xml:space="preserve">
+    <value>A recipe is treated as skipped once you hold as many of its item as the rest of the list uses. Its materials are then not reported as missing.</value>
+  </data>
+  <data name="EffectCheckSkipLiteral" xml:space="preserve">
+    <value>A recipe is treated as skipped only when you already hold everything it would make. Its materials are then not reported as missing.</value>
+  </data>
+  <data name="EffectSkippedNow" xml:space="preserve">
+    <value>Right now, {0} of {1} recipes would be skipped.</value>
+  </data>
+  <data name="EffectRestockNonCrafted" xml:space="preserve">
+    <value>Pre-start check: crafted items held by your retainers are not counted as covered by a restock.</value>
+  </data>
+  <data name="SettingsSkipping" xml:space="preserve">
+    <value>Skipping</value>
+  </data>
+  <data name="SettingsUpkeep" xml:space="preserve">
+    <value>Upkeep</value>
+  </data>
+  <data name="SettingsAddingRecipes" xml:space="preserve">
+    <value>Adding recipes</value>
+  </data>
+  <data name="RoleFinalProduct" xml:space="preserve">
+    <value>Final product</value>
+  </data>
+  <data name="RoleSubcraftForX" xml:space="preserve">
+    <value>Sub-craft for {0}</value>
+  </data>
+  <data name="MakesXUsedYKeptZ" xml:space="preserve">
+    <value>Makes {0}, {1} used, {2} kept</value>
+  </data>
+  <data name="HaveEnoughWillSkip" xml:space="preserve">
+    <value>You already have enough, so this will be skipped</value>
+  </data>
+  <data name="SkippedRecipe" xml:space="preserve">
+    <value>Skipped</value>
+  </data>
+  <data name="XTotal" xml:space="preserve">
+    <value>{0} total</value>
+  </data>
+  <data name="SectionQuantity" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="SectionSolver" xml:space="preserve">
+    <value>Solver</value>
+  </data>
+  <data name="ApplyConsumablesToAll" xml:space="preserve">
+    <value>Apply consumables to all recipes</value>
+  </data>
+  <data name="ConsumablesAppliedToAll" xml:space="preserve">
+    <value>Consumables applied to all recipes</value>
+  </data>
+  <data name="XRecipesYCrafts" xml:space="preserve">
+    <value>{0} recipes · {1} crafts</value>
+  </data>
+  <data name="TableView" xml:space="preserve">
+    <value>Table view</value>
+  </data>
+  <data name="FilterEnableAll" xml:space="preserve">
+    <value>Enable All</value>
+  </data>
+  <data name="RightClickToClearFilters" xml:space="preserve">
+    <value>Right-click to clear filters.</value>
+  </data>
+  <data name="FilterMissingItems" xml:space="preserve">
+    <value>Missing Items</value>
+  </data>
+  <data name="FilterNoMissingItems" xml:space="preserve">
+    <value>No Missing Items</value>
+  </data>
+  <data name="FilterNonCrystals" xml:space="preserve">
+    <value>Non-Crystals</value>
+  </data>
+  <data name="FilterCrystals" xml:space="preserve">
+    <value>Crystals</value>
+  </data>
+  <data name="FilterGatherZone" xml:space="preserve">
+    <value>Gather Zone</value>
+  </data>
+  <data name="FilterNoGatherZone" xml:space="preserve">
+    <value>No Gather Zone</value>
+  </data>
+  <data name="FilterTimedNode" xml:space="preserve">
+    <value>Timed Node</value>
+  </data>
+  <data name="FilterNonTimedNode" xml:space="preserve">
+    <value>Non-Timed Node</value>
+  </data>
+  <data name="NoListingsFound" xml:space="preserve">
+    <value>No Listings Found</value>
+  </data>
+  <data name="CheapestWorldCostQty" xml:space="preserve">
+    <value>{0} - Cost {1}, Qty {2}</value>
+  </data>
+  <data name="XListingsYTotalItems" xml:space="preserve">
+    <value>{0} listings - {1} total items</value>
+  </data>
+  <data name="AtLeastX" xml:space="preserve">
+    <value>at least {0}</value>
+  </data>
+  <data name="LessRequiredDueToHaving" xml:space="preserve">
+    <value>{0} less is required due to having {1}x {2}</value>
+  </data>
+  <data name="LessRequiredFor" xml:space="preserve">
+    <value>{0} less is required for {1}</value>
+  </data>
+  <data name="LessRequiredSubcraft" xml:space="preserve">
+    <value>└ {0} uses {1}, you have {2} {0} so {3}x {4} less is required as a result.</value>
+  </data>
 </root>

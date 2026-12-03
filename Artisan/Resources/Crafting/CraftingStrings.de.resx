@@ -77,13 +77,13 @@
     <value>Warteschlange abbrechen</value>
   </data>
   <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
-    <value>Ausdauer kann nicht gestartet werden, da du nicht alle Zutaten für dein Rezept im Inventar hast.</value>
+    <value>Serienherstellung kann nicht gestartet werden, da du nicht alle Zutaten für dein Rezept im Inventar hast.</value>
   </data>
   <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
-    <value>Ausdauer kann nicht gestartet werden, während eine Liste verarbeitet wird.</value>
+    <value>Serienherstellung kann nicht gestartet werden, während eine Liste verarbeitet wird.</value>
   </data>
   <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
-    <value>Ausdauer kann nicht gestartet werden, ohne ein Rezept festzulegen.</value>
+    <value>Serienherstellung kann nicht gestartet werden, ohne ein Rezept festzulegen.</value>
   </data>
   <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
     <value>{0} kann nicht hergestellt werden: erforderliche Verbrauchsgegenstände nicht aktiv, es fehlt {1}</value>
@@ -107,7 +107,7 @@
     <value>X-mal herstellen:</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
-    <value>Ausdauer deaktivieren</value>
+    <value>Serienherstellung deaktivieren</value>
   </data>
   <data name="DoNextXActions" xml:space="preserve">
     <value>Nächste {0} Aktionen ausführen</value>
@@ -116,10 +116,10 @@
     <value>Notfall-Abbruchschaltfläche</value>
   </data>
   <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
-    <value>Ausdauer läuft nicht und kann daher nicht angehalten werden.</value>
+    <value>Serienherstellung läuft nicht und kann daher nicht angehalten werden.</value>
   </data>
   <data name="EnduranceModeToggle" xml:space="preserve">
-    <value>Ausdauermodus umschalten</value>
+    <value>Serienherstellungsmodus umschalten</value>
   </data>
   <data name="ExecuteRecommendedAction" xml:space="preserve">
     <value>Empfohlene Aktion ausführen</value>
@@ -311,5 +311,14 @@ Um die Verwendung durch den Raphael-Solver zu ändern, gehe zu Einstellungen &gt
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>Warnung: Du hast den SimpleTweak "Auto Focus Recipe Search" aktiviert. Dieser ist mit Artisan hochgradig inkompatibel, und es wird empfohlen, ihn zu deaktivieren.</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="ModeSemiManual" xml:space="preserve">
+    <value>Halbmanuell</value>
+  </data>
+  <data name="CraftXOfY" xml:space="preserve">
+    <value>Herstellung {0} von {1}</value>
   </data>
 </root>

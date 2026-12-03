@@ -82,20 +82,8 @@
   <data name="ConditionXX" xml:space="preserve">
     <value>상태: {0} -&gt; {1}</value>
   </data>
-  <data name="ControlXXX" xml:space="preserve">
-    <value>가공 숙련도: {0} ({1} + {2})</value>
-  </data>
-  <data name="CPXXX" xml:space="preserve">
-    <value>CP: {0} / {1} ({2}%)</value>
-  </data>
-  <data name="CPXXX2" xml:space="preserve">
-    <value>CP: {0} ({1} + {2})</value>
-  </data>
   <data name="CrafterStats" xml:space="preserve">
     <value>제작자 능력치</value>
-  </data>
-  <data name="CraftsmanshipXXX" xml:space="preserve">
-    <value>작업 숙련도: {0} ({1} + {2})</value>
   </data>
   <data name="ExportAsMacro" xml:space="preserve">
     <value>매크로로 내보내기</value>
@@ -118,9 +106,6 @@
   <data name="GeneratingSolutionPleaseWait" xml:space="preserve">
     <value>솔루션을 생성하는 중입니다. 잠시 기다려 주세요.</value>
   </data>
-  <data name="GUISim" xml:space="preserve">
-    <value>GUI 시뮬</value>
-  </data>
   <data name="HQ" xml:space="preserve">
     <value>HQ</value>
   </data>
@@ -133,14 +118,8 @@
   <data name="ManipulationUnlockedX" xml:space="preserve">
     <value>교묘한 손놀림 습득: {0}</value>
   </data>
-  <data name="Manual" xml:space="preserve">
-    <value>수동...</value>
-  </data>
   <data name="ManualMode" xml:space="preserve">
     <value>수동 모드</value>
-  </data>
-  <data name="MassSimMode" xml:space="preserve">
-    <value>대량 시뮬 모드</value>
   </data>
   <data name="MasterRecipe" xml:space="preserve">
     <value>비전 레시피</value>
@@ -163,9 +142,6 @@
   <data name="PleaseAddAGearsetForX" xml:space="preserve">
     <value>{0}의 장비 세트를 추가해 주세요</value>
   </data>
-  <data name="PleaseHaveAGearsetSelectedFromAbove" xml:space="preserve">
-    <value>이 기능을 사용하려면 위에서 장비 세트를 선택해 주세요.</value>
-  </data>
   <data name="PleaseProvideANameForTheMacro" xml:space="preserve">
     <value>매크로 이름을 입력해 주세요</value>
   </data>
@@ -175,29 +151,14 @@
   <data name="PleaseWait" xml:space="preserve">
     <value>잠시 기다려 주세요...</value>
   </data>
-  <data name="PreconfiguredMode" xml:space="preserve">
-    <value>사전 구성 모드</value>
-  </data>
   <data name="QualityIQX" xml:space="preserve">
     <value>품질 (IQ: {0})</value>
-  </data>
-  <data name="RefreshStats" xml:space="preserve">
-    <value>능력치 새로 고침</value>
   </data>
   <data name="Reset" xml:space="preserve">
     <value>초기화</value>
   </data>
-  <data name="Restart" xml:space="preserve">
-    <value>다시 시작!</value>
-  </data>
-  <data name="RestartAndSolve" xml:space="preserve">
-    <value>다시 시작하고 풀기</value>
-  </data>
   <data name="RestartAndSolveUntil" xml:space="preserve">
     <value>다시 시작하고 다음까지 풀기...</value>
-  </data>
-  <data name="RestartWithSeed" xml:space="preserve">
-    <value>시드로 다시 시작:</value>
   </data>
   <data name="Run" xml:space="preserve">
     <value>실행!</value>
@@ -217,14 +178,11 @@
   <data name="SelectSolver" xml:space="preserve">
     <value>솔버 선택</value>
   </data>
-  <data name="SimulatorResultX" xml:space="preserve">
-    <value>시뮬레이터 결과 - {0}</value>
-  </data>
   <data name="SolveAll" xml:space="preserve">
     <value>모두 풀기</value>
   </data>
   <data name="SolveNext" xml:space="preserve">
-    <value>다음 단계 풀기</value>
+    <value>다음 단계</value>
   </data>
   <data name="SolverError" xml:space="preserve">
     <value>솔버 오류</value>
@@ -235,26 +193,14 @@
   <data name="SplendorousCosmicToolX" xml:space="preserve">
     <value>모엔/우주 도구: {0}</value>
   </data>
-  <data name="StartingQualityPercent" xml:space="preserve">
-    <value>초기 품질 비율</value>
-  </data>
   <data name="StartingQualityXXXHQChance" xml:space="preserve">
     <value>초기 품질: {0} / {1} (HQ 확률 {2}%, 품질 {3}%)</value>
-  </data>
-  <data name="StatusXSuggestionXX" xml:space="preserve">
-    <value>상황: {0}, 제안: {1} ({2})</value>
   </data>
   <data name="StopRunning" xml:space="preserve">
     <value>실행 중지</value>
   </data>
   <data name="SuccessSomeQuality" xml:space="preserve">
     <value>성공, 품질 일부 달성</value>
-  </data>
-  <data name="SwitchToCustomStatMode" xml:space="preserve">
-    <value>사용자 지정 능력치 모드로 전환</value>
-  </data>
-  <data name="SwitchToGearsetMode" xml:space="preserve">
-    <value>장비 세트 모드로 전환</value>
   </data>
   <data name="ThisWillAlsoAutomaticallyAssignTheMacro" xml:space="preserve">
     <value>매크로가 이 레시피에 자동으로 지정됩니다.</value>
@@ -271,7 +217,121 @@
   <data name="XXCP" xml:space="preserve">
     <value>{0} - {1} CP</value>
   </data>
-  <data name="XXCpXDur" xml:space="preserve">
-    <value>{0} (CP {1}, 내구도 {2})</value>
+  <data name="ShowingFirstXResults" xml:space="preserve">
+    <value>처음 {0}개만 표시합니다. 입력하여 검색 범위를 좁히세요.</value>
+  </data>
+  <data name="UseCraftingLogRecipe" xml:space="preserve">
+    <value>제작 수첩에서 선택한 레시피 사용</value>
+  </data>
+  <data name="CustomStats" xml:space="preserve">
+    <value>사용자 지정 능력치</value>
+  </data>
+  <data name="Level" xml:space="preserve">
+    <value>레벨</value>
+  </data>
+  <data name="SplendorousCosmicTool" xml:space="preserve">
+    <value>모엔/우주 도구</value>
+  </data>
+  <data name="CraftInProgress" xml:space="preserve">
+    <value>제작 진행 중</value>
+  </data>
+  <data name="SuccessNoQualityNeeded" xml:space="preserve">
+    <value>성공, 품질 조건 없음</value>
+  </data>
+  <data name="SuccessRequiredQualityMet" xml:space="preserve">
+    <value>성공, 필요 품질 달성</value>
+  </data>
+  <data name="SolverMode" xml:space="preserve">
+    <value>솔버 모드</value>
+  </data>
+  <data name="ConditionOdds" xml:space="preserve">
+    <value>상태 발생 확률</value>
+  </data>
+  <data name="ResetToDefault" xml:space="preserve">
+    <value>기본값으로 초기화</value>
+  </data>
+  <data name="NextAction" xml:space="preserve">
+    <value>다음 기술</value>
+  </data>
+  <data name="ManualModeNote" xml:space="preserve">
+    <value>직접 추가한 기술은 항상 성공하며, 상태는 "{0}"(으)로 유지됩니다.</value>
+  </data>
+  <data name="StepClickHint" xml:space="preserve">
+    <value>클릭하면 이 기술을 제거합니다. 우클릭하면 여기까지 되돌립니다.</value>
+  </data>
+  <data name="HQChanceX" xml:space="preserve">
+    <value>HQ 확률: {0}%</value>
+  </data>
+  <data name="ExportNeedsNormal" xml:space="preserve">
+    <value>솔버 실행 결과를 내보내려면 먼저 "{0}"을(를) 켜세요. 그래야 매크로가 운 좋은 상태에 의존하지 않습니다.</value>
+  </data>
+  <data name="StepLog" xml:space="preserve">
+    <value>단계 기록</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>기술</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>비고</value>
+  </data>
+  <data name="MassSimulation" xml:space="preserve">
+    <value>대량 시뮬레이션</value>
+  </data>
+  <data name="MassSimulationHelp" xml:space="preserve">
+    <value>선택한 솔버를 여러 번 실행하여 각 결과가 얼마나 자주 나오는지 보여줍니다.</value>
+  </data>
+  <data name="XOfXRuns" xml:space="preserve">
+    <value>{0} / {1}회</value>
+  </data>
+  <data name="SetupChangedSinceRun" xml:space="preserve">
+    <value>이 결과가 나온 뒤로 설정이 변경되었습니다.</value>
+  </data>
+  <data name="QualityRangeXX" xml:space="preserve">
+    <value>품질 범위: {0}%~{1}%</value>
+  </data>
+  <data name="AverageHQChanceX" xml:space="preserve">
+    <value>평균 HQ 확률: {0}%</value>
+  </data>
+  <data name="AverageStepsX" xml:space="preserve">
+    <value>평균 단계 수: {0}</value>
+  </data>
+  <data name="NoOutcomeFound" xml:space="preserve">
+    <value>{0}회 시도했지만 해당 결과가 나온 실행을 찾지 못했습니다.</value>
+  </data>
+  <data name="ResultNoValidSolver" xml:space="preserve">
+    <value>유효한 솔버를 찾을 수 없습니다.</value>
+  </data>
+  <data name="ResultDidNotFinish" xml:space="preserve">
+    <value>제작이 완료되지 않았습니다 (완료 전에 솔버가 더 이상 단계를 반환하지 못했습니다).</value>
+  </data>
+  <data name="ResultFailedDurability" xml:space="preserve">
+    <value>내구도 소진으로 제작에 실패했습니다. (진행도: {0}%, 품질: {1}%)</value>
+  </data>
+  <data name="ResultFailedMinQuality" xml:space="preserve">
+    <value>제작은 완료했지만 최소 품질에 미치지 못했습니다 (진행도: {0}%, 품질: {1}%).</value>
+  </data>
+  <data name="ResultThreshold1" xml:space="preserve">
+    <value>제작 완료, {0}초 만에 1단계를 달성했습니다.</value>
+  </data>
+  <data name="ResultThreshold2" xml:space="preserve">
+    <value>제작 완료, {0}초 만에 2단계를 달성했습니다.</value>
+  </data>
+  <data name="ResultThreshold3" xml:space="preserve">
+    <value>제작 완료, {0}초 만에 3단계를 달성했습니다!</value>
+  </data>
+  <data name="ResultFullQuality" xml:space="preserve">
+    <value>{0}초 만에 최대 품질로 제작 완료!</value>
+  </data>
+  <data name="ResultSomeQuality" xml:space="preserve">
+    <value>{1}초 만에 제작 완료, 품질은 최대치에 미치지 못했습니다 ({0}%)</value>
+  </data>
+  <data name="ResultNoQualityRequired" xml:space="preserve">
+    <value>{0}초 만에 제작 완료, 품질 조건 없음!</value>
+  </data>
+  <data name="ResultMetQualityRequired" xml:space="preserve">
+    <value>{0}초 만에 제작 완료, 최소 요구 품질을 달성했습니다!</value>
+  </data>
+  <data name="ResultShouldNotSee" xml:space="preserve">
+    <value>이 메시지는 보이면 안 됩니다. 제보해 주세요.</value>
   </data>
 </root>

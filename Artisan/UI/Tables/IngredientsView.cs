@@ -26,7 +26,7 @@ namespace Artisan.UI.Tables
     ///     summary of how much is covered, then the ingredients grouped by how they are obtained, with
     ///     anything already covered folded away at the bottom.
     /// </summary>
-    internal class IngredientsView : IDisposable
+    internal partial class IngredientsView : IDisposable
     {
         /// <summary>How well an ingredient is covered by what the player already has.</summary>
         private enum Cover { Missing, Craftable, Retainers, Inventory }
@@ -72,6 +72,7 @@ namespace Artisan.UI.Tables
         {
             subcraftCountsDirty = true;
             rowsAt = long.MinValue / 2;
+            tableDirty = true;
         }
 
         /// <summary>Recounts what each ingredient is saved by already owning the things it would have been crafted into.</summary>
@@ -163,11 +164,7 @@ namespace Artisan.UI.Tables
                 var craftable = item.CanBeCrafted ? Math.Max(0, item.TotalCraftable) : 0;
                 var remaining = item.Remaining;
                 var saved = item.OriginList.SkipIfEnough && item.OriginList.SkipLiteral ? 0 : item.AmountUsedForSubcrafts;
-
-                var cover = have >= item.Required - saved ? Cover.Inventory
-                    : retainer + have >= item.Required ? Cover.Retainers
-                    : item.CanBeCrafted && retainer + have + craftable >= item.Required ? Cover.Craftable
-                    : Cover.Missing;
+                var cover = CoverOf(item, have, retainer, craftable);
 
                 // A crafted ingredient is only as good as the list's plan for it: what the list makes, plus
                 // what is already held, has to cover what the list uses.
@@ -205,6 +202,13 @@ namespace Artisan.UI.Tables
         public void Draw(ref bool hqOnly)
         {
             UpdateSubcraftCounts();
+
+            if (P.Config.IngredientsTableView)
+            {
+                DrawTable(ref hqOnly);
+                return;
+            }
+
             RefreshRows(hqOnly);
 
             DrawSummary();
@@ -313,6 +317,9 @@ namespace Artisan.UI.Tables
 
             Widgets.ToggleSwitchLabeled(ListsStrings.OnlyShowHQCrafts, ref hqOnly);
             ImGuiComponents.HelpMarker(RetainerInfo.ATools ? ListsStrings.HQCountsInventoryAndRetainerHelp : ListsStrings.HQCountsInventoryOnlyHelp);
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Lg));
+            if (Widgets.ToggleSwitchLabeled(ListsStrings.TableView, ref P.Config.IngredientsTableView))
+                P.Config.Save();
             ImGui.SameLine(0, Theme.Px(Theme.Space.Lg));
             ImGui.AlignTextToFramePadding();
             ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);

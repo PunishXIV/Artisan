@@ -77,13 +77,13 @@
     <value>取消队列</value>
   </data>
   <data name="CannotStartEnduranceAsYouDoNot" xml:space="preserve">
-    <value>背包中没有配方所需的全部材料，无法开始连续制作。</value>
+    <value>背包中没有配方所需的全部材料，无法开始重复制作。</value>
   </data>
   <data name="CannotStartEnduranceWhilstProcessingAList" xml:space="preserve">
-    <value>处理清单期间无法开始连续制作。</value>
+    <value>处理清单期间无法开始重复制作。</value>
   </data>
   <data name="CannotStartEnduranceWithoutSettingARecipe" xml:space="preserve">
-    <value>未设置配方，无法开始连续制作。</value>
+    <value>未设置配方，无法开始重复制作。</value>
   </data>
   <data name="CantCraftXRequiredConsumablesNotUp" xml:space="preserve">
     <value>无法制作 {0}：所需消耗品未生效，且缺少 {1}</value>
@@ -107,7 +107,7 @@
     <value>制作 X 次：</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
-    <value>禁用连续制作</value>
+    <value>禁用重复制作</value>
   </data>
   <data name="DoNextXActions" xml:space="preserve">
     <value>执行接下来的 {0} 个技能</value>
@@ -116,10 +116,10 @@
     <value>紧急取消按钮</value>
   </data>
   <data name="EnduranceIsNotRunningSoCannotBe" xml:space="preserve">
-    <value>连续制作未在运行，无法停止。</value>
+    <value>重复制作未在运行，无法停止。</value>
   </data>
   <data name="EnduranceModeToggle" xml:space="preserve">
-    <value>切换连续制作模式</value>
+    <value>切换重复制作模式</value>
   </data>
   <data name="ExecuteRecommendedAction" xml:space="preserve">
     <value>执行推荐技能</value>
@@ -311,5 +311,14 @@
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>警告：你启用了 SimpleTweak 的“Auto Focus Recipe Search”。它与 Artisan 严重不兼容，建议将其禁用。</value>
+  </data>
+  <data name="ModeAuto" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="ModeSemiManual" xml:space="preserve">
+    <value>半手动</value>
+  </data>
+  <data name="CraftXOfY" xml:space="preserve">
+    <value>制作 {0} / {1}</value>
   </data>
 </root>

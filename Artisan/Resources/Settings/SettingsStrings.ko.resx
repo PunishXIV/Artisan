@@ -152,10 +152,10 @@
     <value>우클릭 메뉴 항목 끄기</value>
   </data>
   <data name="DisableEnduranceAndPauseListsWhenDuty" xml:space="preserve">
-    <value>임무 찾기 준비가 완료되면 연속 제작을 끄고 목록 일시 정지</value>
+    <value>임무 찾기 준비가 완료되면 반복 제작을 끄고 목록 일시 정지</value>
   </data>
   <data name="DisableEnduranceIfUnableToRepair" xml:space="preserve">
-    <value>수리할 수 없으면 연속 제작 끄기</value>
+    <value>수리할 수 없으면 반복 제작 끄기</value>
   </data>
   <data name="DisableHighlightingBox" xml:space="preserve">
     <value>강조 표시 상자 끄기</value>
@@ -176,7 +176,7 @@
     <value>수동 모드에서 마우스 오버 미리 보기 켜기</value>
   </data>
   <data name="EnduranceIsWhatContinuesCraftingTheSame" xml:space="preserve">
-    <value>연속 제작은 한 번 완성한 뒤에도 같은 아이템을 계속 제작하는 기능, 즉 'X회 제작'입니다.</value>
+    <value>반복 제작은 한 번 완성한 뒤에도 같은 아이템을 계속 제작하는 기능, 즉 'X회 제작'입니다.</value>
   </data>
   <data name="EnforceConsumables" xml:space="preserve">
     <value>소모품 필수</value>
@@ -296,7 +296,7 @@
     <value>목록 완료 후 소리 재생</value>
   </data>
   <data name="PlaySoundAfterFinishingEndurance" xml:space="preserve">
-    <value>연속 제작 완료 후 소리 재생</value>
+    <value>반복 제작 완료 후 소리 재생</value>
   </data>
   <data name="PlaySoundOnErrors" xml:space="preserve">
     <value>오류 발생 시 소리 재생</value>
@@ -332,7 +332,7 @@
     <value>목록에 추가한 뒤 '추가할 횟수' 초기화</value>
   </data>
   <data name="ResumeEnduranceAndUnpauseListsWhenDone" xml:space="preserve">
-    <value>끝난 뒤 연속 제작과 목록 재개</value>
+    <value>끝난 뒤 반복 제작과 목록 재개</value>
   </data>
   <data name="SCarefulObservationWillBeUsedWheneverThe" xml:space="preserve">
     <value>솔버가 [s!Observe]을(를) 사용하려 할 때마다 [s!CarefulObservation]을(를) 사용합니다.</value>

@@ -236,7 +236,16 @@ namespace Artisan.IPC
 
                 foreach (var solver in solvers)
                 {
-                    if (solver.Name == solverName)
+                    // The built-in solvers are shown under translated names, but callers know them by the English ones
+                    var englishName = solver.Def switch
+                    {
+                        CraftingLogic.Solvers.StandardSolverDefinition => CraftingLogic.Solvers.StandardSolverDefinition.EnglishName,
+                        CraftingLogic.Solvers.ExpertSolverDefinition => CraftingLogic.Solvers.ExpertSolverDefinition.EnglishName,
+                        CraftingLogic.Solvers.RaphaelSolverDefintion => CraftingLogic.Solvers.RaphaelSolverDefintion.EnglishName,
+                        CraftingLogic.Solvers.ProgressOnlySolverDefinition => CraftingLogic.Solvers.ProgressOnlySolverDefinition.EnglishName,
+                        _ => solver.Name,
+                    };
+                    if (solver.Name == solverName || englishName == solverName)
                     {
                         if (temporary)
                         {
@@ -574,7 +583,7 @@ namespace Artisan.IPC
                 throw new Exception("List ID does not exist.");
 
             if (Endurance.Enable)
-                throw new Exception("Cannot start list while Endurance is active. Please disable Endurance and try again.");
+                throw new Exception("Cannot start list while Repeat Crafting (Endurance) is active. Please stop it and try again.");
 
             CraftingListUI.selectedList = list;
             CraftingListUI.StartList();
