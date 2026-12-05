@@ -832,5 +832,14 @@ namespace Artisan.Resources.Crafting {
                 return ResourceManager.GetString("CraftXOfY", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Time left.
+        /// </summary>
+        internal static string TimeLeft {
+            get {
+                return ResourceManager.GetString("TimeLeft", resourceCulture);
+            }
+        }
     }
 }

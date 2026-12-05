@@ -494,9 +494,7 @@ namespace Artisan.UI
             }
             else if (showEta || (timed && showSolver))
             {
-                var diff = EstimatedRemaining;
-                string duration = string.Format("{0:D2}h {1:D2}m {2:D2}s", (int)diff.TotalHours, diff.Minutes, diff.Seconds);
-                MutedLine(string.Format(CommonStrings.ApproximateRemainingDurationX, duration));
+                DrawCraftCountdown();
             }
 
             ImGui.PopTextWrapPos();
@@ -559,6 +557,23 @@ namespace Artisan.UI
 
             // The whole run, at the pace it is going
             Countdown(left, total, total * (_perCraft * _pace + _gap) - _gap, hasEstimate);
+        }
+
+        /// <summary>
+        ///     A craft on its own, shown the same way: the time left on it at the right, where there is
+        ///     always room for it, and a bar that drains as the craft goes.
+        /// </summary>
+        private void DrawCraftCountdown()
+        {
+            var remaining = EstimatedRemaining;
+            var whole = _perCraft * _pace;
+            // The craft can turn out longer than first predicted; the bar is then simply full for a while
+            var fraction = whole > TimeSpan.Zero ? Math.Clamp((float)(remaining / whole), 0f, 1f) : 0f;
+            var time = remaining.TotalHours >= 1
+                ? string.Format("{0}h {1:D2}m {2:D2}s", (int)remaining.TotalHours, remaining.Minutes, remaining.Seconds)
+                : string.Format("{0:D2}m {1:D2}s", remaining.Minutes, remaining.Seconds);
+
+            LabelledBar(CraftingStrings.TimeLeft, time, fraction, null);
         }
 
         /// <summary>A list being processed, shown the same way: which craft of the list this is, the time left on it, and the draining bar.</summary>

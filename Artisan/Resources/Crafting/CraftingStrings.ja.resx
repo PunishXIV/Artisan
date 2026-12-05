@@ -321,4 +321,7 @@ Raphaelソルバーでの使用を変更するには、設定 &gt; Raphaelソル
   <data name="CraftXOfY" xml:space="preserve">
     <value>製作 {0} / {1}</value>
   </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>残り時間</value>
+  </data>
 </root>

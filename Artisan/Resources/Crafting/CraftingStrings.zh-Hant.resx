@@ -321,4 +321,7 @@
   <data name="CraftXOfY" xml:space="preserve">
     <value>製作 {0} / {1}</value>
   </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>剩餘時間</value>
+  </data>
 </root>

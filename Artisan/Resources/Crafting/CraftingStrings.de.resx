@@ -321,4 +321,7 @@ Um die Verwendung durch den Raphael-Solver zu ändern, gehe zu Einstellungen &gt
   <data name="CraftXOfY" xml:space="preserve">
     <value>Herstellung {0} von {1}</value>
   </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>Restzeit</value>
+  </data>
 </root>

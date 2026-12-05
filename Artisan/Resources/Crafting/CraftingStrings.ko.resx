@@ -321,4 +321,7 @@ Raphael 솔버의 사용 방식을 바꾸려면 설정 &gt; Raphael 솔버 설�
   <data name="CraftXOfY" xml:space="preserve">
     <value>제작 {0} / {1}</value>
   </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>남은 시간</value>
+  </data>
 </root>

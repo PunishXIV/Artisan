@@ -321,4 +321,7 @@ Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; 
   <data name="CraftXOfY" xml:space="preserve">
     <value>Fabrication {0} sur {1}</value>
   </data>
+  <data name="TimeLeft" xml:space="preserve">
+    <value>Temps restant</value>
+  </data>
 </root>
