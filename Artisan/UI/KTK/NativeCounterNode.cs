@@ -20,9 +20,40 @@ namespace Artisan.UI.KTK
         {
             // The prompts are only ever shown while the controller cursor is on the input
             Component->EnableOperationGuide = true;
+
+            // While its digits are being edited the game draws the value in the input's focus colour, which
+            // the game's own inputs get from their layout data. Ours has none, leaving it fully transparent,
+            // so the value vanished for as long as it was selected. Use the ordinary text colour instead.
+            var colour = Component->DefaultTextColor;
+            if (colour.A == 0)
+                colour = new FFXIVClientStructs.FFXIV.Client.Graphics.ByteColor { R = 255, G = 255, B = 255, A = 255 };
+            Component->FocusColor = colour;
         }
 
         protected override AtkResNode* OnGetFocusNode(AtkComponentBase* thisPtr)
-            => thisPtr->AtkResNode is not null ? thisPtr->AtkResNode : base.OnGetFocusNode(thisPtr);
+        {
+            RestTimeline(thisPtr);
+            return thisPtr->AtkResNode is not null ? thisPtr->AtkResNode : base.OnGetFocusNode(thisPtr);
+        }
+
+        /// <summary>
+        ///     When the input is selected for editing, the game stops its animation where it stands and
+        ///     redraws every part of it from that frame. The animation only ever starts on a mouse-over,
+        ///     so under a controller it is still at frame zero, before the first frame anything is defined
+        ///     for, and the box around the value was drawn from nothing. Putting it on its resting
+        ///     animation (the one the game itself returns to after an edit) gives it a real frame to stop on.
+        /// </summary>
+        private static void RestTimeline(AtkComponentBase* component)
+        {
+            if (component->OwnerNode is null)
+                return;
+
+            var timeline = component->OwnerNode->AtkResNode.Timeline;
+            if (timeline is not null && timeline->FrameTime <= 0f)
+                timeline->PlayAnimation(AtkTimelineJumpBehavior.LoopForever, RestingLabel);
+        }
+
+        /// <summary>The label of the input's resting animation.</summary>
+        private const ushort RestingLabel = 17;
     }
 }
