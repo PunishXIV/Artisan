@@ -340,7 +340,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disable Endurance and pause lists when Duty Finder is ready.
+        ///   Looks up a localized string similar to Stop Repeat Crafting and pause lists when Duty Finder is ready.
         /// </summary>
         internal static string DisableEnduranceAndPauseListsWhenDuty {
             get {
@@ -349,7 +349,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Disable Endurance if unable to repair.
+        ///   Looks up a localized string similar to Stop Repeat Crafting if unable to repair.
         /// </summary>
         internal static string DisableEnduranceIfUnableToRepair {
             get {
@@ -385,11 +385,29 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Done moving.
+        /// </summary>
+        internal static string DoneMovingToast {
+            get {
+                return ResourceManager.GetString("DoneMovingToast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Don&apos;t use consumables when level difference with craft is greater than.
         /// </summary>
         internal static string DontUseConsumablesWhenLevelDifferenceWith {
             get {
                 return ResourceManager.GetString("DontUseConsumablesWhenLevelDifferenceWith", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Drag to move.
+        /// </summary>
+        internal static string DragToMoveToast {
+            get {
+                return ResourceManager.GetString("DragToMoveToast", resourceCulture);
             }
         }
         
@@ -412,7 +430,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Endurance is what continues crafting the same item after finishing it once, i.e. &quot;Craft X&quot;..
+        ///   Looks up a localized string similar to Repeat Crafting is what continues crafting the same item after finishing it once, i.e. &quot;Craft X&quot;..
         /// </summary>
         internal static string EnduranceIsWhatContinuesCraftingTheSame {
             get {
@@ -534,6 +552,15 @@ namespace Artisan.Resources.Settings {
         internal static string HideQuestHelper {
             get {
                 return ResourceManager.GetString("HideQuestHelper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Highlight animation intensity.
+        /// </summary>
+        internal static string HighlightIntensity {
+            get {
+                return ResourceManager.GetString("HighlightIntensity", resourceCulture);
             }
         }
         
@@ -673,6 +700,15 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Move toast.
+        /// </summary>
+        internal static string MoveRecommendationToast {
+            get {
+                return ResourceManager.GetString("MoveRecommendationToast", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to 1st.
         /// </summary>
         internal static string N1St {
@@ -708,6 +744,15 @@ namespace Artisan.Resources.Settings {
             }
         }
         
+        /// <summary>
+        ///   Looks up a localized string similar to No settings match your search..
+        /// </summary>
+        internal static string NoSettingsMatchSearch {
+            get {
+                return ResourceManager.GetString("NoSettingsMatchSearch", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to Number of actions to queue up.
         /// </summary>
@@ -772,7 +817,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Play sound after finishing Endurance.
+        ///   Looks up a localized string similar to Play sound after finishing Repeat Crafting.
         /// </summary>
         internal static string PlaySoundAfterFinishingEndurance {
             get {
@@ -880,7 +925,16 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Resume Endurance and unpause lists when done.
+        ///   Looks up a localized string similar to Reset position.
+        /// </summary>
+        internal static string ResetToastPosition {
+            get {
+                return ResourceManager.GetString("ResetToastPosition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Resume Repeat Crafting and unpause lists when done.
         /// </summary>
         internal static string ResumeEnduranceAndUnpauseListsWhenDone {
             get {
@@ -1138,6 +1192,15 @@ namespace Artisan.Resources.Settings {
         internal static string ThisWillSwitchTheStandardSolverOver {
             get {
                 return ResourceManager.GetString("ThisWillSwitchTheStandardSolverOver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Toast duration (seconds).
+        /// </summary>
+        internal static string ToastDurationSeconds {
+            get {
+                return ResourceManager.GetString("ToastDurationSeconds", resourceCulture);
             }
         }
         

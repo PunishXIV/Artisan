@@ -54,10 +54,53 @@ namespace Artisan.UI
         private CraftState? _shownCraft;
         private bool _shownMasterWarning;
 
+        /// <summary>The list position last seen, and when it changed: how far into a quick synthesis the list is.</summary>
+        private int _listIndex = -1;
+        private long _listIndexAt;
+
+        /// <summary>The crafts of the list from <paramref name="index"/> onwards, at the pace this session is going.</summary>
+        private TimeSpan ListTimeFrom(int index)
+        {
+            var (solved, solvedCount, quick) = CraftingListUI.ScheduleFrom(index);
+            return solved * _pace + solvedCount * _gap + quick;
+        }
+
+        /// <summary>
+        ///     Time left on the list being processed: what is left of the craft in progress, and every craft
+        ///     after it at the pace and with the gaps this session has really had.
+        /// </summary>
+        internal TimeSpan ListRemaining
+        {
+            get
+            {
+                if (!CraftingListUI.Processing)
+                    return TimeSpan.Zero;
+
+                var index = CraftingListFunctions.CurrentIndex;
+                if (_estimating)
+                    return _currentRemaining + ListTimeFrom(index + 1);
+
+                // Nothing is being solved: everything from here on is still to come. It counts down through a
+                // quick synthesis, or through the gap before the next craft, for as long as those usually last.
+                // Past that something else is going on (repairs, food, a pause), and the estimate holds.
+                var now = Environment.TickCount64;
+                var (since, limit) = Crafting.CurState == Crafting.State.QuickCraft
+                    ? (now - _listIndexAt, CraftingListUI.QuickSynthDuration)
+                    : (_finishedAt != 0 ? now - _finishedAt : 0, _gap);
+                var into = TimeSpan.FromMilliseconds(Math.Clamp(since, 0, (long)limit.TotalMilliseconds));
+
+                var left = ListTimeFrom(index) - into;
+                return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+            }
+        }
+
         private TimeSpan EstimatedRemaining
         {
             get
             {
+                if (CraftingListUI.Processing)
+                    return ListRemaining;
+
                 if (_estimating)
                     return _currentRemaining + _craftsAfterThis * (_perCraft * _pace + _gap);
 
@@ -146,7 +189,8 @@ namespace Artisan.UI
                 // Compact: nothing but the controls. Everything that only informs is left out.
                 var compact = P.Config.CraftingWindowCompact;
                 TickEstimate();
-                DrawHeader(compact);
+                RecommendationToast.Draw();
+                DrawHeader();
 
                 if (RaphaelCache.InProgressAny())
                 {
@@ -285,6 +329,12 @@ namespace Artisan.UI
             var elapsed = now - _estimateTickedAt;
             _estimateTickedAt = now;
 
+            if (_listIndex != CraftingListFunctions.CurrentIndex)
+            {
+                _listIndex = CraftingListFunctions.CurrentIndex;
+                _listIndexAt = now;
+            }
+
             // A long gap means the window wasn't being drawn, not that a second-long frame went by
             if (!_estimating || elapsed <= 0 || elapsed > 1000)
                 return;
@@ -301,7 +351,7 @@ namespace Artisan.UI
         }
 
         /// <summary>The window has no title bar, so it gets a small one of its own: name, settings cog, accent rule.</summary>
-        private static void DrawHeader(bool compact)
+        private static void DrawHeader()
         {
             var height = ImGui.GetFrameHeight();
             var pos = ImGui.GetCursorScreenPos();
@@ -319,8 +369,7 @@ namespace Artisan.UI
             var nameX = pos.X + glyphWidth + Theme.Px(Theme.Space.Sm);
             draw.AddText(new Vector2(nameX, pos.Y + (height - ImGui.GetTextLineHeight()) / 2f), Theme.U32(Theme.TextMuted), "Artisan");
 
-            // Which mode the craft is running in, at a glance. Left out of compact, which has the toggle and nothing that only informs.
-            if (!compact)
+            // Which mode the craft is running in, at a glance
             {
                 var auto = P.Config.AutoMode;
                 var badgeHeight = ImGui.GetTextLineHeight() + Theme.Px(4f);
@@ -358,8 +407,7 @@ namespace Artisan.UI
                 draw.AddText(cogPos + (new Vector2(height) - g) / 2f, Theme.U32(Theme.Lerp(Theme.TextMuted, Theme.Text, hoverT)), cog);
             }
 
-            if (!compact)
-                Theme.GradientDivider();
+            Theme.GradientDivider();
         }
 
         /// <summary>What the solver wants next, which solver that is, and how far along the craft and the run are.</summary>
@@ -367,7 +415,11 @@ namespace Artisan.UI
         {
             var hasSolver = (bool)CraftingProcessor.ActiveSolver;
             var showRemaining = P.Config.CraftingX && Endurance.Enable;
-            var showEta = EstimatedRemaining > TimeSpan.Zero;
+            var listRun = CraftingListUI.Processing;
+            // The estimate assumes Artisan is pressing the buttons; with the player doing it at their own
+            // pace it means little, so semi-manual mode goes without
+            var timed = P.Config.AutoMode;
+            var showEta = timed && EstimatedRemaining > TimeSpan.Zero;
 
             // What the last craft looked like is kept on show in the gap before the next one, so the card
             // (and the window with it) stays the same size all the way through a run
@@ -381,7 +433,7 @@ namespace Artisan.UI
             var showSolver = _shownSolver.Length > 0;
             var step = _shownStep;
             var craft = _shownCraft;
-            if (!showSolver && !showRemaining && !showEta)
+            if (!showSolver && !showRemaining && !listRun && !showEta)
                 return;
 
             using var card = Widgets.Card("craftingStatus");
@@ -432,13 +484,16 @@ namespace Artisan.UI
                 ImGui.Spacing();
             }
 
-            if (showRemaining)
+            if (listRun)
+            {
+                DrawListCountdown(showEta);
+            }
+            else if (showRemaining)
             {
                 DrawRunCountdown(showEta);
             }
-            else if (showEta || showSolver)
+            else if (showEta || (timed && showSolver))
             {
-                // Between the crafts of a list there is nothing left on the craft just made: it reads zero
                 var diff = EstimatedRemaining;
                 string duration = string.Format("{0:D2}h {1:D2}m {2:D2}s", (int)diff.TotalHours, diff.Minutes, diff.Seconds);
                 MutedLine(string.Format(CommonStrings.ApproximateRemainingDurationX, duration));
@@ -502,6 +557,25 @@ namespace Artisan.UI
             if (total <= 0)
                 return;
 
+            // The whole run, at the pace it is going
+            Countdown(left, total, total * (_perCraft * _pace + _gap) - _gap, hasEstimate);
+        }
+
+        /// <summary>A list being processed, shown the same way: which craft of the list this is, the time left on it, and the draining bar.</summary>
+        private void DrawListCountdown(bool hasEstimate)
+        {
+            var total = CraftingListUI.selectedList.ExpandedList.Count;
+            if (total <= 0)
+                return;
+
+            var left = Math.Clamp(total - CraftingListFunctions.CurrentIndex, 0, total);
+            Countdown(left, total, ListTimeFrom(0), hasEstimate);
+        }
+
+        /// <param name="left">Crafts still to do, counting the one in progress.</param>
+        /// <param name="whole">How long all <paramref name="total"/> crafts take together.</param>
+        private void Countdown(int left, int total, TimeSpan whole, bool hasEstimate)
+        {
             var label = string.Format(CraftingStrings.CraftXOfY, Math.Clamp(total - left + 1, 1, total), total);
             var fraction = (float)left / total;
             var time = string.Empty;
@@ -513,8 +587,6 @@ namespace Artisan.UI
                     ? string.Format("{0}h {1:D2}m {2:D2}s", (int)remaining.TotalHours, remaining.Minutes, remaining.Seconds)
                     : string.Format("{0:D2}m {1:D2}s", remaining.Minutes, remaining.Seconds);
 
-                // The whole run, at the pace it is going
-                var whole = total * (_perCraft * _pace + _gap) - _gap;
                 if (whole > TimeSpan.Zero)
                     fraction = (float)(remaining / whole);
             }
@@ -597,10 +669,7 @@ namespace Artisan.UI
         private void ShowRecommendation(Skills action)
         {
             if (!P.Config.DisableToasts)
-            {
-                QuestToastOptions options = new() { IconId = action.IconOfAction(CharacterInfo.JobID) };
-                Svc.Toasts.ShowQuest(string.Format(CraftingStrings.UseX, action.NameOfAction()), options);
-            }
+                RecommendationToast.Show(action);
         }
 
         private void OnSolverStarted(Lumina.Excel.Sheets.Recipe recipe, SolverRef solver, CraftState craft, StepState initialStep)

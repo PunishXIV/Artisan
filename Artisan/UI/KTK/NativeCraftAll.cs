@@ -15,6 +15,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using Direction = FFXIVClientStructs.FFXIV.Component.GUI.AtkCursorNavigationDirection;
 
 namespace Artisan.UI.KTK
 {
@@ -45,8 +46,8 @@ namespace Artisan.UI.KTK
         AddonController? moonRecipeNoteController;
 
         TextButtonNodeSynth? SynthesizeAll;
-        NumericInputNode? SynthesizeXCounter;
-        NumericInputNode? RestockXCounter;
+        NativeCounterNode? SynthesizeXCounter;
+        NativeCounterNode? RestockXCounter;
         LabelTextNode? RestockLabel;
         TextButtonNode? RestockButton;
         LabelTextNode? Crystal1Label;
@@ -58,6 +59,9 @@ namespace Artisan.UI.KTK
 
         // The addon our nodes are currently attached to. Both controllers share the same nodes.
         AtkUnitBase* owner;
+
+        // Controller navigation to and from our nodes.
+        readonly NativeNav nav = new();
 
         int synthVal = 0;
         int restockVal = 0;
@@ -85,6 +89,7 @@ namespace Artisan.UI.KTK
                 OnSetup = MoonOnSetup,
                 OnRefresh = OnRefresh,
                 OnFinalize = OnFinalize,
+                OnUpdate = MoonOnUpdate,
             };
             moonRecipeNoteController.Enable();
         }
@@ -152,12 +157,21 @@ namespace Artisan.UI.KTK
         #region Addon events
         private void OnUpdate(AtkUnitBase* addon)
         {
-            // OnUpdate is only registered for the regular recipe note.
+            // This OnUpdate is only registered for the regular recipe note.
             if (!regularSetupFailed && (SynthesizeAll is null || SynthesizeXCounter is null))
                 RegularOnSetup(addon);
 
             if (owner == addon)
+            {
                 UpdateRestockNodes();
+                UpdateRegularNav(addon);
+            }
+        }
+
+        private void MoonOnUpdate(AtkUnitBase* addon)
+        {
+            if (owner == addon)
+                UpdateMoonNav(addon);
         }
 
         private void OnRefresh(AtkUnitBase* addon)
@@ -230,6 +244,8 @@ namespace Artisan.UI.KTK
                     NodeId = 100001
                 };
                 SynthesizeXCounter.AttachNode(SynthesizeAll, NodePosition.AfterTarget);
+
+                NativeNav.AssignIndices(addon, SynthesizeAll, SynthesizeXCounter);
             }
             catch (Exception ex)
             {
@@ -298,6 +314,8 @@ namespace Artisan.UI.KTK
                     };
                     AToolsLabel.AttachNode(SynthesizeXCounter, NodePosition.AfterTarget);
                 }
+
+                NativeNav.AssignIndices(addon, SynthesizeAll, SynthesizeXCounter, RestockButton, RestockXCounter);
             }
             catch (Exception ex)
             {
@@ -476,6 +494,83 @@ namespace Artisan.UI.KTK
             }
         }
 
+        /// <summary>
+        ///     Controller navigation in the regular recipe note. Our rows sit under the game's row of
+        ///     buttons, counters on the left and buttons on the right:
+        ///     <code>
+        ///     [Trial] [Quick Synthesis] [Synthesize]
+        ///             [craft counter]   [Craft all]
+        ///             [restock counter] [Restock]
+        ///     </code>
+        ///     Down from the game's buttons now comes to ours, and down from our last row carries on to
+        ///     wherever the game's buttons used to lead.
+        /// </summary>
+        private void UpdateRegularNav(AtkUnitBase* addon)
+        {
+            if (SynthesizeAll is null || SynthesizeXCounter is null) return;
+            if (SynthesizeAll.NavIndex == 0 || SynthesizeXCounter.NavIndex == 0) return;
+
+            var synth = NativeNav.Component(addon, RegularSynthButtonId);
+            if (synth is null) return;
+
+            var hasRestock = RestockButton is not null && RestockXCounter is not null
+                && RestockButton.NavIndex != 0 && RestockXCounter.NavIndex != 0;
+
+            // The right-hand column, which also leads back up from whatever is below
+            var onwards = hasRestock
+                ? nav.Insert(addon, synth, Direction.Down, SynthesizeAll, RestockButton)
+                : nav.Insert(addon, synth, Direction.Down, SynthesizeAll);
+
+            // The left-hand column hangs off Quick Synthesis; Trial Synthesis has nothing under it, so it joins there
+            var quick = NativeNav.Component(addon, RegularQuickSynthButtonId);
+            var above = quick is not null ? quick : synth;
+            nav.Point(quick, Direction.Down, SynthesizeXCounter.NavIndex);
+            nav.Point(NativeNav.Component(addon, RegularTrialButtonId), Direction.Down, SynthesizeXCounter.NavIndex);
+
+            NativeNav.Set(SynthesizeXCounter, Direction.Up, above->CursorNavigationInfo.Index);
+            NativeNav.Pair(SynthesizeXCounter, SynthesizeAll);
+
+            if (hasRestock)
+            {
+                NativeNav.Set(SynthesizeXCounter, Direction.Down, RestockXCounter!.NavIndex);
+                NativeNav.Set(RestockXCounter, Direction.Up, SynthesizeXCounter.NavIndex);
+                NativeNav.Set(RestockXCounter, Direction.Down, onwards);
+                NativeNav.Pair(RestockXCounter, RestockButton!);
+            }
+            else
+            {
+                NativeNav.Set(SynthesizeXCounter, Direction.Down, onwards);
+            }
+        }
+
+        /// <summary>
+        ///     Controller navigation in the cosmic exploration recipe note, where ours sit to the left of
+        ///     the game's button: <c>[craft counter] [Craft all] [Synthesize]</c>. The row wraps around.
+        /// </summary>
+        private void UpdateMoonNav(AtkUnitBase* addon)
+        {
+            if (SynthesizeAll is null || SynthesizeXCounter is null) return;
+            if (SynthesizeAll.NavIndex == 0 || SynthesizeXCounter.NavIndex == 0) return;
+
+            var synth = NativeNav.Component(addon, MoonSynthButtonId);
+            if (synth is null) return;
+
+            nav.Point(synth, Direction.Left, SynthesizeAll.NavIndex);
+            nav.Point(synth, Direction.Right, SynthesizeXCounter.NavIndex);
+
+            ref var game = ref synth->CursorNavigationInfo;
+            NativeNav.Set(SynthesizeAll, Direction.Right, game.Index);
+            NativeNav.Set(SynthesizeAll, Direction.Left, SynthesizeXCounter.NavIndex);
+            NativeNav.Set(SynthesizeXCounter, Direction.Right, SynthesizeAll.NavIndex);
+            NativeNav.Set(SynthesizeXCounter, Direction.Left, game.Index);
+
+            // Up and down from ours go wherever they go from the game's button
+            NativeNav.Set(SynthesizeAll, Direction.Up, game.UpIndex);
+            NativeNav.Set(SynthesizeAll, Direction.Down, game.DownIndex);
+            NativeNav.Set(SynthesizeXCounter, Direction.Up, game.UpIndex);
+            NativeNav.Set(SynthesizeXCounter, Direction.Down, game.DownIndex);
+        }
+
         private void IncreaseAddonSize(AtkUnitBase* addon)
         {
             try
@@ -573,6 +668,8 @@ namespace Artisan.UI.KTK
 
         private void DisposeNodes()
         {
+            // The game's components go back to how they were while they are still there to put back
+            nav.Restore();
             owner = null;
 
             DisposeNode(ref SynthesizeAll);

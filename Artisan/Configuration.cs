@@ -73,7 +73,13 @@ namespace Artisan
         public bool DisableEnduranceNoRepair = false;
         public bool DisableListsNoRepair = false;
         public bool QuickSynthMode = false;
+        /// <summary>How strongly the hotbar highlight animates: 0 is a still frame, 1 the standard, up to 4.</summary>
+        public float HighlightIntensity = 1f;
         public bool DisableToasts = false;
+        /// <summary>Where the recommendation toast sits: the middle of its top edge, as a fraction of the screen.</summary>
+        public System.Numerics.Vector2 ToastAnchor = new(0.5f, 0.18f);
+        /// <summary>How many seconds the recommendation toast stays on screen.</summary>
+        public float ToastDuration = 2.2f;
 
         /// <summary>Language code for Artisan's own text. Empty follows Dalamud's UI language.</summary>
         public string Language = string.Empty;

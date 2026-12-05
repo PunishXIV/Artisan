@@ -102,7 +102,7 @@
     <value>未找到指南。正在禁用重复制作。</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
-    <value>最大数量模式</value>
+    <value>自动选择材料</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>尚未为重复制作模式设置配方。正在禁用重复制作模式。</value>
@@ -114,7 +114,7 @@
     <value>次数：</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
-    <value>开始前请启用最大数量模式或设置好材料。</value>
+    <value>开始前请启用“自动选择材料”或在制作笔记中设置好材料。</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
     <value>未找到药品。正在禁用重复制作。</value>
@@ -132,7 +132,7 @@
     <value>未找到军用指南。正在禁用重复制作。</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>此改动是为了恢复重复制作模式最初的行为。如果你不在意材料配比，请务必启用最大数量模式。</value>
+    <value>此改动是为了恢复重复制作模式最初的行为。如果你不在意材料配比，请务必启用“自动选择材料”。</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
     <value>无法开始制作。正在禁用重复制作。</value>
@@ -141,7 +141,7 @@
     <value>尽可能使用简易制作</value>
   </data>
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
-    <value>将为你设置材料，使可制作次数最大化。</value>
+    <value>Artisan 会在每次制作时自动选择 NQ/HQ 材料，利用你现有的全部材料，尽可能多地制作。关闭时，Artisan 会沿用你在制作笔记中设置的 NQ/HQ 配比，并在该配比无法满足时停止。</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
     <value>你没有制作该配方所需的材料，无法开始重复制作。</value>

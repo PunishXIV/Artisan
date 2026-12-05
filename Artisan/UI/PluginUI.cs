@@ -327,7 +327,14 @@ namespace Artisan.UI
                             switch (OpenWindow)
                             {
                                 case OpenWindow.Main:
-                                    DrawMainWindow();
+                                    try
+                                    {
+                                        DrawMainWindow();
+                                    }
+                                    finally
+                                    {
+                                        SettingsSearch.End();
+                                    }
                                     break;
                                 case OpenWindow.Endurance:
                                     Endurance.Draw();
@@ -547,12 +554,19 @@ namespace Artisan.UI
 
         public static void DrawMainWindow()
         {
-            ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-            ImGui.TextWrapped(SettingsStrings.HereYouCanChangeSomeSettingsArtisan);
-            ImGui.PopStyleColor();
-            ImGui.Spacing();
+            SettingsSearch.Begin();
+
+            // The introduction makes way for the results while searching
+            if (!SettingsSearch.Active)
+            {
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                ImGui.TextWrapped(SettingsStrings.HereYouCanChangeSomeSettingsArtisan);
+                ImGui.PopStyleColor();
+                ImGui.Spacing();
+            }
 
             // The one thing worth knowing before changing anything, as an info note
+            if (!SettingsSearch.Active)
             using (Widgets.Card("settingsNote", Theme.Space.Sm, Theme.Info with { W = 0.08f }, Theme.Info with { W = 0.35f }, raised: false))
             {
                 using (ImRaii.PushColor(ImGuiCol.Text, Theme.Info))
@@ -572,7 +586,8 @@ namespace Artisan.UI
 
             bool changed = false;
 
-            using (var settingsGeneral = Widgets.CollapsibleCard("settingsGeneral", FontAwesomeIcon.Cog, SettingsStrings.GeneralSettings))
+            if (SettingsSearch.Section("settingsGeneral", SettingsStrings.GeneralSettings))
+            using (var settingsGeneral = Widgets.CollapsibleCard("settingsGeneral", FontAwesomeIcon.Cog, SettingsStrings.GeneralSettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsGeneral.Open)
             {
                 ImGui.Indent();
@@ -597,6 +612,7 @@ namespace Artisan.UI
                     {
                         var delay = P.Config.AutoDelay;
                         ImGui.PushItemWidth(250);
+                        SettingsSearch.Row(SettingsStrings.ExecutionDelayMs);
                         if (ImGui.SliderInt(SettingsStrings.ExecutionDelayMs + "###ActionDelay", ref delay, 0, 1000))
                         {
                             if (delay < 0) delay = 0;
@@ -620,6 +636,7 @@ namespace Artisan.UI
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseConsumablesForQuickSynthCrafts, ref P.Config.UseConsumablesQuickSynth);
 
                 ImGui.SetNextItemWidth(32f.Scale());
+                SettingsSearch.Row(SettingsStrings.DontUseConsumablesWhenLevelDifferenceWith);
                 if (ImGui.InputInt(SettingsStrings.DontUseConsumablesWhenLevelDifferenceWith, ref P.Config.ConsumableLevelGapDifference))
                 {
                     if (P.Config.ConsumableLevelGapDifference < 0)
@@ -639,7 +656,7 @@ namespace Artisan.UI
                 var maxLevel = LuminaSheets.Sheet<RecipeLevelTable>().Max(x => x.ClassJobLevel);
                 ImGuiComponents.HelpMarker(string.Format(SettingsStrings.SetThisToXToDisableX, maxLevel, helper));
 
-                if (ImGui.CollapsingHeader(SettingsStrings.DefaultConsumables))
+                if (SettingsSearch.Header(SettingsStrings.DefaultConsumables))
                 {
                     ImGui.Indent();
                     changed |= P.Config.DefaultConsumables.DrawFood();
@@ -672,6 +689,7 @@ namespace Artisan.UI
                 if (P.Config.PlaySoundFinishEndurance || P.Config.PlaySoundFinishList || P.Config.PlaySoundError)
                 {
                     ImGui.PushItemWidth(250);
+                    SettingsSearch.Row(SettingsStrings.Volume);
                     changed |= ImGui.SliderFloat(SettingsStrings.Volume, ref P.Config.SoundVolume, 0f, 1f, "%.2f");
                 }
 
@@ -681,6 +699,7 @@ namespace Artisan.UI
 
                 ImGui.PushItemWidth(250);
                 var currentLanguage = Localization.SupportedLanguages.FirstOrDefault(x => x.Code == P.Config.Language).Name ?? SettingsStrings.LanguageAutomatic;
+                SettingsSearch.Row(SettingsStrings.Language);
                 if (ImGui.BeginCombo(SettingsStrings.Language + "###ArtisanLanguage", currentLanguage))
                 {
                     if (ImGui.Selectable(SettingsStrings.LanguageAutomatic, string.IsNullOrEmpty(P.Config.Language)))
@@ -713,6 +732,7 @@ namespace Artisan.UI
                     if (P.Config.RequestToResumeDuty)
                     {
                         ImGui.PushItemWidth(250);
+                        SettingsSearch.Row(SettingsStrings.DelayBeforeResumingSeconds);
                         changed |= ImGui.SliderInt(SettingsStrings.DelayBeforeResumingSeconds, ref P.Config.RequestToResumeDelay, 5, 60);
                     }
                 }
@@ -721,6 +741,7 @@ namespace Artisan.UI
                 ImGuiComponents.HelpMarker(SettingsStrings.ExamplesIncludeTheIxalSocietyQuestAnd);
 
                 ImGui.Dummy(new Vector2(0, 5f));
+                SettingsSearch.Row(SettingsStrings.ResetAllCosmicExplorationRecipeConfigs);
                 if (ImGuiEx.ButtonCtrl(SettingsStrings.ResetAllCosmicExplorationRecipeConfigs))
                 {
                     var copy = P.Config.RecipeConfigs;
@@ -738,7 +759,8 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            using (var settingsMacro = Widgets.CollapsibleCard("settingsMacro", FontAwesomeIcon.ListOl, SettingsStrings.MacroSettings))
+            if (SettingsSearch.Section("settingsMacro", SettingsStrings.MacroSettings))
+            using (var settingsMacro = Widgets.CollapsibleCard("settingsMacro", FontAwesomeIcon.ListOl, SettingsStrings.MacroSettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsMacro.Open)
             {
                 ImGui.Dummy(new Vector2(0, 2f));
@@ -752,7 +774,8 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            using (var settingsStandard = Widgets.CollapsibleCard("settingsStandard", FontAwesomeIcon.Calculator, SettingsStrings.StandardRecipeSolverSettings))
+            if (SettingsSearch.Section("settingsStandard", SettingsStrings.StandardRecipeSolverSettings))
+            using (var settingsStandard = Widgets.CollapsibleCard("settingsStandard", FontAwesomeIcon.Calculator, SettingsStrings.StandardRecipeSolverSettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsStandard.Open)
             {
                 string ProgressString = LuminaSheets.AddonSheet[213].Text.ToString();
@@ -791,12 +814,14 @@ namespace Artisan.UI
                 Widgets.GroupLabel($"{QualityString}");
                 ImGui.Indent();
 
+                SettingsSearch.Row(string.Format(SettingsStrings.MaxXForNonCollectableRecipes, QualityString.ToLower()));
                 ImGui.TextWrapped(string.Format(SettingsStrings.MaxXForNonCollectableRecipes, QualityString.ToLower()));
                 ImGuiComponents.HelpMarker(SettingsStrings.OnceQualityHasReachedThisPercentageThe);
                 ImGui.PushItemWidth(250);
                 changed |= ImGui.SliderInt("###SliderMaxQuality", ref P.Config.MaxPercentage, 0, 100, $"%d%%");
 
                 ImGui.Dummy(new Vector2(0, 2f));
+                SettingsSearch.Row(string.Format(SettingsStrings.XBreakpointForCollectables, QualityString));
                 ImGui.TextWrapped(string.Format(SettingsStrings.XBreakpointForCollectables, QualityString));
                 ImGuiComponents.HelpMarker(string.Format(SettingsStrings.TheSolverWillStopGoingForX, QualityString.ToLower()));
 
@@ -844,6 +869,7 @@ namespace Artisan.UI
                 if (P.Config.MaxMaterialMiracles > 0)
                 {
                     ImGui.PushItemWidth(250);
+                    SettingsSearch.Row(SettingsStrings.UseAfterThisManySteps2);
                     changed |= ImGui.SliderInt(SettingsStrings.UseAfterThisManySteps2 + $"###MinimumStepsBeforeMiracle", ref P.Config.MinimumStepsBeforeMiracle, 0, 20);
                 }
 
@@ -853,20 +879,23 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            using (var settingsExpert = Widgets.CollapsibleCard("settingsExpert", FontAwesomeIcon.Star, SettingsStrings.ExpertRecipeSolverSettings, P.PluginUi.ExpertSettingsUI.expertIcon))
+            if (SettingsSearch.Section("settingsExpert", SettingsStrings.ExpertRecipeSolverSettings))
+            using (var settingsExpert = Widgets.CollapsibleCard("settingsExpert", FontAwesomeIcon.Star, SettingsStrings.ExpertRecipeSolverSettings, P.PluginUi.ExpertSettingsUI.expertIcon, forceOpen: SettingsSearch.ForceOpen))
             {
                 if (settingsExpert.Open && P.PluginUi.ExpertSettingsUI.DrawGlobalSettings(P.Config.ExpertSolverConfig))
                     P.Config.Save();
             }
 
-            using (var settingsRaphael = Widgets.CollapsibleCard("settingsRaphael", FontAwesomeIcon.Magic, CommonStrings.RaphaelSolverSettings))
+            if (SettingsSearch.Section("settingsRaphael", CommonStrings.RaphaelSolverSettings))
+            using (var settingsRaphael = Widgets.CollapsibleCard("settingsRaphael", FontAwesomeIcon.Magic, CommonStrings.RaphaelSolverSettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsRaphael.Open)
             {
                 if (P.Config.RaphaelSolverConfig.Draw())
                     P.Config.Save();
             }
 
-            using (var settingsUi = Widgets.CollapsibleCard("settingsUi", FontAwesomeIcon.WindowMaximize, SettingsStrings.UISettings))
+            if (SettingsSearch.Section("settingsUi", SettingsStrings.UISettings))
+            using (var settingsUi = Widgets.CollapsibleCard("settingsUi", FontAwesomeIcon.WindowMaximize, SettingsStrings.UISettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsUi.Open)
             {
                 ImGui.Indent();
@@ -877,8 +906,51 @@ namespace Artisan.UI
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableHighlightingBox, ref P.Config.DisableHighlightedAction);
                 ImGuiComponents.HelpMarker(SettingsStrings.ThisIsTheBoxThatHighlightsThe);
 
+                if (!P.Config.DisableHighlightedAction)
+                {
+                    // Shown as a percentage: 100% is the standard animation, 0% a still frame
+                    var intensity = P.Config.HighlightIntensity * 100f;
+                    ImGui.SetNextItemWidth(Theme.Px(200f));
+                    SettingsSearch.Row(SettingsStrings.HighlightIntensity);
+                    if (ImGui.SliderFloat(SettingsStrings.HighlightIntensity, ref intensity, 0f, KTK.NativeActionHighlight.MaxIntensity * 100f, "%.0f%%"))
+                        P.Config.HighlightIntensity = Math.Clamp(intensity / 100f, 0f, KTK.NativeActionHighlight.MaxIntensity);
+                    if (ImGui.IsItemDeactivatedAfterEdit())
+                        changed = true;
+                }
+
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableRecommendationToasts, ref P.Config.DisableToasts);
                 ImGuiComponents.HelpMarker(SettingsStrings.TheseAreThePopUpsWheneverA);
+
+                if (!P.Config.DisableToasts)
+                {
+                    // Shows the toast in place so it can be dragged to wherever suits the player's HUD
+                    SettingsSearch.Row($"{SettingsStrings.MoveRecommendationToast} {SettingsStrings.ResetToastPosition}");
+                    if (ImGui.Button(RecommendationToast.Positioning ? SettingsStrings.DoneMovingToast : SettingsStrings.MoveRecommendationToast))
+                        RecommendationToast.Positioning = !RecommendationToast.Positioning;
+                    ImGui.SameLine();
+                    using (ImRaii.Disabled(P.Config.ToastAnchor == RecommendationToast.DefaultAnchor))
+                    {
+                        if (ImGui.Button(SettingsStrings.ResetToastPosition))
+                        {
+                            P.Config.ToastAnchor = RecommendationToast.DefaultAnchor;
+                            changed = true;
+                        }
+                    }
+                    RecommendationToast.DrawPositioning();
+
+                    ImGui.SetNextItemWidth(Theme.Px(200f));
+                    SettingsSearch.Row(SettingsStrings.ToastDurationSeconds);
+                    ImGui.SliderFloat(SettingsStrings.ToastDurationSeconds, ref P.Config.ToastDuration, RecommendationToast.MinHold, RecommendationToast.MaxHold, "%.1f");
+                    if (ImGui.IsItemDeactivatedAfterEdit())
+                    {
+                        P.Config.ToastDuration = Math.Clamp(P.Config.ToastDuration, RecommendationToast.MinHold, RecommendationToast.MaxHold);
+                        changed = true;
+                    }
+                }
+                else
+                {
+                    RecommendationToast.Positioning = false;
+                }
 
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseQueueNextXButtonInsteadOf, ref P.Config.UseDoNextX);
                 ImGuiComponents.HelpMarker(SettingsStrings.ReplacesTheButtonWhenNotUsingAuto);
@@ -887,6 +959,7 @@ namespace Artisan.UI
                 {
                     ImGui.Indent();
                     ImGui.PushItemWidth(50);
+                    SettingsSearch.Row(SettingsStrings.NumberOfActionsToQueueUp);
                     changed |= ImGui.InputInt(SettingsStrings.NumberOfActionsToQueueUp, ref P.Config.DoNextXAmount);
                     ImGui.Unindent();
                 }
@@ -902,6 +975,7 @@ namespace Artisan.UI
                 {
                     changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.LockCurrentMiniMenuPosition, ref P.Config.PinMiniMenu);
                 }
+                SettingsSearch.Row(SettingsStrings.ResetMiniMenuPosition);
                 if (ImGui.Button(SettingsStrings.ResetMiniMenuPosition))
                 {
                     AtkResNodeFunctions.ResetPosition = true;
@@ -935,6 +1009,7 @@ namespace Artisan.UI
                 {
                     ImGui.Indent();
                     ImGui.PushItemWidth(50);
+                    SettingsSearch.Row(SettingsStrings.AddNewItemsToListsThisMany);
                     if (ImGui.InputInt(SettingsStrings.AddNewItemsToListsThisMany, ref P.Config.ContextMenuLoops))
                     {
                         if (P.Config.ContextMenuLoops <= 0)
@@ -957,6 +1032,7 @@ namespace Artisan.UI
                 ImGui.Indent();
 
                 ImGui.PushItemWidth(250);
+                SettingsSearch.Row(SettingsStrings.SimulatorActionImageSize);
                 changed |= ImGui.SliderFloat(SettingsStrings.SimulatorActionImageSize, ref P.Config.SimulatorActionSize, 5f, 70f);
                 ImGuiComponents.HelpMarker(SettingsStrings.SetsTheScaleOfTheActionImages);
 
@@ -969,7 +1045,8 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
-            using (var settingsList = Widgets.CollapsibleCard("settingsList", FontAwesomeIcon.ClipboardList, CommonStrings.ListSettings))
+            if (SettingsSearch.Section("settingsList", CommonStrings.ListSettings))
+            using (var settingsList = Widgets.CollapsibleCard("settingsList", FontAwesomeIcon.ClipboardList, CommonStrings.ListSettings, forceOpen: SettingsSearch.ForceOpen))
             if (settingsList.Open)
             {
                 ImGui.Dummy(new Vector2(0, 2f));
@@ -995,6 +1072,7 @@ namespace Artisan.UI
 
                 if (P.Config.DefaultListRepair)
                 {
+                    SettingsSearch.Row($"{SettingsStrings.RepairAt} {SettingsStrings.Durability}");
                     ImGui.TextWrapped(SettingsStrings.RepairAt);
                     ImGui.SameLine();
                     ImGui.PushItemWidth(250);
@@ -1002,6 +1080,7 @@ namespace Artisan.UI
                 }
 
                 ImGui.PushItemWidth(250);
+                SettingsSearch.Row(SettingsStrings.DelayBetweenListCraftsSeconds);
                 if (ImGui.SliderFloat(SettingsStrings.DelayBetweenListCraftsSeconds, ref P.Config.ListCraftThrottle2, 0f, 2f, "%.1f"))
                 {
                     if (P.Config.ListCraftThrottle2 < 0f)
@@ -1016,7 +1095,7 @@ namespace Artisan.UI
                 ImGui.Unindent();
 
                 ImGui.Dummy(new Vector2(0, 5f));
-                if (ImGui.CollapsingHeader(SettingsStrings.IngredientTableSettings))
+                if (SettingsSearch.Header(SettingsStrings.IngredientTableSettings))
                 {
 
                     changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DefaultEnableOnlyShowHQCrafts, ref P.Config.DefaultHQCrafts);

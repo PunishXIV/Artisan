@@ -34,6 +34,7 @@ public unsafe class Artisan : IDalamudPlugin
     private const string commandName = "/artisan";
     internal static Artisan P = null!;
     internal PluginUI? PluginUi;
+    internal RecipeNoteIngredientSelector? IngredientSelector;
     internal WindowSystem ws;
     internal Configuration Config;
     internal CraftingWindow cw;
@@ -44,6 +45,7 @@ public unsafe class Artisan : IDalamudPlugin
     internal UniversalisClient UniversalsisClient;
     internal NativeCraftAll? NCA;
     internal NativeListButtons? NLB;
+    internal NativeActionHighlight? ActionHighlights;
     internal PremadeLists PremadeLists;
     internal AutoRetainerApi? AutoRetainerAPI;
     internal AutoRetainerIPC? AutoRetainerIPC;
@@ -99,6 +101,15 @@ public unsafe class Artisan : IDalamudPlugin
         CraftingProcessor.Setup();
         ConsumableChecker.Init();
         Endurance.Init();
+        try
+        {
+            IngredientSelector = new RecipeNoteIngredientSelector(Svc.Hook, Svc.Log);
+        }
+        catch (Exception ex)
+        {
+            // The signature is build-specific; without it only item-selection ingredients are affected.
+            Svc.Log.Error(ex, "Failed to set up the RecipeNote ingredient selector.");
+        }
         IPC.IPC.Init();
         Feesh.Init();
         VNavmesh.Init();
@@ -123,7 +134,7 @@ public unsafe class Artisan : IDalamudPlugin
         Svc.Condition.ConditionChange += Condition_ConditionChange;
 
         PluginUi.OpenWindow = OpenWindow.Main;  
-        Svc.Framework.RunOnFrameworkThread(() => { NCA = new(); NLB = new(); });
+        Svc.Framework.RunOnFrameworkThread(() => { NCA = new(); NLB = new(); ActionHighlights = new(); });
         ConvertCraftingLists();
     }
 
@@ -230,11 +241,6 @@ public unsafe class Artisan : IDalamudPlugin
         if (!Endurance.Enable)
             Endurance.DrawRecipeData();
 
-        if (CraftingListUI.Processing && !CraftingListFunctions.Paused)
-        {
-            CraftingListFunctions.ListEndTime -= framework.UpdateDelta;
-        }
-
         var raphFinishedTasks = RaphaelCache.Tasks
             .Where(x => x.Value.Task.IsCompleted || x.Value.Task.IsFaulted || x.Value.Task.IsCanceled)
             .ToList();
@@ -279,6 +285,7 @@ public unsafe class Artisan : IDalamudPlugin
         Svc.ClientState.Logout -= OnLogout;
         Svc.ClientState.Login -= OnLogin;
         Endurance.Dispose();
+        IngredientSelector?.Dispose();
         RetainerInfo.Dispose();
         IPC.IPC.Dispose();
         Feesh.Dispose();
@@ -288,6 +295,8 @@ public unsafe class Artisan : IDalamudPlugin
         ECommonsMain.Dispose();
         NCA?.Dispose(true);
         NLB?.Dispose();
+        ActionHighlights?.Dispose();
+        ActionHighlights = null;
         KamiToolKitLibrary.Dispose();
         P = null!;
     }

@@ -274,6 +274,9 @@
   <data name="NativeUIReplacements" xml:space="preserve">
     <value>Native UI Replacements</value>
   </data>
+  <data name="NoSettingsMatchSearch" xml:space="preserve">
+    <value>No settings match your search.</value>
+  </data>
   <data name="NumberOfActionsToQueueUp" xml:space="preserve">
     <value>Number of actions to queue up</value>
   </data>
@@ -448,5 +451,23 @@
   </data>
   <data name="XBreakpointForCollectables" xml:space="preserve">
     <value>{0} breakpoint for collectables:</value>
+  </data>
+  <data name="MoveRecommendationToast" xml:space="preserve">
+    <value>Move toast</value>
+  </data>
+  <data name="DoneMovingToast" xml:space="preserve">
+    <value>Done moving</value>
+  </data>
+  <data name="ResetToastPosition" xml:space="preserve">
+    <value>Reset position</value>
+  </data>
+  <data name="DragToMoveToast" xml:space="preserve">
+    <value>Drag to move</value>
+  </data>
+  <data name="ToastDurationSeconds" xml:space="preserve">
+    <value>Toast duration (seconds)</value>
+  </data>
+  <data name="HighlightIntensity" xml:space="preserve">
+    <value>Highlight animation intensity</value>
   </data>
 </root>

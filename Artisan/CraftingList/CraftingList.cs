@@ -115,7 +115,8 @@ namespace Artisan.CraftingLists
 
         public static TaskManager CLTM = new();
 
-        public static TimeSpan ListEndTime = default(TimeSpan);
+        /// <summary>Estimated time left on the list being processed. Worked out by the crafting window, from how the session is really going.</summary>
+        public static TimeSpan ListEndTime => P.cw?.ListRemaining ?? TimeSpan.Zero;
 
         public static void SortList(this NewCraftingList list)
         {
@@ -347,7 +348,6 @@ namespace Artisan.CraftingLists
                     var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                     while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                     {
-                        ListEndTime = ListEndTime.Subtract(CraftingListUI.GetCraftDuration(currentRecipe, type == PreCrafting.CraftType.Quick)).Subtract(TimeSpan.FromSeconds(1));
                         CurrentIndex++;
                         if (CurrentIndex == selectedList.ExpandedList.Count)
                             return;
@@ -366,7 +366,6 @@ namespace Artisan.CraftingLists
                     var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                     while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                     {
-                        ListEndTime = ListEndTime.Subtract(CraftingListUI.GetCraftDuration(currentRecipe, type == PreCrafting.CraftType.Quick)).Subtract(TimeSpan.FromSeconds(1));
                         CurrentIndex++;
                         if (CurrentIndex == selectedList.ExpandedList.Count)
                             return;
@@ -383,7 +382,6 @@ namespace Artisan.CraftingLists
 
                 while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                 {
-                    ListEndTime = ListEndTime.Subtract(CraftingListUI.GetCraftDuration(currentRecipe, type == PreCrafting.CraftType.Quick)).Subtract(TimeSpan.FromSeconds(1));
                     CurrentIndex++;
                     if (CurrentIndex == selectedList.ExpandedList.Count)
                         return;
@@ -416,7 +414,6 @@ namespace Artisan.CraftingLists
 
                 while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                 {
-                    ListEndTime = ListEndTime.Subtract(CraftingListUI.GetCraftDuration(currentRecipe, type == PreCrafting.CraftType.Quick)).Subtract(TimeSpan.FromSeconds(1));
                     CurrentIndex++;
                     if (CurrentIndex == selectedList.ExpandedList.Count)
                         return;
@@ -504,7 +501,6 @@ namespace Artisan.CraftingLists
                             var currentRecipe = selectedList.ExpandedList[CurrentIndex];
                             while (currentRecipe == selectedList.ExpandedList[CurrentIndex])
                             {
-                                ListEndTime = ListEndTime.Subtract(CraftingListUI.GetCraftDuration(currentRecipe, type == PreCrafting.CraftType.Quick)).Subtract(TimeSpan.FromSeconds(1));
                                 CurrentIndex++;
                                 if (CurrentIndex == selectedList.ExpandedList.Count)
                                     return;
@@ -567,7 +563,19 @@ namespace Artisan.CraftingLists
             return count;
         }
 
-        public static unsafe bool SetIngredients(EnduranceIngredients[]? setIngredients = null, uint? debugOverride = null)
+        /// <summary>Prefers an NQ stack so HQ items are kept; otherwise takes the first stack offered.</summary>
+        private static int ChooseIngredientCandidate(IReadOnlyList<IngredientCandidate> candidates)
+        {
+            for (var i = 0; i < candidates.Count; i++)
+            {
+                if (!candidates[i].IsHq)
+                    return i;
+            }
+
+            return candidates.Count > 0 ? 0 : -1;
+        }
+
+        public static unsafe bool SetIngredients(EnduranceIngredients[]? setIngredients = null)
         {
             var recipe = Operations.GetSelectedRecipeEntry();
             if (recipe == null)
@@ -606,27 +614,26 @@ namespace Artisan.CraftingLists
 
                             if (node->Component->GetNodeById(7)->IsVisible()) //11
                             {
-                                var ingredient = LuminaSheets.RecipeSheet.Values.Where(x => x.RowId == Endurance.RecipeID).FirstOrDefault().Ingredients().ElementAt((int)i).Item;
-
-                                var btn = node->Component->GetNodeById(5)->GetAsAtkComponentButton();// UldManager.NodeList[14]->GetAsAtkComponentButton();
-
-                                try
+                                // This ingredient needs a specific inventory stack chosen.
+                                var selector = P.IngredientSelector;
+                                if (selector == null)
                                 {
-                                    btn->ClickAddonButton((AtkComponentBase*)addon, debugOverride ?? 5, EventType.CHANGE);
-                                    PluginLog.Debug("Opening context menu to select ingredient");
-
-                                    var contextMenu = (AtkUnitBase*)Svc.GameGui.GetAddonByName("ContextIconMenu").Address;
-                                    if (contextMenu != null)
-                                    {
-                                        PluginLog.Debug($"Firing callback for context icon menu");
-                                        Callback.Fire(contextMenu, true, 0, 0, 0, ingredient.RowId, Callback.ZeroAtkValue);
-                                    }
-                                }
-                                catch (Exception ex)
-                                {
-                                    ex.Log();
+                                    PluginLog.Warning($"Ingredient selector is unavailable, cannot choose an item for ingredient slot {i}");
+                                    continue;
                                 }
 
+                                // One-shot, so the picker still opens normally when the player clicks an ingredient themselves.
+                                selector.Chooser = candidates =>
+                                {
+                                    selector.Chooser = null;
+                                    return ChooseIngredientCandidate(candidates);
+                                };
+
+                                if (!selector.RequestSelection((int)i))
+                                {
+                                    selector.Chooser = null;
+                                    PluginLog.Debug($"Could not request item selection for ingredient slot {i}");
+                                }
                             }
                             else
                             {

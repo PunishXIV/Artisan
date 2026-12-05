@@ -274,6 +274,9 @@
   <data name="NativeUIReplacements" xml:space="preserve">
     <value>Remplacements de l'interface native</value>
   </data>
+  <data name="NoSettingsMatchSearch" xml:space="preserve">
+    <value>Aucun paramètre ne correspond à votre recherche.</value>
+  </data>
   <data name="NumberOfActionsToQueueUp" xml:space="preserve">
     <value>Nombre d'actions à mettre en file d'attente</value>
   </data>
@@ -448,5 +451,23 @@
   </data>
   <data name="XBreakpointForCollectables" xml:space="preserve">
     <value>Palier de {0} pour les objets collectionnables :</value>
+  </data>
+  <data name="MoveRecommendationToast" xml:space="preserve">
+    <value>Déplacer la notification</value>
+  </data>
+  <data name="DoneMovingToast" xml:space="preserve">
+    <value>Terminer le déplacement</value>
+  </data>
+  <data name="ResetToastPosition" xml:space="preserve">
+    <value>Réinitialiser la position</value>
+  </data>
+  <data name="DragToMoveToast" xml:space="preserve">
+    <value>Faites glisser pour déplacer</value>
+  </data>
+  <data name="ToastDurationSeconds" xml:space="preserve">
+    <value>Durée de la notification (secondes)</value>
+  </data>
+  <data name="HighlightIntensity" xml:space="preserve">
+    <value>Intensité de l'animation de surbrillance</value>
   </data>
 </root>

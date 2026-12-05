@@ -773,11 +773,13 @@ namespace Artisan.CraftingLogic.Solvers
                 ImGui.Indent();
 
                 ImGui.Dummy(new Vector2(0, 2f));
+                SettingsSearch.Row(SolversStrings.Performance, heading: true);
                 ImGui.TextWrapped(SolversStrings.Performance);
                 ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.Indent();
 
                 ImGui.PushItemWidth(250);
+                SettingsSearch.Row(SolversStrings.MaximumThreads0ForAll);
                 changed |= ImGui.SliderInt(SolversStrings.MaximumThreads0ForAll, ref MaximumThreads, 0, Environment.ProcessorCount);
                 ImGuiComponents.HelpMarker(SolversStrings.ByDefaultTheRaphaelGeneratorUsesEverything);
 
@@ -786,11 +788,13 @@ namespace Artisan.CraftingLogic.Solvers
                 ImGuiEx.TextWrapped(new System.Numerics.Vector4(255, 0, 0, 1), SolversStrings.EnsuringReliabilityMayNotAlwaysWorkAnd);
 
                 ImGui.Dummy(new Vector2(0, 2f));
+                SettingsSearch.Row(SolversStrings.MacroGenerationTimeoutMinutes);
                 changed |= ImGui.SliderInt(SolversStrings.MacroGenerationTimeoutMinutes, ref TimeOutMins, 1, 15);
                 ImGuiComponents.HelpMarker(SolversStrings.IfASolutionTakesLongerThanThis);
 
                 ImGui.Unindent();
                 ImGui.Dummy(new Vector2(0, 2f));
+                SettingsSearch.Row(SolversStrings.AutomaticUsage, heading: true);
                 ImGui.TextWrapped(SolversStrings.AutomaticUsage);
                 ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.Indent();
@@ -817,6 +821,7 @@ namespace Artisan.CraftingLogic.Solvers
 
                 ImGui.Unindent();
                 ImGui.Dummy(new Vector2(0, 2f));
+                SettingsSearch.Row(SolversStrings.MacroGeneration, heading: true);
                 ImGui.TextWrapped(SolversStrings.MacroGeneration);
                 ImGui.Dummy(new Vector2(0, 2f));
                 ImGui.Indent();
@@ -871,6 +876,7 @@ namespace Artisan.CraftingLogic.Solvers
                 }
 
                 ImGui.Dummy(new Vector2(0, 5f));
+                SettingsSearch.Row(SolversStrings.ClearRaphaelMacroCacheCurrentlyXStored);
                 if (ImGui.Button(string.Format(SolversStrings.ClearRaphaelMacroCacheCurrentlyXStored, RaphaelCache.CurrentCache.Count)))
                 {
                     RaphaelCache.CurrentCache.Clear();

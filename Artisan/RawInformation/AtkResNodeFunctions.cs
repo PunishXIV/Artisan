@@ -9,20 +9,6 @@ namespace Artisan.RawInformation
     internal class AtkResNodeFunctions
     {
         public static bool ResetPosition = false;
-        public unsafe static void DrawOutline(AtkResNode* node)
-        {
-            var position = GetNodePosition(node);
-            var scale = GetNodeScale(node);
-            var size = new Vector2(node->Width, node->Height) * scale;
-            var center = new Vector2((position.X + size.X) / 2, (position.Y - size.Y) / 2);
-
-            position += ImGuiHelpers.MainViewport.Pos;
-
-            ImGui.GetForegroundDrawList(ImGuiHelpers.MainViewport).AddRect(position, position + size, 0xFFFFFF00, 0, ImDrawFlags.RoundCornersAll, 8);
-        }
-
-        
-
         public unsafe static void DrawSuccessRate(AtkResNode* node, string str, string itemName, bool isMainWindow = false)
         {
             var position = GetNodePosition(node);

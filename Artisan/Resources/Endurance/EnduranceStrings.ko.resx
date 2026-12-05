@@ -102,7 +102,7 @@
     <value>지침서를 찾을 수 없습니다. 반복 제작을 끕니다.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
-    <value>최대 수량 모드</value>
+    <value>재료 자동 선택</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>반복 제작 모드에 레시피가 설정되지 않았습니다. 반복 제작 모드를 끕니다.</value>
@@ -114,7 +114,7 @@
     <value>횟수:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
-    <value>시작하기 전에 최대 수량 모드를 켜거나 재료를 설정해 주세요.</value>
+    <value>시작하기 전에 '재료 자동 선택'을 켜거나 제작 수첩에서 재료를 설정해 주세요.</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
     <value>약품을 찾을 수 없습니다. 반복 제작을 끕니다.</value>
@@ -132,7 +132,7 @@
     <value>군용 지침서를 찾을 수 없습니다. 반복 제작을 끕니다.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>이 변경은 반복 제작 모드의 원래 동작을 되살리기 위한 것입니다. 재료 비율에 신경 쓰지 않는다면 최대 수량 모드를 꼭 켜 주세요.</value>
+    <value>이 변경은 반복 제작 모드의 원래 동작을 되살리기 위한 것입니다. 재료 비율에 신경 쓰지 않는다면 '재료 자동 선택'을 꼭 켜 주세요.</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
     <value>제작을 시작할 수 없습니다. 반복 제작을 끕니다.</value>
@@ -141,7 +141,7 @@
     <value>가능하면 간이 제작 사용</value>
   </data>
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
-    <value>제작 가능 횟수가 최대가 되도록 재료를 대신 설정합니다.</value>
+    <value>제작할 때마다 Artisan이 NQ/HQ 재료를 직접 선택하며, 보유한 재료를 모두 활용해 최대한 많이 제작합니다. 끄면 제작 수첩에서 설정한 NQ/HQ 조합을 그대로 유지하고, 그 조합으로 더 이상 제작할 수 없으면 중지합니다.</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
     <value>이 레시피를 제작할 재료가 없어 반복 제작을 시작할 수 없습니다.</value>

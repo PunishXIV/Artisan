@@ -274,6 +274,9 @@
   <data name="NativeUIReplacements" xml:space="preserve">
     <value>기본 UI 대체</value>
   </data>
+  <data name="NoSettingsMatchSearch" xml:space="preserve">
+    <value>검색과 일치하는 설정이 없습니다.</value>
+  </data>
   <data name="NumberOfActionsToQueueUp" xml:space="preserve">
     <value>대기열에 넣을 기술 수</value>
   </data>
@@ -448,5 +451,23 @@
   </data>
   <data name="XBreakpointForCollectables" xml:space="preserve">
     <value>소장품의 {0} 단계:</value>
+  </data>
+  <data name="MoveRecommendationToast" xml:space="preserve">
+    <value>알림 위치 이동</value>
+  </data>
+  <data name="DoneMovingToast" xml:space="preserve">
+    <value>이동 완료</value>
+  </data>
+  <data name="ResetToastPosition" xml:space="preserve">
+    <value>위치 초기화</value>
+  </data>
+  <data name="DragToMoveToast" xml:space="preserve">
+    <value>드래그하여 이동</value>
+  </data>
+  <data name="ToastDurationSeconds" xml:space="preserve">
+    <value>알림 표시 시간(초)</value>
+  </data>
+  <data name="HighlightIntensity" xml:space="preserve">
+    <value>강조 애니메이션 강도</value>
   </data>
 </root>

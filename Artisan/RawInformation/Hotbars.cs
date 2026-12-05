@@ -3,6 +3,7 @@ using Artisan.GameInterop;
 using Artisan.RawInformation.Character;
 using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
+using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using System;
 using static FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureHotbarModule;
@@ -12,8 +13,6 @@ namespace Artisan.RawInformation
     internal class Hotbars : AtkResNodeFunctions, IDisposable
     {
         private static Skills[] HotBarSkills = new Skills[10 * 12];
-        private static unsafe AtkUnitBase* HotBarRef { get; set; } = null;
-        private static unsafe AtkResNode* HotBarSlotRef { get; set; } = null;
 
         public void Dispose()
         {
@@ -38,36 +37,11 @@ namespace Artisan.RawInformation
             }
         }
 
-        public unsafe static void MakeButtonGlow(int index)
-        {
-            var hotbar = index / 12;
-            var relativeLocation = index % 12;
-
-            if (hotbar == 0)
-            {
-                HotBarRef = (AtkUnitBase*)Svc.GameGui.GetAddonByName($"_ActionBar", 1).Address;
-                if (HotBarRef != null)
-                {
-                    HotBarSlotRef = HotBarRef->GetNodeById((uint)relativeLocation + 8);
-                }
-
-            }
-            else
-            {
-                HotBarRef = (AtkUnitBase*)Svc.GameGui.GetAddonByName($"_ActionBar0{hotbar}", 1).Address;
-                if (HotBarRef != null)
-                {
-                    HotBarSlotRef = HotBarRef->GetNodeById((uint)relativeLocation + 8);
-                }
-            }
-
-            if (HotBarSlotRef != null && HotBarRef->IsVisible)
-            {
-                DrawOutline(HotBarSlotRef);
-            }
-
-        }
-
+        /// <summary>
+        ///     Lights the hotbar slots holding the recommended action. Call every frame it should show: the
+        ///     highlight is part of the game's hotbar (see <see cref="UI.KTK.NativeActionHighlight"/>) and goes
+        ///     out by itself shortly after the calls stop.
+        /// </summary>
         internal unsafe static void MakeButtonsGlow(Skills rec)
         {
             if (rec == Skills.None || Crafting.CurCraft == null) return;
@@ -75,10 +49,14 @@ namespace Artisan.RawInformation
             if (!Simulator.CanUseAction(Crafting.CurCraft, Crafting.CurStep!, CraftingProcessor.NextRec.Action))
                 return;
 
+            var highlights = P.ActionHighlights;
+            if (highlights is null) return;
+
             PopulateHotbarDict();
+            highlights.BeginRequest();
             for (int i = 0; i < HotBarSkills.Length; ++i)
                 if (HotBarSkills[i] == rec)
-                    MakeButtonGlow(i);
+                    highlights.Want(i);
         }
     }
 }

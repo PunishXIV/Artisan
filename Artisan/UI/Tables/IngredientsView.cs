@@ -1006,7 +1006,10 @@ namespace Artisan.UI.Tables
             if (Feesh.IsFish(item.Data.RowId) || !GatherChill.IsEnabled() || !GatherChill.CanGather(item.Data.RowId))
                 return;
 
+            // Gather & Chill gathers until the inventory holds the amount asked for, so ask for what is
+            // already there plus what is still missing
             var amount = Math.Max(1, item.Remaining);
+            var target = item.Inventory + amount;
 
             if (GatherChill.IsBusy())
             {
@@ -1026,7 +1029,7 @@ namespace Artisan.UI.Tables
             {
                 try
                 {
-                    if (GatherChill.GatherItem(item.Data.RowId, amount))
+                    if (GatherChill.GatherItem(item.Data.RowId, target))
                     {
                         Notify.Success(string.Format(ListsStrings.GatheringXXXWithGatherChill, amount, item.Data.Name));
                         GatherChill.OpenOverlay();
@@ -1045,7 +1048,7 @@ namespace Artisan.UI.Tables
 
             try
             {
-                if (GatherChill.AddToGatherList([(item.Data.RowId, amount)]) > 0)
+                if (GatherChill.AddToGatherList([(item.Data.RowId, target)]) > 0)
                 {
                     Notify.Success(string.Format(ListsStrings.AddedXXXToGatherChill, amount, item.Data.Name));
                     GatherChill.OpenWindow();

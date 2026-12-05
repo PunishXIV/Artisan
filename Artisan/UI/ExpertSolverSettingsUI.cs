@@ -125,12 +125,14 @@ internal class ExpertSolverSettingsUI
         }
 
         ImGui.Dummy(new Vector2(0, 5f));
+        SettingsSearch.Row(ExpertSolverStrings.IshgardianRestoration, heading: true);
         ImGui.TextWrapped(ExpertSolverStrings.IshgardianRestoration);
         ImGui.Indent();
         changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.MaxOutIshgardRestorationRecipesInsteadOf, ref s.MaxIshgardRecipes);
         ImGuiComponents.HelpMarker(ExpertSolverStrings.ThisWillTryToMaximiseQualityTo);
         ImGui.Unindent();
 
+        SettingsSearch.Row(CommonStrings.CosmicExploration, heading: true);
         ImGui.TextWrapped(CommonStrings.CosmicExploration);
         ImGui.Indent();
         changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.MaxOutCosmicExplorationRecipesInsteadOf, ref s.MaxCosmicRecipes);
@@ -147,6 +149,7 @@ internal class ExpertSolverSettingsUI
         if (s.MaxMaterialMiracleUses > 0)
         {
             ImGui.PushItemWidth(250);
+            SettingsSearch.Row(ExpertSolverStrings.WhenToStart);
             if (ImGui.BeginCombo(ExpertSolverStrings.WhenToStart + "##mmSet", s.GetMMSet(s.UseMMWhen)))
             {
                 foreach (MMSet x in Enum.GetValues<MMSet>())
@@ -183,6 +186,7 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
+            SettingsSearch.Row(ExpertSolverStrings.OpenerAction);
             ImGui.TextWrapped(ExpertSolverStrings.OpenerAction);
             ImGui.PushItemWidth(400);
             if (ImGui.BeginCombo("##OpenerAction", s.GetOpenerSet(s.OpenerAction)))
@@ -245,6 +249,7 @@ internal class ExpertSolverSettingsUI
 
             // Pre-quality dura/CP settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row(CommonStrings.General, heading: true);
             ImGui.TextWrapped(CommonStrings.General);
             ImGui.Indent();
 
@@ -294,6 +299,7 @@ internal class ExpertSolverSettingsUI
 
             // Pre-quality progress settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row($"{ProgressString}", heading: true);
             ImGui.TextWrapped($"{ProgressString}");
             ImGui.Indent();
             DrawIconText(ExpertSolverStrings.EnsureXIsFinished, [ProgressString.ToLower()]);
@@ -319,6 +325,7 @@ internal class ExpertSolverSettingsUI
                 DrawIconText(ExpertSolverStrings.WhenForcingXSObserveThisMany, [ConditionString.ToLower(), ProgressString.ToLower()]);
                 HelpMarkerWithIcons(ExpertSolverStrings.LooksForCCenteredCSturdyC);
                 ImGui.PushItemWidth(250);
+                SettingsSearch.Row(ExpertSolverStrings.N1ForNoLimit0ToDisable);
                 changed |= ImGui.SliderInt(ExpertSolverStrings.N1ForNoLimit0ToDisable + "##ForceProgressMaxBait", ref s.ForceProgressMaxBait, -1, 10);
                 ImGui.Unindent();
             }
@@ -362,6 +369,7 @@ internal class ExpertSolverSettingsUI
 
             // Pre-quality Inner Quiet settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row($"{Buffs.InnerQuiet.NameOfBuff()}", heading: true);
             ImGui.TextWrapped($"{Buffs.InnerQuiet.NameOfBuff()}");
             ImGui.Indent();
             DrawIconText(ExpertSolverStrings.WhenCGoodUseSPreciseTouch);
@@ -401,6 +409,7 @@ internal class ExpertSolverSettingsUI
 
             // Pre-quality quality settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row($"{QualityString}", heading: true);
             ImGui.TextWrapped($"{QualityString}");
             ImGui.Indent();
 
@@ -430,6 +439,7 @@ internal class ExpertSolverSettingsUI
 
             // Mid-quality dura/CP settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row(CommonStrings.General, heading: true);
             ImGui.TextWrapped(CommonStrings.General);
             ImGui.Indent();
             changed |= CheckboxWithIcons("MidBaitPliantWithObserveAfterIQ", ref s.MidBaitPliantWithObserveAfterIQ, ExpertSolverStrings.WhenXIsVeryLowUseS, [DurabilityString.ToLower(), ConditionString.ToLower()]);
@@ -441,6 +451,7 @@ internal class ExpertSolverSettingsUI
 
             // Mid-quality progress settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row($"{ProgressString}", heading: true);
             ImGui.TextWrapped($"{ProgressString}");
             ImGui.Indent();
             changed |= CheckboxWithIcons("MidAllowVenerationAfterIQ", ref s.MidAllowVenerationAfterIQ, ExpertSolverStrings.UseSVenerationWithLargeXDeficit, [ProgressString.ToLower()]);
@@ -449,6 +460,7 @@ internal class ExpertSolverSettingsUI
 
             // Mid-quality action settings
             ImGui.Dummy(new Vector2(0, 5f));
+            SettingsSearch.Row($"{QualityString}", heading: true);
             ImGui.TextWrapped($"{QualityString}");
             ImGui.Indent();
 
@@ -522,34 +534,34 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
 
         ImGuiTreeNodeFlags flags = startOpen ? ImGuiTreeNodeFlags.DefaultOpen : ImGuiTreeNodeFlags.None;
-        if (ImGui.CollapsingHeader(CommonStrings.General, flags))
+        if (SettingsSearch.Header(CommonStrings.General, flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawGeneralSettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
-        if (ImGui.CollapsingHeader(ExpertSolverStrings.Opener, flags))
+        if (SettingsSearch.Header(ExpertSolverStrings.Opener, flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawOpenerSettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
 
-        if (ImGui.CollapsingHeader(string.Format(ExpertSolverStrings.MainRotationPreXPhase, QualityString), flags))
+        if (SettingsSearch.Header(string.Format(ExpertSolverStrings.MainRotationPreXPhase, QualityString), flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawPreQualitySettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
 
-        if (ImGui.CollapsingHeader(string.Format(ExpertSolverStrings.MainRotationXPhase, QualityString), flags))
+        if (SettingsSearch.Header(string.Format(ExpertSolverStrings.MainRotationXPhase, QualityString), flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawQualitySettings(s);
             ImGui.Dummy(new Vector2(0, 5f));
         }
 
-        if (ImGui.CollapsingHeader(ExpertSolverStrings.Finisher, flags))
+        if (SettingsSearch.Header(ExpertSolverStrings.Finisher, flags))
         {
             ImGui.Dummy(new Vector2(0, 5f));
             changed |= DrawFinisherSettings(s);
@@ -597,6 +609,7 @@ internal class ExpertSolverSettingsUI
                 ImGui.Unindent();
 
                 ImGui.Indent();
+                SettingsSearch.Row(CommonStrings.ExpertProfiles, heading: true);
                 ImGui.TextWrapped(CommonStrings.ExpertProfiles);
                 ImGui.Indent();
                 changed |= Widgets.ToggleSwitchLabeled(ExpertSolverStrings.UseExpertSolverProfiles, ref s.EnableExpertProfiles);
@@ -612,6 +625,7 @@ internal class ExpertSolverSettingsUI
                 ImGui.Unindent();
 
                 ImGui.Dummy(new Vector2(0, 5f));
+                SettingsSearch.Row(ExpertSolverStrings.ResetExpertSolverSettingsToDefault);
                 if (ImGuiEx.ButtonCtrl(ExpertSolverStrings.ResetExpertSolverSettingsToDefault))
                 {
                     P.Config.ExpertSolverConfig = new();
@@ -655,7 +669,7 @@ internal class ExpertSolverSettingsUI
             using (ImRaii.Tooltip())
             {
                 foreach (string str in lines)
-                    DrawIconText(str, args);
+                    DrawIconText(str, args, searchable: false);
             }
         }
     }
@@ -674,11 +688,12 @@ internal class ExpertSolverSettingsUI
 
         bool changed = false;
 
+        SettingsSearch.Row(PlainText(String.Format(str, args)));
         ImGui.PushID(ID);
         changed |= Widgets.ToggleSwitchLabeled($"##{ID}", ref val);
         ImGui.SameLine(0.0f, 4.0f);
 
-        DrawIconText(str, args);
+        DrawIconText(str, args, searchable: false);
 
         ImGui.PopID();
         return changed;
@@ -700,15 +715,23 @@ internal class ExpertSolverSettingsUI
 
         bool changed = false;
 
+        SettingsSearch.Row(PlainText(String.Format(str, args)));
         ImGui.PushID(ID);
         changed |= ImGui.SliderInt($"##{ID}", ref val, min, max);
         ImGui.SameLine(0.0f, 4.0f);
 
-        DrawIconText(str, args);
+        DrawIconText(str, args, searchable: false);
 
         ImGui.PopID();
         return changed;
     }
+
+    /// <summary>What a string with custom markup reads as once drawn: the markup swapped for the names shown in its place.</summary>
+    private static string PlainText(string formatted) =>
+        Regex.Replace(formatted, @"\[(s|c)!(.+?)\]", m =>
+            m.Groups[1].Value == "s"
+                ? Enum.TryParse<Skills>(m.Groups[2].Value, out var s) ? s.NameOfAction() : m.Groups[2].Value
+                : Enum.TryParse<Condition>(m.Groups[2].Value, out var c) ? c.ToLocalizedString() : m.Groups[2].Value).Replace("[ex]", string.Empty);
 
     /// <summary>
     /// Draws Text, colorized Text, and Image elements from a string with custom markup.
@@ -716,17 +739,21 @@ internal class ExpertSolverSettingsUI
     /// <param name="str">The string with custom markup to be rendered.</param>
     /// <param name="args">Substitution strings for the primary string.</param>
     /// <param name="color">The color to be used for standard strings.</param>
-    public void DrawIconText(string str, object[]? args = null, Vector4? color = null)
+    /// <param name="searchable">Whether this text starts a setting the settings search can find. Off for text in tooltips, and for a label whose control has already started the row.</param>
+    public void DrawIconText(string str, object[]? args = null, Vector4? color = null, bool searchable = true)
     {
         if (args == null)
             args = [];
         if (color == null)
             color = ImGuiColors.DalamudWhite;
 
+
         SkillIconID skillIcon;
         Condition condition;
         Skills skill;
         string formatStr = String.Format(str, args);
+        if (searchable)
+            SettingsSearch.Row(PlainText(formatStr));
         string[] parts = Regex.Split(formatStr, @"(\[.+?\])");
         for (int i = 0; i < parts.Length; i++)
         {

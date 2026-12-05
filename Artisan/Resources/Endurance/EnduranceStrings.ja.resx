@@ -102,7 +102,7 @@
     <value>マニュアルが見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
-    <value>最大数量モード</value>
+    <value>素材の自動選択</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>リピート製作モードのレシピが設定されていません。リピート製作モードを無効にします。</value>
@@ -114,7 +114,7 @@
     <value>回数:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
-    <value>開始する前に、最大数量モードを有効にするか、素材を設定してください。</value>
+    <value>開始する前に、「素材の自動選択」を有効にするか、製作手帳で素材を設定してください。</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
     <value>薬品が見つかりません。リピート製作を無効にします。</value>
@@ -132,7 +132,7 @@
     <value>軍用マニュアルが見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>この変更は、リピート製作モードの本来の動作に戻すために行われました。素材の比率を気にしない場合は、必ず最大数量モードを有効にしてください。</value>
+    <value>この変更は、リピート製作モードの本来の動作に戻すために行われました。素材の比率を気にしない場合は、必ず「素材の自動選択」を有効にしてください。</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
     <value>製作を開始できません。リピート製作を無効にします。</value>
@@ -141,7 +141,7 @@
     <value>可能な場合は簡易製作を使用する</value>
   </data>
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
-    <value>製作可能な回数が最大になるように、素材を自動で設定します。</value>
+    <value>製作のたびにArtisanがNQ/HQ素材を自動で選び、所持している素材をすべて使ってできるだけ多く製作します。無効の場合は、製作手帳で設定したNQ/HQの組み合わせを維持し、その組み合わせで製作できなくなった時点で停止します。</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
     <value>このレシピの製作に必要な素材を所持していないため、リピート製作を開始できません。</value>

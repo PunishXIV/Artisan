@@ -102,7 +102,7 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
     <value>Leitfaden nicht gefunden. Serienherstellung wird deaktiviert.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
-    <value>Maximalmengen-Modus</value>
+    <value>Zutaten automatisch auswählen</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>Für den Serienherstellungsmodus wurde kein Rezept festgelegt. Der Serienherstellungsmodus wird deaktiviert.</value>
@@ -114,7 +114,7 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
     <value>Anzahl:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
-    <value>Bitte aktiviere den Maximalmengen-Modus oder lege vor dem Start deine Zutaten fest.</value>
+    <value>Bitte aktiviere "Zutaten automatisch auswählen" oder lege vor dem Start deine Zutaten im Handwerker-Notizbuch fest.</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
     <value>Arznei nicht gefunden. Serienherstellung wird deaktiviert.</value>
@@ -132,7 +132,7 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
     <value>Staffel-Leitfaden nicht gefunden. Serienherstellung wird deaktiviert.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>Diese Änderung wurde vorgenommen, um das ganz ursprüngliche Verhalten des Serienherstellungsmodus wiederherzustellen. Wenn dir dein Zutatenverhältnis egal ist, aktiviere bitte den Maximalmengen-Modus.</value>
+    <value>Diese Änderung wurde vorgenommen, um das ganz ursprüngliche Verhalten des Serienherstellungsmodus wiederherzustellen. Wenn dir dein Zutatenverhältnis egal ist, aktiviere bitte "Zutaten automatisch auswählen".</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
     <value>Herstellung kann nicht gestartet werden. Serienherstellung wird deaktiviert.</value>
@@ -141,7 +141,7 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
     <value>Eilsynthese verwenden, wo möglich</value>
   </data>
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
-    <value>Legt die Zutaten für dich fest, um die Anzahl möglicher Herstellungen zu maximieren.</value>
+    <value>Artisan wählt für jede Herstellung die NQ-/HQ-Zutaten aus und nutzt dabei alles, was du hast, damit möglichst viele Herstellungen möglich sind. Wenn deaktiviert, behält Artisan die NQ-/HQ-Aufteilung bei, die du im Handwerker-Notizbuch festgelegt hast, und stoppt, sobald sie nicht mehr erfüllt werden kann.</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
     <value>Du kannst Serienherstellung nicht starten, da du nicht die Zutaten für dieses Rezept besitzt.</value>

@@ -274,6 +274,9 @@
   <data name="NativeUIReplacements" xml:space="preserve">
     <value>原生界面替换</value>
   </data>
+  <data name="NoSettingsMatchSearch" xml:space="preserve">
+    <value>没有与搜索匹配的设置。</value>
+  </data>
   <data name="NumberOfActionsToQueueUp" xml:space="preserve">
     <value>要排入队列的技能数量</value>
   </data>
@@ -448,5 +451,23 @@
   </data>
   <data name="XBreakpointForCollectables" xml:space="preserve">
     <value>收藏品的{0}阶段：</value>
+  </data>
+  <data name="MoveRecommendationToast" xml:space="preserve">
+    <value>移动提示</value>
+  </data>
+  <data name="DoneMovingToast" xml:space="preserve">
+    <value>完成移动</value>
+  </data>
+  <data name="ResetToastPosition" xml:space="preserve">
+    <value>重置位置</value>
+  </data>
+  <data name="DragToMoveToast" xml:space="preserve">
+    <value>拖动以移动</value>
+  </data>
+  <data name="ToastDurationSeconds" xml:space="preserve">
+    <value>提示显示时长（秒）</value>
+  </data>
+  <data name="HighlightIntensity" xml:space="preserve">
+    <value>高亮动画强度</value>
   </data>
 </root>

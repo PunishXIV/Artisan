@@ -274,6 +274,9 @@
   <data name="NativeUIReplacements" xml:space="preserve">
     <value>Ersetzungen der Spieloberfläche</value>
   </data>
+  <data name="NoSettingsMatchSearch" xml:space="preserve">
+    <value>Keine Einstellungen entsprechen deiner Suche.</value>
+  </data>
   <data name="NumberOfActionsToQueueUp" xml:space="preserve">
     <value>Anzahl der einzureihenden Aktionen</value>
   </data>
@@ -448,5 +451,23 @@
   </data>
   <data name="XBreakpointForCollectables" xml:space="preserve">
     <value>{0}-Schwellenwert für Sammlerstücke:</value>
+  </data>
+  <data name="MoveRecommendationToast" xml:space="preserve">
+    <value>Hinweis verschieben</value>
+  </data>
+  <data name="DoneMovingToast" xml:space="preserve">
+    <value>Verschieben beenden</value>
+  </data>
+  <data name="ResetToastPosition" xml:space="preserve">
+    <value>Position zurücksetzen</value>
+  </data>
+  <data name="DragToMoveToast" xml:space="preserve">
+    <value>Zum Verschieben ziehen</value>
+  </data>
+  <data name="ToastDurationSeconds" xml:space="preserve">
+    <value>Anzeigedauer des Hinweises (Sekunden)</value>
+  </data>
+  <data name="HighlightIntensity" xml:space="preserve">
+    <value>Intensität der Hervorhebungsanimation</value>
   </data>
 </root>

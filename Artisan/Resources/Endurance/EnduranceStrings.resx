@@ -102,7 +102,7 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
     <value>Manual not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
-    <value>Max Quantity Mode</value>
+    <value>Auto-select Ingredients</value>
   </data>
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>No recipe has been set for Repeat Crafting. Stopping Repeat Crafting.</value>
@@ -114,7 +114,7 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
     <value>Number of Times:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
-    <value>Please enable Max Quantity mode or set your ingredients before starting.</value>
+    <value>Turn on Auto-select Ingredients, or set your ingredients in the Crafting Log before starting.</value>
   </data>
   <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
     <value>Potion not found. Stopping Repeat Crafting.</value>
@@ -132,7 +132,7 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
     <value>Squadron Manual not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
-    <value>This change was made to bring back the very original behaviour of Repeat Crafting. If you do not care about your ingredient ratio, please make sure to enable Max Quantity Mode.</value>
+    <value>This change was made to bring back the very original behaviour of Repeat Crafting. If you do not care about your ingredient ratio, please make sure to enable Auto-select Ingredients.</value>
   </data>
   <data name="UnableToStartCraftingDisablingEndurance" xml:space="preserve">
     <value>Unable to start crafting. Stopping Repeat Crafting.</value>
@@ -141,7 +141,7 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
     <value>Use Quick Synthesis where possible</value>
   </data>
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
-    <value>Will set ingredients for you, to maximise the amount of crafts possible.</value>
+    <value>Artisan chooses the NQ/HQ ingredients for each craft, using whatever you have so you get as many crafts as possible. When off, Artisan keeps the NQ/HQ mix you set in the Crafting Log and stops once it runs out.</value>
   </data>
   <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
     <value>You cannot start Repeat Crafting as you do not possess ingredients to craft this recipe.</value>

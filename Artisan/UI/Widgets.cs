@@ -161,6 +161,8 @@ internal static class Widgets {
         var text = split >= 0 ? label[..split] : label;
         var id = "##toggle" + (split >= 0 ? label[split..] : label);
 
+        if (text.Length > 0)
+            SettingsSearch.Row(text);
         var changed = ToggleSwitch(id, ref value);
 
         if (text.Length > 0) {
@@ -346,20 +348,22 @@ internal static class Widgets {
     ///     use it as the icon in place of the glyph. Closed until
     ///     clicked, like a collapsing header. Draw the contents only while <see cref="CollapsibleScope.Open"/>.
     /// </summary>
-    public static CollapsibleScope CollapsibleCard(string id, FontAwesomeIcon icon, string title, Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? image = null) =>
-        new(id, icon, title, image);
+    /// <param name="forceOpen">Holds the card open or closed for now, whatever the player last chose, without forgetting that choice.</param>
+    public static CollapsibleScope CollapsibleCard(string id, FontAwesomeIcon icon, string title, Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? image = null, bool? forceOpen = null) =>
+        new(id, icon, title, image, forceOpen);
 
     internal sealed class CollapsibleScope : IDisposable {
         private readonly CardScope _card;
         public bool Open { get; }
 
-        public CollapsibleScope(string id, FontAwesomeIcon icon, string title, Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? image) {
+        public CollapsibleScope(string id, FontAwesomeIcon icon, string title, Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? image, bool? forceOpen = null) {
             _card = new CardScope(id, Theme.Px(Theme.Space.Md), Theme.Surface, Theme.Border, true);
 
-            var open = OpenSections.Contains(id);
+            var open = forceOpen ?? OpenSections.Contains(id);
             var pos = ImGui.GetCursorScreenPos();
             var size = new Vector2(ImGui.GetContentRegionAvail().X, ImGui.GetFrameHeight());
-            if (ImGui.InvisibleButton($"###header{id}", size)) {
+            // While held open or closed the header does nothing, and the player's own choice is left alone
+            if (ImGui.InvisibleButton($"###header{id}", size) && forceOpen is null) {
                 open = !open;
                 if (open) OpenSections.Add(id); else OpenSections.Remove(id);
             }
@@ -414,13 +418,20 @@ internal static class Widgets {
             }
 
             Open = open;
+            if (open)
+                SettingsSearch.BeginBody();
         }
 
-        public void Dispose() => _card.Dispose();
+        public void Dispose() {
+            // A search row left open ends in this card, where it started
+            SettingsSearch.EndRow();
+            _card.Dispose();
+        }
     }
 
     /// <summary>A small muted heading for a group of settings, with a hairline running off to the right.</summary>
     public static void GroupLabel(string text) {
+        SettingsSearch.Row(text, heading: true);
         ImGui.Dummy(new Vector2(0, Theme.Px(2f)));
         var pos = ImGui.GetCursorScreenPos();
         var size = ImGui.CalcTextSize(text);
@@ -483,18 +494,11 @@ internal static class Widgets {
     private static readonly List<Vector2> OutlinePoints = [];
 
     /// <summary>
-    ///     A rounded outline in the accent gradient (left to right), built from short
-    ///     segments coloured by position. Draws nothing when alpha is near zero.
+    ///     The points of a rounded rectangle, clockwise from the top-left corner, with the straight
+    ///     edges cut into pieces about <paramref name="spacing"/> long so each can be coloured on its own.
+    ///     The list is reused: read it before asking for another.
     /// </summary>
-    public static void GradientOutline(Vector2 min, Vector2 max, float rounding, float thickness, float alpha = 1f) {
-        if (alpha < 0.01f) return;
-
-        var half = thickness / 2f;
-        min += new Vector2(half);
-        max -= new Vector2(half);
-        var width = Math.Max(1f, max.X - min.X);
-        var r = Math.Clamp(rounding - half, 0f, Math.Max(0f, Math.Min(max.X - min.X, max.Y - min.Y) / 2f));
-
+    private static List<Vector2> RoundedPath(Vector2 min, Vector2 max, float r, float spacing) {
         var points = OutlinePoints;
         points.Clear();
 
@@ -507,7 +511,7 @@ internal static class Widgets {
         }
 
         void Edge(Vector2 from, Vector2 to) {
-            var count = Math.Max(1, (int)(Vector2.Distance(from, to) / Theme.Px(10f)));
+            var count = Math.Max(1, (int)(Vector2.Distance(from, to) / spacing));
             for (var i = 1; i < count; i++)
                 points.Add(Vector2.Lerp(from, to, i / (float)count));
         }
@@ -525,6 +529,24 @@ internal static class Widgets {
         Edge(new Vector2(br.X, max.Y), new Vector2(bl.X, max.Y));
         Arc(bl, 90f);
         Edge(new Vector2(min.X, bl.Y), new Vector2(min.X, tl.Y));
+
+        return points;
+    }
+
+    /// <summary>
+    ///     A rounded outline in the accent gradient (left to right), built from short
+    ///     segments coloured by position. Draws nothing when alpha is near zero.
+    /// </summary>
+    public static void GradientOutline(Vector2 min, Vector2 max, float rounding, float thickness, float alpha = 1f) {
+        if (alpha < 0.01f) return;
+
+        var half = thickness / 2f;
+        min += new Vector2(half);
+        max -= new Vector2(half);
+        var width = Math.Max(1f, max.X - min.X);
+        var r = Math.Clamp(rounding - half, 0f, Math.Max(0f, Math.Min(max.X - min.X, max.Y - min.Y) / 2f));
+
+        var points = RoundedPath(min, max, r, Theme.Px(10f));
 
         var draw = ImGui.GetWindowDrawList();
         for (var i = 0; i < points.Count; i++) {

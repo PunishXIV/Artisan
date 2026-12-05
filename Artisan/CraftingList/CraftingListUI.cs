@@ -53,26 +53,74 @@ namespace Artisan.CraftingLists
                 window.IsOpen = false;
 
 
-            CraftingListFunctions.ListEndTime = GetListTimer(selectedList);
-            Crafting.CraftFinished += UpdateListTimer;
+            BuildSchedule();
             Processing = true;
             Endurance.ToggleEndurance(false);
         }
 
-        public static void UpdateListTimer(Recipe? recipe, CraftState craft, StepState finalStep, bool cancelled)
-        {
-            Task.Run(() =>
-            {
-                TimeSpan output = new();
-                for (int i = CraftingListFunctions.CurrentIndex; i < selectedList.ExpandedList.Count; i++)
-                {
-                    var item = selectedList.ExpandedList[i];
-                    var options = selectedList.Recipes.First(x => x.ID == item).ListItemOptions;
-                    output = output.Add(GetCraftDuration(item, (options?.NQOnly ?? false))).Add(TimeSpan.FromSeconds(1));
-                }
+        /// <summary>How long one quick synthesis takes, with the pause before the next.</summary>
+        internal static readonly TimeSpan QuickSynthDuration = TimeSpan.FromSeconds(3);
 
-                CraftingListFunctions.ListEndTime = output;
-            });
+        // What is still to come from each position in the list onwards, as predicted when the list started.
+        // Entry i covers the crafts at i and after it; the last entry is the end of the list, with nothing left.
+        private static (TimeSpan[] Solved, int[] SolvedCount, TimeSpan[] Quick) schedule = ([TimeSpan.Zero], [0], [TimeSpan.Zero]);
+
+        /// <summary>Predicts every craft in the list once, so the time left can be read off as the list goes.</summary>
+        internal static void BuildSchedule()
+        {
+            var items = selectedList.ExpandedList;
+            var solved = new TimeSpan[items.Count + 1];
+            var solvedCount = new int[items.Count + 1];
+            var quick = new TimeSpan[items.Count + 1];
+
+            // Null for a recipe that will be quick synthesised
+            var durations = new Dictionary<uint, TimeSpan?>();
+            for (var i = items.Count - 1; i >= 0; i--)
+            {
+                if (!durations.TryGetValue(items[i], out var duration))
+                    durations[items[i]] = duration = PredictedDuration(items[i]);
+
+                (solved[i], solvedCount[i], quick[i]) = (solved[i + 1], solvedCount[i + 1], quick[i + 1]);
+                if (duration is { } time)
+                {
+                    solved[i] += time;
+                    solvedCount[i]++;
+                }
+                else
+                    quick[i] += QuickSynthDuration;
+            }
+
+            schedule = (solved, solvedCount, quick);
+        }
+
+        private static TimeSpan? PredictedDuration(uint recipeId)
+        {
+            try
+            {
+                var recipe = LuminaSheets.RecipeSheet[recipeId];
+                var options = selectedList.Recipes.FirstOrDefault(x => x.ID == recipeId)?.ListItemOptions;
+                if ((options?.NQOnly ?? false) && recipe.CanQuickSynth && P.ri.HasRecipeCrafted(recipeId))
+                    return null;
+
+                return GetCraftDuration(recipeId, false);
+            }
+            catch
+            {
+                return TimeSpan.Zero;
+            }
+        }
+
+        /// <summary>
+        ///     What is left of the list from <paramref name="index"/> onwards: the predicted time of the crafts a
+        ///     solver will run and how many of those there are, and the time the quick syntheses will take.
+        /// </summary>
+        internal static (TimeSpan Solved, int SolvedCount, TimeSpan Quick) ScheduleFrom(int index)
+        {
+            if (schedule.Solved.Length != selectedList.ExpandedList.Count + 1)
+                BuildSchedule();
+
+            index = Math.Clamp(index, 0, schedule.Solved.Length - 1);
+            return (schedule.Solved[index], schedule.SolvedCount[index], schedule.Quick[index]);
         }
 
         public static TimeSpan GetListTimer(NewCraftingList selectedList)
