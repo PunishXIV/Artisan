@@ -47,10 +47,7 @@ namespace Artisan.CraftingLists
         {
             try
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                ImGui.TextWrapped(ListBuilderStrings.ThisSectionIsForBuildingListsBased);
-                ImGui.PopStyleColor();
-                ImGui.Spacing();
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Magic, CommonStrings.ListBuilder, ListBuilderStrings.ThisSectionIsForBuildingListsBased);
 
                 // Name and the two build buttons: what you always need, kept together at the top
                 using (Widgets.Card("listBuilderName"))

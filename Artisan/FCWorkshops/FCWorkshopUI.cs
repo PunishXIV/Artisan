@@ -31,6 +31,7 @@ namespace Artisan.FCWorkshops
                 if (NumberOfLoops <= 0)
                     NumberOfLoops = 1;
 
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Industry, CommonStrings.FCWorkshops, WorkshopsStrings.WorkshopIntro);
                 DrawPicker();
 
                 if (SelectedProject == 0)
@@ -79,10 +80,6 @@ namespace Artisan.FCWorkshops
         private static void DrawPicker()
         {
             using var card = Widgets.Card("fcPicker");
-
-            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
-                ImGui.TextWrapped(WorkshopsStrings.WorkshopIntro);
-            ImGui.Spacing();
 
             var gap = ImGui.GetStyle().ItemSpacing.X;
             var loopsWidth = Theme.Px(110f);

@@ -106,6 +106,7 @@ namespace Artisan.UI
                 PollSearch();
                 PollMass();
 
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Flask, CommonStrings.Simulator, SimulatorStrings.SimulatorIntro);
                 DrawSetupCard();
                 if (_recipe is null || _craft is null || _initial is null)
                     return;

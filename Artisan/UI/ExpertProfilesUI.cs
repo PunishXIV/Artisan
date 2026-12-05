@@ -23,7 +23,7 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.TextWrapped(ExpertSolverStrings.AnExpertSolverProfileIsASnapshot);
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.UserCog, CommonStrings.ExpertProfiles, ExpertSolverStrings.AnExpertSolverProfileIsASnapshot);
 
                 ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.IMPORTANTTheseAreNotAdvancedSettingsOr);
                 var expertIcon = P.PluginUi.ExpertSettingsUI.expertIcon;

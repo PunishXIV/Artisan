@@ -119,10 +119,7 @@ namespace Artisan.Autocraft
                     return;
                 }
 
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                ImGui.TextWrapped(EnduranceStrings.EnduranceModeIsArtisansWayToRepeat);
-                ImGui.PopStyleColor();
-                ImGui.Spacing();
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Redo, CommonStrings.Endurance, EnduranceStrings.EnduranceModeIsArtisansWayToRepeat);
 
                 DrawStatusCard();
 

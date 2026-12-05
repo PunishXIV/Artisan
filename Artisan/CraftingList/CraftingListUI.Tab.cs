@@ -35,10 +35,7 @@ namespace Artisan.CraftingLists
         {
             try
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                ImGui.TextWrapped(ListsStrings.CraftingListsAreAFantasticWayTo);
-                ImGui.PopStyleColor();
-                ImGui.Spacing();
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.ClipboardList, CommonStrings.CraftingLists, ListsStrings.CraftingListsAreAFantasticWayTo);
 
                 DrawToolbar();
                 DrawNewListPopup();

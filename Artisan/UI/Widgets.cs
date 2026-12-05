@@ -463,6 +463,79 @@ internal static class Widgets {
         ImGui.Spacing();
     }
 
+    /// <summary>
+    ///     The banner at the top of a page: the page's icon on an accent tile with a soft glow, its name in
+    ///     larger type, what the page is for in muted text beside it, and an accent rule underneath.
+    /// </summary>
+    public static void PageHeader(FontAwesomeIcon icon, string title, string? intro = null) {
+        var draw = ImGui.GetWindowDrawList();
+        var tile = Theme.Px(44f);
+        var rounding = Theme.Px(Theme.Radius.Md);
+        var min = ImGui.GetCursorScreenPos();
+        var max = min + new Vector2(tile);
+        var centre = (min + max) / 2f;
+
+        // A glow behind the tile in the two ends of the accent gradient, as behind the logo. The tile sits
+        // in the top left corner of the page, where the page's own edge would cut the glow off in a hard
+        // line, so the glow is let out past that edge: always to the left, into the gap beside the
+        // sidebar, and upwards only until the page is scrolled, so it never trails over what is above.
+        {
+            const int layers = 6;
+            var offset = tile * 0.08f;
+            var reach = tile * 0.4f;
+            var clipMin = draw.GetClipRectMin();
+            var clipMax = draw.GetClipRectMax();
+            var spill = reach + offset + 1f;
+            var spillUp = MathF.Max(0f, spill - ImGui.GetScrollY());
+            draw.PushClipRect(clipMin - new Vector2(spill, spillUp), clipMax, false);
+            for (var i = layers; i >= 1; i--) {
+                var radius = tile * 0.5f + reach * i / layers;
+                var alpha = 0.02f * (1f - (i - 1f) / layers * 0.5f);
+                draw.AddCircleFilled(centre + new Vector2(-offset), radius, Theme.U32(Theme.AccentFrom with { W = alpha }), 32);
+                draw.AddCircleFilled(centre + new Vector2(offset), radius, Theme.U32(Theme.AccentTo with { W = alpha }), 32);
+            }
+            draw.PopClipRect();
+        }
+
+        draw.AddRectFilled(min, max, Theme.U32(Theme.Sidebar), rounding);
+        draw.AddRectFilled(min, max, Theme.U32(Theme.AccentSoft), rounding);
+        GradientOutline(min, max, rounding, Theme.Px(1.5f));
+        TopHighlight(draw, min, max, rounding);
+
+        var glyph = icon.ToIconString();
+        using (ImRaii.PushFont(UiBuilder.IconFont)) {
+            var glyphSize = ImGui.CalcTextSize(glyph) * 1.25f;
+            draw.AddText(ImGui.GetFont(), ImGui.GetFontSize() * 1.25f, centre - glyphSize / 2f, Theme.U32(Theme.Accent), glyph);
+        }
+
+        ImGui.Dummy(new Vector2(tile));
+        ImGui.SameLine(0, Theme.Px(Theme.Space.Md));
+
+        ImGui.BeginGroup();
+        {
+            // The name, larger than body text; drawn by hand since there is only the one font size to hand
+            const float titleScale = 1.35f;
+            var titleSize = ImGui.CalcTextSize(title) * titleScale;
+            var titlePos = ImGui.GetCursorScreenPos();
+            // Alone, the name sits level with the middle of the tile
+            if (string.IsNullOrEmpty(intro))
+                titlePos.Y += MathF.Max(0f, (tile - titleSize.Y) / 2f);
+            draw.AddText(ImGui.GetFont(), ImGui.GetFontSize() * titleScale, titlePos, Theme.U32(Theme.Text), title);
+            ImGui.Dummy(new Vector2(titleSize.X, titlePos.Y - ImGui.GetCursorScreenPos().Y + titleSize.Y));
+
+            if (!string.IsNullOrEmpty(intro)) {
+                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
+                ImGui.TextWrapped(intro);
+                ImGui.PopStyleColor();
+            }
+        }
+        ImGui.EndGroup();
+
+        ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
+        Theme.GradientDivider();
+        ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
+    }
+
     /// <summary>A small rounded label. Draws inline and advances the cursor.</summary>
     public static void Badge(string text, Vector4? color = null) {
         var c = color ?? Theme.Accent;

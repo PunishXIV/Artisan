@@ -101,10 +101,7 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                ImGui.TextWrapped(RaphaelCacheStrings.ThisTabShowsAllOfTheCurrently);
-                ImGui.PopStyleColor();
-                ImGui.Spacing();
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Database, CommonStrings.RaphaelCache, RaphaelCacheStrings.ThisTabShowsAllOfTheCurrently);
 
                 if (Svc.ClientState.IsLoggedIn && Crafting.CurState is not Crafting.State.IdleNormal and not Crafting.State.IdleBetween)
                 {

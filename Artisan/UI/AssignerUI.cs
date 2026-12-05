@@ -40,10 +40,7 @@ namespace Artisan.UI
         {
             try
             {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                ImGui.TextWrapped(AssignerStrings.ThisTabAllowsYouToQuicklyAssign);
-                ImGui.PopStyleColor();
-                ImGui.Spacing();
+                Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Tasks, CommonStrings.RecipeAssigner, AssignerStrings.ThisTabAllowsYouToQuicklyAssign);
 
                 using (Widgets.Card("assignerCriteria"))
                     DrawCriteria();

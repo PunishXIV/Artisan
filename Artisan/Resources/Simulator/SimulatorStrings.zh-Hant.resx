@@ -334,4 +334,7 @@
   <data name="ResultShouldNotSee" xml:space="preserve">
     <value>你不應該看到這則訊息，請回報此問題。</value>
   </data>
+  <data name="SimulatorIntro" xml:space="preserve">
+    <value>無需消耗素材，即可用求解器或巨集試做任意配方。可以逐步檢視單次製作，也可以多次執行以了解其完成的穩定程度。</value>
+  </data>
 </root>

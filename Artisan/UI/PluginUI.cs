@@ -289,8 +289,9 @@ namespace Artisan.UI
                             DrawSidebarHeader();
                             Theme.GradientDivider();
 
-                            // The nav list scrolls on its own, so the accent swatches stay pinned to the bottom
-                            var footerHeight = Theme.Px(14f) + ImGui.GetStyle().ItemSpacing.Y * 3f + Theme.Px(1f);
+                            // The nav list scrolls on its own, so the patch notes button and the accent swatches
+                            // stay pinned to the bottom
+                            var footerHeight = Theme.Px(14f) + ImGui.GetStyle().ItemSpacing.Y * 4f + Theme.Px(1f) + Theme.Px(34f);
                             using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero))
                             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0, Theme.Px(2f))))
                             using (var navChild = ImRaii.Child("###ArtisanNav", new Vector2(0, -footerHeight), false))
@@ -304,6 +305,10 @@ namespace Artisan.UI
 
                                 Widgets.DrawNavIndicator();
                             }
+
+                            // Not a page of its own: it brings back the pop-up shown after an update
+                            if (Widgets.NavItem("###navPatchNotes", FontAwesomeIcon.Bullhorn, PatchNotesWindow.ButtonLabel, false, ImGui.GetContentRegionAvail().X))
+                                PatchNotesWindow.Show();
 
                             // A hairline above the swatches, fading out towards both edges
                             {
@@ -554,16 +559,10 @@ namespace Artisan.UI
 
         public static void DrawMainWindow()
         {
-            SettingsSearch.Begin();
+            // Stays put while searching, so the search box beneath it doesn't move as you type
+            Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.Cog, CommonStrings.Settings, SettingsStrings.HereYouCanChangeSomeSettingsArtisan);
 
-            // The introduction makes way for the results while searching
-            if (!SettingsSearch.Active)
-            {
-                ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);
-                ImGui.TextWrapped(SettingsStrings.HereYouCanChangeSomeSettingsArtisan);
-                ImGui.PopStyleColor();
-                ImGui.Spacing();
-            }
+            SettingsSearch.Begin();
 
             // The one thing worth knowing before changing anything, as an info note
             if (!SettingsSearch.Active)

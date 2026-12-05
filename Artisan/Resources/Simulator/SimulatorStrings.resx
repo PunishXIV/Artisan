@@ -334,4 +334,7 @@
   <data name="ResultShouldNotSee" xml:space="preserve">
     <value>You shouldn't be able to see this. Report it please.</value>
   </data>
+  <data name="SimulatorIntro" xml:space="preserve">
+    <value>Try any recipe against a solver or macro without spending materials. Step through a single craft, or run it many times to see how reliably it finishes.</value>
+  </data>
 </root>

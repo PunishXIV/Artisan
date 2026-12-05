@@ -124,6 +124,7 @@ public unsafe class Artisan : IDalamudPlugin
         ws.AddWindow(new ProcessingWindow());
         ws.AddWindow(new ListPreflightWindow());
         ws.AddWindow(new BellPromptWindow());
+        ws.AddWindow(new PatchNotesWindow());
         ws.AddWindow(new QuestHelper());
         cw = new();
         ws.AddWindow(cw);

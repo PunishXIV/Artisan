@@ -187,6 +187,8 @@ namespace Artisan
         public bool SimulatorHoverMode = true;
         public bool HideRecipeWindowSimulator = false;
         public bool CompactMiniMenu = false;
+        /// <summary>The <see cref="UI.PatchNotesWindow.NotesId"/> of the patch notes last read; the pop-up shows when it isn't the current one.</summary>
+        public string PatchNotesSeen = string.Empty;
         public bool DisableSimulatorActionTooltips = false;
 
         public bool ReplaceSearch = true;
@@ -232,7 +234,11 @@ namespace Artisan
 
             // Fresh install: nothing to read yet, the file gets written on the first save.
             if (!File.Exists(Svc.PluginInterface.ConfigFile.FullName))
+            {
+                // Nothing has changed for someone who has only just arrived
+                fallback.PatchNotesSeen = UI.PatchNotesWindow.NotesId;
                 return fallback;
+            }
 
             try
             {
