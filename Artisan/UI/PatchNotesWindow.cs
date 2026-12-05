@@ -81,10 +81,11 @@ namespace Artisan.UI
             [
                 "Better controller support is available, you can now navigate the native buttons and inputs in the crafting log and other windows.",
                 "Fixed an issue where crafts requiring a piece of equipment would not be filled automatically.",
+                "Restocking will be a little bit smarter about reducing trips to retainers, looking to withdraw everything from one retainer before going to the next.",
             ]),
             ("Removed",
             [
-                "The script solver has been removed.",
+                "The script solver has been removed. It was broken and too complicated for average users.",
             ]),
             ("For other plugins",
             [
