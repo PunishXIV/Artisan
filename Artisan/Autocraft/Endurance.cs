@@ -9,13 +9,11 @@ using Artisan.RawInformation.Character;
 using Artisan.Sounds;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using ECommons;
 using ECommons.CircularBuffers;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
-using ECommons.ImGuiMethods;
 using ECommons.Logging;
 using Dalamud.Bindings.ImGui;
 using Lumina.Excel.Sheets;
@@ -29,18 +27,14 @@ namespace Artisan.Autocraft
     public class EnduranceIngredients
     {
         public int HQSet { get; set; }
-        public int IngredientSlot { get; set; }
         public int NQSet { get; set; }
     }
 
     internal static unsafe class Endurance
     {
         internal static bool IPCOverride = false;
-        internal static bool SkipBuffs = false;
         internal static CircularBuffer<long> Errors = new(5);
         static CircularBuffer<long> FailedStarts = new(5);
-
-        internal static List<int>? HQData = null;
 
         internal static ushort RecipeID
         {
@@ -57,11 +51,6 @@ namespace Artisan.Autocraft
         }
 
         internal static EnduranceIngredients[] SetIngredients = new EnduranceIngredients[6];
-
-        internal static readonly List<uint> UnableToCraftErrors = new List<uint>()
-        {
-            1134,1135,1136,1137,1138,1139,1140,1141,1142,1143,1144,1145,1146,1148,1149,1198,1199,1222,1223,1224,
-        };
 
         internal static bool Enable
         {

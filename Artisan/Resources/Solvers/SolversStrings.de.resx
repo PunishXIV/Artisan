@@ -58,9 +58,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Add" xml:space="preserve">
-    <value>Hinzufügen</value>
-  </data>
   <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
     <value>Experten-Solver-Profile hinzufügen oder bearbeiten</value>
   </data>
@@ -111,9 +108,6 @@
   </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>Verbrauchsgegenstände werden aufgrund der Einstellung zum Stufenunterschied nicht verwendet.</value>
-  </data>
-  <data name="Delete" xml:space="preserve">
-    <value>Löschen</value>
   </data>
   <data name="Disable" xml:space="preserve">
     <value>Deaktivieren</value>

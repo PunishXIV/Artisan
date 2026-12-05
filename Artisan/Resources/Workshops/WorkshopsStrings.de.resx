@@ -79,12 +79,6 @@
   <data name="CreatingListPleaseWait" xml:space="preserve">
     <value>Liste wird erstellt. Bitte warten.</value>
   </data>
-  <data name="InThisTabYouCanBrowseAll" xml:space="preserve">
-    <value>In diesem Tab kannst du alle Projekte der Gesellschaftswerkstätte im Spiel durchsuchen. Er ist in 3 Hauptbereiche unterteilt. Der erste ist eine Übersicht über das gesamte Projekt. Der zweite schlüsselt die einzelnen Teile auf. Der letzte zeigt die einzelnen Phasen. In jedem Bereich kannst du per Schaltfläche eine Herstellungsliste mit allem erstellen, was du für den jeweiligen Bereich herstellen musst.</value>
-  </data>
-  <data name="Item" xml:space="preserve">
-    <value>Gegenstand</value>
-  </data>
   <data name="NumberOfParts" xml:space="preserve">
     <value>Anzahl der Teile:</value>
   </data>
@@ -93,21 +87,6 @@
   </data>
   <data name="NumberOfTimes2" xml:space="preserve">
     <value>Anzahl</value>
-  </data>
-  <data name="PartType" xml:space="preserve">
-    <value>Teiltyp:</value>
-  </data>
-  <data name="ProjectInformation" xml:space="preserve">
-    <value>Projektinformationen</value>
-  </data>
-  <data name="ProjectParts" xml:space="preserve">
-    <value>Projektteile</value>
-  </data>
-  <data name="ProjectPhases" xml:space="preserve">
-    <value>Projektphasen</value>
-  </data>
-  <data name="SelectedProject" xml:space="preserve">
-    <value>Ausgewähltes Projekt:</value>
   </data>
   <data name="SetQuantity" xml:space="preserve">
     <value>Menge pro Satz</value>

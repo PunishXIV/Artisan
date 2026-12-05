@@ -79,12 +79,6 @@
   <data name="CreatingListPleaseWait" xml:space="preserve">
     <value>Creating List. Please wait.</value>
   </data>
-  <data name="InThisTabYouCanBrowseAll" xml:space="preserve">
-    <value>In this tab, you can browse all the FC Workshop projects in the game. It is broken into 3 main sections. The first is an overview of the full project. The second breaks down each of the parts. The last is each of the phases. In each section, you can click a button to create a crafting list with all you need to craft that particular section.</value>
-  </data>
-  <data name="Item" xml:space="preserve">
-    <value>Item</value>
-  </data>
   <data name="NumberOfParts" xml:space="preserve">
     <value>Number of parts:</value>
   </data>
@@ -93,21 +87,6 @@
   </data>
   <data name="NumberOfTimes2" xml:space="preserve">
     <value>Number of Times</value>
-  </data>
-  <data name="PartType" xml:space="preserve">
-    <value>Part Type:</value>
-  </data>
-  <data name="ProjectInformation" xml:space="preserve">
-    <value>Project Information</value>
-  </data>
-  <data name="ProjectParts" xml:space="preserve">
-    <value>Project Parts</value>
-  </data>
-  <data name="ProjectPhases" xml:space="preserve">
-    <value>Project Phases</value>
-  </data>
-  <data name="SelectedProject" xml:space="preserve">
-    <value>Selected project:</value>
   </data>
   <data name="SetQuantity" xml:space="preserve">
     <value>Set Quantity</value>

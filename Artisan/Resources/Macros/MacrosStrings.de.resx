@@ -115,9 +115,6 @@
   <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
     <value>Neue Aktion einfügen - wie vorherige ({0})</value>
   </data>
-  <data name="InsertNewActionX" xml:space="preserve">
-    <value>Neue Aktion einfügen ({0})</value>
-  </data>
   <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
     <value>Statt zu überspringen ersetzen durch:</value>
   </data>
@@ -196,9 +193,6 @@
   <data name="SelectedActionX" xml:space="preserve">
     <value>Ausgewählte Aktion: {0}</value>
   </data>
-  <data name="SelectedMacroX" xml:space="preserve">
-    <value>Ausgewähltes Makro: {0}</value>
-  </data>
   <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
     <value>Ähnlich wie die andere Veredelungs-Kombo wechselt diese je nach zuvor verwendeter Aktion zwischen Veredelung und Raffinierte Veredelung.</value>
   </data>
@@ -249,9 +243,6 @@
   </data>
   <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
     <value>Verwendet eine Empfehlung des jeweils passenden Standard-Solvers, d. h. den Standard-Rezept-Solver für normale Rezepte und den Experten-Rezept-Solver für Expertenrezepte.</value>
-  </data>
-  <data name="XCPCostXIDX" xml:space="preserve">
-    <value>{0} (HP-Kosten: {1}) (ID: {2})</value>
   </data>
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} wurde gespeichert.</value>

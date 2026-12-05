@@ -115,9 +115,6 @@
   <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
     <value>Insérer une nouvelle action - identique à la précédente ({0})</value>
   </data>
-  <data name="InsertNewActionX" xml:space="preserve">
-    <value>Insérer une nouvelle action ({0})</value>
-  </data>
   <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
     <value>Au lieu de passer, remplacer par :</value>
   </data>
@@ -196,9 +193,6 @@
   <data name="SelectedActionX" xml:space="preserve">
     <value>Action sélectionnée : {0}</value>
   </data>
-  <data name="SelectedMacroX" xml:space="preserve">
-    <value>Macro sélectionnée : {0}</value>
-  </data>
   <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
     <value>Comme l'autre combo d'ouvrage, celui-ci alterne entre Ouvrage de base et Ouvrage raffiné selon l'action précédemment utilisée.</value>
   </data>
@@ -249,9 +243,6 @@
   </data>
   <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
     <value>Utilise une recommandation du solveur par défaut approprié, c.-à-d. le solveur de recettes standard pour les recettes classiques et le solveur de recettes avancées pour les recettes avancées.</value>
-  </data>
-  <data name="XCPCostXIDX" xml:space="preserve">
-    <value>{0} (Coût en PS : {1}) (ID : {2})</value>
   </data>
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} a été enregistrée.</value>

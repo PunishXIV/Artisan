@@ -74,9 +74,6 @@ Si vous vous attaquez à une recette que le solveur par défaut ne parvient pas 
 
 Les autres fonctions devraient être assez explicites, car le mode Fabrication répétée peut aussi gérer l'utilisation de vos repas, médicaments et manuels, les réparations et la matérialisation entre les fabrications. La fonction de réparation ne prend en charge que la réparation avec de la matière sombre et pas les PNJ réparateurs.</value>
   </data>
-  <data name="ArtisanOverview" xml:space="preserve">
-    <value>Artisan - Aperçu</value>
-  </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>Avant de commencer avec Artisan, passons en revue quelques points sur le fonctionnement du plugin. Artisan est simple à utiliser une fois que vous avez compris quelques éléments clés.</value>
   </data>

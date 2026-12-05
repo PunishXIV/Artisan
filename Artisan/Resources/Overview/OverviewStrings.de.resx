@@ -74,9 +74,6 @@ Wenn du ein Rezept angehen möchtest, das der Standard-Solver nicht schafft, kan
 
 Die übrigen Funktionen sollten hoffentlich selbsterklärend sein, denn der Serienherstellungsmodus kann zwischen den Herstellungen auch die Verwendung von Gerichten, Arzneien und Leitfäden sowie Reparaturen und die Materia-Extraktion übernehmen. Die Reparaturfunktion unterstützt nur Reparaturen mit Dunkelmaterie und keine Reparatur-NPCs.</value>
   </data>
-  <data name="ArtisanOverview" xml:space="preserve">
-    <value>Artisan - Übersicht</value>
-  </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>Bevor du mit Artisan loslegst, sollten wir ein paar Dinge zur Funktionsweise des Plugins durchgehen. Artisan ist einfach zu bedienen, sobald du einige wesentliche Punkte verstanden hast.</value>
   </data>

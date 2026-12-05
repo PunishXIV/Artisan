@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>열 설정은 목록의 재료 표를 한 번이라도 본 뒤에만 적용됩니다.</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>소모품</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>기본 소모품</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>기본값: '색상 검증' 켜기</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>기본값: 'HQ 제작품만 표시' 켜기</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>기본값: '분류' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>기본값: '채집 지역' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>기본값: 'ID' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>기본값: '소지품' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>기본값: '제작 가능 수' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>기본값: '남은 필요 수' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>기본값: '집사' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>기본값: '획득처' 열 숨기기</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>기본값: '사용처' 열 숨기기</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>재개 전 지연 시간 (초)</value>

@@ -58,19 +58,6 @@ namespace Artisan.Universalis
 
             return output = GetMarketBoard(region, ItemId);
         }
-
-        public MarketboardData? GetDCData(ulong ItemId, ref MarketboardData? output)
-        {
-            var world = PlayerWorld;
-            if (world == null)
-                return null;
-
-            var region = DataCenters.GetDataCenterName(world.Value);
-            if (region == null)
-                return null;
-
-            return output = GetMarketBoard(region, ItemId);
-        }
         
         public IReadOnlyDictionary<ulong, MarketboardData> GetBulkData(IEnumerable<ulong> itemIds, CancellationToken token)
         {

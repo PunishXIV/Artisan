@@ -1,10 +1,8 @@
 ﻿using Artisan.RawInformation;
-using Artisan.CraftingLogic.CraftData;
 using Artisan.GameInterop;
 using Artisan.GameInterop.CSExt;
 using Artisan.RawInformation.Character;
 using Dalamud.Interface.Colors;
-using ECommons.DalamudServices;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
@@ -548,26 +546,6 @@ public static class Simulator
                 return (Condition)i;
         }
         return Condition.Normal;
-    }
-
-    public static ConditionFlags ConditionToFlag(this Condition condition)
-    {
-        return condition switch
-        {
-            Condition.Normal => ConditionFlags.Normal,
-            Condition.Good => ConditionFlags.Good,
-            Condition.Excellent => ConditionFlags.Excellent,
-            Condition.Poor => ConditionFlags.Poor,
-            Condition.Centered => ConditionFlags.Centered,
-            Condition.Sturdy => ConditionFlags.Sturdy,
-            Condition.Pliant => ConditionFlags.Pliant,
-            Condition.Malleable => ConditionFlags.Malleable,
-            Condition.Primed => ConditionFlags.Primed,
-            Condition.GoodOmen => ConditionFlags.GoodOmen,
-            Condition.Robust => ConditionFlags.Robust,
-            Condition.Unknown => throw new NotImplementedException(),
-            _ => throw new NotImplementedException(),
-        };
     }
 
 }

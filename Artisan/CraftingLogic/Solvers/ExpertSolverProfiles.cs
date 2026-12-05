@@ -1,10 +1,5 @@
-﻿using ECommons;
-using ECommons.DalamudServices;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Text;
-using TerraFX.Interop.Windows;
-using static Artisan.CraftingLogic.Solvers.ExpertSolverProfiles;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverSettings;
 
 namespace Artisan.CraftingLogic.Solvers;

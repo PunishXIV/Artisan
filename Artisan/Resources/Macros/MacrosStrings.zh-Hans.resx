@@ -115,9 +115,6 @@
   <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
     <value>插入新技能 - 与上一个相同（{0}）</value>
   </data>
-  <data name="InsertNewActionX" xml:space="preserve">
-    <value>插入新技能（{0}）</value>
-  </data>
   <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
     <value>不跳过，而是替换为：</value>
   </data>
@@ -196,9 +193,6 @@
   <data name="SelectedActionX" xml:space="preserve">
     <value>已选技能：{0}</value>
   </data>
-  <data name="SelectedMacroX" xml:space="preserve">
-    <value>已选宏：{0}</value>
-  </data>
   <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
     <value>与另一个加工连击类似，它会根据上一个使用的技能，在加工和精炼加工之间交替。</value>
   </data>
@@ -249,9 +243,6 @@
   </data>
   <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
     <value>使用相应默认求解器的推荐，即普通配方使用标准配方求解器，高难度配方使用专家配方求解器。</value>
-  </data>
-  <data name="XCPCostXIDX" xml:space="preserve">
-    <value>{0}（制作力消耗：{1}）（ID：{2}）</value>
   </data>
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>已保存 {0}。</value>

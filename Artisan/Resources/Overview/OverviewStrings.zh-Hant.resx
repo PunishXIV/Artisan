@@ -74,9 +74,6 @@
 
 其他功能應該一目了然：重複製作模式還可以在兩次製作之間管理食物、藥品、指南的使用，以及修理與精製魔晶石。修理功能僅支援使用暗物質修理，不支援修理 NPC。</value>
   </data>
-  <data name="ArtisanOverview" xml:space="preserve">
-    <value>Artisan - 概覽</value>
-  </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>在開始使用 Artisan 之前，我們先來了解這個外掛的運作方式。只要理解幾個關鍵點，Artisan 用起來很簡單。</value>
   </data>

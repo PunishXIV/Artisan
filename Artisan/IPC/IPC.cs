@@ -415,22 +415,6 @@ namespace Artisan.IPC
         }
 
         /// <summary>
-        /// DEPRECATED: Please use ChangeExpertMaxMaterialMiracleUses
-        /// </summary>
-        /// <param name="recipeId">The ID of the recipe to be changed</param>
-        /// <param name="useMiracle">Whether to use Material Miracle</param>
-        /// <param name="temporary">Whether to save this change to the config file</param>
-        [Obsolete("Deprecated; please use ChangeExpertMaxMaterialMiracleUses")]
-        public static void ChangeExpertUseMaterialMiracle(uint recipeId, bool useMiracle, bool temporary)
-        {
-            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
-            config.TempExpertUseMaterialMiracle = useMiracle;
-            P.Config.RecipeConfigs[recipeId] = config;
-            if (!temporary)
-                P.Config.Save();
-        }
-
-        /// <summary>
         /// Change the expert solver's maximum Material Miracle uses for a given recipe
         /// </summary>
         /// <param name="recipeId">The ID of the recipe to be changed</param>
@@ -601,14 +585,6 @@ namespace Artisan.IPC
             var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
             if (config.TempExpertMaxSteadyUses != null)
                 config.TempExpertMaxSteadyUses = null;
-        }
-
-        [Obsolete("Deprecated; please use SetTempExpertMaxMaterialMiracleUsesBackToNormal")]
-        public static void SetTempExpertUseMaterialMiracleBackToNormal(uint recipeId)
-        {
-            var config = P.Config.RecipeConfigs.GetValueOrDefault(recipeId) ?? new();
-            if (config.TempExpertUseMaterialMiracle != null)
-                config.TempExpertUseMaterialMiracle = null;
         }
 
         public static void SetTempExpertMaxMaterialMiracleUsesBackToNormal(uint recipeId)

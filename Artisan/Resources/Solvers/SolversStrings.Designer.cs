@@ -61,15 +61,6 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add.
-        /// </summary>
-        internal static string Add {
-            get {
-                return ResourceManager.GetString("Add", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Add or edit expert solver profiles.
         /// </summary>
         internal static string AddOrEditExpertSolverProfiles {
@@ -219,15 +210,6 @@ namespace Artisan.Resources.Solvers {
         internal static string ConsumablesWillNotBeUsedDueTo {
             get {
                 return ResourceManager.GetString("ConsumablesWillNotBeUsedDueTo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete.
-        /// </summary>
-        internal static string Delete {
-            get {
-                return ResourceManager.GetString("Delete", resourceCulture);
             }
         }
         

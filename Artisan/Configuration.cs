@@ -10,7 +10,6 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 
 namespace Artisan
 {
@@ -39,17 +38,11 @@ namespace Artisan
         public int? TempMinimumStepsBeforeMiracle = null;
         public int StandardMMUses => TempMaxMaterialMiracles ?? MaxMaterialMiracles;
         public int StandardMMSteps => TempMinimumStepsBeforeMiracle ?? MinimumStepsBeforeMiracle;
-
-        public bool DisableFailurePrediction = false;
         public int MaxPercentage = 100;
         public bool UseTricksGood = false;
         public int MaxIQPrepTouch = 10;
-        public bool LowStatsMode = false;
         public bool UseTricksExcellent = false;
         public bool UseSpecialist = false;
-        public bool ShowEHQ = true;
-        public int CurrentSimulated = 0;
-        public bool UseSimulatedStartingQuality = false;
         public bool DisableHighlightedAction = false;
         public bool AcknowledgeExpertSettings = false;
         //public bool UseNativeButtons = true;
@@ -130,7 +123,6 @@ namespace Artisan
 
         public bool DefaultListMateria = false;
         public bool DefaultListSkip = false;
-        public bool DefaultListSkipLiteral = false;
         public bool DefaultListRepair = false;
         public int DefaultListRepairPercent = 50;
         public bool DefaultListQuickSynth = false;
@@ -140,7 +132,6 @@ namespace Artisan
         public bool DisableAllaganTools = false;
         public bool DisableMacroArtisanRecommendation = false;
         public bool UseQualityStarter = false;
-        public bool ShowMacroAssignResults = false;
         public bool HideContextMenus = false;
         public int ContextMenuLoops = 1;
         public float ListCraftThrottle2 = 1f;
@@ -162,8 +153,6 @@ namespace Artisan
 
         public bool DefaultColourValidation = false;
         public bool DefaultHQCrafts = false;
-
-        public int ListOpacity = 100;
 
         public bool UseUniversalis = false;
         public bool UniversalisOnDemand = false;
@@ -192,10 +181,7 @@ namespace Artisan
         public bool DisableSimulatorActionTooltips = false;
 
         public bool ReplaceSearch = true;
-        public bool UsingDiscordHooks;
-        public string? DiscordWebhookUrl;
         public RaphaelSolverSettings RaphaelSolverConfig = new();
-        public ConcurrentDictionary<string, MacroSolverSettings.Macro> RaphaelSolverCacheV4 = [];
         public ConcurrentDictionary<string, MacroSolverSettings.Macro> RaphaelSolverCacheV5 = [];
         public bool RaphaelV5Converted = false;
         public bool ShowLevelingRecipeProgress = true;

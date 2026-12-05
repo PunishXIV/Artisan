@@ -85,21 +85,11 @@
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>Exit Crafting Stance After Completion</value>
   </data>
-  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Food not found. Stopping Repeat Crafting.</value>
-  </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
     <value>I have been receiving quite a number of messages regarding "buggy" Repeat Crafting not setting ingredients anymore. As of the previous update, the old functionality of Repeat Crafting has been moved to a new setting.</value>
   </data>
-  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>In order to begin Repeat Crafting you should first select the recipe in the crafting menu.
-Repeat Crafting will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so.</value>
-  </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>List has been paused due to being unable to repair.</value>
-  </data>
-  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Manual not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>Auto-select Ingredients</value>
@@ -107,29 +97,17 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>No recipe has been set for Repeat Crafting. Stopping Repeat Crafting.</value>
   </data>
-  <data name="NoRecipeSelected" xml:space="preserve">
-    <value>No recipe selected</value>
-  </data>
   <data name="NumberOfTimes" xml:space="preserve">
     <value>Number of Times:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
     <value>Turn on Auto-select Ingredients, or set your ingredients in the Crafting Log before starting.</value>
   </data>
-  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Potion not found. Stopping Repeat Crafting.</value>
-  </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>Processing list...</value>
   </data>
-  <data name="RecipeNameAndJob" xml:space="preserve">
-    <value>Recipe: {0} {1}</value>
-  </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
     <value>Something has gone wrong whilst another plugin tried to control Artisan. Stopping Repeat Crafting.</value>
-  </data>
-  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Squadron Manual not found. Stopping Repeat Crafting.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
     <value>This change was made to bring back the very original behaviour of Repeat Crafting. If you do not care about your ingredient ratio, please make sure to enable Auto-select Ingredients.</value>
@@ -143,9 +121,6 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
     <value>Artisan chooses the NQ/HQ ingredients for each craft, using whatever you have so you get as many crafts as possible. When off, Artisan keeps the NQ/HQ mix you set in the Crafting Log and stops once it runs out.</value>
   </data>
-  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>You cannot start Repeat Crafting as you do not possess ingredients to craft this recipe.</value>
-  </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
     <value>You crafted a non-HQ item. Stopping Repeat Crafting.</value>
   </data>
@@ -154,8 +129,5 @@ Repeat Crafting will automatically repeat the selected recipe similar to Auto-Cr
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>You've cancelled a craft. Stopping Repeat Crafting.</value>
-  </data>
-  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
-    <value>Repeat Crafting is started from the crafting log: select a recipe there and use the Craft button Artisan adds beside Synthesize.</value>
   </data>
 </root>

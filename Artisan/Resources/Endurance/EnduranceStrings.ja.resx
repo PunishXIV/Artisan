@@ -85,21 +85,11 @@
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>完了後に製作姿勢を解除する</value>
   </data>
-  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>食事が見つかりません。リピート製作を無効にします。</value>
-  </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
     <value>リピート製作モードが素材を設定しなくなったという「不具合」について、かなり多くのメッセージをいただいています。前回のアップデートで、リピート製作の従来の機能は新しい設定に移動しました。</value>
   </data>
-  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>リピート製作モードでの製作を開始するには、まず製作メニューでレシピを選択してください。
-リピート製作モードは、自動製作と同様に選択したレシピを自動で繰り返しますが、その前に食事・薬品のバフを考慮します。</value>
-  </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>修理できないため、リストを一時停止しました。</value>
-  </data>
-  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>マニュアルが見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>素材の自動選択</value>
@@ -107,29 +97,17 @@
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>リピート製作モードのレシピが設定されていません。リピート製作モードを無効にします。</value>
   </data>
-  <data name="NoRecipeSelected" xml:space="preserve">
-    <value>レシピが選択されていません</value>
-  </data>
   <data name="NumberOfTimes" xml:space="preserve">
     <value>回数:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
     <value>開始する前に、「素材の自動選択」を有効にするか、製作手帳で素材を設定してください。</value>
   </data>
-  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>薬品が見つかりません。リピート製作を無効にします。</value>
-  </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>リストを処理中...</value>
   </data>
-  <data name="RecipeNameAndJob" xml:space="preserve">
-    <value>レシピ: {0} {1}</value>
-  </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
     <value>別のプラグインがArtisanを操作しようとした際に問題が発生しました。リピート製作を無効にします。</value>
-  </data>
-  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>軍用マニュアルが見つかりません。リピート製作を無効にします。</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
     <value>この変更は、リピート製作モードの本来の動作に戻すために行われました。素材の比率を気にしない場合は、必ず「素材の自動選択」を有効にしてください。</value>
@@ -143,9 +121,6 @@
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
     <value>製作のたびにArtisanがNQ/HQ素材を自動で選び、所持している素材をすべて使ってできるだけ多く製作します。無効の場合は、製作手帳で設定したNQ/HQの組み合わせを維持し、その組み合わせで製作できなくなった時点で停止します。</value>
   </data>
-  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>このレシピの製作に必要な素材を所持していないため、リピート製作を開始できません。</value>
-  </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
     <value>HQではないアイテムを製作しました。リピート製作を無効にします。</value>
   </data>
@@ -154,8 +129,5 @@
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>製作を中止しました。リピート製作を無効にします。</value>
-  </data>
-  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
-    <value>リピート製作モードは製作メニューから開始します。レシピを選択し、Artisanが「製作開始」の横に追加する製作ボタンを使用してください。</value>
   </data>
 </root>

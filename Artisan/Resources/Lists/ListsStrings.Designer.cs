@@ -133,15 +133,6 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Adjust Quantity.
-        /// </summary>
-        internal static string AdjustQuantity {
-            get {
-                return ResourceManager.GetString("AdjustQuantity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to All items copied from {0} to {1}..
         /// </summary>
         internal static string AllItemsCopiedFromXToX {
@@ -1825,15 +1816,6 @@ namespace Artisan.Resources.Lists {
         internal static string StartAnyway {
             get {
                 return ResourceManager.GetString("StartAnyway", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add them to the list.
-        /// </summary>
-        internal static string AddThemToTheList {
-            get {
-                return ResourceManager.GetString("AddThemToTheList", resourceCulture);
             }
         }
         

@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>Column settings will only take effect if you have already viewed a list's ingredients table.</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>Consumables</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>Default Consumables</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>Default: Enable "Colour Validation"</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>Default: Enable "Only Show HQ Crafts"</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>Default: Hide "Category" column</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>Default: Hide "Gathered Zone" column</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>Default: Hide "ID" column</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>Default: Hide "Inventory" column</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>Default: Hide "Number Craftable" column</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>Default: Hide "Remaining Needed" column</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>Default: Hide "Retainers" column</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>Default: Hide "Sources" column</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>Default: Hide "Used to Craft" column</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>Delay before resuming (seconds)</value>

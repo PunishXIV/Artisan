@@ -1,5 +1,4 @@
-﻿using FFXIVClientStructs;
-using System;
+﻿using System;
 
 namespace Artisan.CraftingLogic.CraftData
 {

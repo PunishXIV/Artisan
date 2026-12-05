@@ -74,9 +74,6 @@
 
 其他功能应该一目了然：重复制作模式还可以在两次制作之间管理食物、药品、指南的使用，以及修理和精制魔晶石。修理功能仅支持使用暗物质修理，不支持修理 NPC。</value>
   </data>
-  <data name="ArtisanOverview" xml:space="preserve">
-    <value>Artisan - 概览</value>
-  </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>在开始使用 Artisan 之前，我们先来了解一下这个插件的工作方式。只要理解几个关键点，Artisan 用起来很简单。</value>
   </data>

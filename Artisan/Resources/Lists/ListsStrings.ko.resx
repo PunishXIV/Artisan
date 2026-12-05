@@ -82,9 +82,6 @@
   <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
     <value>수량 변경 후 모든 중간 재료 조정</value>
   </data>
-  <data name="AdjustQuantity" xml:space="preserve">
-    <value>수량 조정</value>
-  </data>
   <data name="AllItemsCopiedFromXToX" xml:space="preserve">
     <value>{0}에서 {1}(으)로 모든 아이템을 복사했습니다.</value>
   </data>
@@ -667,9 +664,6 @@
   </data>
   <data name="StartAnyway" xml:space="preserve">
     <value>그래도 시작</value>
-  </data>
-  <data name="AddThemToTheList" xml:space="preserve">
-    <value>목록에 추가</value>
   </data>
   <data name="PreflightCraftedHeading" xml:space="preserve">
     <value>목록에서 만들지 않는 제작품</value>

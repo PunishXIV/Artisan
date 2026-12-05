@@ -92,14 +92,6 @@ namespace Artisan.CraftingLists
             return made;
         }
 
-        /// <summary>
-        ///     Walks the list in the order it will be crafted, using up what is in the inventory and adding
-        ///     what each craft produces, and notes every ingredient that runs out along the way. Crafts the
-        ///     list would skip for already having enough of the result are skipped here too.
-        /// </summary>
-        /// <param name="afterRestock">Count what a restock from retainers would bring into the inventory as already there.</param>
-        public static List<Gap> FindGaps(NewCraftingList list, bool afterRestock = false) => Examine(list, afterRestock).Gaps;
-
         /// <summary>What walking through a list turned up.</summary>
         /// <param name="Gaps">Ingredients that run out.</param>
         /// <param name="SlotsNeeded">The most extra inventory slots in use at any point, compared with now.</param>

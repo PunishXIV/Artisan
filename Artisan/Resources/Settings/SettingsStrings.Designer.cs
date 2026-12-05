@@ -169,15 +169,6 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Column settings will only take effect if you have already viewed a list&apos;s ingredients table..
-        /// </summary>
-        internal static string ColumnSettingsWillOnlyTakeEffectIf {
-            get {
-                return ResourceManager.GetString("ColumnSettingsWillOnlyTakeEffectIf", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Compact mini-menu.
         /// </summary>
         internal static string CompactMiniMenu {
@@ -214,101 +205,11 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Default: Enable &quot;Colour Validation&quot;.
-        /// </summary>
-        internal static string DefaultEnableColourValidation {
-            get {
-                return ResourceManager.GetString("DefaultEnableColourValidation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Default: Enable &quot;Only Show HQ Crafts&quot;.
         /// </summary>
         internal static string DefaultEnableOnlyShowHQCrafts {
             get {
                 return ResourceManager.GetString("DefaultEnableOnlyShowHQCrafts", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Category&quot; column.
-        /// </summary>
-        internal static string DefaultHideCategoryColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideCategoryColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Gathered Zone&quot; column.
-        /// </summary>
-        internal static string DefaultHideGatheredZoneColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideGatheredZoneColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;ID&quot; column.
-        /// </summary>
-        internal static string DefaultHideIDColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideIDColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Inventory&quot; column.
-        /// </summary>
-        internal static string DefaultHideInventoryColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideInventoryColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Number Craftable&quot; column.
-        /// </summary>
-        internal static string DefaultHideNumberCraftableColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideNumberCraftableColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Remaining Needed&quot; column.
-        /// </summary>
-        internal static string DefaultHideRemainingNeededColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideRemainingNeededColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Retainers&quot; column.
-        /// </summary>
-        internal static string DefaultHideRetainersColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideRetainersColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Sources&quot; column.
-        /// </summary>
-        internal static string DefaultHideSourcesColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideSourcesColumn", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Default: Hide &quot;Used to Craft&quot; column.
-        /// </summary>
-        internal static string DefaultHideUsedToCraftColumn {
-            get {
-                return ResourceManager.GetString("DefaultHideUsedToCraftColumn", resourceCulture);
             }
         }
         

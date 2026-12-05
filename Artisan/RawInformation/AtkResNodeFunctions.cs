@@ -1,7 +1,4 @@
 ﻿using FFXIVClientStructs.FFXIV.Component.GUI;
-using Dalamud.Bindings.ImGui;
-using System;
-using System.Linq;
 using System.Numerics;
 
 namespace Artisan.RawInformation
@@ -9,30 +6,6 @@ namespace Artisan.RawInformation
     internal class AtkResNodeFunctions
     {
         public static bool ResetPosition = false;
-        public unsafe static void DrawSuccessRate(AtkResNode* node, string str, string itemName, bool isMainWindow = false)
-        {
-            var position = GetNodePosition(node);
-            var scale = GetNodeScale(node);
-            var size = new Vector2(node->Width, node->Height) * scale;
-            var center = new Vector2((position.X + size.X) / 2, (position.Y - size.Y) / 2);
-
-            position += ImGuiHelpers.MainViewport.Pos;
-
-            ImGuiHelpers.ForceNextWindowMainViewport();
-            var textSize = ImGui.CalcTextSize(str);
-            if (isMainWindow)
-                ImGuiHelpers.SetNextWindowPosRelativeMainViewport(new Vector2(position.X + 5f, position.Y));
-            else
-                ImGuiHelpers.SetNextWindowPosRelativeMainViewport(new Vector2(position.X, position.Y + (node->Height - textSize.Y)));
-            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(2f, 0f));
-            ImGui.PushStyleVar(ImGuiStyleVar.WindowMinSize, new Vector2(0f, 0f));
-            ImGui.Begin($"###EHQ{itemName}{node->NodeId}", ImGuiWindowFlags.NoInputs | ImGuiWindowFlags.NoScrollbar
-                | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoMouseInputs | ImGuiWindowFlags.NoNavFocus
-                | ImGuiWindowFlags.AlwaysUseWindowPadding | ImGuiWindowFlags.NoTitleBar | ImGuiWindowFlags.NoSavedSettings);
-            ImGui.TextUnformatted(str);
-            ImGui.End();
-            ImGui.PopStyleVar(2);
-        }
 
         public static unsafe Vector2 GetNodePosition(AtkResNode* node)
         {
@@ -59,47 +32,6 @@ namespace Artisan.RawInformation
             }
 
             return scale;
-        }
-
-        internal static unsafe void DrawQualitySlider(AtkResNode* node, string selectedCraftName)
-        {
-            if (!P.Config.UseSimulatedStartingQuality) return;
-
-            var position = GetNodePosition(node);
-            var scale = GetNodeScale(node);
-            var size = new Vector2(node->Width, node->Height) * scale;
-            var center = new Vector2((position.X + size.X) / 2, (position.Y - size.Y) / 2);
-
-            position += ImGuiHelpers.MainViewport.Pos;
-
-            var sheetItem = LuminaSheets.RecipeSheet?.Values.Where(x => x.ItemResult.Value.Name.ToDalamudString()!.ToString().Equals(selectedCraftName)).FirstOrDefault();
-            if (sheetItem == null)
-                return;
-
-            var currentSimulated = P.Config.CurrentSimulated;
-            if (sheetItem.Value.MaterialQualityFactor == 0) return;
-            var maxFactor = sheetItem.Value.MaterialQualityFactor == 0 ? 0 : Math.Floor(sheetItem.Value.RecipeLevelTable.Value.Quality * ((double)sheetItem.Value.MaterialQualityFactor / 100) * ((double)sheetItem.Value.QualityFactor / 100));
-            if (currentSimulated > (int)maxFactor)
-                currentSimulated = (int)maxFactor;
-
-
-            ImGuiHelpers.ForceNextWindowMainViewport();
-            ImGuiHelpers.SetNextWindowPosRelativeMainViewport(new Vector2(position.X - 50f, position.Y + node->Height));
-            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(2f, 0f));
-            ImGui.PushStyleVar(ImGuiStyleVar.WindowMinSize, new Vector2(0f, 0f));
-            ImGui.Begin($"###SliderQuality", ImGuiWindowFlags.NoScrollbar
-                | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoNavFocus
-                | ImGuiWindowFlags.AlwaysUseWindowPadding | ImGuiWindowFlags.NoTitleBar);
-            var textSize = ImGui.CalcTextSize(CraftingStrings.SimulatedStartingQuality);
-            ImGui.TextUnformatted(CraftingStrings.SimulatedStartingQuality);
-            ImGui.PushItemWidth(textSize.Length());
-            if (ImGui.SliderInt("", ref currentSimulated, 0, (int)maxFactor))
-            {
-                P.Config.CurrentSimulated = currentSimulated;
-                P.Config.Save();
-            }
-            ImGui.End();
-            ImGui.PopStyleVar(2);
         }
     }
 }

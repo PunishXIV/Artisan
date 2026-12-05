@@ -2,8 +2,6 @@
 using Dalamud.Game;
 using ECommons;
 using ECommons.DalamudServices;
-using FFXIVClientStructs.FFXIV.Client.Game;
-using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using Lumina.Excel;
 using Lumina.Excel.Sheets;
 using System;
@@ -255,15 +253,12 @@ namespace Artisan.RawInformation
 
         public static string NameOfQuest(this ushort id)
         {
-            if (id == 9998 || id == 9999)
-                id = 1493;
-
             if (id > 0)
             {
-                var digits = id.ToString().Length;
-                if (LuminaSheets.QuestSheet!.TryGetFirst(x => Convert.ToInt16(x.Value.Id.ToString().GetLast(digits)) == id, out var quest))
+                // Quest sheet rows are the quest ID offset by 0x10000.
+                if (LuminaSheets.QuestSheet!.TryGetValue(id + 0x10000u, out var quest))
                 {
-                    return quest.Value.Name.GetText().Replace("", "").Trim();
+                    return quest.Name.GetText().Replace("", "").Trim();
                 }
             }
             return "";
@@ -300,7 +295,6 @@ namespace Artisan.RawInformation
 
         extension(MirageStoreSetItem row)
         {
-            public RowRef<Item> Set => new(row.ExcelPage.Module, row.RowId, row.ExcelPage.Language);
             public unsafe Collection<RowRef<Item>> Items => new(row.ExcelPage, parentOffset: row.RowOffset, offset: row.RowOffset, &ItemCtor, size: 11);
         }
 

@@ -94,17 +94,8 @@
   <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
     <value>Impossible de fabriquer {0} : mauvaise classe, {1} requis</value>
   </data>
-  <data name="CraftAllX" xml:space="preserve">
-    <value>Tout fabriquer ({0})</value>
-  </data>
   <data name="CraftingListCreated" xml:space="preserve">
     <value>Liste de fabrication créée</value>
-  </data>
-  <data name="CraftX" xml:space="preserve">
-    <value>Fabriquer {0}</value>
-  </data>
-  <data name="CraftXTimes" xml:space="preserve">
-    <value>Fabriquer X fois :</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
     <value>Désactiver la fabrication répétée</value>
@@ -147,9 +138,6 @@
   </data>
   <data name="FetchRecommendation" xml:space="preserve">
     <value>Obtenir une recommandation</value>
-  </data>
-  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
-    <value>Le tweak "Improved Crafting Log" est désactivé pendant l'utilisation d'Artisan.</value>
   </data>
   <data name="ListIDDoesNotExist" xml:space="preserve">
     <value>L'ID de liste n'existe pas.</value>
@@ -229,9 +217,6 @@ Requis : {1}, disponible : {2}. La quantité disponible sera retirée.</value>
   <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
     <value>Raphael est en cours de génération. Veuillez patienter...</value>
   </data>
-  <data name="RemainingCraftsX" xml:space="preserve">
-    <value>Fabrications restantes : {0}</value>
-  </data>
   <data name="RetainerRestockAbortedX" xml:space="preserve">
     <value>Réapprovisionnement via les servants interrompu : {0}</value>
   </data>
@@ -243,9 +228,6 @@ Requis : {1}, disponible : {2}. La quantité disponible sera retirée.</value>
   </data>
   <data name="SetDelayMs" xml:space="preserve">
     <value>Définir le délai (ms)</value>
-  </data>
-  <data name="SimulatedStartingQuality" xml:space="preserve">
-    <value>Qualité initiale simulée</value>
   </data>
   <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
     <value>La recette est null pour une raison inconnue. Veuillez le signaler sur le Discord.</value>
@@ -305,9 +287,6 @@ Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; 
   </data>
   <data name="UseAfterThisManySteps" xml:space="preserve">
     <value>Utiliser après ce nombre d'étapes :</value>
-  </data>
-  <data name="UseX" xml:space="preserve">
-    <value>Utiliser {0}</value>
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>Attention : le SimpleTweak "Auto Focus Recipe Search" est activé. Il est fortement incompatible avec Artisan et il est recommandé de le désactiver.</value>

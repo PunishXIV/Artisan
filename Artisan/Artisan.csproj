@@ -76,16 +76,7 @@
     <None Update="Images\Icon.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Images\MacroStartError.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Images\OutlineExample.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Images\RecipeWindowExample.png">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Images\ThemeCraftingWindowExample.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="raphael-cli.bin">
@@ -98,9 +89,7 @@
 
   <ItemGroup>
     <PackageReference Include="DalamudPackager" Version="15.0.0" />
-    <PackageReference Include="Discord.Net.Webhook" Version="3.20.2" />
     <PackageReference Include="ECommons" Version="3.2.1.26" />
-    <PackageReference Include="FuzzySharp" Version="2.0.2" />
     <PackageReference Include="LuminaSupplemental.Excel" Version="7.0.1" />
     <PackageReference Include="NAudio" Version="3.3.0" />
     <PackageReference Include="SharpDX.Direct2D1" Version="4.2.0" />

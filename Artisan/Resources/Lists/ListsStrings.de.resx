@@ -82,9 +82,6 @@
   <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
     <value>Alle Vorprodukte nach Mengenänderungen anpassen</value>
   </data>
-  <data name="AdjustQuantity" xml:space="preserve">
-    <value>Menge anpassen</value>
-  </data>
   <data name="AllItemsCopiedFromXToX" xml:space="preserve">
     <value>Alle Gegenstände von {0} nach {1} kopiert.</value>
   </data>
@@ -667,9 +664,6 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
   </data>
   <data name="StartAnyway" xml:space="preserve">
     <value>Trotzdem starten</value>
-  </data>
-  <data name="AddThemToTheList" xml:space="preserve">
-    <value>Zur Liste hinzufügen</value>
   </data>
   <data name="PreflightCraftedHeading" xml:space="preserve">
     <value>Hergestellte Gegenstände, die die Liste nicht herstellt</value>

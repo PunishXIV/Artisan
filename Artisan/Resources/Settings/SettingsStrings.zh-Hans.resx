@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>只有在查看过某个清单的材料表之后，列设置才会生效。</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>消耗品</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>默认消耗品</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>默认：启用“颜色校验”</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>默认：启用“仅显示 HQ 制作品”</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>默认：隐藏“类别”列</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>默认：隐藏“采集区域”列</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>默认：隐藏“ID”列</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>默认：隐藏“背包”列</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>默认：隐藏“可制作数量”列</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>默认：隐藏“尚需数量”列</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>默认：隐藏“雇员”列</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>默认：隐藏“来源”列</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>默认：隐藏“用于制作”列</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>恢复前的延迟（秒）</value>

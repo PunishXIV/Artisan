@@ -101,15 +101,6 @@ namespace Artisan.Resources.Overview {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Artisan - Overview.
-        /// </summary>
-        internal static string ArtisanOverview {
-            get {
-                return ResourceManager.GetString("ArtisanOverview", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Before you get started with Artisan, we should go over a few things about how the plugin works. Artisan is simple to use once you understand a few key factors..
         /// </summary>
         internal static string BeforeYouGetStartedWithArtisanWe {

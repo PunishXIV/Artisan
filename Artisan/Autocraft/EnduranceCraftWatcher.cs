@@ -4,7 +4,6 @@ using Artisan.CraftingLogic;
 using Artisan.GameInterop;
 using Artisan.Sounds;
 using Dalamud.Game.Chat;
-using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Game.Text.SeStringHandling.Payloads;

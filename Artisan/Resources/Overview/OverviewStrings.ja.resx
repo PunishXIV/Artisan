@@ -74,9 +74,6 @@
 
 その他の機能は見ればわかるはずです。リピート製作モードでは、製作の合間に食事・薬品・マニュアルの使用、修理、マテリア精製も管理できます。修理機能はダークマターによる修理のみに対応しており、修理NPCには対応していません。</value>
   </data>
-  <data name="ArtisanOverview" xml:space="preserve">
-    <value>Artisan - 概要</value>
-  </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>Artisanを使い始める前に、このプラグインの仕組みについていくつか確認しておきましょう。いくつかの重要なポイントを理解すれば、Artisanは簡単に使えます。</value>
   </data>

@@ -115,9 +115,6 @@
   <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
     <value>새 기술 삽입 - 이전과 동일 ({0})</value>
   </data>
-  <data name="InsertNewActionX" xml:space="preserve">
-    <value>새 기술 삽입 ({0})</value>
-  </data>
   <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
     <value>건너뛰는 대신 다음으로 대체:</value>
   </data>
@@ -196,9 +193,6 @@
   <data name="SelectedActionX" xml:space="preserve">
     <value>선택한 기술: {0}</value>
   </data>
-  <data name="SelectedMacroX" xml:space="preserve">
-    <value>선택한 매크로: {0}</value>
-  </data>
   <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
     <value>다른 가공 콤보와 비슷하게, 직전에 사용한 기술에 따라 가공과 세련 가공을 번갈아 사용합니다.</value>
   </data>
@@ -249,9 +243,6 @@
   </data>
   <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
     <value>알맞은 기본 솔버의 추천을 사용합니다. 즉 일반 레시피에는 표준 레시피 솔버, 고난도 레시피에는 전문가 레시피 솔버를 사용합니다.</value>
-  </data>
-  <data name="XCPCostXIDX" xml:space="preserve">
-    <value>{0} (CP 소모: {1}) (ID: {2})</value>
   </data>
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0}이(가) 저장되었습니다.</value>

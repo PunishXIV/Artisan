@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>列の設定は、リストの素材テーブルをすでに表示したことがある場合にのみ反映されます。</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>消耗品</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>デフォルトの消耗品</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>デフォルト: 「色による検証」を有効にする</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>デフォルト: 「HQ製作品のみ表示」を有効にする</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>デフォルト: 「カテゴリ」列を非表示</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>デフォルト: 「採集エリア」列を非表示</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>デフォルト: 「ID」列を非表示</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>デフォルト: 「所持品」列を非表示</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>デフォルト: 「製作可能数」列を非表示</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>デフォルト: 「残り必要数」列を非表示</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>デフォルト: 「リテイナー」列を非表示</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>デフォルト: 「入手方法」列を非表示</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>デフォルト: 「使用先」列を非表示</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>再開までのディレイ (秒)</value>

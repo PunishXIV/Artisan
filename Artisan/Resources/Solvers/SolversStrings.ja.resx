@@ -58,9 +58,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Add" xml:space="preserve">
-    <value>追加</value>
-  </data>
   <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
     <value>エキスパートソルバーのプロファイルを追加・編集</value>
   </data>
@@ -111,9 +108,6 @@
   </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>レベル差の設定により、消耗品は使用されません。</value>
-  </data>
-  <data name="Delete" xml:space="preserve">
-    <value>削除</value>
   </data>
   <data name="Disable" xml:space="preserve">
     <value>無効にする</value>

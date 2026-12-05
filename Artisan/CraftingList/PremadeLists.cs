@@ -1,5 +1,4 @@
 ﻿using Artisan.RawInformation;
-using Artisan.UI;
 using ECommons.DalamudServices;
 using Lumina.Excel.Sheets;
 using LuminaSupplemental.Excel.Model;

@@ -1,13 +1,11 @@
 ﻿using Artisan.RawInformation;
 using Artisan.UI;
-using Dalamud.Interface.Colors;
 using Dalamud.Interface.Components;
 using ECommons;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
 using Dalamud.Bindings.ImGui;
 using Lumina.Excel.Sheets;
-using PunishLib.ImGuiMethods;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -35,10 +33,7 @@ namespace Artisan.CraftingLists
             {
                 if (i >= sublist.Count) break;
 
-                int number = CraftingListUI.selectedList.Recipes[i].Quantity;
                 var recipe = LuminaSheets.RecipeSheet[sublist[i].ID];
-                var ItemId = recipe.ItemResult.Value.RowId;
-
                 Svc.Log.Debug($"{recipe.ItemResult.Value.Name.ToDalamudString().ToString()} {sublist.Count}");
                 ExtractRecipes(sublist, recipe);
             }

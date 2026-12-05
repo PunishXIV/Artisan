@@ -19,7 +19,6 @@ using Dalamud.Plugin;
 using ECommons;
 using ECommons.Automation.LegacyTaskManager;
 using ECommons.DalamudServices;
-using ECommons.GameHelpers.LegacyPlayer;
 using ECommons.Logging;
 using KamiToolKit;
 using PunishLib;

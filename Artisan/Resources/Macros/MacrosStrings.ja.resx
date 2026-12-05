@@ -115,9 +115,6 @@
   <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
     <value>新しいアクションを挿入 - 直前と同じ ({0})</value>
   </data>
-  <data name="InsertNewActionX" xml:space="preserve">
-    <value>新しいアクションを挿入 ({0})</value>
-  </data>
   <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
     <value>スキップする代わりに次で置き換える:</value>
   </data>
@@ -196,9 +193,6 @@
   <data name="SelectedActionX" xml:space="preserve">
     <value>選択中のアクション: {0}</value>
   </data>
-  <data name="SelectedMacroX" xml:space="preserve">
-    <value>選択中のマクロ: {0}</value>
-  </data>
   <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
     <value>もう一方の加工コンボと同様に、直前に使用したアクションに応じて加工と洗練加工を交互に使用します。</value>
   </data>
@@ -249,9 +243,6 @@
   </data>
   <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
     <value>適切なデフォルトソルバーの推奨を使用します。つまり、通常のレシピには標準レシピソルバー、高難易度レシピにはエキスパートレシピソルバーを使用します。</value>
-  </data>
-  <data name="XCPCostXIDX" xml:space="preserve">
-    <value>{0} (消費CP: {1}) (ID: {2})</value>
   </data>
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} を保存しました。</value>

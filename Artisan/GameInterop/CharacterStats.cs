@@ -10,7 +10,6 @@ using System.Runtime.CompilerServices;
 using Lumina.Excel.Sheets;
 using Artisan.RawInformation;
 using Lumina.Excel;
-using System.Linq;
 using Dalamud.Game.ClientState.Statuses;
 
 namespace Artisan.GameInterop;

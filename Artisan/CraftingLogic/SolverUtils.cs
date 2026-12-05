@@ -75,23 +75,4 @@ public static class SolverUtils
         }
         return duration;
     }
-
-    public static double EstimateQualityPercent(Solver solver, CraftState craft, int startingQuality)
-    {
-        var res = SimulateSolverExecution(solver, craft, startingQuality);
-        return res != null ? res.Quality * 100.0 / craft.CraftQualityMax : 0;
-    }
-
-    public static bool EstimateProgressChance(Solver solver, CraftState craft, int startingQuality)
-    {
-        var res = SimulateSolverExecution(solver, craft, startingQuality);
-        return res != null && res.Progress >= craft.CraftProgress;
-    }
-
-    public static string EstimateCollectibleThreshold(Solver solver, CraftState craft, int startingQuality)
-    {
-        var res = SimulateSolverExecution(solver, craft, startingQuality);
-        string finalBreakpoint = craft.CraftQualityMin2 != craft.CraftQualityMin1 ? "3rd" : "2nd";
-        return res == null || res.Quality < craft.CraftQualityMin1 || res.Progress < craft.CraftProgress ? "Fail" : res.Quality >= craft.CraftQualityMin3 ? $"{finalBreakpoint}" : res.Quality >= craft.CraftQualityMin2 && craft.CraftQualityMin2 != craft.CraftQualityMin1 ? "2nd" : "1st";
-    }
 }

@@ -74,9 +74,6 @@ If you are trying to tackle a craft that the default solver cannot craft, Artisa
 
 The other features should hopefully be self-explanatory as Repeat Crafting can also manage the usage of your food, potions, manuals, repairs and materia extraction between crafts. The repair feature only supports repairing with dark matter and does not support repair NPCs.</value>
   </data>
-  <data name="ArtisanOverview" xml:space="preserve">
-    <value>Artisan - Overview</value>
-  </data>
   <data name="BeforeYouGetStartedWithArtisanWe" xml:space="preserve">
     <value>Before you get started with Artisan, we should go over a few things about how the plugin works. Artisan is simple to use once you understand a few key factors.</value>
   </data>

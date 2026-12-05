@@ -3,13 +3,11 @@ using Artisan.IPC;
 using Artisan.Universalis;
 using Dalamud.Interface.Textures.TextureWraps;
 using ECommons;
-using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
 namespace Artisan.RawInformation
 {
@@ -25,7 +23,6 @@ namespace Artisan.RawInformation
         public Item Data;
         public TerritoryType GatherZone;
         public IDalamudTextureWrap? Icon;
-        public int MaterialIndex;
         public NewCraftingList OriginList;
         public Dictionary<uint, int> OriginListMaterials;
         public int Required;

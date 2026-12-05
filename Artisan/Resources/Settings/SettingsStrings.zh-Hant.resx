@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>只有在查看過某個清單的材料表之後，欄位設定才會生效。</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>消耗品</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>預設消耗品</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>預設：啟用「顏色驗證」</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>預設：啟用「只顯示 HQ 製作品」</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>預設：隱藏「類別」欄</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>預設：隱藏「採集區域」欄</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>預設：隱藏「ID」欄</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>預設：隱藏「背包」欄</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>預設：隱藏「可製作數量」欄</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>預設：隱藏「尚需數量」欄</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>預設：隱藏「僱員」欄</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>預設：隱藏「來源」欄</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>預設：隱藏「用於製作」欄</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>恢復前的延遲（秒）</value>

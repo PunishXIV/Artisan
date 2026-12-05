@@ -58,9 +58,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Add" xml:space="preserve">
-    <value>Ajouter</value>
-  </data>
   <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
     <value>Ajouter ou modifier des profils de solveur expert</value>
   </data>
@@ -111,9 +108,6 @@
   </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>Les consommables ne seront pas utilisés en raison du paramètre d'écart de niveau.</value>
-  </data>
-  <data name="Delete" xml:space="preserve">
-    <value>Supprimer</value>
   </data>
   <data name="Disable" xml:space="preserve">
     <value>Désactiver</value>

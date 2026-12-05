@@ -4,7 +4,6 @@ using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
 using ECommons.DalamudServices;
 using ECommons.ExcelServices;
-using ECommons.Logging;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.System.Framework;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -172,89 +171,6 @@ namespace Artisan.Autocraft
         }
 
         internal static unsafe bool UseItem2(uint ItemId) => ActionManagerEx.UseItem(ItemId);
-
-        internal static bool CheckConsumables(RecipeConfig config, bool use = true)
-        {
-            if (Endurance.SkipBuffs) return false;
-
-            var fooded = IsFooded(config) || (!config.FoodEnabled && Endurance.Enable);
-            if (!fooded)
-            {
-                if (GetFood(true, config.RequiredFoodHQ).Any(x => x.Id == config.RequiredFood))
-                {
-                    if (use) UseItem(config.RequiredFood, config.RequiredFoodHQ);
-                    return false;
-                }
-                else
-                {
-                    if (Endurance.Enable)
-                    {
-                        Svc.Toasts.ShowError(EnduranceStrings.FoodNotFoundDisablingEndurance);
-                        DuoLog.Error(EnduranceStrings.FoodNotFoundDisablingEndurance);
-                        Endurance.ToggleEndurance(false);
-                    }
-                    fooded = !P.Config.AbortIfNoFoodPot;
-                }
-            }
-            var potted = IsPotted(config) || (!config.PotionEnabled && Endurance.Enable);
-            if (!potted)
-            {
-                if (GetPots(true, config.RequiredPotionHQ).Any(x => x.Id == config.RequiredPotion))
-                {
-                    if (use) UseItem(config.RequiredPotion, config.RequiredPotionHQ);
-                    return false;
-                }
-                else
-                {
-                    if (Endurance.Enable)
-                    {
-                        Svc.Toasts.ShowError(EnduranceStrings.PotionNotFoundDisablingEndurance);
-                        DuoLog.Error(EnduranceStrings.PotionNotFoundDisablingEndurance);
-                        Endurance.ToggleEndurance(false);
-                    }
-                    potted = !P.Config.AbortIfNoFoodPot;
-                }
-            }
-            var manualed = IsManualled(config) || (!config.ManualEnabled && Endurance.Enable);
-            if (!manualed)
-            {
-                if (GetManuals(true).Any(x => x.Id == config.RequiredManual))
-                {
-                    if (use) UseItem(config.RequiredManual);
-                    return false;
-                }
-                else
-                {
-                    if (Endurance.Enable)
-                    {
-                        Svc.Toasts.ShowError(EnduranceStrings.ManualNotFoundDisablingEndurance);
-                        DuoLog.Error(EnduranceStrings.ManualNotFoundDisablingEndurance);
-                        Endurance.ToggleEndurance(false);
-                    }
-                    manualed = !P.Config.AbortIfNoFoodPot;
-                }
-            }
-            var squadronManualed = IsSquadronManualled(config) || (!config.SquadronManualEnabled && Endurance.Enable);
-            if (!squadronManualed)
-            {
-                if (GetSquadronManuals(true).Any(x => x.Id == config.RequiredSquadronManual))
-                {
-                    if (use) UseItem(config.RequiredSquadronManual);
-                    return false;
-                }
-                else
-                {
-                    if (Endurance.Enable)
-                    {
-                        Svc.Toasts.ShowError(EnduranceStrings.SquadronManualNotFoundDisablingEndurance);
-                        DuoLog.Error(EnduranceStrings.SquadronManualNotFoundDisablingEndurance);
-                        Endurance.ToggleEndurance(false);
-                    }
-                    squadronManualed = !P.Config.AbortIfNoFoodPot;
-                }
-            }
-            return potted && fooded && manualed && squadronManualed;
-        }
 
         internal static bool HasItem(uint requiredItem, bool requiredItemHQ)
         {

@@ -22,7 +22,6 @@
 using System;
 using System.Collections.Generic;
 using Dalamud.Hooking;
-using Dalamud.Plugin.Services;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
@@ -34,7 +33,6 @@ namespace Artisan.GameInterop;
 public readonly record struct IngredientCandidate(int Index, InventoryType Container, ushort Slot, uint RawItemId)
 {
     public bool IsHq => RawItemId is > 1_000_000 and < 2_000_000;
-    public uint BaseItemId => IsHq ? RawItemId - 1_000_000 : RawItemId;
 }
 
 public sealed unsafe class RecipeNoteIngredientSelector : IDisposable
@@ -46,7 +44,6 @@ public sealed unsafe class RecipeNoteIngredientSelector : IDisposable
     private const int CandidatesBegin   = 0x30;  // std::vector<InventoryItemRef-like, 0x10 bytes>
     private const int CandidatesEnd     = 0x38;
     private const int CandidateStride   = 0x10;  // +0 InventoryType, +4 slot, +8 item id (HQ = +1,000,000)
-    private const int ChosenRef         = 0x48;  // same 0x10-byte layout; ItemId == 0 means nothing chosen
     private const int PendingFlags      = 0x16D; // bit0 NQ names pending, bit1 HQ names pending
     private const int SelectionActive   = 0x16E; // the current recipe uses item selection
     private const int PickerAddonId     = 0x38C; // nonzero while the picker is open
@@ -81,9 +78,6 @@ public sealed unsafe class RecipeNoteIngredientSelector : IDisposable
 
     public void Dispose() => openPickerHook.Dispose();
 
-    private static AgentInterface* Agent =>
-        AgentModule.Instance()->GetAgentByInternalId(AgentId.RecipeNote);
-
     /// <summary>
     /// Does what a left click on ingredient slot 0-5 does. Call it on the framework thread.
     /// With a Chooser set, the selection finishes without any picker UI.
@@ -113,21 +107,6 @@ public sealed unsafe class RecipeNoteIngredientSelector : IDisposable
         values[3].SetInt(0);
         addon->FireCallback(4, values);
         return true;
-    }
-
-    /// <summary>The stack the agent currently has chosen, or null.</summary>
-    public (InventoryType Container, ushort Slot, uint RawItemId)? CurrentSelection
-    {
-        get
-        {
-            var agent = (byte*)Agent;
-            if (agent == null)
-                return null;
-            var itemId = *(uint*)(agent + ChosenRef + 8);
-            if (itemId == 0)
-                return null;
-            return ((InventoryType)(*(int*)(agent + ChosenRef)), *(ushort*)(agent + ChosenRef + 4), itemId);
-        }
     }
 
     private static List<IngredientCandidate> ReadCandidates(byte* agent)

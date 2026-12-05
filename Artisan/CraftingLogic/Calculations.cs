@@ -1,6 +1,5 @@
 ﻿using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
-using ECommons.DalamudServices;
 using Lumina.Excel.Sheets;
 using System;
 using System.Collections.Generic;
@@ -25,7 +24,6 @@ namespace Artisan.CraftingLogic
 
         public static int RecipeDifficulty(Recipe recipe, RecipeLevelTable leveltable) => leveltable.Difficulty * recipe.DifficultyFactor / 100;
         public static int RecipeMaxQuality(Recipe recipe, RecipeLevelTable leveltable) => (int)(leveltable.Quality * recipe.QualityFactor / 100);
-        public static int RecipeDurability(Recipe recipe, RecipeLevelTable leveltable) => leveltable.Durability * recipe.DurabilityFactor / 100;
 
         public static bool ActionIsLengthyAnimation(this Skills id)
         {

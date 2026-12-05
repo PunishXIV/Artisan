@@ -79,12 +79,6 @@
   <data name="CreatingListPleaseWait" xml:space="preserve">
     <value>목록을 만드는 중입니다. 잠시 기다려 주세요.</value>
   </data>
-  <data name="InThisTabYouCanBrowseAll" xml:space="preserve">
-    <value>이 탭에서는 게임 내 모든 부대 작업장 프로젝트를 살펴볼 수 있습니다. 크게 3개 구역으로 나뉩니다. 첫째는 프로젝트 전체 개요, 둘째는 각 부품의 세부 내역, 마지막은 각 단계입니다. 각 구역에서 버튼을 눌러 해당 구역 제작에 필요한 모든 것이 담긴 제작 목록을 만들 수 있습니다.</value>
-  </data>
-  <data name="Item" xml:space="preserve">
-    <value>아이템</value>
-  </data>
   <data name="NumberOfParts" xml:space="preserve">
     <value>부품 수:</value>
   </data>
@@ -93,21 +87,6 @@
   </data>
   <data name="NumberOfTimes2" xml:space="preserve">
     <value>횟수</value>
-  </data>
-  <data name="PartType" xml:space="preserve">
-    <value>부품 종류:</value>
-  </data>
-  <data name="ProjectInformation" xml:space="preserve">
-    <value>프로젝트 정보</value>
-  </data>
-  <data name="ProjectParts" xml:space="preserve">
-    <value>프로젝트 부품</value>
-  </data>
-  <data name="ProjectPhases" xml:space="preserve">
-    <value>프로젝트 단계</value>
-  </data>
-  <data name="SelectedProject" xml:space="preserve">
-    <value>선택한 프로젝트:</value>
   </data>
   <data name="SetQuantity" xml:space="preserve">
     <value>세트당 수량</value>

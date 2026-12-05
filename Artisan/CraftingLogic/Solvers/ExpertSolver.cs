@@ -1,9 +1,7 @@
 ﻿using Artisan.CraftingLogic.CraftData;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
-using ECommons.DalamudServices;
 using System.Collections.Generic;
-using TerraFX.Interop.Windows;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverProfiles;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverSettings;
 
@@ -13,8 +11,6 @@ public class ExpertSolverDefinition : ISolverDefinition
 {
     /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
     public const string EnglishName = "Expert Recipe Solver";
-
-    public string MouseoverDescription { get; set; } = "This is for expert recipes, it is not a more advanced standard recipe solver.";
 
     public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
     {

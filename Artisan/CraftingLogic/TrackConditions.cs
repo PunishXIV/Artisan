@@ -1,13 +1,9 @@
 ﻿using Artisan.CraftingLogic.CraftData;
-using Artisan.UI;
 using ECommons.DalamudServices;
-using FFXIVClientStructs.FFXIV.Client.Game.UI;
 using Newtonsoft.Json.Linq;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Text;
-using TerraFX.Interop.Windows;
 
 namespace Artisan.CraftingLogic;
 

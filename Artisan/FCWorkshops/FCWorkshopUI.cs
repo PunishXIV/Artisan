@@ -4,7 +4,6 @@ using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 using Artisan.IPC;
 using Artisan.RawInformation;
-using Dalamud.Interface.Colors;
 using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
 using Dalamud.Bindings.ImGui;

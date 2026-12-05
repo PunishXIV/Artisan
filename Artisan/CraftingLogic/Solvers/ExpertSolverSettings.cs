@@ -1,14 +1,7 @@
 ﻿using Artisan.CraftingLogic.CraftData;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
-using Dalamud.Bindings.ImGui;
-using Dalamud.Interface.Colors;
-using Dalamud.Interface.Components;
-using Dalamud.Interface.Textures.TextureWraps;
-using ECommons.DalamudServices;
-using ECommons.ImGuiMethods;
 using System;
-using System.Numerics;
 using static Artisan.RawInformation.AddonExtensions;
 
 namespace Artisan.CraftingLogic.Solvers;

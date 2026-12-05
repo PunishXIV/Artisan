@@ -1,14 +1,12 @@
 using Artisan.Autocraft;
 using Artisan.IPC;
 using Artisan.RawInformation;
-using Artisan.RawInformation.Character;
 using Artisan.UI;
 using Artisan.UI.Tables;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface;
 using Dalamud.Interface.Utility.Raii;
 using ECommons;
-using ECommons.DalamudServices;
 using ECommons.ImGuiMethods;
 using System;
 using System.Collections.Generic;
@@ -361,11 +359,13 @@ namespace Artisan.CraftingLists
 
             if (showActions)
             {
-                ImGui.SameLine(0, 0);
-                ImGui.SetCursorScreenPos(new Vector2(pos.X + size.X - actionsWidth - Theme.Px(Theme.Space.Xs), pos.Y + (size.Y - iconButton) / 2f));
+                // Each icon is placed outright: SameLine would snap the second one back to the top of the
+                // row's line, leaving it higher than the first.
+                var actionPos = new Vector2(pos.X + size.X - actionsWidth - Theme.Px(Theme.Space.Xs), pos.Y + (size.Y - iconButton) / 2f);
+                ImGui.SetCursorScreenPos(actionPos);
                 if (RowIcon($"###dup{list.ID}", FontAwesomeIcon.Copy, ListsStrings.Duplicate, iconButton, Theme.Text, hoverT))
                     result = RowAction.Duplicate;
-                ImGui.SameLine(0, Theme.Px(Theme.Space.Xs));
+                ImGui.SetCursorScreenPos(actionPos + new Vector2(iconButton + Theme.Px(Theme.Space.Xs), 0f));
                 if (RowIcon($"###del{list.ID}", FontAwesomeIcon.Trash, ListsStrings.DeleteListHoldCtrl, iconButton, Theme.Danger, hoverT) && ImGui.GetIO().KeyCtrl)
                     result = RowAction.Delete;
 

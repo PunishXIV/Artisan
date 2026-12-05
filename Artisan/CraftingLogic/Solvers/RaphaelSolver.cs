@@ -56,8 +56,6 @@ namespace Artisan.CraftingLogic.Solvers
     internal static class RaphaelCache
     {
         internal static readonly ConcurrentDictionary<RaphaelOptions, RaphaelTaskInfo> Tasks = [];
-        [NonSerialized]
-        public static List<RaphaelSolutionConfig> TempConfigs = [];
 
         [NonSerialized]
         public const string RaphaelFileName = "RaphaelCache.dat";
@@ -744,8 +742,6 @@ namespace Artisan.CraftingLogic.Solvers
         public bool BackloadProgress = true;
         public bool UseHeartAndSoul = false;
         public bool UseQuickInno = false;
-
-        public bool ExactCraftsmanship = false;
         public bool AutoGenerate = false;
         public bool AutoSwitch = false;
         public bool AutoSwitchOnAll = false;

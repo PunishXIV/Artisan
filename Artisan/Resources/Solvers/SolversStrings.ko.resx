@@ -58,9 +58,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Add" xml:space="preserve">
-    <value>추가</value>
-  </data>
   <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
     <value>전문가 솔버 프로필 추가 또는 편집</value>
   </data>
@@ -111,9 +108,6 @@
   </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>레벨 차이 설정 때문에 소모품을 사용하지 않습니다.</value>
-  </data>
-  <data name="Delete" xml:space="preserve">
-    <value>삭제</value>
   </data>
   <data name="Disable" xml:space="preserve">
     <value>비활성화</value>

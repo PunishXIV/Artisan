@@ -94,17 +94,8 @@
   <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
     <value>Can't craft {0}: wrong class, {1} needed</value>
   </data>
-  <data name="CraftAllX" xml:space="preserve">
-    <value>Craft All ({0})</value>
-  </data>
   <data name="CraftingListCreated" xml:space="preserve">
     <value>Crafting List Created</value>
-  </data>
-  <data name="CraftX" xml:space="preserve">
-    <value>Craft {0}</value>
-  </data>
-  <data name="CraftXTimes" xml:space="preserve">
-    <value>Craft X Times:</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
     <value>Stop Repeating</value>
@@ -147,9 +138,6 @@
   </data>
   <data name="FetchRecommendation" xml:space="preserve">
     <value>Fetch Recommendation</value>
-  </data>
-  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
-    <value>Improved Crafting Log Tweak is disabled whilst using Artisan.</value>
   </data>
   <data name="ListIDDoesNotExist" xml:space="preserve">
     <value>List ID does not exist.</value>
@@ -229,9 +217,6 @@ Needed: {1}, Available: {2}. Will withdraw what is available.</value>
   <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
     <value>Raphael is generating. Please wait...</value>
   </data>
-  <data name="RemainingCraftsX" xml:space="preserve">
-    <value>Remaining Crafts: {0}</value>
-  </data>
   <data name="RetainerRestockAbortedX" xml:space="preserve">
     <value>Retainer restock aborted: {0}</value>
   </data>
@@ -243,9 +228,6 @@ Needed: {1}, Available: {2}. Will withdraw what is available.</value>
   </data>
   <data name="SetDelayMs" xml:space="preserve">
     <value>Set delay (ms)</value>
-  </data>
-  <data name="SimulatedStartingQuality" xml:space="preserve">
-    <value>Simulated Starting Quality</value>
   </data>
   <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
     <value>Somehow recipe is null. Please report this on the Discord.</value>
@@ -305,9 +287,6 @@ To change Raphael solver usage, go to Settings &gt; Raphael Solver Settings.</va
   </data>
   <data name="UseAfterThisManySteps" xml:space="preserve">
     <value>Use after this many steps:</value>
-  </data>
-  <data name="UseX" xml:space="preserve">
-    <value>Use {0}</value>
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>Warning: You have the "Auto Focus Recipe Search" SimpleTweak enabled. This is highly incompatible with Artisan and is recommended to disable it.</value>

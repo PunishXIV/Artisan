@@ -85,21 +85,11 @@
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>完成後退出製作姿態</value>
   </data>
-  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>找不到食物。正在停用重複製作。</value>
-  </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
     <value>我收到不少訊息，說重複製作模式「有 bug」，不再設定材料了。從上次更新起，重複製作的舊功能已移至一個新設定中。</value>
   </data>
-  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>要開始重複製作模式，請先在製作選單中選擇配方。
-重複製作模式會像自動製作一樣自動重複所選配方，但在此之前會考慮食物/藥品的增益效果。</value>
-  </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>由於無法修理，清單已暫停。</value>
-  </data>
-  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>找不到指南。正在停用重複製作。</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>自動選擇材料</value>
@@ -107,29 +97,17 @@
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>尚未為重複製作模式設定配方。正在停用重複製作模式。</value>
   </data>
-  <data name="NoRecipeSelected" xml:space="preserve">
-    <value>未選擇配方</value>
-  </data>
   <data name="NumberOfTimes" xml:space="preserve">
     <value>次數：</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
     <value>開始前請啟用「自動選擇材料」或在製作筆記中設定好材料。</value>
   </data>
-  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>找不到藥品。正在停用重複製作。</value>
-  </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>正在處理清單...</value>
   </data>
-  <data name="RecipeNameAndJob" xml:space="preserve">
-    <value>配方：{0} {1}</value>
-  </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
     <value>其他外掛嘗試控制 Artisan 時發生問題。正在停用重複製作。</value>
-  </data>
-  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>找不到軍用指南。正在停用重複製作。</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
     <value>此變更是為了恢復重複製作模式最初的行為。如果你不在意材料配比，請務必啟用「自動選擇材料」。</value>
@@ -143,9 +121,6 @@
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
     <value>Artisan 會在每次製作時自動選擇 NQ/HQ 材料，利用你現有的全部材料，盡可能多地製作。關閉時，Artisan 會沿用你在製作筆記中設定的 NQ/HQ 配比，並在該配比無法滿足時停止。</value>
   </data>
-  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>你沒有製作該配方所需的材料，無法開始重複製作。</value>
-  </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
     <value>你製作出了非 HQ 物品。正在停用重複製作。</value>
   </data>
@@ -154,8 +129,5 @@
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>你取消了製作。正在停用重複製作。</value>
-  </data>
-  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
-    <value>重複製作模式需在製作選單中啟動：選擇配方後，使用 Artisan 在「開始製作」旁新增的製作按鈕。</value>
   </data>
 </root>

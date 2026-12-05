@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>Les paramètres de colonnes ne prendront effet que si vous avez déjà consulté le tableau des ingrédients d'une liste.</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>Consommables</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>Consommables par défaut</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>Par défaut : activer la "Validation par couleur"</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>Par défaut : activer "N'afficher que les fabrications HQ"</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Catégorie"</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Zone de récolte"</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "ID"</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Inventaire"</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Nombre fabricable"</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Restant nécessaire"</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Servants"</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Sources"</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>Par défaut : masquer la colonne "Utilisé pour fabriquer"</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>Délai avant la reprise (secondes)</value>

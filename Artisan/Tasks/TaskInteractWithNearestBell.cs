@@ -91,35 +91,6 @@ internal static class YesAlready
             }
         }
     }
-
-    internal static bool IsEnabled()
-    {
-        if (Version != null)
-        {
-            if (Version < NewVersion)
-            {
-                if (DalamudReflector.TryGetDalamudPlugin("Yes Already", out var pl, false, true))
-                {
-                    return pl.GetStaticFoP("YesAlready.Service", "Configuration").GetFoP<bool>("Enabled");
-                }
-            }
-            else
-            {
-                GetData();
-                if (Data != null)
-                {
-                    return !Data.Contains(Svc.PluginInterface.InternalName);
-                }
-            }
-        }
-
-        return false;
-    }
-
-    internal static bool? WaitForYesAlreadyDisabledTask()
-    {
-        return !IsEnabled();
-    }
 }
 
 internal unsafe static class PlayerWorldHandlers

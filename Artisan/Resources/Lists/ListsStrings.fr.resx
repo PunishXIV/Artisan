@@ -82,9 +82,6 @@
   <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
     <value>Ajuster toutes les sous-fabrications après un changement de quantités</value>
   </data>
-  <data name="AdjustQuantity" xml:space="preserve">
-    <value>Ajuster la quantité</value>
-  </data>
   <data name="AllItemsCopiedFromXToX" xml:space="preserve">
     <value>Tous les objets ont été copiés de {0} vers {1}.</value>
   </data>
@@ -667,9 +664,6 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
   </data>
   <data name="StartAnyway" xml:space="preserve">
     <value>Démarrer quand même</value>
-  </data>
-  <data name="AddThemToTheList" xml:space="preserve">
-    <value>Les ajouter à la liste</value>
   </data>
   <data name="PreflightCraftedHeading" xml:space="preserve">
     <value>Objets fabriqués que la liste ne produit pas</value>

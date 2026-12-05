@@ -20,7 +20,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using System.Threading;
 using System.Threading.Tasks;
 using static ECommons.GenericHelpers;
 using RetainerManager = FFXIVClientStructs.FFXIV.Client.Game.RetainerManager;
@@ -40,7 +39,6 @@ namespace Artisan.IPC
 
         public static TaskManager TM = new TaskManager();
         internal static bool GenericThrottle => EzThrottler.Throttle("RetainerInfoThrottler", 100);
-        internal static void RethrottleGeneric(int num) => EzThrottler.Throttle("RetainerInfoThrottler", num, true);
         internal static void RethrottleGeneric() => EzThrottler.Throttle("RetainerInfoThrottler", 100, true);
 
         public static bool AToolsInstalled
@@ -77,8 +75,6 @@ namespace Artisan.IPC
         private static int firstFoundQuantity = 0;
 
         public static bool CacheBuilt = ATools ? false : true;
-        public static CancellationTokenSource CTSource = new();
-        public static readonly object _lockObj = new();
 
         internal static void Init()
         {

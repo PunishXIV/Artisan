@@ -1,5 +1,4 @@
-﻿using ECommons.DalamudServices;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
 using Skills = Artisan.RawInformation.Character.Skills;
@@ -10,8 +9,6 @@ namespace Artisan.CraftingLogic.Solvers
     {
         /// <summary>The name other plugins know this solver by over IPC, whatever language the UI is in.</summary>
         public const string EnglishName = "Standard Recipe Solver";
-
-        public string MouseoverDescription { get; set; } = "This is the normal recipe solver.";
 
         public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
         {
@@ -101,7 +98,6 @@ namespace Artisan.CraftingLogic.Solvers
             // Rapid(500/50, 0)?
             // Intensive(400, 6) > Groundwork(300, 18) > Focused(200, 5) > Prudent(180, 18) > Careful(150, 7) > Groundwork(150, 18) > Basic(120, 0)
 
-            var remainingProgress = craft.CraftProgress - step.Progress;
             if (CalculateNewProgress(craft, step, Skills.BasicSynthesis) >= craft.CraftProgress)
             {
                 return Skills.BasicSynthesis;
@@ -335,23 +331,6 @@ namespace Artisan.CraftingLogic.Solvers
             return wantMoreQuality;
         }
 
-        private bool ShouldMend(CraftState craft, StepState step, bool goingForQuality)
-        {
-            var synthOption = BestSynthesis(craft, step);
-            var touchOption = HighestLevelTouch(craft, step);
-
-            if (goingForQuality && _qualityStarted)
-            {
-                if (WillActFail(craft, step, touchOption)) return true;
-            }
-            else
-            {
-                if (WillActFail(craft, step, synthOption)) return true;
-            }
-
-            return false;
-        }
-
         private static int GetComboDurability(CraftState craft, StepState step, params Skills[] comboskills)
         {
             int output = step.Durability;
@@ -366,42 +345,6 @@ namespace Artisan.CraftingLogic.Solvers
             }
 
             return output;
-        }
-        private static bool CanCompleteTouchCombo(CraftState craft, StepState step)
-        {
-            int wasteStacks = step.WasteNotLeft;
-            var innoStacks = step.InnovationLeft;
-
-            if (craft.StatLevel < Simulator.MinLevel(Skills.StandardTouch))
-            {
-                return step.Durability > Simulator.GetDurabilityCost(step, Skills.BasicTouch);
-            }
-            else if (craft.StatLevel < Simulator.MinLevel(Skills.AdvancedTouch))
-            {
-                if (step.PrevComboAction == Skills.BasicTouch) return true; //Assume started
-                if (step.RemainingCP < 36 || innoStacks < 2) return false;
-
-                var copyofDura = step.Durability;
-                for (int i = 1; i == 2; i++)
-                {
-                    copyofDura = wasteStacks > 0 ? copyofDura - 5 : copyofDura - 10;
-                    wasteStacks--;
-                }
-                return copyofDura > 0;
-            }
-            else
-            {
-                if (step.PrevComboAction is Skills.BasicTouch or Skills.StandardTouch) return true; //Assume started
-                if (step.RemainingCP < 54 || innoStacks < 3) return false;
-
-                var copyofDura = step.Durability;
-                for (int i = 1; i == 3; i++)
-                {
-                    copyofDura = wasteStacks > 0 ? copyofDura - 5 : copyofDura - 10;
-                    wasteStacks--;
-                }
-                return copyofDura > 0;
-            }
         }
 
         public static int CalculateNewProgress(CraftState craft, StepState step, Skills action) => step.FinalAppraisalLeft > 0 ? Math.Min(step.Progress + Simulator.CalculateProgress(craft, step, action), craft.CraftProgress - 1) : step.Progress + Simulator.CalculateProgress(craft, step, action);
@@ -422,7 +365,6 @@ namespace Artisan.CraftingLogic.Solvers
 
         public static Skills HighestLevelTouch(CraftState craft, StepState step)
         {
-            bool wasteNots = step.WasteNotLeft > 0;
 
             if (Simulator.CanUseAction(craft, step, Skills.AdvancedTouch) && step.PrevComboAction == Skills.Observe) return Skills.AdvancedTouch;
             if (Simulator.CanUseAction(craft, step, Skills.PreciseTouch) && Simulator.CanUseAction(craft, step, Skills.PreciseTouch)) return Skills.PreciseTouch;
@@ -434,17 +376,6 @@ namespace Artisan.CraftingLogic.Solvers
             if (Simulator.CanUseAction(craft, step, Skills.BasicTouch)) return Skills.BasicTouch;
             if (Simulator.CanUseAction(craft, step, Skills.DaringTouch)) return Skills.DaringTouch;
             if (Simulator.CanUseAction(craft, step, Skills.HastyTouch)) return Skills.HastyTouch;
-
-            return Skills.None;
-        }
-
-        public static Skills HighestLevelSynth(CraftState craft, StepState step)
-        {
-            if (Simulator.CanUseAction(craft, step, Skills.IntensiveSynthesis)) return Skills.IntensiveSynthesis;
-            if (Simulator.CanUseAction(craft, step, Skills.Groundwork) && step.Durability > 20) return Skills.Groundwork;
-            if (Simulator.CanUseAction(craft, step, Skills.PrudentSynthesis)) return Skills.PrudentSynthesis;
-            if (Simulator.CanUseAction(craft, step, Skills.CarefulSynthesis)) return Skills.CarefulSynthesis;
-            if (Simulator.CanUseAction(craft, step, Skills.BasicSynthesis)) return Skills.BasicSynthesis;
 
             return Skills.None;
         }

@@ -1,6 +1,4 @@
 ﻿using Artisan.CraftingLists;
-using ECommons.DalamudServices;
-using SharpDX.DirectWrite;
 using System.Collections.Generic;
 using System.Linq;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
@@ -10,7 +8,6 @@ namespace Artisan.CraftingLogic.Solvers;
 
 public class MacroSolverDefinition : ISolverDefinition
 {
-    public string MouseoverDescription { get; set; } = "This is the equivalent of an in-game macro, with less restrictions.";
 
     public IEnumerable<ISolverDefinition.Desc> Flavours(CraftState craft)
     {

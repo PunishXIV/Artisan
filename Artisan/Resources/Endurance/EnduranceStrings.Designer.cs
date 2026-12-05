@@ -142,15 +142,6 @@ namespace Artisan.Resources.Endurance {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Food not found. Disabling Endurance..
-        /// </summary>
-        internal static string FoodNotFoundDisablingEndurance {
-            get {
-                return ResourceManager.GetString("FoodNotFoundDisablingEndurance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to I have been receiving quite a number of messages regarding &quot;buggy&quot; Endurance mode not setting ingredients anymore. As of the previous update, the old functionality of Endurance has been moved to a new setting..
         /// </summary>
         internal static string IHaveBeenReceivingQuiteANumber {
@@ -160,30 +151,11 @@ namespace Artisan.Resources.Endurance {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to In order to begin Endurance Mode crafting you should first select the recipe in the crafting menu.
-        ///Endurance Mode will automatically repeat the selected recipe similar to Auto-Craft but will factor in food/medicine buffs before doing so..
-        /// </summary>
-        internal static string InOrderToBeginEnduranceModeCrafting {
-            get {
-                return ResourceManager.GetString("InOrderToBeginEnduranceModeCrafting", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to List has been paused due to being unable to repair..
         /// </summary>
         internal static string ListHasBeenPausedDueToBeing {
             get {
                 return ResourceManager.GetString("ListHasBeenPausedDueToBeing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Manual not found. Disabling Endurance..
-        /// </summary>
-        internal static string ManualNotFoundDisablingEndurance {
-            get {
-                return ResourceManager.GetString("ManualNotFoundDisablingEndurance", resourceCulture);
             }
         }
         
@@ -206,15 +178,6 @@ namespace Artisan.Resources.Endurance {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No recipe selected.
-        /// </summary>
-        internal static string NoRecipeSelected {
-            get {
-                return ResourceManager.GetString("NoRecipeSelected", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Number of Times:.
         /// </summary>
         internal static string NumberOfTimes {
@@ -233,15 +196,6 @@ namespace Artisan.Resources.Endurance {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Potion not found. Disabling Endurance..
-        /// </summary>
-        internal static string PotionNotFoundDisablingEndurance {
-            get {
-                return ResourceManager.GetString("PotionNotFoundDisablingEndurance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Processing list....
         /// </summary>
         internal static string ProcessingList {
@@ -251,29 +205,11 @@ namespace Artisan.Resources.Endurance {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recipe: {0} {1}.
-        /// </summary>
-        internal static string RecipeNameAndJob {
-            get {
-                return ResourceManager.GetString("RecipeNameAndJob", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Something has gone wrong whilst another plugin tried to control Artisan. Disabling Endurance..
         /// </summary>
         internal static string SomethingHasGoneWrongWhilstAnotherPlugin {
             get {
                 return ResourceManager.GetString("SomethingHasGoneWrongWhilstAnotherPlugin", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Squadron Manual not found. Disabling Endurance..
-        /// </summary>
-        internal static string SquadronManualNotFoundDisablingEndurance {
-            get {
-                return ResourceManager.GetString("SquadronManualNotFoundDisablingEndurance", resourceCulture);
             }
         }
         
@@ -314,15 +250,6 @@ namespace Artisan.Resources.Endurance {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to You cannot start Endurance as you do not possess ingredients to craft this recipe..
-        /// </summary>
-        internal static string YouCannotStartEnduranceAsYouDo {
-            get {
-                return ResourceManager.GetString("YouCannotStartEnduranceAsYouDo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to You crafted a non-HQ item. Disabling Endurance..
         /// </summary>
         internal static string YouCraftedANonHQItemDisabling {
@@ -346,15 +273,6 @@ namespace Artisan.Resources.Endurance {
         internal static string YouveCancelledACraftDisablingEndurance {
             get {
                 return ResourceManager.GetString("YouveCancelledACraftDisablingEndurance", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Endurance is started from the crafting log: select a recipe there and use the Craft button Artisan adds beside Synthesize..
-        /// </summary>
-        internal static string StartEnduranceFromCraftingLog {
-            get {
-                return ResourceManager.GetString("StartEnduranceFromCraftingLog", resourceCulture);
             }
         }
     }

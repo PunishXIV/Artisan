@@ -82,9 +82,6 @@
   <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
     <value>数量変更後にすべての中間素材を調整する</value>
   </data>
-  <data name="AdjustQuantity" xml:space="preserve">
-    <value>数量を調整</value>
-  </data>
   <data name="AllItemsCopiedFromXToX" xml:space="preserve">
     <value>{0} から {1} にすべてのアイテムをコピーしました。</value>
   </data>
@@ -667,9 +664,6 @@
   </data>
   <data name="StartAnyway" xml:space="preserve">
     <value>このまま開始</value>
-  </data>
-  <data name="AddThemToTheList" xml:space="preserve">
-    <value>リストに追加</value>
   </data>
   <data name="PreflightCraftedHeading" xml:space="preserve">
     <value>リストで作られない製作品</value>

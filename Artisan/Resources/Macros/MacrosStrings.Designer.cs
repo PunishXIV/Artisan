@@ -331,15 +331,6 @@ namespace Artisan.Resources.Macros {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Insert New Action ({0}).
-        /// </summary>
-        internal static string InsertNewActionX {
-            get {
-                return ResourceManager.GetString("InsertNewActionX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Instead of skipping replace with:.
         /// </summary>
         internal static string InsteadOfSkippingReplaceWith {
@@ -601,15 +592,6 @@ namespace Artisan.Resources.Macros {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Selected Macro: {0}.
-        /// </summary>
-        internal static string SelectedMacroX {
-            get {
-                return ResourceManager.GetString("SelectedMacroX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Assumes the Normal condition throughout and that every action succeeds, using your current gear for that job..
         /// </summary>
         internal static string SimAssumes {
@@ -831,15 +813,6 @@ namespace Artisan.Resources.Macros {
         internal static string UsesARecommendationFromTheAppropriateDefault {
             get {
                 return ResourceManager.GetString("UsesARecommendationFromTheAppropriateDefault", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} (CP Cost: {1}) (ID: {2}).
-        /// </summary>
-        internal static string XCPCostXIDX {
-            get {
-                return ResourceManager.GetString("XCPCostXIDX", resourceCulture);
             }
         }
         

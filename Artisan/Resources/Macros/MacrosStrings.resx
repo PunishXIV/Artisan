@@ -115,9 +115,6 @@
   <data name="InsertNewActionSameAsPreviousX" xml:space="preserve">
     <value>Insert New Action - Same As Previous ({0})</value>
   </data>
-  <data name="InsertNewActionX" xml:space="preserve">
-    <value>Insert New Action ({0})</value>
-  </data>
   <data name="InsteadOfSkippingReplaceWith" xml:space="preserve">
     <value>Instead of skipping replace with:</value>
   </data>
@@ -196,9 +193,6 @@
   <data name="SelectedActionX" xml:space="preserve">
     <value>Selected Action: {0}</value>
   </data>
-  <data name="SelectedMacroX" xml:space="preserve">
-    <value>Selected Macro: {0}</value>
-  </data>
   <data name="SimilarToTheOtherTouchComboThis" xml:space="preserve">
     <value>Similar to the other touch combo, this will alternate between Basic Touch &amp; Refined Touch depending on the previous action used.</value>
   </data>
@@ -249,9 +243,6 @@
   </data>
   <data name="UsesARecommendationFromTheAppropriateDefault" xml:space="preserve">
     <value>Uses a recommendation from the appropriate default solver, i.e Standard Recipe Solver for regular recipes, Expert Recipe Solver for expert recipes.</value>
-  </data>
-  <data name="XCPCostXIDX" xml:space="preserve">
-    <value>{0} (CP Cost: {1}) (ID: {2})</value>
   </data>
   <data name="XHasBeenSaved" xml:space="preserve">
     <value>{0} has been saved.</value>

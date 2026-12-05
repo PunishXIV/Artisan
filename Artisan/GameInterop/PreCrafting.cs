@@ -61,7 +61,7 @@ public unsafe static class PreCrafting
                 _cosmicCallback?.Enable();
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 ReloadedShitItself = true;
                 Svc.Framework.RunOnTick(() => DuoLog.Error(CraftingStrings.ArtisanHasFailedToInitialiseAMemory), TimeSpan.FromSeconds(3));

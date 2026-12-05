@@ -650,18 +650,6 @@ public static unsafe class Crafting
         }
     }
 
-    private unsafe static int CarefulObservationCharges()
-    {
-        try
-        {
-            return (int)ActionManager.Instance()->GetCurrentCharges(100395);
-        }
-        catch
-        {
-            return 0;
-        }
-    }
-
     private static StepState BuildStepState(AddonSynthesis* synthWindow, StepState? predictedStep, CraftState craft)
     {
         var ret = new StepState();

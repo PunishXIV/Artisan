@@ -94,17 +94,8 @@
   <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
     <value>無法製作 {0}：職業不符，需要 {1}</value>
   </data>
-  <data name="CraftAllX" xml:space="preserve">
-    <value>全部製作（{0}）</value>
-  </data>
   <data name="CraftingListCreated" xml:space="preserve">
     <value>已建立製作清單</value>
-  </data>
-  <data name="CraftX" xml:space="preserve">
-    <value>製作 {0}</value>
-  </data>
-  <data name="CraftXTimes" xml:space="preserve">
-    <value>製作 X 次：</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
     <value>停用重複製作</value>
@@ -147,9 +138,6 @@
   </data>
   <data name="FetchRecommendation" xml:space="preserve">
     <value>取得推薦</value>
-  </data>
-  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
-    <value>使用 Artisan 期間，「Improved Crafting Log」Tweak 處於停用狀態。</value>
   </data>
   <data name="ListIDDoesNotExist" xml:space="preserve">
     <value>清單 ID 不存在。</value>
@@ -229,9 +217,6 @@
   <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
     <value>Raphael 正在生成，請稍候...</value>
   </data>
-  <data name="RemainingCraftsX" xml:space="preserve">
-    <value>剩餘製作次數：{0}</value>
-  </data>
   <data name="RetainerRestockAbortedX" xml:space="preserve">
     <value>僱員補貨已中止：{0}</value>
   </data>
@@ -243,9 +228,6 @@
   </data>
   <data name="SetDelayMs" xml:space="preserve">
     <value>設定延遲（毫秒）</value>
-  </data>
-  <data name="SimulatedStartingQuality" xml:space="preserve">
-    <value>模擬初期品質</value>
   </data>
   <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
     <value>配方不知為何為 null。請在 Discord 上回報此問題。</value>
@@ -305,9 +287,6 @@
   </data>
   <data name="UseAfterThisManySteps" xml:space="preserve">
     <value>在經過以下步數後使用：</value>
-  </data>
-  <data name="UseX" xml:space="preserve">
-    <value>使用 {0}</value>
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>警告：你啟用了 SimpleTweak 的「Auto Focus Recipe Search」。它與 Artisan 嚴重不相容，建議將其停用。</value>

@@ -94,17 +94,8 @@
   <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
     <value>{0} 제작 불가: 클래스가 맞지 않습니다. {1} 필요</value>
   </data>
-  <data name="CraftAllX" xml:space="preserve">
-    <value>모두 제작 ({0})</value>
-  </data>
   <data name="CraftingListCreated" xml:space="preserve">
     <value>제작 목록이 생성되었습니다</value>
-  </data>
-  <data name="CraftX" xml:space="preserve">
-    <value>{0}개 제작</value>
-  </data>
-  <data name="CraftXTimes" xml:space="preserve">
-    <value>X회 제작:</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
     <value>반복 제작 끄기</value>
@@ -147,9 +138,6 @@
   </data>
   <data name="FetchRecommendation" xml:space="preserve">
     <value>추천 가져오기</value>
-  </data>
-  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
-    <value>Artisan 사용 중에는 'Improved Crafting Log' Tweak이 비활성화됩니다.</value>
   </data>
   <data name="ListIDDoesNotExist" xml:space="preserve">
     <value>목록 ID가 존재하지 않습니다.</value>
@@ -229,9 +217,6 @@
   <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
     <value>Raphael이 생성 중입니다. 잠시 기다려 주세요...</value>
   </data>
-  <data name="RemainingCraftsX" xml:space="preserve">
-    <value>남은 제작 횟수: {0}</value>
-  </data>
   <data name="RetainerRestockAbortedX" xml:space="preserve">
     <value>집사 보충이 중단되었습니다: {0}</value>
   </data>
@@ -243,9 +228,6 @@
   </data>
   <data name="SetDelayMs" xml:space="preserve">
     <value>지연 시간 설정 (ms)</value>
-  </data>
-  <data name="SimulatedStartingQuality" xml:space="preserve">
-    <value>시뮬레이션 초기 품질</value>
   </data>
   <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
     <value>어째서인지 레시피가 null입니다. Discord에 제보해 주세요.</value>
@@ -305,9 +287,6 @@ Raphael 솔버의 사용 방식을 바꾸려면 설정 &gt; Raphael 솔버 설�
   </data>
   <data name="UseAfterThisManySteps" xml:space="preserve">
     <value>다음 단계 수가 지난 뒤 사용:</value>
-  </data>
-  <data name="UseX" xml:space="preserve">
-    <value>{0} 사용</value>
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>경고: SimpleTweak의 'Auto Focus Recipe Search'가 켜져 있습니다. Artisan과 호환성이 매우 나쁘므로 끄는 것을 권장합니다.</value>

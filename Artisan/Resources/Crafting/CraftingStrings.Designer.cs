@@ -169,38 +169,11 @@ namespace Artisan.Resources.Crafting {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Craft All ({0}).
-        /// </summary>
-        internal static string CraftAllX {
-            get {
-                return ResourceManager.GetString("CraftAllX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Crafting List Created.
         /// </summary>
         internal static string CraftingListCreated {
             get {
                 return ResourceManager.GetString("CraftingListCreated", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Craft {0}.
-        /// </summary>
-        internal static string CraftX {
-            get {
-                return ResourceManager.GetString("CraftX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Craft X Times:.
-        /// </summary>
-        internal static string CraftXTimes {
-            get {
-                return ResourceManager.GetString("CraftXTimes", resourceCulture);
             }
         }
         
@@ -327,15 +300,6 @@ namespace Artisan.Resources.Crafting {
         internal static string FetchRecommendation {
             get {
                 return ResourceManager.GetString("FetchRecommendation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Improved Crafting Log Tweak is disabled whilst using Artisan..
-        /// </summary>
-        internal static string ImprovedCraftingLogTweakIsDisabledWhilst {
-            get {
-                return ResourceManager.GetString("ImprovedCraftingLogTweakIsDisabledWhilst", resourceCulture);
             }
         }
         
@@ -568,15 +532,6 @@ namespace Artisan.Resources.Crafting {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remaining Crafts: {0}.
-        /// </summary>
-        internal static string RemainingCraftsX {
-            get {
-                return ResourceManager.GetString("RemainingCraftsX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Retainer restock aborted: {0}.
         /// </summary>
         internal static string RetainerRestockAbortedX {
@@ -609,15 +564,6 @@ namespace Artisan.Resources.Crafting {
         internal static string SetDelayMs {
             get {
                 return ResourceManager.GetString("SetDelayMs", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Simulated Starting Quality.
-        /// </summary>
-        internal static string SimulatedStartingQuality {
-            get {
-                return ResourceManager.GetString("SimulatedStartingQuality", resourceCulture);
             }
         }
         
@@ -785,15 +731,6 @@ namespace Artisan.Resources.Crafting {
         internal static string UseAfterThisManySteps {
             get {
                 return ResourceManager.GetString("UseAfterThisManySteps", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Use {0}.
-        /// </summary>
-        internal static string UseX {
-            get {
-                return ResourceManager.GetString("UseX", resourceCulture);
             }
         }
         

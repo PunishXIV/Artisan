@@ -58,9 +58,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <data name="Add" xml:space="preserve">
-    <value>新增</value>
-  </data>
   <data name="AddOrEditExpertSolverProfiles" xml:space="preserve">
     <value>新增或編輯專家求解器設定檔</value>
   </data>
@@ -111,9 +108,6 @@
   </data>
   <data name="ConsumablesWillNotBeUsedDueTo" xml:space="preserve">
     <value>由於等級差設定，將不會使用消耗品。</value>
-  </data>
-  <data name="Delete" xml:space="preserve">
-    <value>刪除</value>
   </data>
   <data name="Disable" xml:space="preserve">
     <value>停用</value>

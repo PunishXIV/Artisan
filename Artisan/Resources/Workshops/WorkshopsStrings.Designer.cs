@@ -124,24 +124,6 @@ namespace Artisan.Resources.Workshops {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to In this tab, you can browse all the FC Workshop projects in the game. It is broken into 3 main sections. The first is an overview of the full project. The second breaks down each of the parts. The last is each of the phases. In each section, you can click a button to create a crafting list with all you need to craft that particular section..
-        /// </summary>
-        internal static string InThisTabYouCanBrowseAll {
-            get {
-                return ResourceManager.GetString("InThisTabYouCanBrowseAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Item.
-        /// </summary>
-        internal static string Item {
-            get {
-                return ResourceManager.GetString("Item", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Number of parts:.
         /// </summary>
         internal static string NumberOfParts {
@@ -165,51 +147,6 @@ namespace Artisan.Resources.Workshops {
         internal static string NumberOfTimes2 {
             get {
                 return ResourceManager.GetString("NumberOfTimes2", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Part Type:.
-        /// </summary>
-        internal static string PartType {
-            get {
-                return ResourceManager.GetString("PartType", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Project Information.
-        /// </summary>
-        internal static string ProjectInformation {
-            get {
-                return ResourceManager.GetString("ProjectInformation", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Project Parts.
-        /// </summary>
-        internal static string ProjectParts {
-            get {
-                return ResourceManager.GetString("ProjectParts", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Project Phases.
-        /// </summary>
-        internal static string ProjectPhases {
-            get {
-                return ResourceManager.GetString("ProjectPhases", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Selected project:.
-        /// </summary>
-        internal static string SelectedProject {
-            get {
-                return ResourceManager.GetString("SelectedProject", resourceCulture);
             }
         }
         

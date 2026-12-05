@@ -85,21 +85,11 @@
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>완료 후 제작 자세 해제</value>
   </data>
-  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>음식을 찾을 수 없습니다. 반복 제작을 끕니다.</value>
-  </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
     <value>반복 제작 모드가 더 이상 재료를 설정하지 않는 '버그'가 있다는 메시지를 꽤 많이 받았습니다. 지난 업데이트부터 반복 제작의 기존 기능은 새 설정으로 옮겨졌습니다.</value>
   </data>
-  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>반복 제작 모드로 제작을 시작하려면 먼저 제작 메뉴에서 레시피를 선택해야 합니다.
-반복 제작 모드는 자동 제작처럼 선택한 레시피를 자동으로 반복하지만, 그 전에 음식/약품 버프를 고려합니다.</value>
-  </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>수리할 수 없어 목록을 일시 정지했습니다.</value>
-  </data>
-  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>지침서를 찾을 수 없습니다. 반복 제작을 끕니다.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>재료 자동 선택</value>
@@ -107,29 +97,17 @@
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>반복 제작 모드에 레시피가 설정되지 않았습니다. 반복 제작 모드를 끕니다.</value>
   </data>
-  <data name="NoRecipeSelected" xml:space="preserve">
-    <value>선택한 레시피 없음</value>
-  </data>
   <data name="NumberOfTimes" xml:space="preserve">
     <value>횟수:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
     <value>시작하기 전에 '재료 자동 선택'을 켜거나 제작 수첩에서 재료를 설정해 주세요.</value>
   </data>
-  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>약품을 찾을 수 없습니다. 반복 제작을 끕니다.</value>
-  </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>목록 처리 중...</value>
   </data>
-  <data name="RecipeNameAndJob" xml:space="preserve">
-    <value>레시피: {0} {1}</value>
-  </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
     <value>다른 플러그인이 Artisan을 제어하려는 중에 문제가 발생했습니다. 반복 제작을 끕니다.</value>
-  </data>
-  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>군용 지침서를 찾을 수 없습니다. 반복 제작을 끕니다.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
     <value>이 변경은 반복 제작 모드의 원래 동작을 되살리기 위한 것입니다. 재료 비율에 신경 쓰지 않는다면 '재료 자동 선택'을 꼭 켜 주세요.</value>
@@ -143,9 +121,6 @@
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
     <value>제작할 때마다 Artisan이 NQ/HQ 재료를 직접 선택하며, 보유한 재료를 모두 활용해 최대한 많이 제작합니다. 끄면 제작 수첩에서 설정한 NQ/HQ 조합을 그대로 유지하고, 그 조합으로 더 이상 제작할 수 없으면 중지합니다.</value>
   </data>
-  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>이 레시피를 제작할 재료가 없어 반복 제작을 시작할 수 없습니다.</value>
-  </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
     <value>HQ가 아닌 아이템을 제작했습니다. 반복 제작을 끕니다.</value>
   </data>
@@ -154,8 +129,5 @@
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>제작을 취소했습니다. 반복 제작을 끕니다.</value>
-  </data>
-  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
-    <value>반복 제작 모드는 제작 메뉴에서 시작합니다. 레시피를 선택한 뒤 Artisan이 제작 시작 버튼 옆에 추가한 제작 버튼을 사용하세요.</value>
   </data>
 </root>

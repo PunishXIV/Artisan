@@ -85,21 +85,11 @@
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>Herstellungshaltung nach Abschluss verlassen</value>
   </data>
-  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Gericht nicht gefunden. Serienherstellung wird deaktiviert.</value>
-  </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
     <value>Ich habe ziemlich viele Nachrichten über einen "fehlerhaften" Serienherstellungsmodus erhalten, der keine Zutaten mehr festlegt. Seit dem letzten Update wurde das alte Verhalten der Serienherstellung in eine neue Einstellung verschoben.</value>
   </data>
-  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>Um die Herstellung im Serienherstellungsmodus zu beginnen, solltest du zuerst das Rezept im Herstellungsmenü auswählen.
-Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähnlich wie die automatische Herstellung, berücksichtigt dabei aber vorher Gericht- und Arznei-Buffs.</value>
-  </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>Die Liste wurde pausiert, da keine Reparatur möglich war.</value>
-  </data>
-  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Leitfaden nicht gefunden. Serienherstellung wird deaktiviert.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>Zutaten automatisch auswählen</value>
@@ -107,29 +97,17 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>Für den Serienherstellungsmodus wurde kein Rezept festgelegt. Der Serienherstellungsmodus wird deaktiviert.</value>
   </data>
-  <data name="NoRecipeSelected" xml:space="preserve">
-    <value>Kein Rezept ausgewählt</value>
-  </data>
   <data name="NumberOfTimes" xml:space="preserve">
     <value>Anzahl:</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
     <value>Bitte aktiviere "Zutaten automatisch auswählen" oder lege vor dem Start deine Zutaten im Handwerker-Notizbuch fest.</value>
   </data>
-  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Arznei nicht gefunden. Serienherstellung wird deaktiviert.</value>
-  </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>Liste wird verarbeitet...</value>
   </data>
-  <data name="RecipeNameAndJob" xml:space="preserve">
-    <value>Rezept: {0} {1}</value>
-  </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
     <value>Etwas ist schiefgelaufen, als ein anderes Plugin versucht hat, Artisan zu steuern. Serienherstellung wird deaktiviert.</value>
-  </data>
-  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Staffel-Leitfaden nicht gefunden. Serienherstellung wird deaktiviert.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
     <value>Diese Änderung wurde vorgenommen, um das ganz ursprüngliche Verhalten des Serienherstellungsmodus wiederherzustellen. Wenn dir dein Zutatenverhältnis egal ist, aktiviere bitte "Zutaten automatisch auswählen".</value>
@@ -143,9 +121,6 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
     <value>Artisan wählt für jede Herstellung die NQ-/HQ-Zutaten aus und nutzt dabei alles, was du hast, damit möglichst viele Herstellungen möglich sind. Wenn deaktiviert, behält Artisan die NQ-/HQ-Aufteilung bei, die du im Handwerker-Notizbuch festgelegt hast, und stoppt, sobald sie nicht mehr erfüllt werden kann.</value>
   </data>
-  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>Du kannst Serienherstellung nicht starten, da du nicht die Zutaten für dieses Rezept besitzt.</value>
-  </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
     <value>Du hast einen Nicht-HQ-Gegenstand hergestellt. Serienherstellung wird deaktiviert.</value>
   </data>
@@ -154,8 +129,5 @@ Der Serienherstellungsmodus wiederholt das ausgewählte Rezept automatisch, ähn
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>Du hast eine Herstellung abgebrochen. Serienherstellung wird deaktiviert.</value>
-  </data>
-  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
-    <value>Der Serienherstellungsmodus wird im Herstellungsmenü gestartet: Wähle dort ein Rezept und nutze die Herstellen-Schaltfläche, die Artisan neben „Synthese“ hinzufügt.</value>
   </data>
 </root>

@@ -305,17 +305,7 @@ namespace Artisan.CraftingLists
                 }
             }
 
-            foreach (var quest in QuestList.Quests)
-            {
-                recipes.RemoveAll(x => x.RowId == quest.Value.CRP);
-                recipes.RemoveAll(x => x.RowId == quest.Value.BSM);
-                recipes.RemoveAll(x => x.RowId == quest.Value.ARM);
-                recipes.RemoveAll(x => x.RowId == quest.Value.GSM);
-                recipes.RemoveAll(x => x.RowId == quest.Value.LTW);
-                recipes.RemoveAll(x => x.RowId == quest.Value.WVR);
-                recipes.RemoveAll(x => x.RowId == quest.Value.ALC);
-                recipes.RemoveAll(x => x.RowId == quest.Value.CUL);
-            }
+            recipes.RemoveAll(x => QuestList.IsQuestRecipe(x.RowId));
 
 
             recipes.RemoveAll(x => x.RecipeLevelTable.Value.ClassJobLevel < minLevel);

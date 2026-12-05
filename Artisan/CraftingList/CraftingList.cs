@@ -2,12 +2,10 @@
 using Artisan.GameInterop;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
-using Artisan.UI;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Text.SeStringHandling;
 using Dalamud.Game.Text.SeStringHandling.Payloads;
 using ECommons;
-using ECommons.Automation;
 using ECommons.Automation.LegacyTaskManager;
 using ECommons.Automation.UIInput;
 using ECommons.DalamudServices;
@@ -23,7 +21,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json;
-using System.Text.Json.Serialization.Metadata;
 using static Artisan.UI.ListEditor;
 using static ECommons.GenericHelpers;
 

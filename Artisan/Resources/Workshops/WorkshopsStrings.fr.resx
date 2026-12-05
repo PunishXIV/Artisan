@@ -79,12 +79,6 @@
   <data name="CreatingListPleaseWait" xml:space="preserve">
     <value>Création de la liste. Veuillez patienter.</value>
   </data>
-  <data name="InThisTabYouCanBrowseAll" xml:space="preserve">
-    <value>Dans cet onglet, vous pouvez parcourir tous les projets d'atelier de compagnie du jeu. Il est divisé en 3 sections principales. La première est un aperçu du projet complet. La deuxième détaille chacune des pièces. La dernière présente chacune des phases. Dans chaque section, vous pouvez cliquer sur un bouton pour créer une liste de fabrication contenant tout ce qu'il vous faut fabriquer pour cette section.</value>
-  </data>
-  <data name="Item" xml:space="preserve">
-    <value>Objet</value>
-  </data>
   <data name="NumberOfParts" xml:space="preserve">
     <value>Nombre de pièces :</value>
   </data>
@@ -93,21 +87,6 @@
   </data>
   <data name="NumberOfTimes2" xml:space="preserve">
     <value>Nombre de fois</value>
-  </data>
-  <data name="PartType" xml:space="preserve">
-    <value>Type de pièce :</value>
-  </data>
-  <data name="ProjectInformation" xml:space="preserve">
-    <value>Informations sur le projet</value>
-  </data>
-  <data name="ProjectParts" xml:space="preserve">
-    <value>Pièces du projet</value>
-  </data>
-  <data name="ProjectPhases" xml:space="preserve">
-    <value>Phases du projet</value>
-  </data>
-  <data name="SelectedProject" xml:space="preserve">
-    <value>Projet sélectionné :</value>
   </data>
   <data name="SetQuantity" xml:space="preserve">
     <value>Quantité par lot</value>

@@ -1,7 +1,6 @@
 ﻿using Artisan.CraftingLists;
 using Artisan.RawInformation;
 using ECommons.DalamudServices;
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;

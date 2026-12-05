@@ -94,47 +94,14 @@
   <data name="CGood" xml:space="preserve">
     <value>[c!Good]</value>
   </data>
-  <data name="ColumnSettingsWillOnlyTakeEffectIf" xml:space="preserve">
-    <value>Spalteneinstellungen werden nur wirksam, wenn du die Zutatentabelle einer Liste bereits angesehen hast.</value>
-  </data>
   <data name="Consumables" xml:space="preserve">
     <value>Verbrauchsgegenstände</value>
   </data>
   <data name="DefaultConsumables" xml:space="preserve">
     <value>Standard-Verbrauchsgegenstände</value>
   </data>
-  <data name="DefaultEnableColourValidation" xml:space="preserve">
-    <value>Standard: "Farbvalidierung" aktivieren</value>
-  </data>
   <data name="DefaultEnableOnlyShowHQCrafts" xml:space="preserve">
     <value>Standard: "Nur HQ-Herstellungen anzeigen" aktivieren</value>
-  </data>
-  <data name="DefaultHideCategoryColumn" xml:space="preserve">
-    <value>Standard: Spalte "Kategorie" ausblenden</value>
-  </data>
-  <data name="DefaultHideGatheredZoneColumn" xml:space="preserve">
-    <value>Standard: Spalte "Sammelgebiet" ausblenden</value>
-  </data>
-  <data name="DefaultHideIDColumn" xml:space="preserve">
-    <value>Standard: Spalte "ID" ausblenden</value>
-  </data>
-  <data name="DefaultHideInventoryColumn" xml:space="preserve">
-    <value>Standard: Spalte "Inventar" ausblenden</value>
-  </data>
-  <data name="DefaultHideNumberCraftableColumn" xml:space="preserve">
-    <value>Standard: Spalte "Herstellbare Anzahl" ausblenden</value>
-  </data>
-  <data name="DefaultHideRemainingNeededColumn" xml:space="preserve">
-    <value>Standard: Spalte "Noch benötigt" ausblenden</value>
-  </data>
-  <data name="DefaultHideRetainersColumn" xml:space="preserve">
-    <value>Standard: Spalte "Gehilfen" ausblenden</value>
-  </data>
-  <data name="DefaultHideSourcesColumn" xml:space="preserve">
-    <value>Standard: Spalte "Quellen" ausblenden</value>
-  </data>
-  <data name="DefaultHideUsedToCraftColumn" xml:space="preserve">
-    <value>Standard: Spalte "Verwendet für" ausblenden</value>
   </data>
   <data name="DelayBeforeResumingSeconds" xml:space="preserve">
     <value>Verzögerung vor dem Fortsetzen (Sekunden)</value>

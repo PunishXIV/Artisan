@@ -94,17 +94,8 @@
   <data name="CantCraftXWrongClassXNeeded" xml:space="preserve">
     <value>{0} kann nicht hergestellt werden: falsche Klasse, {1} benötigt</value>
   </data>
-  <data name="CraftAllX" xml:space="preserve">
-    <value>Alle herstellen ({0})</value>
-  </data>
   <data name="CraftingListCreated" xml:space="preserve">
     <value>Herstellungsliste erstellt</value>
-  </data>
-  <data name="CraftX" xml:space="preserve">
-    <value>{0} herstellen</value>
-  </data>
-  <data name="CraftXTimes" xml:space="preserve">
-    <value>X-mal herstellen:</value>
   </data>
   <data name="DisableEndurance" xml:space="preserve">
     <value>Serienherstellung deaktivieren</value>
@@ -147,9 +138,6 @@
   </data>
   <data name="FetchRecommendation" xml:space="preserve">
     <value>Empfehlung abrufen</value>
-  </data>
-  <data name="ImprovedCraftingLogTweakIsDisabledWhilst" xml:space="preserve">
-    <value>Der Tweak "Improved Crafting Log" ist deaktiviert, solange Artisan verwendet wird.</value>
   </data>
   <data name="ListIDDoesNotExist" xml:space="preserve">
     <value>Listen-ID existiert nicht.</value>
@@ -229,9 +217,6 @@ Benötigt: {1}, verfügbar: {2}. Die verfügbare Menge wird entnommen.</value>
   <data name="RaphaelIsGeneratingPleaseWait" xml:space="preserve">
     <value>Raphael generiert. Bitte warten...</value>
   </data>
-  <data name="RemainingCraftsX" xml:space="preserve">
-    <value>Verbleibende Herstellungen: {0}</value>
-  </data>
   <data name="RetainerRestockAbortedX" xml:space="preserve">
     <value>Auffüllen über Gehilfen abgebrochen: {0}</value>
   </data>
@@ -243,9 +228,6 @@ Benötigt: {1}, verfügbar: {2}. Die verfügbare Menge wird entnommen.</value>
   </data>
   <data name="SetDelayMs" xml:space="preserve">
     <value>Verzögerung festlegen (ms)</value>
-  </data>
-  <data name="SimulatedStartingQuality" xml:space="preserve">
-    <value>Simulierte Startqualität</value>
   </data>
   <data name="SomehowRecipeIsNullPleaseReportThis" xml:space="preserve">
     <value>Das Rezept ist aus irgendeinem Grund null. Bitte melde dies auf dem Discord.</value>
@@ -305,9 +287,6 @@ Um die Verwendung durch den Raphael-Solver zu ändern, gehe zu Einstellungen &gt
   </data>
   <data name="UseAfterThisManySteps" xml:space="preserve">
     <value>Nach so vielen Schritten verwenden:</value>
-  </data>
-  <data name="UseX" xml:space="preserve">
-    <value>{0} verwenden</value>
   </data>
   <data name="WarningYouHaveTheAutoFocusRecipe" xml:space="preserve">
     <value>Warnung: Du hast den SimpleTweak "Auto Focus Recipe Search" aktiviert. Dieser ist mit Artisan hochgradig inkompatibel, und es wird empfohlen, ihn zu deaktivieren.</value>

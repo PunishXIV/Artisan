@@ -82,9 +82,6 @@
   <data name="AdjustAllSubCraftsAfterChangingQuantities" xml:space="preserve">
     <value>Adjust all sub-crafts after changing quantities</value>
   </data>
-  <data name="AdjustQuantity" xml:space="preserve">
-    <value>Adjust Quantity</value>
-  </data>
   <data name="AllItemsCopiedFromXToX" xml:space="preserve">
     <value>All items copied from {0} to {1}.</value>
   </data>
@@ -667,9 +664,6 @@ This will also adjust the ingredient table's remaining column and colour validat
   </data>
   <data name="StartAnyway" xml:space="preserve">
     <value>Start anyway</value>
-  </data>
-  <data name="AddThemToTheList" xml:space="preserve">
-    <value>Add them to the list</value>
   </data>
   <data name="PreflightCraftedHeading" xml:space="preserve">
     <value>Crafted items the list doesn't make</value>

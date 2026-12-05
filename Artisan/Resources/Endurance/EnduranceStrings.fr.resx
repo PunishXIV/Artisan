@@ -85,21 +85,11 @@
   <data name="ExitCraftingStanceAfterCompletion" xml:space="preserve">
     <value>Quitter la posture de fabrication une fois terminé</value>
   </data>
-  <data name="FoodNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Repas introuvable. Désactivation de la fabrication répétée.</value>
-  </data>
   <data name="IHaveBeenReceivingQuiteANumber" xml:space="preserve">
     <value>J'ai reçu un bon nombre de messages au sujet d'un mode Fabrication répétée "bogué" qui ne définit plus les ingrédients. Depuis la mise à jour précédente, l'ancien fonctionnement de la fabrication répétée a été déplacé vers un nouveau paramètre.</value>
   </data>
-  <data name="InOrderToBeginEnduranceModeCrafting" xml:space="preserve">
-    <value>Pour commencer à fabriquer en mode Fabrication répétée, vous devez d'abord sélectionner la recette dans le menu de fabrication.
-Le mode Fabrication répétée répète automatiquement la recette sélectionnée, comme la fabrication automatique, mais en tenant compte au préalable des bonus de repas et de médicament.</value>
-  </data>
   <data name="ListHasBeenPausedDueToBeing" xml:space="preserve">
     <value>La liste a été mise en pause car la réparation est impossible.</value>
-  </data>
-  <data name="ManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Manuel introuvable. Désactivation de la fabrication répétée.</value>
   </data>
   <data name="MaxQuantityMode" xml:space="preserve">
     <value>Sélection automatique des ingrédients</value>
@@ -107,29 +97,17 @@ Le mode Fabrication répétée répète automatiquement la recette sélectionné
   <data name="NoRecipeHasBeenSetForEndurance" xml:space="preserve">
     <value>Aucune recette n'a été définie pour le mode Fabrication répétée. Désactivation du mode Fabrication répétée.</value>
   </data>
-  <data name="NoRecipeSelected" xml:space="preserve">
-    <value>Aucune recette sélectionnée</value>
-  </data>
   <data name="NumberOfTimes" xml:space="preserve">
     <value>Nombre de fois :</value>
   </data>
   <data name="PleaseEnableMaxQuantityModeOrSetIngredients" xml:space="preserve">
     <value>Veuillez activer « Sélection automatique des ingrédients » ou définir vos ingrédients dans le carnet d'artisanat avant de commencer.</value>
   </data>
-  <data name="PotionNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Médicament introuvable. Désactivation de la fabrication répétée.</value>
-  </data>
   <data name="ProcessingList" xml:space="preserve">
     <value>Traitement de la liste...</value>
   </data>
-  <data name="RecipeNameAndJob" xml:space="preserve">
-    <value>Recette : {0} {1}</value>
-  </data>
   <data name="SomethingHasGoneWrongWhilstAnotherPlugin" xml:space="preserve">
     <value>Une erreur s'est produite alors qu'un autre plugin tentait de contrôler Artisan. Désactivation de la fabrication répétée.</value>
-  </data>
-  <data name="SquadronManualNotFoundDisablingEndurance" xml:space="preserve">
-    <value>Manuel militaire introuvable. Désactivation de la fabrication répétée.</value>
   </data>
   <data name="ThisChangeWasMadeToBringBack" xml:space="preserve">
     <value>Ce changement a été fait pour rétablir le comportement d'origine du mode Fabrication répétée. Si la répartition de vos ingrédients vous importe peu, veillez à activer « Sélection automatique des ingrédients ».</value>
@@ -143,9 +121,6 @@ Le mode Fabrication répétée répète automatiquement la recette sélectionné
   <data name="WillSetIngredientsForYouToMaximise" xml:space="preserve">
     <value>Artisan choisit les ingrédients NQ/HQ pour chaque fabrication, en utilisant tout ce que vous possédez afin de réaliser le plus de fabrications possible. Si désactivé, Artisan conserve la répartition NQ/HQ définie dans le carnet d'artisanat et s'arrête dès qu'elle ne peut plus être respectée.</value>
   </data>
-  <data name="YouCannotStartEnduranceAsYouDo" xml:space="preserve">
-    <value>Vous ne pouvez pas démarrer la fabrication répétée car vous ne possédez pas les ingrédients pour fabriquer cette recette.</value>
-  </data>
   <data name="YouCraftedANonHQItemDisabling" xml:space="preserve">
     <value>Vous avez fabriqué un objet non HQ. Désactivation de la fabrication répétée.</value>
   </data>
@@ -154,8 +129,5 @@ Le mode Fabrication répétée répète automatiquement la recette sélectionné
   </data>
   <data name="YouveCancelledACraftDisablingEndurance" xml:space="preserve">
     <value>Vous avez annulé une fabrication. Désactivation de la fabrication répétée.</value>
-  </data>
-  <data name="StartEnduranceFromCraftingLog" xml:space="preserve">
-    <value>Le mode Fabrication répétée se lance depuis le menu de fabrication : sélectionnez-y une recette et utilisez le bouton Fabriquer qu'Artisan ajoute à côté de Synthèse.</value>
   </data>
 </root>
