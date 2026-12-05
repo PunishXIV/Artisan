@@ -211,6 +211,12 @@
   <data name="HideActionTooltipsInManualMode" xml:space="preserve">
     <value>手動モードでアクションのツールチップを非表示にする</value>
   </data>
+  <data name="CompactMiniMenu" xml:space="preserve">
+    <value>ミニメニューをコンパクト表示にする</value>
+  </data>
+  <data name="CompactMiniMenuHelp" xml:space="preserve">
+    <value>ミニメニューの幅を狭くします。長い名前は省略され、カーソルを合わせると全体が表示されます。</value>
+  </data>
   <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
     <value>ミニメニューのシミュレーター結果を非表示にする</value>
   </data>

@@ -129,6 +129,9 @@ public class RecipeConfig
     {
         try
         {
+            if (compact)
+                return CompactComboWidth.Scale();
+
             return 32f + 350f; //Bandaid fix for the time being as below might crash
         }
         catch (Exception ex)
@@ -138,11 +141,63 @@ public class RecipeConfig
         }
     }
 
+    /// <summary>How wide the dropdowns are in the mini-menu's compact mode, before scaling.</summary>
+    private const float CompactComboWidth = 170f;
+
+    /// <summary>
+    ///     Set while the mini-menu is being drawn in its compact mode: the dropdowns are narrower, the
+    ///     section headings are left out, and text that would widen the window wraps instead.
+    /// </summary>
+    [NonSerialized]
+    private static bool compact;
+
+    /// <summary>In compact mode a dropdown is often too narrow for what's chosen in it, so hovering shows it in full.</summary>
+    private static void CompactTooltip(string preview)
+    {
+        if (compact && !string.IsNullOrEmpty(preview) && ImGui.IsItemHovered())
+            ImGuiEx.Tooltip(preview);
+    }
+
+    /// <summary>A section heading, left out in compact mode.</summary>
+    private static void SectionLabel(string text)
+    {
+        if (!compact)
+            Widgets.GroupLabel(text);
+    }
+
+    /// <summary>A line of text across the window: centred as it is, or wrapped to the window's width in compact mode so it can't widen it.</summary>
+    private static void CentredOrWrapped(Vector4? colour, string text)
+    {
+        if (compact)
+        {
+            if (colour is { } c) ImGui.PushStyleColor(ImGuiCol.Text, c);
+            ImGui.TextWrapped(text);
+            if (colour is not null) ImGui.PopStyleColor();
+        }
+        else if (colour is { } c)
+            ImGuiEx.TextCentered(c, text);
+        else
+            ImGuiEx.TextCentered(text);
+    }
+
     public bool SolverIsRaph => CurrentSolverType == typeof(RaphaelSolverDefintion).FullName!;
     public bool SolverIsStandard => CurrentSolverType == typeof(StandardSolverDefinition).FullName!;
     public bool SolverIsExpert => CurrentSolverType == typeof(ExpertSolverDefinition).FullName!;
 
-    public bool Draw(uint recipeId)
+    public bool Draw(uint recipeId, bool compactLayout = false)
+    {
+        compact = compactLayout;
+        try
+        {
+            return DrawInner(recipeId);
+        }
+        finally
+        {
+            compact = false;
+        }
+    }
+
+    private bool DrawInner(uint recipeId)
     {
         var recipe = LuminaSheets.RecipeSheet[recipeId];
         DrawRecipeHeader(recipe);
@@ -154,18 +209,19 @@ public class RecipeConfig
             craft.InitialQuality = Simulator.GetStartingQuality(recipe, false, craft.StatLevel);
         var liveStats = Player.ClassJob.RowId == craft.Recipe.CraftType.RowId + 8;
         bool changed = false;
-        Widgets.GroupLabel(SettingsStrings.Consumables);
+        SectionLabel(SettingsStrings.Consumables);
         changed |= DrawFood();
         changed |= DrawPotion();
         changed |= DrawManual();
         changed |= DrawSquadronManual();
-        Widgets.GroupLabel(SolversStrings.Solver.TrimEnd(':', '：', ' '));
+        SectionLabel(SolversStrings.Solver.TrimEnd(':', '：', ' '));
         changed |= DrawSolver(craft, liveStats: liveStats);
         if (P.Config.ExpertSolverConfig.EnableExpertProfiles)
             changed |= DrawExpertProfiles(craft);
         DrawWarnings(craft);
         RaphaelCache.DrawRaphaelDropdown(craft, liveStats);
-        Widgets.GroupLabel(CommonStrings.Simulator);
+        if (!P.Config.HideRecipeWindowSimulator)
+            SectionLabel(CommonStrings.Simulator);
         DrawSimulator(craft);
         return changed;
     }
@@ -190,8 +246,13 @@ public class RecipeConfig
         catch { }
 
         draw.AddText(new Vector2(x, pos.Y + (height - ImGui.GetTextLineHeight()) / 2f), Theme.U32(Theme.Text), name);
-        // Only the name's width counts towards the window's
-        ImGui.Dummy(new Vector2(x - pos.X + ImGui.CalcTextSize(name).X, height));
+        // Only the name's width counts towards the window's; in compact mode not even all of that, so a
+        // long name is cut off at the window's edge and shown in full on hover
+        var nameWidth = x - pos.X + ImGui.CalcTextSize(name).X;
+        var room = compact ? MathF.Min(nameWidth, LabelColumnWidth() + CompactComboWidth.Scale()) : nameWidth;
+        ImGui.Dummy(new Vector2(room, height));
+        if (room < nameWidth)
+            CompactTooltip(name);
 
         var rule = ImGui.GetCursorScreenPos();
         var width = ImGui.GetContentRegionAvail().X;
@@ -246,6 +307,7 @@ public class RecipeConfig
             }
             ImGui.EndCombo();
         }
+        CompactTooltip(FoodName);
         return changed;
     }
 
@@ -294,6 +356,7 @@ public class RecipeConfig
             }
             ImGui.EndCombo();
         }
+        CompactTooltip(PotionName);
         return changed;
     }
 
@@ -330,6 +393,7 @@ public class RecipeConfig
             }
             ImGui.EndCombo();
         }
+        CompactTooltip(ManualName);
         return changed;
     }
 
@@ -366,6 +430,7 @@ public class RecipeConfig
             }
             ImGui.EndCombo();
         }
+        CompactTooltip(SquadronManualName);
         return changed;
     }
 
@@ -428,6 +493,7 @@ public class RecipeConfig
 
             ImGui.EndCombo();
         }
+        CompactTooltip(solver.Name);
 
         return changed;
     }
@@ -473,6 +539,7 @@ public class RecipeConfig
                 }
                 ImGui.EndCombo();
             }
+            CompactTooltip(expertProfile.Name);
         }
         return changed;
     }
@@ -481,15 +548,15 @@ public class RecipeConfig
     {
         if (craft.StatLevel >= 65 && !craft.UnlockedManipulation)
         {
-            ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.YouCanNowGoUnlockManipulationFor);
-            ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.ItIsHighlyRecommendedToDoSo);
+            CentredOrWrapped(ImGuiColors.DalamudYellow, SolversStrings.YouCanNowGoUnlockManipulationFor);
+            CentredOrWrapped(ImGuiColors.DalamudYellow, SolversStrings.ItIsHighlyRecommendedToDoSo);
         }
         if (!Crafting.EnoughDelinsForCraft(this, craft, out var req))
         {
-            ImGuiEx.TextCentered(ImGuiColors.DalamudRed, string.Format(SolversStrings.YouDoNotHaveEnoughXFor, LuminaSheets.Sheet<Item>().GetRow(28724).Name, req));
+            CentredOrWrapped(ImGuiColors.DalamudRed, string.Format(SolversStrings.YouDoNotHaveEnoughXFor, LuminaSheets.Sheet<Item>().GetRow(28724).Name, req));
             if (this.CurrentSolverType.Contains("Raphael"))
             {
-                ImGuiEx.TextCentered(ImGuiColors.DalamudYellow, SolversStrings.AnAlternativeSolutionWillBeUsedGenerated);
+                CentredOrWrapped(ImGuiColors.DalamudYellow, SolversStrings.AnAlternativeSolutionWillBeUsedGenerated);
             }
         }
 
@@ -509,15 +576,15 @@ public class RecipeConfig
             if (solver.Def is not ExpertSolverDefinition)
             {
                 if (craft.MissionHasMaterialMiracle && solver.Def is StandardSolverDefinition && P.Config.StandardMMUses > 0)
-                    ImGuiEx.TextCentered(SolversStrings.MaterialMiracleWillGiveInconsistentSimulator);
+                    CentredOrWrapped(null, SolversStrings.MaterialMiracleWillGiveInconsistentSimulator);
                 else
                     if (solver.Def is RaphaelSolverDefintion && !RaphaelCache.HasSolution(craft, out _))
-                        ImGuiEx.TextCentered(SolversStrings.UnableToGenerateASimulatorWithoutA);
+                        CentredOrWrapped(null, SolversStrings.UnableToGenerateASimulatorWithoutA);
                     else
-                        ImGuiEx.TextCentered(hintColor, $"[{(solver.Def is StandardSolverDefinition ? SolversStrings.StandardSolverShort : solver.Def is RaphaelSolverDefintion ? "Raphael" : solver.Def is ProgressOnlySolverDefinition ? CommonStrings.Progress : solver.Name.Split(' ')[0].Trim(":"))}] {solverHint}");
+                        CentredOrWrapped(hintColor, $"[{(solver.Def is StandardSolverDefinition ? SolversStrings.StandardSolverShort : solver.Def is RaphaelSolverDefintion ? "Raphael" : solver.Def is ProgressOnlySolverDefinition ? CommonStrings.Progress : solver.Name.Split(' ')[0].Trim(":"))}] {solverHint}");
             }
             else
-                ImGuiEx.TextCentered(SolversStrings.ExpertPleaseRunThisRecipeInThe);
+                CentredOrWrapped(null, SolversStrings.ExpertPleaseRunThisRecipeInThe);
 
             if (ImGui.IsItemClicked())
             {

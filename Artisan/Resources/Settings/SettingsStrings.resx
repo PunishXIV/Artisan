@@ -211,6 +211,12 @@
   <data name="HideActionTooltipsInManualMode" xml:space="preserve">
     <value>Hide action tooltips in manual mode</value>
   </data>
+  <data name="CompactMiniMenu" xml:space="preserve">
+    <value>Compact mini-menu</value>
+  </data>
+  <data name="CompactMiniMenuHelp" xml:space="preserve">
+    <value>Makes the mini-menu narrower. Long names are cut short; hover over one to see it in full.</value>
+  </data>
   <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
     <value>Hide mini-menu simulator results</value>
   </data>

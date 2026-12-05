@@ -186,6 +186,7 @@ namespace Artisan
         public float SimulatorActionSize = 40f;
         public bool SimulatorHoverMode = true;
         public bool HideRecipeWindowSimulator = false;
+        public bool CompactMiniMenu = false;
         public bool DisableSimulatorActionTooltips = false;
 
         public bool ReplaceSearch = true;

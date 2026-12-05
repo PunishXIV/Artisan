@@ -37,6 +37,17 @@ namespace Artisan.UI
                 ShowTooltip = () => ImGui.SetTooltip(CommonStrings.OpenConfig),
                 Click = (x) => P.PluginUi.IsOpen = true,
             });
+
+            TitleBarButtons.Add(new()
+            {
+                Icon = FontAwesomeIcon.CompressAlt,
+                ShowTooltip = () => ImGui.SetTooltip(SettingsStrings.CompactMiniMenu),
+                Click = (x) =>
+                {
+                    P.Config.CompactMiniMenu = !P.Config.CompactMiniMenu;
+                    P.Config.Save();
+                },
+            });
         }
 
         public override bool DrawConditions()
@@ -94,6 +105,9 @@ namespace Artisan.UI
                 var config = foundRecipe ?? new();
                 var autoMode = P.Config.AutoMode;
                 var expertRecipe = LuminaSheets.RecipeSheet[Endurance.RecipeID].IsExpert;
+                var compact = P.Config.CompactMiniMenu;
+                // The widest sliders, which would otherwise set the window's width in compact mode
+                var wideItem = compact ? 150f.Scale() : 250f;
 
                 // save a new config entry for expert recipes so per-recipe settings work as expected
                 if (foundRecipe == null && expertRecipe)
@@ -123,7 +137,7 @@ namespace Artisan.UI
                 ExpertSolverSettings expCfg = profile.ID == 0 ? P.Config.ExpertSolverConfig : profile.Settings;
 
                 var miracleSettings = Crafting.MaterialMiracleCharges() > 0 && (SolverIs(config, "standard") || SolverIs(config, "expert"));
-                if (miracleSettings || Crafting.SteadyHandCharges() > 0)
+                if (!compact && (miracleSettings || Crafting.SteadyHandCharges() > 0))
                     Widgets.GroupLabel(CommonStrings.CosmicExploration);
 
                 if (miracleSettings)
@@ -166,7 +180,7 @@ namespace Artisan.UI
                     {
                         if (SolverIs(config, "expert"))
                         {
-                            ImGui.PushItemWidth(250);
+                            ImGui.PushItemWidth(wideItem);
                             if (ImGui.BeginCombo("##mmSet", expCfg.GetMMSet(useMMWhen)))
                             {
                                 foreach (MMSet x in Enum.GetValues<MMSet>())
@@ -190,7 +204,7 @@ namespace Artisan.UI
 
                         if ((SolverIs(config, "expert") && useMMWhen == MMSet.Steps) || SolverIs(config, "standard"))
                         {
-                            ImGui.PushItemWidth(250);
+                            ImGui.PushItemWidth(wideItem);
                             if (ImGui.SliderInt($"###MaterialMiracleSlider", ref delayMatMiracle, 0, 20))
                             {
                                 if (SolverIs(config, "expert"))
@@ -256,7 +270,7 @@ namespace Artisan.UI
                     return;
                 }
 
-                changed |= config.Draw(Endurance.RecipeID);
+                changed |= config.Draw(Endurance.RecipeID, compact);
 
                 if (changed)
                 {

@@ -211,6 +211,12 @@
   <data name="HideActionTooltipsInManualMode" xml:space="preserve">
     <value>수동 모드에서 기술 툴팁 숨기기</value>
   </data>
+  <data name="CompactMiniMenu" xml:space="preserve">
+    <value>미니 메뉴 간략하게 표시</value>
+  </data>
+  <data name="CompactMiniMenuHelp" xml:space="preserve">
+    <value>미니 메뉴의 너비를 줄입니다. 긴 이름은 잘려서 표시되며, 마우스를 올리면 전체 이름을 볼 수 있습니다.</value>
+  </data>
   <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
     <value>미니 메뉴의 시뮬레이터 결과 숨기기</value>
   </data>

@@ -178,6 +178,24 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Compact mini-menu.
+        /// </summary>
+        internal static string CompactMiniMenu {
+            get {
+                return ResourceManager.GetString("CompactMiniMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes the mini-menu narrower. Long names are cut short; hover over one to see it in full..
+        /// </summary>
+        internal static string CompactMiniMenuHelp {
+            get {
+                return ResourceManager.GetString("CompactMiniMenuHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Consumables.
         /// </summary>
         internal static string Consumables {
@@ -752,7 +770,7 @@ namespace Artisan.Resources.Settings {
                 return ResourceManager.GetString("NoSettingsMatchSearch", resourceCulture);
             }
         }
-
+        
         /// <summary>
         ///   Looks up a localized string similar to Number of actions to queue up.
         /// </summary>

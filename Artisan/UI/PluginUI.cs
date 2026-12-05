@@ -982,6 +982,9 @@ namespace Artisan.UI
                 }
                 ImGui.Unindent();
 
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.CompactMiniMenu, ref P.Config.CompactMiniMenu);
+                ImGuiComponents.HelpMarker(SettingsStrings.CompactMiniMenuHelp);
+
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HideMiniMenuSimulatorResults, ref P.Config.HideRecipeWindowSimulator);
 
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HideQuestHelper, ref P.Config.HideQuestHelper);

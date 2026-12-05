@@ -211,6 +211,12 @@
   <data name="HideActionTooltipsInManualMode" xml:space="preserve">
     <value>Masquer les infobulles d'action en mode manuel</value>
   </data>
+  <data name="CompactMiniMenu" xml:space="preserve">
+    <value>Mini-menu compact</value>
+  </data>
+  <data name="CompactMiniMenuHelp" xml:space="preserve">
+    <value>Réduit la largeur du mini-menu. Les noms longs sont tronqués ; survolez-les pour les voir en entier.</value>
+  </data>
   <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
     <value>Masquer les résultats du simulateur dans le mini-menu</value>
   </data>

@@ -211,6 +211,12 @@
   <data name="HideActionTooltipsInManualMode" xml:space="preserve">
     <value>在手动模式下隐藏技能提示</value>
   </data>
+  <data name="CompactMiniMenu" xml:space="preserve">
+    <value>紧凑迷你菜单</value>
+  </data>
+  <data name="CompactMiniMenuHelp" xml:space="preserve">
+    <value>缩小迷你菜单的宽度。较长的名称会被截断，将鼠标悬停在上面可查看完整名称。</value>
+  </data>
   <data name="HideMiniMenuSimulatorResults" xml:space="preserve">
     <value>隐藏迷你菜单中的模拟结果</value>
   </data>
