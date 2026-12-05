@@ -158,7 +158,7 @@
     <value>Crafting: {0}</value>
   </data>
   <data name="CurrentItemProgressXX" xml:space="preserve">
-    <value>Current Item Progress: {0} / {1}</value>
+    <value>Current Craft / Total Crafts: {0} / {1}</value>
   </data>
   <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
     <value>Currently fetching. Please wait.</value>

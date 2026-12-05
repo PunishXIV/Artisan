@@ -82,7 +82,8 @@ internal class ListEditor : Window, IDisposable
         RecipeSelector.ItemSkipTriggered += RefreshTable;
         IsOpen = true;
         P.ws.AddWindow(this);
-        Size = new Vector2(1000, 600);
+        // Every editor is a new window, so the size it opens at is the one the last editor was left at
+        Size = P.Config.ListEditorSize;
         SizeCondition = ImGuiCond.Appearing;
         ShowCloseButton = true;
         RespectCloseHotkey = false;
@@ -136,6 +137,9 @@ internal class ListEditor : Window, IDisposable
 
     public override void PostDraw() => Theme.PopForWindow();
 
+    /// <summary>The window's size as last drawn, unscaled, to be remembered when it closes.</summary>
+    private Vector2? lastSize;
+
     public class ListOrderCheck
     {
         public uint RecID;
@@ -151,6 +155,9 @@ internal class ListEditor : Window, IDisposable
     {
         try
         {
+            // Dalamud scales Size by the global scale when it applies it, so remember it unscaled
+            lastSize = ImGui.GetWindowSize() / ImGuiHelpers.GlobalScale;
+
             // Read once: starting the list flips this mid-frame, and the Begin/EndDisabled calls below must pair up
             var busy = Endurance.Enable || CraftingListUI.Processing;
             var btn = ImGuiHelpers.GetButtonSize(ListsStrings.BeginCraftingList);
@@ -884,6 +891,12 @@ internal class ListEditor : Window, IDisposable
 
     public override void OnClose()
     {
+        if (lastSize is { } size && size != P.Config.ListEditorSize)
+        {
+            P.Config.ListEditorSize = size;
+            P.Config.Save();
+        }
+
         Table?.Dispose();
         source.Cancel();
         P.ws.RemoveWindow(this);

@@ -11,7 +11,6 @@ using Artisan.RawInformation.Character;
 using Artisan.UI;
 using Artisan.UI.KTK;
 using Artisan.Universalis;
-using AutoRetainerAPI;
 using Dalamud.Game.ClientState.Conditions;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
@@ -46,7 +45,6 @@ public unsafe class Artisan : IDalamudPlugin
     internal NativeListButtons? NLB;
     internal NativeActionHighlight? ActionHighlights;
     internal PremadeLists PremadeLists;
-    internal AutoRetainerApi? AutoRetainerAPI;
     internal AutoRetainerIPC? AutoRetainerIPC;
 
 
@@ -73,7 +71,6 @@ public unsafe class Artisan : IDalamudPlugin
         Config = P.Config;
         PluginUi = new();
         PremadeLists = new();
-        AutoRetainerAPI = new();
         AutoRetainerIPC = new();
 
         Svc.Commands.AddHandler(commandName, new CommandInfo(OnCommand)
@@ -268,7 +265,6 @@ public unsafe class Artisan : IDalamudPlugin
         ws = null!;
 
         AutoRetainerIPC?.Dispose();
-        AutoRetainerAPI?.Dispose();
 
         EnduranceCraftWatcher.Dispose();
         PreCrafting.Dispose();
@@ -437,7 +433,7 @@ public unsafe class Artisan : IDalamudPlugin
             }
         }
 
-        PluginUi.IsOpen = true;
+        PluginUi.IsOpen = !PluginUi.IsOpen;
         PluginUi.OpenWindow = firstArg.ToLower() switch
         {
             "lists" => OpenWindow.Lists,

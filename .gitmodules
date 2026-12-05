@@ -7,6 +7,3 @@
 [submodule "KamiToolKit"]
 	path = KamiToolKit
 	url = https://github.com/Taurenkey/KamiToolKit
-[submodule "AutoRetainerAPI"]
-	path = AutoRetainerAPI
-	url = https://github.com/PunishXIV/AutoRetainerAPI/

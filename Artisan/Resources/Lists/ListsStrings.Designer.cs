@@ -70,6 +70,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add all as sub-crafts.
+        /// </summary>
+        internal static string AddAllAsSubcrafts {
+            get {
+                return ResourceManager.GetString("AddAllAsSubcrafts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add all visible.
         /// </summary>
         internal static string AddAllVisible {
@@ -88,11 +97,29 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add as sub-craft.
+        /// </summary>
+        internal static string AddAsSubcraft {
+            get {
+                return ResourceManager.GetString("AddAsSubcraft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Added {0}x {1} to Gather &amp; Chill..
         /// </summary>
         internal static string AddedXXXToGatherChill {
             get {
                 return ResourceManager.GetString("AddedXXXToGatherChill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add the missing crafts.
+        /// </summary>
+        internal static string AddMissingCrafts {
+            get {
+                return ResourceManager.GetString("AddMissingCrafts", resourceCulture);
             }
         }
         
@@ -142,6 +169,24 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Crafting these uses: {0}.
+        /// </summary>
+        internal static string AlsoNeedsX {
+            get {
+                return ResourceManager.GetString("AlsoNeedsX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Apply consumables to all recipes.
+        /// </summary>
+        internal static string ApplyConsumablesToAll {
+            get {
+                return ResourceManager.GetString("ApplyConsumablesToAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Apply To all.
         /// </summary>
         internal static string ApplyToAll {
@@ -178,11 +223,38 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to at least {0}.
+        /// </summary>
+        internal static string AtLeastX {
+            get {
+                return ResourceManager.GetString("AtLeastX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Begin Crafting List.
         /// </summary>
         internal static string BeginCraftingList {
             get {
                 return ResourceManager.GetString("BeginCraftingList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You&apos;re not close enough to a summoning bell to restock. The nearest one is {0} yalms away. Walk to it and restock?.
+        /// </summary>
+        internal static string BellPromptText {
+            get {
+                return ResourceManager.GetString("BellPromptText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Summoning bell.
+        /// </summary>
+        internal static string BellPromptTitle {
+            get {
+                return ResourceManager.GetString("BellPromptTitle", resourceCulture);
             }
         }
         
@@ -237,6 +309,15 @@ namespace Artisan.Resources.Lists {
         internal static string Category {
             get {
                 return ResourceManager.GetString("Category", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} - Cost {1}, Qty {2}.
+        /// </summary>
+        internal static string CheapestWorldCostQty {
+            get {
+                return ResourceManager.GetString("CheapestWorldCostQty", resourceCulture);
             }
         }
         
@@ -304,6 +385,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Consumables applied to all recipes.
+        /// </summary>
+        internal static string ConsumablesAppliedToAll {
+            get {
+                return ResourceManager.GetString("ConsumablesAppliedToAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Copy From Other List.
         /// </summary>
         internal static string CopyFromOtherList {
@@ -318,6 +408,15 @@ namespace Artisan.Resources.Lists {
         internal static string CopyItems {
             get {
                 return ResourceManager.GetString("CopyItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Couldn&apos;t reach the summoning bell..
+        /// </summary>
+        internal static string CouldNotReachBell {
+            get {
+                return ResourceManager.GetString("CouldNotReachBell", resourceCulture);
             }
         }
         
@@ -358,7 +457,7 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Current Item Progress: {0} / {1}.
+        ///   Looks up a localized string similar to Current Craft / Total Crafts: {0} / {1}.
         /// </summary>
         internal static string CurrentItemProgressXX {
             get {
@@ -372,6 +471,15 @@ namespace Artisan.Resources.Lists {
         internal static string CurrentlyFetchingPleaseWait {
             get {
                 return ResourceManager.GetString("CurrentlyFetchingPleaseWait", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delete List (Hold Ctrl).
+        /// </summary>
+        internal static string DeleteListHoldCtrl {
+            get {
+                return ResourceManager.GetString("DeleteListHoldCtrl", resourceCulture);
             }
         }
         
@@ -390,6 +498,78 @@ namespace Artisan.Resources.Lists {
         internal static string DontSeeAnyItemsCheckTheTable {
             get {
                 return ResourceManager.GetString("DontSeeAnyItemsCheckTheTable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duplicate.
+        /// </summary>
+        internal static string Duplicate {
+            get {
+                return ResourceManager.GetString("Duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Every recipe is expected to be crafted, so its materials are reported as missing even if you already hold what it makes..
+        /// </summary>
+        internal static string EffectCheckNoSkip {
+            get {
+                return ResourceManager.GetString("EffectCheckNoSkip", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A recipe is treated as skipped only when you already hold everything it would make. Its materials are then not reported as missing..
+        /// </summary>
+        internal static string EffectCheckSkipLiteral {
+            get {
+                return ResourceManager.GetString("EffectCheckSkipLiteral", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A recipe is treated as skipped once you hold as many of its item as the rest of the list uses. Its materials are then not reported as missing..
+        /// </summary>
+        internal static string EffectCheckSkipUsed {
+            get {
+                return ResourceManager.GetString("EffectCheckSkipUsed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Materials for sub-crafts are counted as needed even if you already hold the sub-craft..
+        /// </summary>
+        internal static string EffectIngredientsCounted {
+            get {
+                return ResourceManager.GetString("EffectIngredientsCounted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Materials for sub-crafts you already hold are left out of what you still need..
+        /// </summary>
+        internal static string EffectIngredientsDiscounted {
+            get {
+                return ResourceManager.GetString("EffectIngredientsDiscounted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pre-start check: crafted items held by your retainers are not counted as covered by a restock..
+        /// </summary>
+        internal static string EffectRestockNonCrafted {
+            get {
+                return ResourceManager.GetString("EffectRestockNonCrafted", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Right now, {0} of {1} recipes would be skipped..
+        /// </summary>
+        internal static string EffectSkippedNow {
+            get {
+                return ResourceManager.GetString("EffectSkippedNow", resourceCulture);
             }
         }
         
@@ -480,6 +660,87 @@ namespace Artisan.Resources.Lists {
         internal static string FetchPrices {
             get {
                 return ResourceManager.GetString("FetchPrices", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crystals.
+        /// </summary>
+        internal static string FilterCrystals {
+            get {
+                return ResourceManager.GetString("FilterCrystals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Enable All.
+        /// </summary>
+        internal static string FilterEnableAll {
+            get {
+                return ResourceManager.GetString("FilterEnableAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Gather Zone.
+        /// </summary>
+        internal static string FilterGatherZone {
+            get {
+                return ResourceManager.GetString("FilterGatherZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing Items.
+        /// </summary>
+        internal static string FilterMissingItems {
+            get {
+                return ResourceManager.GetString("FilterMissingItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Gather Zone.
+        /// </summary>
+        internal static string FilterNoGatherZone {
+            get {
+                return ResourceManager.GetString("FilterNoGatherZone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Missing Items.
+        /// </summary>
+        internal static string FilterNoMissingItems {
+            get {
+                return ResourceManager.GetString("FilterNoMissingItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Non-Crystals.
+        /// </summary>
+        internal static string FilterNonCrystals {
+            get {
+                return ResourceManager.GetString("FilterNonCrystals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Non-Timed Node.
+        /// </summary>
+        internal static string FilterNonTimedNode {
+            get {
+                return ResourceManager.GetString("FilterNonTimedNode", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timed Node.
+        /// </summary>
+        internal static string FilterTimedNode {
+            get {
+                return ResourceManager.GetString("FilterTimedNode", resourceCulture);
             }
         }
         
@@ -598,6 +859,15 @@ namespace Artisan.Resources.Lists {
         internal static string HasFeeshCatchAllRemainingFishThey {
             get {
                 return ResourceManager.GetString("HasFeeshCatchAllRemainingFishThey", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You already have enough, so this will be skipped.
+        /// </summary>
+        internal static string HaveEnoughWillSkip {
+            get {
+                return ResourceManager.GetString("HaveEnoughWillSkip", resourceCulture);
             }
         }
         
@@ -782,6 +1052,33 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} less is required due to having {1}x {2}.
+        /// </summary>
+        internal static string LessRequiredDueToHaving {
+            get {
+                return ResourceManager.GetString("LessRequiredDueToHaving", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} less is required for {1}.
+        /// </summary>
+        internal static string LessRequiredFor {
+            get {
+                return ResourceManager.GetString("LessRequiredFor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to └ {0} uses {1}, you have {2} {0} so {3}x {4} less is required as a result..
+        /// </summary>
+        internal static string LessRequiredSubcraft {
+            get {
+                return ResourceManager.GetString("LessRequiredSubcraft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Link copied to clipboard.
         /// </summary>
         internal static string LinkCopiedToClipboard {
@@ -791,11 +1088,38 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to List crafts {0}.
+        /// </summary>
+        internal static string ListCraftsX {
+            get {
+                return ResourceManager.GetString("ListCraftsX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to List exported to clipboard..
         /// </summary>
         internal static string ListExportedToClipboard {
             get {
                 return ResourceManager.GetString("ListExportedToClipboard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This list has nothing to craft..
+        /// </summary>
+        internal static string ListHasNothingToCraft {
+            get {
+                return ResourceManager.GetString("ListHasNothingToCraft", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Makes {0}, {1} used, {2} kept.
+        /// </summary>
+        internal static string MakesXUsedYKeptZ {
+            get {
+                return ResourceManager.GetString("MakesXUsedYKeptZ", resourceCulture);
             }
         }
         
@@ -854,6 +1178,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New List.
+        /// </summary>
+        internal static string NewList {
+            get {
+                return ResourceManager.GetString("NewList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to No items remaining to be copied..
         /// </summary>
         internal static string NoItemsRemainingToBeCopied {
@@ -868,6 +1201,15 @@ namespace Artisan.Resources.Lists {
         internal static string NoItemsRequiredToBeCopied {
             get {
                 return ResourceManager.GetString("NoItemsRequiredToBeCopied", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No Listings Found.
+        /// </summary>
+        internal static string NoListingsFound {
+            get {
+                return ResourceManager.GetString("NoListingsFound", resourceCulture);
             }
         }
         
@@ -895,6 +1237,15 @@ namespace Artisan.Resources.Lists {
         internal static string NoRemainingItemsThatGatherChillCan {
             get {
                 return ResourceManager.GetString("NoRemainingItemsThatGatherChillCan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to These items are crafted but you do not have them on your list to make. The list will stop when it reaches a craft that needs them, unless you get them yourself or add them as sub-crafts..
+        /// </summary>
+        internal static string NotOnListHelp {
+            get {
+                return ResourceManager.GetString("NotOnListHelp", resourceCulture);
             }
         }
         
@@ -1025,11 +1376,101 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Crafted items the list doesn&apos;t make.
+        /// </summary>
+        internal static string PreflightCraftedHeading {
+            get {
+                return ResourceManager.GetString("PreflightCraftedHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Some crafts on this list need items that you don&apos;t have enough of and that the list doesn&apos;t make:.
+        /// </summary>
+        internal static string PreflightIntro {
+            get {
+                return ResourceManager.GetString("PreflightIntro", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Materials you need to obtain.
+        /// </summary>
+        internal static string PreflightMaterialsHeading {
+            get {
+                return ResourceManager.GetString("PreflightMaterialsHeading", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stand by a summoning bell to restock..
+        /// </summary>
+        internal static string PreflightNeedBell {
+            get {
+                return ResourceManager.GetString("PreflightNeedBell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your retainers hold everything that&apos;s missing. Restocking will fix this..
+        /// </summary>
+        internal static string PreflightRestockFixes {
+            get {
+                return ResourceManager.GetString("PreflightRestockFixes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Your retainers hold some of what&apos;s missing. Restocking will help, but won&apos;t cover everything..
+        /// </summary>
+        internal static string PreflightRestockHelps {
+            get {
+                return ResourceManager.GetString("PreflightRestockHelps", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Restocking needs about {0} free slots, and you have {1}..
+        /// </summary>
+        internal static string PreflightRestockSpace {
+            get {
+                return ResourceManager.GetString("PreflightRestockSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Inventory space: this list needs about {0} free slots at its fullest, and you have {1}. It may stop when your inventory fills up..
+        /// </summary>
+        internal static string PreflightSpace {
+            get {
+                return ResourceManager.GetString("PreflightSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This list may stop early.
+        /// </summary>
+        internal static string PreflightTitle {
+            get {
+                return ResourceManager.GetString("PreflightTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Premade Lists.
         /// </summary>
         internal static string PremadeLists {
             get {
                 return ResourceManager.GetString("PremadeLists", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Pre-start check.
+        /// </summary>
+        internal static string PreStartCheck {
+            get {
+                return ResourceManager.GetString("PreStartCheck", resourceCulture);
             }
         }
         
@@ -1160,6 +1601,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Restocking covers this.
+        /// </summary>
+        internal static string RestockCoversThis {
+            get {
+                return ResourceManager.GetString("RestockCoversThis", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Restock From Retainers.
         /// </summary>
         internal static string RestockFromRetainers {
@@ -1178,11 +1628,29 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Restocking leaves {0} short.
+        /// </summary>
+        internal static string RestockLeavesXShort {
+            get {
+                return ResourceManager.GetString("RestockLeavesXShort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Resume.
         /// </summary>
         internal static string Resume {
             get {
                 return ResourceManager.GetString("Resume", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retainers hold {0}.
+        /// </summary>
+        internal static string RetainersHoldX {
+            get {
+                return ResourceManager.GetString("RetainersHoldX", resourceCulture);
             }
         }
         
@@ -1205,6 +1673,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Right-click to clear filters..
+        /// </summary>
+        internal static string RightClickToClearFilters {
+            get {
+                return ResourceManager.GetString("RightClickToClearFilters", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Right click to enable this recipe..
         /// </summary>
         internal static string RightClickToEnableThisRecipe {
@@ -1223,11 +1700,83 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Final product.
+        /// </summary>
+        internal static string RoleFinalProduct {
+            get {
+                return ResourceManager.GetString("RoleFinalProduct", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sub-craft for {0}.
+        /// </summary>
+        internal static string RoleSubcraftForX {
+            get {
+                return ResourceManager.GetString("RoleSubcraftForX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Search for Item.
         /// </summary>
         internal static string SearchForItem {
             get {
                 return ResourceManager.GetString("SearchForItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Crafted by this list.
+        /// </summary>
+        internal static string SectionCraftedByList {
+            get {
+                return ResourceManager.GetString("SectionCraftedByList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Nothing more needed.
+        /// </summary>
+        internal static string SectionNothingNeeded {
+            get {
+                return ResourceManager.GetString("SectionNothingNeeded", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Not on this list.
+        /// </summary>
+        internal static string SectionNotOnList {
+            get {
+                return ResourceManager.GetString("SectionNotOnList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quantity.
+        /// </summary>
+        internal static string SectionQuantity {
+            get {
+                return ResourceManager.GetString("SectionQuantity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Solver.
+        /// </summary>
+        internal static string SectionSolver {
+            get {
+                return ResourceManager.GetString("SectionSolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Supplying yourself.
+        /// </summary>
+        internal static string SectionSupplied {
+            get {
+                return ResourceManager.GetString("SectionSupplied", resourceCulture);
             }
         }
         
@@ -1277,6 +1826,42 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Adding recipes.
+        /// </summary>
+        internal static string SettingsAddingRecipes {
+            get {
+                return ResourceManager.GetString("SettingsAddingRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skipping.
+        /// </summary>
+        internal static string SettingsSkipping {
+            get {
+                return ResourceManager.GetString("SettingsSkipping", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Upkeep.
+        /// </summary>
+        internal static string SettingsUpkeep {
+            get {
+                return ResourceManager.GetString("SettingsUpkeep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Short by {0}.
+        /// </summary>
+        internal static string ShortByX {
+            get {
+                return ResourceManager.GetString("ShortByX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Show ingredients used for this.
         /// </summary>
         internal static string ShowIngredientsUsedForThis {
@@ -1309,6 +1894,15 @@ namespace Artisan.Resources.Lists {
         internal static string SkipCraftingUnnecessaryMaterials {
             get {
                 return ResourceManager.GetString("SkipCraftingUnnecessaryMaterials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Skipped.
+        /// </summary>
+        internal static string SkippedRecipe {
+            get {
+                return ResourceManager.GetString("SkippedRecipe", resourceCulture);
             }
         }
         
@@ -1358,6 +1952,24 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Fishing.
+        /// </summary>
+        internal static string SourceFishing {
+            get {
+                return ResourceManager.GetString("SourceFishing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Monster Drop.
+        /// </summary>
+        internal static string SourceMonsterDrop {
+            get {
+                return ResourceManager.GetString("SourceMonsterDrop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sources.
         /// </summary>
         internal static string Sources {
@@ -1367,11 +1979,56 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Unknown.
+        /// </summary>
+        internal static string SourceUnknown {
+            get {
+                return ResourceManager.GetString("SourceUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Vendor.
+        /// </summary>
+        internal static string SourceVendor {
+            get {
+                return ResourceManager.GetString("SourceVendor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start anyway.
+        /// </summary>
+        internal static string StartAnyway {
+            get {
+                return ResourceManager.GetString("StartAnyway", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Start Crafting List.
         /// </summary>
         internal static string StartCraftingList {
             get {
                 return ResourceManager.GetString("StartCraftingList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Craftable.
+        /// </summary>
+        internal static string StateCraftable {
+            get {
+                return ResourceManager.GetString("StateCraftable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing.
+        /// </summary>
+        internal static string StateMissing {
+            get {
+                return ResourceManager.GetString("StateMissing", resourceCulture);
             }
         }
         
@@ -1394,11 +2051,65 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Stop supplying this myself.
+        /// </summary>
+        internal static string StopSupplyingMyself {
+            get {
+                return ResourceManager.GetString("StopSupplyingMyself", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Sub-crafts added to the list.
+        /// </summary>
+        internal static string SubcraftsAddedToList {
+            get {
+                return ResourceManager.GetString("SubcraftsAddedToList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You&apos;ve marked these as items you&apos;ll get yourself, so the list isn&apos;t expected to craft them..
+        /// </summary>
+        internal static string SuppliedHelp {
+            get {
+                return ResourceManager.GetString("SuppliedHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I&apos;ll supply this myself.
+        /// </summary>
+        internal static string SupplyMyself {
+            get {
+                return ResourceManager.GetString("SupplyMyself", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to I&apos;ll supply these myself.
+        /// </summary>
+        internal static string SupplyTheseMyself {
+            get {
+                return ResourceManager.GetString("SupplyTheseMyself", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Switch crafted job.
         /// </summary>
         internal static string SwitchCraftedJob {
             get {
                 return ResourceManager.GetString("SwitchCraftedJob", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table view.
+        /// </summary>
+        internal static string TableView {
+            get {
+                return ResourceManager.GetString("TableView", resourceCulture);
             }
         }
         
@@ -1423,7 +2134,7 @@ namespace Artisan.Resources.Lists {
         /// <summary>
         ///   Looks up a localized string similar to This has been reworked! Having this enabled will adjust all quantities in your list rather than just removing unrequired crafts. It will now also add more crafts where required. It will also sort the list afterwards to make sure it&apos;s crafting in the right order in case you have removed items.
         ///
-        ///Quick disclaimer: This will treat whatever item you have selected as a &quot;Final Craft&quot; and only adjust sub-crafts required for that item, and not anything this item may be used for e.g changing lumber won&apos;t update cra [rest of string was truncated]&quot;;.
+        ///Quick disclaimer: This will treat whatever item you have selected as a &quot;Final Craft&quot; and only adjust sub-crafts required for that item, and not anything this item may be used for e.g changing lumber won&apos;t update craft [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string ThisHasBeenReworkedHavingThisEnabled {
             get {
@@ -1529,6 +2240,24 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Walking to the summoning bell....
+        /// </summary>
+        internal static string WalkingToBell {
+            get {
+                return ResourceManager.GetString("WalkingToBell", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Walk there.
+        /// </summary>
+        internal static string WalkThere {
+            get {
+                return ResourceManager.GetString("WalkThere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Will continue to craft materials whilst your inventory has less of a material up to the amount the list would craft if starting from zero.
         ///
         ///[Recipe Amount Result] x [Number of Crafts] is less than [Inventory Amount].
@@ -1549,6 +2278,51 @@ namespace Artisan.Resources.Lists {
         internal static string WillSkipCraftingAnyUnnecessaryMaterials {
             get {
                 return ResourceManager.GetString("WillSkipCraftingAnyUnnecessaryMaterials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} (Copy).
+        /// </summary>
+        internal static string XCopy {
+            get {
+                return ResourceManager.GetString("XCopy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} listings - {1} total items.
+        /// </summary>
+        internal static string XListingsYTotalItems {
+            get {
+                return ResourceManager.GetString("XListingsYTotalItems", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1} ingredients covered.
+        /// </summary>
+        internal static string XOfYCovered {
+            get {
+                return ResourceManager.GetString("XOfYCovered", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} recipes · {1} crafts.
+        /// </summary>
+        internal static string XRecipesYCrafts {
+            get {
+                return ResourceManager.GetString("XRecipesYCrafts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} total.
+        /// </summary>
+        internal static string XTotal {
+            get {
+                return ResourceManager.GetString("XTotal", resourceCulture);
             }
         }
         
@@ -1591,780 +2365,6 @@ namespace Artisan.Resources.Lists {
         internal static string YouHaveTurnedOffAllaganToolsIntegration {
             get {
                 return ResourceManager.GetString("YouHaveTurnedOffAllaganToolsIntegration", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to New List.
-        /// </summary>
-        internal static string NewList {
-            get {
-                return ResourceManager.GetString("NewList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Duplicate.
-        /// </summary>
-        internal static string Duplicate {
-            get {
-                return ResourceManager.GetString("Duplicate", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Delete List (Hold Ctrl).
-        /// </summary>
-        internal static string DeleteListHoldCtrl {
-            get {
-                return ResourceManager.GetString("DeleteListHoldCtrl", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} (Copy).
-        /// </summary>
-        internal static string XCopy {
-            get {
-                return ResourceManager.GetString("XCopy", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Missing.
-        /// </summary>
-        internal static string StateMissing {
-            get {
-                return ResourceManager.GetString("StateMissing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Craftable.
-        /// </summary>
-        internal static string StateCraftable {
-            get {
-                return ResourceManager.GetString("StateCraftable", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Fishing.
-        /// </summary>
-        internal static string SourceFishing {
-            get {
-                return ResourceManager.GetString("SourceFishing", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Vendor.
-        /// </summary>
-        internal static string SourceVendor {
-            get {
-                return ResourceManager.GetString("SourceVendor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Monster Drop.
-        /// </summary>
-        internal static string SourceMonsterDrop {
-            get {
-                return ResourceManager.GetString("SourceMonsterDrop", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Unknown.
-        /// </summary>
-        internal static string SourceUnknown {
-            get {
-                return ResourceManager.GetString("SourceUnknown", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Nothing more needed.
-        /// </summary>
-        internal static string SectionNothingNeeded {
-            get {
-                return ResourceManager.GetString("SectionNothingNeeded", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} of {1} ingredients covered.
-        /// </summary>
-        internal static string XOfYCovered {
-            get {
-                return ResourceManager.GetString("XOfYCovered", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Crafted by this list.
-        /// </summary>
-        internal static string SectionCraftedByList {
-            get {
-                return ResourceManager.GetString("SectionCraftedByList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Not on this list.
-        /// </summary>
-        internal static string SectionNotOnList {
-            get {
-                return ResourceManager.GetString("SectionNotOnList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to These items are crafted but you do not have them on your list to make. The list will stop when it reaches a craft that needs them, unless you get them yourself or add them as sub-crafts..
-        /// </summary>
-        internal static string NotOnListHelp {
-            get {
-                return ResourceManager.GetString("NotOnListHelp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add as sub-craft.
-        /// </summary>
-        internal static string AddAsSubcraft {
-            get {
-                return ResourceManager.GetString("AddAsSubcraft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add all as sub-crafts.
-        /// </summary>
-        internal static string AddAllAsSubcrafts {
-            get {
-                return ResourceManager.GetString("AddAllAsSubcrafts", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Add the missing crafts.
-        /// </summary>
-        internal static string AddMissingCrafts {
-            get {
-                return ResourceManager.GetString("AddMissingCrafts", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Crafting these uses: {0}.
-        /// </summary>
-        internal static string AlsoNeedsX {
-            get {
-                return ResourceManager.GetString("AlsoNeedsX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to List crafts {0}.
-        /// </summary>
-        internal static string ListCraftsX {
-            get {
-                return ResourceManager.GetString("ListCraftsX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Short by {0}.
-        /// </summary>
-        internal static string ShortByX {
-            get {
-                return ResourceManager.GetString("ShortByX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sub-crafts added to the list.
-        /// </summary>
-        internal static string SubcraftsAddedToList {
-            get {
-                return ResourceManager.GetString("SubcraftsAddedToList", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This list may stop early.
-        /// </summary>
-        internal static string PreflightTitle {
-            get {
-                return ResourceManager.GetString("PreflightTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Some crafts on this list need crafted items that you don't have enough of and that the list doesn't make:.
-        /// </summary>
-        internal static string PreflightIntro {
-            get {
-                return ResourceManager.GetString("PreflightIntro", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Start anyway.
-        /// </summary>
-        internal static string StartAnyway {
-            get {
-                return ResourceManager.GetString("StartAnyway", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Crafted items the list doesn't make.
-        /// </summary>
-        internal static string PreflightCraftedHeading {
-            get {
-                return ResourceManager.GetString("PreflightCraftedHeading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Materials you need to obtain.
-        /// </summary>
-        internal static string PreflightMaterialsHeading {
-            get {
-                return ResourceManager.GetString("PreflightMaterialsHeading", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Supplying yourself.
-        /// </summary>
-        internal static string SectionSupplied {
-            get {
-                return ResourceManager.GetString("SectionSupplied", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to I'll supply this myself.
-        /// </summary>
-        internal static string SupplyMyself {
-            get {
-                return ResourceManager.GetString("SupplyMyself", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to I'll supply these myself.
-        /// </summary>
-        internal static string SupplyTheseMyself {
-            get {
-                return ResourceManager.GetString("SupplyTheseMyself", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Stop supplying this myself.
-        /// </summary>
-        internal static string StopSupplyingMyself {
-            get {
-                return ResourceManager.GetString("StopSupplyingMyself", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You've marked these as items you'll get yourself, so the list isn't expected to craft them..
-        /// </summary>
-        internal static string SuppliedHelp {
-            get {
-                return ResourceManager.GetString("SuppliedHelp", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your retainers hold everything that's missing. Restocking will fix this..
-        /// </summary>
-        internal static string PreflightRestockFixes {
-            get {
-                return ResourceManager.GetString("PreflightRestockFixes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Your retainers hold some of what's missing. Restocking will help, but won't cover everything..
-        /// </summary>
-        internal static string PreflightRestockHelps {
-            get {
-                return ResourceManager.GetString("PreflightRestockHelps", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Retainers hold {0}.
-        /// </summary>
-        internal static string RetainersHoldX {
-            get {
-                return ResourceManager.GetString("RetainersHoldX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Stand by a summoning bell to restock..
-        /// </summary>
-        internal static string PreflightNeedBell {
-            get {
-                return ResourceManager.GetString("PreflightNeedBell", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Summoning bell.
-        /// </summary>
-        internal static string BellPromptTitle {
-            get {
-                return ResourceManager.GetString("BellPromptTitle", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You're not close enough to a summoning bell to restock. The nearest one is {0} yalms away. Walk to it and restock?.
-        /// </summary>
-        internal static string BellPromptText {
-            get {
-                return ResourceManager.GetString("BellPromptText", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Walk there.
-        /// </summary>
-        internal static string WalkThere {
-            get {
-                return ResourceManager.GetString("WalkThere", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Walking to the summoning bell....
-        /// </summary>
-        internal static string WalkingToBell {
-            get {
-                return ResourceManager.GetString("WalkingToBell", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Couldn't reach the summoning bell..
-        /// </summary>
-        internal static string CouldNotReachBell {
-            get {
-                return ResourceManager.GetString("CouldNotReachBell", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restocking covers this.
-        /// </summary>
-        internal static string RestockCoversThis {
-            get {
-                return ResourceManager.GetString("RestockCoversThis", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restocking leaves {0} short.
-        /// </summary>
-        internal static string RestockLeavesXShort {
-            get {
-                return ResourceManager.GetString("RestockLeavesXShort", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Inventory space: this list needs about {0} free slots at its fullest, and you have {1}. It may stop when your inventory fills up..
-        /// </summary>
-        internal static string PreflightSpace {
-            get {
-                return ResourceManager.GetString("PreflightSpace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Restocking needs about {0} free slots, and you have {1}..
-        /// </summary>
-        internal static string PreflightRestockSpace {
-            get {
-                return ResourceManager.GetString("PreflightRestockSpace", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to This list has nothing to craft..
-        /// </summary>
-        internal static string ListHasNothingToCraft {
-            get {
-                return ResourceManager.GetString("ListHasNothingToCraft", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pre-start check.
-        /// </summary>
-        internal static string PreStartCheck {
-            get {
-                return ResourceManager.GetString("PreStartCheck", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Materials for sub-crafts you already hold are left out of what you still need..
-        /// </summary>
-        internal static string EffectIngredientsDiscounted {
-            get {
-                return ResourceManager.GetString("EffectIngredientsDiscounted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Materials for sub-crafts are counted as needed even if you already hold the sub-craft..
-        /// </summary>
-        internal static string EffectIngredientsCounted {
-            get {
-                return ResourceManager.GetString("EffectIngredientsCounted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Every recipe is expected to be crafted, so its materials are reported as missing even if you already hold what it makes..
-        /// </summary>
-        internal static string EffectCheckNoSkip {
-            get {
-                return ResourceManager.GetString("EffectCheckNoSkip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A recipe is treated as skipped once you hold as many of its item as the rest of the list uses. Its materials are then not reported as missing..
-        /// </summary>
-        internal static string EffectCheckSkipUsed {
-            get {
-                return ResourceManager.GetString("EffectCheckSkipUsed", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to A recipe is treated as skipped only when you already hold everything it would make. Its materials are then not reported as missing..
-        /// </summary>
-        internal static string EffectCheckSkipLiteral {
-            get {
-                return ResourceManager.GetString("EffectCheckSkipLiteral", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Right now, {0} of {1} recipes would be skipped..
-        /// </summary>
-        internal static string EffectSkippedNow {
-            get {
-                return ResourceManager.GetString("EffectSkippedNow", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Pre-start check: crafted items held by your retainers are not counted as covered by a restock..
-        /// </summary>
-        internal static string EffectRestockNonCrafted {
-            get {
-                return ResourceManager.GetString("EffectRestockNonCrafted", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Skipping.
-        /// </summary>
-        internal static string SettingsSkipping {
-            get {
-                return ResourceManager.GetString("SettingsSkipping", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Upkeep.
-        /// </summary>
-        internal static string SettingsUpkeep {
-            get {
-                return ResourceManager.GetString("SettingsUpkeep", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Adding recipes.
-        /// </summary>
-        internal static string SettingsAddingRecipes {
-            get {
-                return ResourceManager.GetString("SettingsAddingRecipes", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Final product.
-        /// </summary>
-        internal static string RoleFinalProduct {
-            get {
-                return ResourceManager.GetString("RoleFinalProduct", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Sub-craft for {0}.
-        /// </summary>
-        internal static string RoleSubcraftForX {
-            get {
-                return ResourceManager.GetString("RoleSubcraftForX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Makes {0}, {1} used, {2} kept.
-        /// </summary>
-        internal static string MakesXUsedYKeptZ {
-            get {
-                return ResourceManager.GetString("MakesXUsedYKeptZ", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to You already have enough, so this will be skipped.
-        /// </summary>
-        internal static string HaveEnoughWillSkip {
-            get {
-                return ResourceManager.GetString("HaveEnoughWillSkip", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Skipped.
-        /// </summary>
-        internal static string SkippedRecipe {
-            get {
-                return ResourceManager.GetString("SkippedRecipe", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} total.
-        /// </summary>
-        internal static string XTotal {
-            get {
-                return ResourceManager.GetString("XTotal", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Quantity.
-        /// </summary>
-        internal static string SectionQuantity {
-            get {
-                return ResourceManager.GetString("SectionQuantity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Solver.
-        /// </summary>
-        internal static string SectionSolver {
-            get {
-                return ResourceManager.GetString("SectionSolver", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Apply consumables to all recipes.
-        /// </summary>
-        internal static string ApplyConsumablesToAll {
-            get {
-                return ResourceManager.GetString("ApplyConsumablesToAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Consumables applied to all recipes.
-        /// </summary>
-        internal static string ConsumablesAppliedToAll {
-            get {
-                return ResourceManager.GetString("ConsumablesAppliedToAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} recipes · {1} crafts.
-        /// </summary>
-        internal static string XRecipesYCrafts {
-            get {
-                return ResourceManager.GetString("XRecipesYCrafts", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Table view.
-        /// </summary>
-        internal static string TableView {
-            get {
-                return ResourceManager.GetString("TableView", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Enable All.
-        /// </summary>
-        internal static string FilterEnableAll {
-            get {
-                return ResourceManager.GetString("FilterEnableAll", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Right-click to clear filters..
-        /// </summary>
-        internal static string RightClickToClearFilters {
-            get {
-                return ResourceManager.GetString("RightClickToClearFilters", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Missing Items.
-        /// </summary>
-        internal static string FilterMissingItems {
-            get {
-                return ResourceManager.GetString("FilterMissingItems", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No Missing Items.
-        /// </summary>
-        internal static string FilterNoMissingItems {
-            get {
-                return ResourceManager.GetString("FilterNoMissingItems", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Non-Crystals.
-        /// </summary>
-        internal static string FilterNonCrystals {
-            get {
-                return ResourceManager.GetString("FilterNonCrystals", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Crystals.
-        /// </summary>
-        internal static string FilterCrystals {
-            get {
-                return ResourceManager.GetString("FilterCrystals", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Gather Zone.
-        /// </summary>
-        internal static string FilterGatherZone {
-            get {
-                return ResourceManager.GetString("FilterGatherZone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No Gather Zone.
-        /// </summary>
-        internal static string FilterNoGatherZone {
-            get {
-                return ResourceManager.GetString("FilterNoGatherZone", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Timed Node.
-        /// </summary>
-        internal static string FilterTimedNode {
-            get {
-                return ResourceManager.GetString("FilterTimedNode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Non-Timed Node.
-        /// </summary>
-        internal static string FilterNonTimedNode {
-            get {
-                return ResourceManager.GetString("FilterNonTimedNode", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to No Listings Found.
-        /// </summary>
-        internal static string NoListingsFound {
-            get {
-                return ResourceManager.GetString("NoListingsFound", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} - Cost {1}, Qty {2}.
-        /// </summary>
-        internal static string CheapestWorldCostQty {
-            get {
-                return ResourceManager.GetString("CheapestWorldCostQty", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} listings - {1} total items.
-        /// </summary>
-        internal static string XListingsYTotalItems {
-            get {
-                return ResourceManager.GetString("XListingsYTotalItems", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to at least {0}.
-        /// </summary>
-        internal static string AtLeastX {
-            get {
-                return ResourceManager.GetString("AtLeastX", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} less is required due to having {1}x {2}.
-        /// </summary>
-        internal static string LessRequiredDueToHaving {
-            get {
-                return ResourceManager.GetString("LessRequiredDueToHaving", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to {0} less is required for {1}.
-        /// </summary>
-        internal static string LessRequiredFor {
-            get {
-                return ResourceManager.GetString("LessRequiredFor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to └ {0} uses {1}, you have {2} {0} so {3}x {4} less is required as a result..
-        /// </summary>
-        internal static string LessRequiredSubcraft {
-            get {
-                return ResourceManager.GetString("LessRequiredSubcraft", resourceCulture);
             }
         }
     }

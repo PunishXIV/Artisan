@@ -158,7 +158,7 @@
     <value>Fabrication : {0}</value>
   </data>
   <data name="CurrentItemProgressXX" xml:space="preserve">
-    <value>Progression de l'objet actuel : {0} / {1}</value>
+    <value>Fabrication actuelle / totale : {0} / {1}</value>
   </data>
   <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
     <value>Récupération en cours. Veuillez patienter.</value>

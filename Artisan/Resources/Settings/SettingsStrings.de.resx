@@ -304,6 +304,9 @@
   <data name="ResetMiniMenuPosition" xml:space="preserve">
     <value>Position des Mini-Menüs zurücksetzen</value>
   </data>
+  <data name="ListProgressBarsFinishedOnly" xml:space="preserve">
+    <value>Listen-Fortschrittsbalken nur für abgeschlossene Herstellungen füllen</value>
+  </data>
   <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
     <value>"Anzahl der Hinzufügungen" nach dem Hinzufügen zur Liste zurücksetzen</value>
   </data>

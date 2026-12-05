@@ -1041,6 +1041,7 @@ namespace Artisan.UI
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.SetNewItemsAddedToListAs2, ref P.Config.DefaultListQuickSynth);
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.AutomaticallyAdjustAllSubCraftsAfterChanging, ref P.Config.DefaultAdjustQuantities);
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ResetNumberOfTimesToAddAfter, ref P.Config.ResetTimesToAdd);
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ListProgressBarsFinishedOnly, ref P.Config.ListProgressBarsFinishedOnly);
 
                 ImGui.Unindent();
                 Widgets.GroupLabel(SettingsStrings.Automation);

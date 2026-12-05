@@ -158,7 +158,7 @@
     <value>正在製作：{0}</value>
   </data>
   <data name="CurrentItemProgressXX" xml:space="preserve">
-    <value>目前物品進度：{0} / {1}</value>
+    <value>目前製作 / 總製作數：{0} / {1}</value>
   </data>
   <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
     <value>正在取得資料，請稍候。</value>

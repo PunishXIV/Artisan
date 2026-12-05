@@ -73,6 +73,8 @@ namespace Artisan
         public System.Numerics.Vector2 ToastAnchor = new(0.5f, 0.18f);
         /// <summary>How many seconds the recommendation toast stays on screen.</summary>
         public float ToastDuration = 2.2f;
+        /// <summary>The size the list editor was last left at, before UI scaling. New editors open at it.</summary>
+        public System.Numerics.Vector2 ListEditorSize = new(1000, 600);
 
         /// <summary>Language code for Artisan's own text. Empty follows Dalamud's UI language.</summary>
         public string Language = string.Empty;
@@ -128,6 +130,7 @@ namespace Artisan
         public bool DefaultListQuickSynth = false;
         public bool DefaultAdjustQuantities = true;
         public bool ResetTimesToAdd = false;
+        public bool ListProgressBarsFinishedOnly = false;
         public bool SkipMacroStepIfUnable = false;
         public bool DisableAllaganTools = false;
         public bool DisableMacroArtisanRecommendation = false;

@@ -30,6 +30,11 @@ namespace Artisan.CraftingLists
         {
             CraftingListFunctions.Materials = null;
             CraftingListFunctions.CurrentIndex = 0;
+            // Forget the last run's item, so a list that starts with the same one counts from 1 again
+            CurrentProcessedItem = 0;
+            CurrentProcessedItemIndex = 0;
+            CurrentProcessedItemCount = 0;
+            CurrentProcessedItemListCount = 0;
             selectedList.ExpandedList.Clear();
             foreach (var r in selectedList.Recipes)
             {

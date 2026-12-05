@@ -304,6 +304,9 @@
   <data name="ResetMiniMenuPosition" xml:space="preserve">
     <value>Reset Mini-Menu Position</value>
   </data>
+  <data name="ListProgressBarsFinishedOnly" xml:space="preserve">
+    <value>Only fill list progress bars for finished crafts</value>
+  </data>
   <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
     <value>Reset "Number of Times to Add" after adding to list</value>
   </data>

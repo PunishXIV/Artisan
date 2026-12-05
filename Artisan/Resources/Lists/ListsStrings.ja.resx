@@ -158,7 +158,7 @@
     <value>製作中: {0}</value>
   </data>
   <data name="CurrentItemProgressXX" xml:space="preserve">
-    <value>現在のアイテムの進捗: {0} / {1}</value>
+    <value>現在の製作数 / 総製作数: {0} / {1}</value>
   </data>
   <data name="CurrentlyFetchingPleaseWait" xml:space="preserve">
     <value>取得中です。お待ちください。</value>

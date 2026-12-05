@@ -304,6 +304,9 @@
   <data name="ResetMiniMenuPosition" xml:space="preserve">
     <value>ミニメニューの位置をリセット</value>
   </data>
+  <data name="ListProgressBarsFinishedOnly" xml:space="preserve">
+    <value>リストの進捗バーを完了した製作分のみ進める</value>
+  </data>
   <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
     <value>リストに追加した後に「追加する回数」をリセットする</value>
   </data>

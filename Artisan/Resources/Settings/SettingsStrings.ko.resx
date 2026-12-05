@@ -304,6 +304,9 @@
   <data name="ResetMiniMenuPosition" xml:space="preserve">
     <value>미니 메뉴 위치 초기화</value>
   </data>
+  <data name="ListProgressBarsFinishedOnly" xml:space="preserve">
+    <value>목록 진행 막대를 완료된 제작만큼만 채우기</value>
+  </data>
   <data name="ResetNumberOfTimesToAddAfter" xml:space="preserve">
     <value>목록에 추가한 뒤 '추가할 횟수' 초기화</value>
   </data>

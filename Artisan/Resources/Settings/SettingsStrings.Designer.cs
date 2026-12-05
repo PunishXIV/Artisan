@@ -565,6 +565,15 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Only fill list progress bars for finished crafts.
+        /// </summary>
+        internal static string ListProgressBarsFinishedOnly {
+            get {
+                return ResourceManager.GetString("ListProgressBarsFinishedOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Lock current mini-menu position.
         /// </summary>
         internal static string LockCurrentMiniMenuPosition {

@@ -132,18 +132,22 @@ namespace Artisan.UI
         }
 
         /// <summary>
-        ///     "current / total" with a bar underneath. <paramref name="current"/> is the one being worked on,
-        ///     so the bar fills for the ones before it.
+        ///     "current / total" with a bar underneath that fills to the same fraction, so the bar always
+        ///     matches the numbers shown. With <see cref="Configuration.ListProgressBarsFinishedOnly"/> on, the
+        ///     bar fills only for the ones before <paramref name="current"/>, as <paramref name="current"/> is
+        ///     the one still being worked on.
         /// </summary>
         private static void ProgressRow(string label, int current, int total, bool paused)
         {
             if (total <= 0)
                 return;
 
+            current = Math.Clamp(current, 0, total);
             using var tight = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, Theme.Px(4f)));
-            ValueRow(label, $"{Math.Clamp(current, 0, total)} / {total}");
+            ValueRow(label, $"{current} / {total}");
 
-            var done = Math.Clamp((current - 1) / (float)total, 0f, 1f);
+            var filled = P.Config.ListProgressBarsFinishedOnly ? Math.Max(current - 1, 0) : current;
+            var done = filled / (float)total;
             var fraction = Anim.Ease(ImGui.GetID(label), done, 8f);
 
             var pos = ImGui.GetCursorScreenPos();
