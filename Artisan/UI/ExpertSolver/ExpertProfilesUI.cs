@@ -25,11 +25,11 @@ namespace Artisan.UI
             {
                 Widgets.PageHeader(Dalamud.Interface.FontAwesomeIcon.UserCog, CommonStrings.ExpertProfiles, ExpertSolverStrings.AnExpertSolverProfileIsASnapshot);
 
-                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.IMPORTANTTheseAreNotAdvancedSettingsOr);
+                ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), ExpertSolverStrings.IMPORTANTTheseAreNotAdvancedSettingsOr);
                 var expertIcon = P.PluginUi.ExpertSettingsUI.expertIcon;
                 if (expertIcon != null)
                 {
-                    ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.ExpertRecipesHaveThisIconInThe);
+                    ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), ExpertSolverStrings.ExpertRecipesHaveThisIconInThe);
                     ImGui.SameLine();
                     ImGui.Image(expertIcon.Handle, expertIcon.Size, new Vector2(0, 0), new Vector2(1, 1), new Vector4(0.94f, 0.57f, 0f, 1f));
                 }

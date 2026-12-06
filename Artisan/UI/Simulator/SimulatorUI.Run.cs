@@ -507,7 +507,7 @@ namespace Artisan.UI
             var textSize = ImGui.CalcTextSize(text) * 0.8f;
             var pad = Theme.Px(2f);
             draw.AddRectFilled(pos, pos + textSize + new Vector2(pad * 2f, 0f), Theme.U32(new Vector4(0f, 0f, 0f, 0.7f)), Theme.Px(Theme.Radius.Sm));
-            draw.AddText(ImGui.GetFont(), fontSize, pos + new Vector2(pad, 0f), Theme.U32(Theme.Text), text);
+            draw.AddText(ImGui.GetFont(), fontSize, pos + new Vector2(pad, 0f), Theme.U32(Theme.Paper), text);
         }
 
         private static void StepTooltip(CraftState craft, int index, SimStep step, StepState before)

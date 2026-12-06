@@ -191,4 +191,10 @@ Ist eine Reparatur mit Dunkelmaterie nicht möglich, wird ein Reparatur-NPC in d
   <data name="YouAreThe69ThPersonTo" xml:space="preserve">
     <value>Du bist die 69. Person, die dieses Geheimnis gefunden hat. Nice!</value>
   </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>Zum hellen Design wechseln</value>
+  </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>Zum dunklen Design wechseln</value>
+  </data>
 </root>

@@ -16,8 +16,8 @@ internal static class Widgets {
     ///     sizing itself to its content. Dispose the returned scope to close it.
     /// </summary>
     public static CardScope Card(
-        string id, float padding = Theme.Space.Md, Vector4? background = null, Vector4? border = null, bool raised = true) =>
-        new(id, Theme.Px(padding), background ?? Theme.Surface, border ?? Theme.Border, raised);
+        string id, float? padding = null, Vector4? background = null, Vector4? border = null, bool raised = true) =>
+        new(id, Theme.Px(padding ?? Theme.Space.Md), background ?? Theme.Surface, border ?? Theme.Border, raised);
 
     /// <remarks>
     ///     The child window can't size itself to its content, so it opens at the height
@@ -138,8 +138,10 @@ internal static class Widgets {
         var knobX = pos.X + height / 2f + (width - height) * t;
         var track = Theme.Lerp(from, to, Math.Clamp((knobX - pos.X) / width, 0f, 1f));
         var lightTrack = Theme.Luminance(track) > KnobDarkAbove ? 1f : 0f;
+        var knobOff = Theme.IsLight ? Vector4.One : Theme.Text;
+        var knobOn = lightTrack > 0f ? Theme.Ink : knobOff;
         draw.AddCircleFilled(new Vector2(knobX, pos.Y + height / 2f), knobR,
-            Theme.U32(Theme.Lerp(Theme.Text, Theme.Bg, t * lightTrack)));
+            Theme.U32(Theme.Lerp(knobOff, knobOn, t)));
 
         if (focused)
             FocusRing(pos, pos + size, height / 2f);
@@ -183,6 +185,9 @@ internal static class Widgets {
         return changed;
     }
 
+    /// <summary>The height of a <see cref="NavItem"/> row.</summary>
+    public static float NavRowHeight => Theme.LineRow(34f);
+
     private static Vector2 _navTarget;
     private static bool _navHasTarget;
     private static Vector2 _navPos;
@@ -193,7 +198,7 @@ internal static class Widgets {
     ///     Call <see cref="DrawNavIndicator"/> once after the rows. True on the frame it is clicked.
     /// </summary>
     public static bool NavItem(string id, FontAwesomeIcon icon, string label, bool selected, float width) {
-        var height = Theme.Px(34f);
+        var height = NavRowHeight;
         var size = new Vector2(width, height);
         var pos = ImGui.GetCursorScreenPos();
 
@@ -251,7 +256,7 @@ internal static class Widgets {
             if (Vector2.Distance(_navPos, _navTarget) < 0.3f) _navPos = _navTarget;
         }
 
-        var rowHeight = Theme.Px(34f);
+        var rowHeight = NavRowHeight;
         var barHeight = rowHeight * 0.5f;
         var p = ImGui.GetWindowPos() + _navPos;
         var top = p.Y + (rowHeight - barHeight) / 2f;
@@ -440,7 +445,7 @@ internal static class Widgets {
     /// </summary>
     public static void PageHeader(FontAwesomeIcon icon, string title, string? intro = null) {
         var draw = ImGui.GetWindowDrawList();
-        var tile = Theme.Px(44f);
+        var tile = Theme.Row(44f);
         var rounding = Theme.Px(Theme.Radius.Md);
         var min = ImGui.GetCursorScreenPos();
         var max = min + new Vector2(tile);

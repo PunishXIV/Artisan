@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Artisan 새 소식</value>
+  </data>
+  <data name="ButtonLabel" xml:space="preserve">
+    <value>새 소식</value>
+  </data>
+  <data name="LatestReleaseX" xml:space="preserve">
+    <value>{0} (최신)</value>
+  </data>
+  <data name="HeadingNewLook" xml:space="preserve">
+    <value>새로운 디자인</value>
+  </data>
+  <data name="HeadingLanguages" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="HeadingCraftingLists" xml:space="preserve">
+    <value>제작 목록</value>
+  </data>
+  <data name="HeadingSimulator" xml:space="preserve">
+    <value>시뮬레이터</value>
+  </data>
+  <data name="HeadingMacros" xml:space="preserve">
+    <value>매크로</value>
+  </data>
+  <data name="HeadingWhileCrafting" xml:space="preserve">
+    <value>제작 중</value>
+  </data>
+  <data name="HeadingMisc" xml:space="preserve">
+    <value>기타</value>
+  </data>
+  <data name="HeadingRemoved" xml:space="preserve">
+    <value>제거됨</value>
+  </data>
+  <data name="HeadingForOtherPlugins" xml:space="preserve">
+    <value>다른 플러그인용</value>
+  </data>
+  <data name="V501LightTheme" xml:space="preserve">
+    <value>사이드바 아래쪽 강조 색상 옆의 해/달 버튼으로 밝은 테마와 어두운 테마를 선택할 수 있습니다.</value>
+  </data>
+  <data name="V501UISpacing" xml:space="preserve">
+    <value>화면에 더 많이 표시하고 싶다면 {0} &gt; {1} &gt; {2}에서 '{3}' 또는 '{4}' 레이아웃을 선택하세요. Artisan 전체의 여백과 행 높이가 줄어듭니다.</value>
+  </data>
+  <data name="V501ListProgressBars" xml:space="preserve">
+    <value>{0} &gt; {1}에 새 옵션 '{2}'이(가) 추가되었습니다. 켜면 목록 실행 중 진행 막대가 진행 중인 제작은 빼고 완료된 제작만 셉니다.</value>
+  </data>
+  <data name="V500Redesign" xml:space="preserve">
+    <value>Artisan의 창이 새로운 테마로 다시 디자인되었습니다. 카드, 토글 스위치, 섹션 제목, 그리고 하나의 강조 색상을 사용합니다.</value>
+  </data>
+  <data name="V500AccentColour" xml:space="preserve">
+    <value>사이드바 아래쪽의 프리셋 6개 중에서 강조 색상을 고를 수 있습니다.</value>
+  </data>
+  <data name="V500SettingsSearch" xml:space="preserve">
+    <value>설정에 검색창이 추가되어 일치하는 옵션만 걸러 볼 수 있습니다.</value>
+  </data>
+  <data name="V500Tabs" xml:space="preserve">
+    <value>모든 탭이 더 나은 레이아웃으로 바뀌었으며, 특히 {0}와(과) {1}은(는) 완전히 새로 디자인되었습니다.</value>
+  </data>
+  <data name="V500Languages" xml:space="preserve">
+    <value>이제 Artisan을 독일어, 프랑스어, 일본어, 한국어, 중국어 간체, 중국어 번체로 사용할 수 있습니다.</value>
+  </data>
+  <data name="V500LanguageDefault" xml:space="preserve">
+    <value>기본적으로 Dalamud의 언어를 따르며, 설정에서 다른 언어를 고를 수 있습니다.</value>
+  </data>
+  <data name="V500ListEditor" xml:space="preserve">
+    <value>목록 편집기가 새로 만들어졌습니다.</value>
+  </data>
+  <data name="V500Ingredients" xml:space="preserve">
+    <value>'{0}' 탭에서 아직 필요한 것과 구하는 곳을 출처별로 묶어 보여 주며, 이미 충분한 항목은 접어 둡니다. 기존 표도 옵션으로 계속 사용할 수 있습니다.</value>
+  </data>
+  <data name="V500Preflight" xml:space="preserve">
+    <value>제작한 재료가 도중에 부족해지는 목록을 시작하면 먼저 경고하고, 부족한 제작을 추가할 수 있게 해 줍니다.</value>
+  </data>
+  <data name="V500BellWalk" xml:space="preserve">
+    <value>집사 호출 종에서 떨어진 곳에서 집사에게서 보충할 때, 보이는 범위의 호출 종까지 이동할지 물어봅니다(vnavmesh 필요).</value>
+  </data>
+  <data name="V500TimeRemaining" xml:space="preserve">
+    <value>목록 실행 중 표시되는 창에 실제 진행 속도를 바탕으로 한 남은 시간 예상치가 표시됩니다.</value>
+  </data>
+  <data name="V500SimulatorMerged" xml:space="preserve">
+    <value>시뮬레이터의 예전 GUI 모드와 {0}이(가) 하나로 합쳐졌습니다.</value>
+  </data>
+  <data name="V500MacroSim" xml:space="preserve">
+    <value>이제 매크로를 만들면서 시뮬레이션할 수 있습니다. 매크로 편집기에서 레시피를 고르면 각 단계 후에 남는 CP와 내구도가 표시됩니다.</value>
+  </data>
+  <data name="V500MacroSimAssumptions" xml:space="preserve">
+    <value>시뮬레이션은 내내 '{0}' 상태이고 모든 기술이 성공한다고 가정하므로, 운에 좌우되지 않는 매크로의 기본 흐름을 보여 줍니다.</value>
+  </data>
+  <data name="V500MacroSimNoRecipe" xml:space="preserve">
+    <value>레시피를 고르지 않으면 각 단계까지 사용한 CP가 표시됩니다.</value>
+  </data>
+  <data name="V500MacroList" xml:space="preserve">
+    <value>매크로 목록에서 각 매크로의 단계 수와 CP 소모량을 한눈에 볼 수 있고, 끌어서 순서를 바꿀 수 있습니다.</value>
+  </data>
+  <data name="V500NextActionToast" xml:space="preserve">
+    <value>게임 알림을 대신하는 Artisan 스타일의 '{0}' 팝업이 추가되었습니다. 위치를 옮기고 표시 시간을 설정할 수 있습니다.</value>
+  </data>
+  <data name="V500HotbarHighlight" xml:space="preserve">
+    <value>다음 기술을 알려 주는 단축바 강조 표시를 완전히 새로 만들어 더 보기 좋고 현대적으로 바꿨습니다.</value>
+  </data>
+  <data name="V500CompactCraftingWindow" xml:space="preserve">
+    <value>제작 창에 머리글과 상태만 표시하는 간략 모드가 추가되었습니다.</value>
+  </data>
+  <data name="V500Controller" xml:space="preserve">
+    <value>컨트롤러 지원이 개선되어 제작 수첩 등의 창에서 게임 기본 버튼과 입력란을 탐색할 수 있습니다.</value>
+  </data>
+  <data name="V500EquipmentFix" xml:space="preserve">
+    <value>장비가 필요한 제작이 자동으로 채워지지 않던 문제를 수정했습니다.</value>
+  </data>
+  <data name="V500RestockSmarter" xml:space="preserve">
+    <value>보충할 때 집사를 오가는 횟수를 조금 더 똑똑하게 줄여, 한 집사에게서 필요한 것을 모두 꺼낸 뒤 다음 집사로 넘어갑니다.</value>
+  </data>
+  <data name="V500ScriptSolverRemoved" xml:space="preserve">
+    <value>스크립트 솔버가 제거되었습니다. 제대로 작동하지 않았고 일반 사용자에게는 너무 복잡했습니다.</value>
+  </data>
+  <data name="V500IpcEnglishNames" xml:space="preserve">
+    <value>솔버 이름을 받는 IPC 호출은 Artisan의 표시 언어와 상관없이 계속 영어 이름을 받습니다.</value>
+  </data>
+</root>

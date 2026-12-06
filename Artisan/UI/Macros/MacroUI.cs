@@ -160,7 +160,7 @@ namespace Artisan.UI
         /// <summary>A button with an icon before its label. The primary one is tinted with the accent.</summary>
         internal static bool ActionButton(string id, FontAwesomeIcon icon, string label, float width, bool primary)
         {
-            var size = new Vector2(width, Theme.Px(34f));
+            var size = new Vector2(width, Theme.LineRow(34f));
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton(id, size);
             var hovered = ImGui.IsItemHovered();
@@ -211,7 +211,7 @@ namespace Artisan.UI
         /// </summary>
         private static bool MacroRow(MacroSolverSettings.Macro m, bool reordering)
         {
-            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(40f));
+            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(40f));
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton($"###{m.ID}", size);
             var hovered = ImGui.IsItemHovered();

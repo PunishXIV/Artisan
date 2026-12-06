@@ -134,7 +134,7 @@ namespace Artisan.UI
         /// <summary>The logo on a soft accent halo, with the plugin name and version beneath it.</summary>
         private static void DrawSidebarHeader()
         {
-            var size = Theme.Px(92f);
+            var size = Theme.Row(92f) * Theme.RowScale; // shrinks faster than rows: it is only decoration
             var avail = ImGui.GetContentRegionAvail().X;
             // Room above the logo for the halo, which would otherwise be clipped by the top of the panel
             ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xl)));
@@ -189,12 +189,13 @@ namespace Artisan.UI
             ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
         }
 
-        /// <summary>A row of preset accent colours; clicking one recolours the whole theme.</summary>
+        /// <summary>A row of preset accent colours; clicking one recolours the whole theme. A light/dark toggle ends the row.</summary>
         private static void DrawAccentSwatches()
         {
             var size = Theme.Px(14f);
             var gap = Theme.Px(Theme.Space.Xs);
-            var total = Theme.AccentPresets.Length * size + (Theme.AccentPresets.Length - 1) * gap;
+            var modeGap = Theme.Px(Theme.Space.Sm);
+            var total = Theme.AccentPresets.Length * size + (Theme.AccentPresets.Length - 1) * gap + modeGap + size;
             ImGui.SetCursorPosX(ImGui.GetCursorPosX() + MathF.Max(0f, (ImGui.GetContentRegionAvail().X - total) / 2f));
             var dl = ImGui.GetWindowDrawList();
             for (var i = 0; i < Theme.AccentPresets.Length; i++)
@@ -213,7 +214,33 @@ namespace Artisan.UI
                     dl.AddCircle(pos + new Vector2(size / 2f), size / 2f + Theme.Px(2f), Theme.U32(Theme.Text), 0, Theme.Px(1.5f));
                 if (i < Theme.AccentPresets.Length - 1) ImGui.SameLine(0, gap);
             }
+
+            ImGui.SameLine(0, modeGap);
+            DrawThemeModeToggle(size);
             ImGui.Spacing();
+        }
+
+        /// <summary>A sun (in dark mode) or moon (in light mode) that flips between the light and dark palettes.</summary>
+        private static void DrawThemeModeToggle(float size)
+        {
+            var pos = ImGui.GetCursorScreenPos();
+            if (ImGui.InvisibleButton("###themeMode", new Vector2(size, size)))
+            {
+                P.Config.LightMode = !P.Config.LightMode;
+                P.Config.Save();
+            }
+            var hovered = ImGui.IsItemHovered();
+            if (hovered)
+                ImGui.SetTooltip(P.Config.LightMode ? CommonStrings.SwitchToDarkTheme : CommonStrings.SwitchToLightTheme);
+
+            var glyph = (P.Config.LightMode ? FontAwesomeIcon.Moon : FontAwesomeIcon.Sun).ToIconString();
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            {
+                var fontSize = ImGui.GetFontSize() * 0.85f;
+                var glyphSize = ImGui.CalcTextSize(glyph) * 0.85f;
+                var colour = hovered ? Theme.Text : Theme.TextMuted;
+                ImGui.GetWindowDrawList().AddText(UiBuilder.IconFont, fontSize, pos + (new Vector2(size) - glyphSize) / 2f, Theme.U32(colour), glyph);
+            }
         }
 
         public override void Draw()
@@ -269,7 +296,7 @@ namespace Artisan.UI
 
                             // The nav list scrolls on its own, so the patch notes button and the accent swatches
                             // stay pinned to the bottom
-                            var footerHeight = Theme.Px(14f) + ImGui.GetStyle().ItemSpacing.Y * 4f + Theme.Px(1f) + Theme.Px(34f);
+                            var footerHeight = Theme.Px(14f) + ImGui.GetStyle().ItemSpacing.Y * 4f + Theme.Px(1f) + (PatchNotesWindow.HasNotes ? Widgets.NavRowHeight : 0f);
                             using (ImRaii.PushStyle(ImGuiStyleVar.WindowPadding, Vector2.Zero))
                             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(0, Theme.Px(2f))))
                             using (var navChild = ImRaii.Child("###ArtisanNav", new Vector2(0, -footerHeight), false))
@@ -284,8 +311,9 @@ namespace Artisan.UI
                                 Widgets.DrawNavIndicator();
                             }
 
-                            // Not a page of its own: it brings back the pop-up shown after an update
-                            if (Widgets.NavItem("###navPatchNotes", FontAwesomeIcon.Bullhorn, PatchNotesWindow.ButtonLabel, false, ImGui.GetContentRegionAvail().X))
+                            // Not a page of its own: it brings back the pop-up shown after an update. Gone once every
+                            // release's notes have dropped out.
+                            if (PatchNotesWindow.HasNotes && Widgets.NavItem("###navPatchNotes", FontAwesomeIcon.Bullhorn, PatchNotesWindow.ButtonLabel, false, ImGui.GetContentRegionAvail().X))
                                 PatchNotesWindow.Show();
 
                             // A hairline above the swatches, fading out towards both edges
@@ -381,6 +409,13 @@ namespace Artisan.UI
             catch { }
         }
 
+        private static string UiSpacingName(UiSpacing spacing) => spacing switch
+        {
+            UiSpacing.Compact => SettingsStrings.UISpacingCompact,
+            UiSpacing.Dense => SettingsStrings.UISpacingDense,
+            _ => SettingsStrings.UISpacingComfortable,
+        };
+
         private void DrawOverview()
         {
             // Hero: the wordmark, then the welcome text
@@ -389,7 +424,7 @@ namespace Artisan.UI
                 var wordmark = Path.Combine(Svc.PluginInterface.AssemblyLocation.DirectoryName!, "Images/artisan.png");
                 if (ThreadLoadImageHandler.TryGetTextureWrap(wordmark, out var logo) && logo.Height > 0)
                 {
-                    var height = Theme.Px(90f);
+                    var height = Theme.Row(90f) * Theme.RowScale;
                     var size = new Vector2(logo.Width * (height / logo.Height), height);
                     var avail = ImGui.GetContentRegionAvail().X;
                     if (size.X > avail) size *= avail / size.X;
@@ -409,7 +444,7 @@ namespace Artisan.UI
             {
                 OverviewHeader(FontAwesomeIcon.Hammer, OverviewStrings.CraftingModes);
                 ImGui.TextWrapped(OverviewStrings.ArtisanFeaturesAnAutomaticActionExecutionMode);
-                OverviewImage("Images/AutoMode.png");
+                OverviewImage(Theme.IsLight ? "Images/AutoModeLight.png" : "Images/AutoMode.png");
                 ImGui.TextWrapped(OverviewStrings.IfYouDoNotHaveTheAutomatic);
                 ImGui.TextWrapped(OverviewStrings.ByClickingTheExecuteRecommendedActionButton);
             }
@@ -423,7 +458,7 @@ namespace Artisan.UI
                     OpenWindow = OpenWindow.Macro;
                 ImGui.Spacing();
                 ImGui.TextWrapped(OverviewStrings.OnceYouHaveCreatedAMacroYou);
-                OverviewImage("Images/RecipeWindowExample.png");
+                OverviewImage(Theme.IsLight ? "Images/RecipeWindowExampleLight.png" : "Images/RecipeWindowExample.png");
                 ImGui.TextWrapped(OverviewStrings.SelectAMacroYouHaveCreatedFrom);
             }
 
@@ -944,6 +979,23 @@ namespace Artisan.UI
                 ImGui.Unindent();
                 Widgets.GroupLabel(SettingsStrings.ArtisanWindows);
                 ImGui.Indent();
+
+                ImGui.SetNextItemWidth(Theme.Px(200f));
+                SettingsSearch.Row(SettingsStrings.UISpacing);
+                if (ImGui.BeginCombo(SettingsStrings.UISpacing + "###ArtisanUiSpacing", UiSpacingName(P.Config.UiSpacing)))
+                {
+                    foreach (var spacing in Enum.GetValues<UiSpacing>())
+                    {
+                        if (ImGui.Selectable(UiSpacingName(spacing), P.Config.UiSpacing == spacing))
+                        {
+                            P.Config.UiSpacing = spacing;
+                            changed = true;
+                        }
+                    }
+
+                    ImGui.EndCombo();
+                }
+                ImGuiComponents.HelpMarker(SettingsStrings.UISpacingHelp);
 
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DockMiniMenuPositionToCraftingLog, ref P.Config.LockMiniMenuR);
 

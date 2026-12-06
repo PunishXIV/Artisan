@@ -446,4 +446,19 @@
   <data name="HighlightIntensity" xml:space="preserve">
     <value>Highlight animation intensity</value>
   </data>
+  <data name="UISpacing" xml:space="preserve">
+    <value>UI Spacing</value>
+  </data>
+  <data name="UISpacingHelp" xml:space="preserve">
+    <value>How tightly Artisan's windows are laid out. Compact and Dense shrink the gaps, padding and row heights so more fits on screen.</value>
+  </data>
+  <data name="UISpacingComfortable" xml:space="preserve">
+    <value>Comfortable</value>
+  </data>
+  <data name="UISpacingCompact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="UISpacingDense" xml:space="preserve">
+    <value>Dense</value>
+  </data>
 </root>

@@ -1142,6 +1142,51 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to UI Spacing.
+        /// </summary>
+        internal static string UISpacing {
+            get {
+                return ResourceManager.GetString("UISpacing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Comfortable.
+        /// </summary>
+        internal static string UISpacingComfortable {
+            get {
+                return ResourceManager.GetString("UISpacingComfortable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Compact.
+        /// </summary>
+        internal static string UISpacingCompact {
+            get {
+                return ResourceManager.GetString("UISpacingCompact", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Dense.
+        /// </summary>
+        internal static string UISpacingDense {
+            get {
+                return ResourceManager.GetString("UISpacingDense", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How tightly Artisan&apos;s windows are laid out. Compact and Dense shrink the gaps, padding and row heights so more fits on screen..
+        /// </summary>
+        internal static string UISpacingHelp {
+            get {
+                return ResourceManager.GetString("UISpacingHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Use after this many steps.
         /// </summary>
         internal static string UseAfterThisManySteps2 {

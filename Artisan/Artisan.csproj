@@ -67,6 +67,12 @@
     <None Update="Images\AutoMode.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Images\AutoModeLight.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Images\RecipeWindowExampleLight.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
 	<None Update="Images\CollectableThresholds.png">
 	  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	</None>
@@ -226,6 +232,15 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>OverviewStrings.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Update="Resources\PatchNotes\PatchNotesStrings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>PatchNotesStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Update="Resources\PatchNotes\PatchNotesStrings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>PatchNotesStrings.resx</DependentUpon>
     </Compile>
     <EmbeddedResource Update="Resources\RaphaelCache\RaphaelCacheStrings.resx">
       <Generator>ResXFileCodeGenerator</Generator>

@@ -214,13 +214,13 @@ internal class ListEditor : Window, IDisposable
                 ImGui.SameLine();
 
                 if (!RetainerInfo.AToolsInstalled)
-                    ImGuiEx.Text(ImGuiColors.DalamudYellow, ListsStrings.PleaseInstallAllaganToolsForRetainerFeatures);
+                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), ListsStrings.PleaseInstallAllaganToolsForRetainerFeatures);
 
                 if (RetainerInfo.AToolsInstalled && !RetainerInfo.AToolsEnabled)
-                    ImGuiEx.Text(ImGuiColors.DalamudYellow, ListsStrings.PleaseEnableAllaganToolsForRetainerFeatures);
+                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), ListsStrings.PleaseEnableAllaganToolsForRetainerFeatures);
 
                 if (RetainerInfo.AToolsEnabled)
-                    ImGuiEx.Text(ImGuiColors.DalamudYellow, ListsStrings.YouHaveTurnedOffAllaganToolsIntegration);
+                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), ListsStrings.YouHaveTurnedOffAllaganToolsIntegration);
             }
 
             if (ImGui.BeginTabBar("CraftingListEditor", ImGuiTabBarFlags.None))
@@ -544,7 +544,7 @@ internal class ListEditor : Window, IDisposable
         if (loading)
         {
             ImGui.SameLine();
-            ImGuiEx.LineCentered(() => ImGuiEx.TextUnderlined(GradientColor.Get(ImGuiColors.DalamudWhite, ImGuiColors.DalamudYellow, 200), ListsStrings.REFRESHINGLISTQUANTITIES));
+            ImGuiEx.LineCentered(() => ImGuiEx.TextUnderlined(GradientColor.Get(Theme.Text, Theme.Readable(ImGuiColors.DalamudYellow), 200), ListsStrings.REFRESHINGLISTQUANTITIES));
         }
 
     }

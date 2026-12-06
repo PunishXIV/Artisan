@@ -677,7 +677,7 @@ namespace Artisan.UI
                 .Push(ImGuiCol.ButtonActive, Theme.Danger with { W = 0.42f })
                 .Push(ImGuiCol.Border, Theme.Danger with { W = 0.45f })
                 .Push(ImGuiCol.Text, Theme.Danger);
-            return ImGui.Button(label, new Vector2(-1, Theme.Px(30f)));
+            return ImGui.Button(label, new Vector2(-1, Theme.LineRow(30f)));
         }
 
         private void ShowRecommendation(Skills action)

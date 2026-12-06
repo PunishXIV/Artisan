@@ -191,4 +191,10 @@
   <data name="YouAreThe69ThPersonTo" xml:space="preserve">
     <value>你是第 69 個發現這個祕密的人。Nice！</value>
   </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>切換到淺色主題</value>
+  </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>切換到深色主題</value>
+  </data>
 </root>

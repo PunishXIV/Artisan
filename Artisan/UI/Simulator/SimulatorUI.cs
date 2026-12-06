@@ -875,8 +875,8 @@ namespace Artisan.UI
         private static bool PrimaryButton(string label, FontAwesomeIcon? icon = null)
         {
             var accent = Theme.Accent;
-            var active = Theme.Lerp(accent, Theme.Bg, 0.15f);
-            using var text = ImRaii.PushColor(ImGuiCol.Text, Theme.Luminance(accent) > 0.3f ? Theme.Bg : Theme.Text);
+            var active = Theme.Lerp(accent, Theme.Ink, 0.15f);
+            using var text = ImRaii.PushColor(ImGuiCol.Text, Theme.OnColour(accent));
             if (icon is { } glyph)
                 return ImGuiComponents.IconButtonWithText(glyph, label, accent, active, Theme.AccentHover);
 
@@ -894,7 +894,7 @@ namespace Artisan.UI
 
         private static float IconTextButtonWidth(string label) => ImGui.CalcTextSize(label).X + Theme.Px(44f);
 
-        private static Vector4 ConditionColour(Condition condition) => condition switch
+        private static Vector4 ConditionColour(Condition condition) => Theme.Readable(condition switch
         {
             Condition.Good => new Vector4(0.96f, 0.47f, 0.47f, 1f),
             Condition.Excellent => new Vector4(1f, 0.78f, 0.35f, 1f),
@@ -907,7 +907,7 @@ namespace Artisan.UI
             Condition.GoodOmen => new Vector4(0.97f, 0.62f, 0.78f, 1f),
             Condition.Robust => new Vector4(0.50f, 0.86f, 0.84f, 1f),
             _ => Theme.TextMuted,
-        };
+        });
 
         private static string StatusLabel(Simulator.CraftStatus status) => status switch
         {

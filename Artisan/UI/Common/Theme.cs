@@ -5,7 +5,7 @@ using System.Numerics;
 namespace Artisan.UI;
 
 /// <summary>
-///     Design tokens: a dark, flat neutral palette with a single accent colour,
+///     Design tokens: a flat neutral palette (dark, or light when <see cref="Configuration.LightMode"/> is on) with a single accent colour,
 ///     plus spacing and rounding scales. Values are unscaled; use <see cref="Px(float)"/>
 ///     when feeding them to ImGui.
 /// </summary>
@@ -16,33 +16,87 @@ internal static class Theme {
         (rgb & 0xFF) / 255f,
         a);
 
-    // Surfaces (darkest -> lightest)
-    public static readonly Vector4 Bg = Hex(0x151515);
-    public static readonly Vector4 Sidebar = Hex(0x0F0F0F);
-    public static readonly Vector4 Surface = Hex(0x1C1C1C);
-    public static readonly Vector4 SurfaceHover = Hex(0x242424);
-    public static readonly Vector4 SurfaceActive = Hex(0x2C2C2C);
+    /// <summary>Whether the light palette is in use.</summary>
+    public static bool IsLight => P?.Config?.LightMode ?? false;
 
-    public static readonly Vector4 Border = Hex(0x2B2B2B);
-    public static readonly Vector4 BorderStrong = Hex(0x404040);
+    private sealed record Palette(
+        Vector4 Bg, Vector4 Sidebar, Vector4 Surface, Vector4 SurfaceHover, Vector4 SurfaceActive,
+        Vector4 Border, Vector4 BorderStrong,
+        Vector4 Input, Vector4 InputHover, Vector4 InputActive,
+        Vector4 ButtonBg, Vector4 ButtonHover, Vector4 ButtonActive,
+        Vector4 Text, Vector4 TextMuted, Vector4 TextFaint, Vector4 TextStrong,
+        Vector4 Success, Vector4 Warning, Vector4 Danger, Vector4 Info,
+        Vector4 RowAlt);
 
-    // Inputs are inset (darker than their surroundings), buttons are raised grey.
-    public static readonly Vector4 Input = Hex(0x0F0F0F);
-    public static readonly Vector4 InputHover = Hex(0x171717);
-    public static readonly Vector4 InputActive = Hex(0x1F1F1F);
-    public static readonly Vector4 ButtonBg = Hex(0x2E2E2E);
-    public static readonly Vector4 ButtonHover = Hex(0x383838);
-    public static readonly Vector4 ButtonActive = Hex(0x424242);
+    // Surfaces run darkest -> lightest. Inputs are inset (darker than their surroundings), buttons are raised grey.
+    private static readonly Palette DarkPalette = new(
+        Bg: Hex(0x151515), Sidebar: Hex(0x0F0F0F), Surface: Hex(0x1C1C1C), SurfaceHover: Hex(0x242424), SurfaceActive: Hex(0x2C2C2C),
+        Border: Hex(0x2B2B2B), BorderStrong: Hex(0x404040),
+        Input: Hex(0x0F0F0F), InputHover: Hex(0x171717), InputActive: Hex(0x1F1F1F),
+        ButtonBg: Hex(0x2E2E2E), ButtonHover: Hex(0x383838), ButtonActive: Hex(0x424242),
+        Text: Hex(0xEDEDED), TextMuted: Hex(0xA3A3A3), TextFaint: Hex(0x6B6B6B), TextStrong: Hex(0xFFFFFF),
+        Success: Hex(0x3DD68C), Warning: Hex(0xF5C542), Danger: Hex(0xE5484D), Info: Hex(0x6EA2F7),
+        RowAlt: new Vector4(1f, 1f, 1f, 0.03f));
 
-    public static readonly Vector4 Text = Hex(0xEDEDED);
-    public static readonly Vector4 TextMuted = Hex(0xA3A3A3);
-    public static readonly Vector4 TextFaint = Hex(0x6B6B6B);
+    // The same structure inverted: surfaces lightest, inputs a touch darker than the page, status colours deepened
+    // so they stay readable on white.
+    private static readonly Palette LightPalette = new(
+        Bg: Hex(0xFAFAFA), Sidebar: Hex(0xF0F0F0), Surface: Hex(0xFFFFFF), SurfaceHover: Hex(0xF0F0F0), SurfaceActive: Hex(0xE6E6E6),
+        Border: Hex(0xE2E2E2), BorderStrong: Hex(0xCCCCCC),
+        Input: Hex(0xF2F2F2), InputHover: Hex(0xEBEBEB), InputActive: Hex(0xE3E3E3),
+        ButtonBg: Hex(0xE4E4E4), ButtonHover: Hex(0xD9D9D9), ButtonActive: Hex(0xCECECE),
+        Text: Hex(0x1A1A1A), TextMuted: Hex(0x5E5E5E), TextFaint: Hex(0x949494), TextStrong: Hex(0x000000),
+        Success: Hex(0x16884F), Warning: Hex(0xA86A0C), Danger: Hex(0xCC2F36), Info: Hex(0x2A64C9),
+        RowAlt: new Vector4(0f, 0f, 0f, 0.03f));
+
+    private static Palette Pal => IsLight ? LightPalette : DarkPalette;
+
+    public static Vector4 Bg => Pal.Bg;
+    public static Vector4 Sidebar => Pal.Sidebar;
+    public static Vector4 Surface => Pal.Surface;
+    public static Vector4 SurfaceHover => Pal.SurfaceHover;
+    public static Vector4 SurfaceActive => Pal.SurfaceActive;
+
+    public static Vector4 Border => Pal.Border;
+    public static Vector4 BorderStrong => Pal.BorderStrong;
+
+    public static Vector4 Input => Pal.Input;
+    public static Vector4 InputHover => Pal.InputHover;
+    public static Vector4 InputActive => Pal.InputActive;
+    public static Vector4 ButtonBg => Pal.ButtonBg;
+    public static Vector4 ButtonHover => Pal.ButtonHover;
+    public static Vector4 ButtonActive => Pal.ButtonActive;
+
+    public static Vector4 Text => Pal.Text;
+    public static Vector4 TextMuted => Pal.TextMuted;
+    public static Vector4 TextFaint => Pal.TextFaint;
+    /// <summary>Text pushed furthest from the background, for emphasis on hover.</summary>
+    public static Vector4 TextStrong => Pal.TextStrong;
 
     // Status (distinct from the warm accent)
-    public static readonly Vector4 Success = Hex(0x3DD68C);
-    public static readonly Vector4 Warning = Hex(0xF5C542);
-    public static readonly Vector4 Danger = Hex(0xE5484D);
-    public static readonly Vector4 Info = Hex(0x6EA2F7);
+    public static Vector4 Success => Pal.Success;
+    public static Vector4 Warning => Pal.Warning;
+    public static Vector4 Danger => Pal.Danger;
+    public static Vector4 Info => Pal.Info;
+
+    /// <summary>Fixed dark and light inks for content drawn on a colour of its own (an accent, an icon), whatever the theme.</summary>
+    public static readonly Vector4 Ink = Hex(0x151515);
+    public static readonly Vector4 Paper = Hex(0xEDEDED);
+
+    /// <summary>Ink or paper, whichever reads better on <paramref name="background"/>.</summary>
+    public static Vector4 OnColour(Vector4 background, float darkAbove = 0.3f) => Luminance(background) > darkAbove ? Ink : Paper;
+
+    /// <summary>
+    ///     A colour picked for a dark background, deepened in the light theme until it reads on white.
+    ///     Unchanged in the dark theme.
+    /// </summary>
+    public static Vector4 Readable(Vector4 c) {
+        if (!IsLight) return c;
+        var black = new Vector4(0f, 0f, 0f, c.W);
+        for (var i = 0; i < 12 && Luminance(c) > 0.18f; i++)
+            c = Vector4.Lerp(c, black, 0.12f);
+        return c;
+    }
 
     // Accent
     public static readonly Vector4 DefaultAccent = Hex(0xFF7358);
@@ -61,19 +115,22 @@ internal static class Theme {
 
     private static Vector4 _source = new(-1f);
     private static AccentColours _set;
+    private static bool _builtLight;
 
     private static AccentColours Set {
         get {
             var source = P?.Config?.AccentColor ?? DefaultAccent;
-            if (source != _source) {
+            var light = IsLight;
+            if (source != _source || light != _builtLight) {
                 _source = source;
-                _set = Build(source);
+                _builtLight = light;
+                _set = Build(source, light);
             }
             return _set;
         }
     }
 
-    private static AccentColours Build(Vector4 source) {
+    private static AccentColours Build(Vector4 source, bool light) {
         var accent = new Vector4(source.X, source.Y, source.Z, 1f);
         var from = Hex(0xFF9543);
         var to = Hex(0xFF516E);
@@ -84,9 +141,10 @@ internal static class Theme {
         }
         return new AccentColours(
             accent,
-            Vector4.Lerp(accent, Vector4.One, 0.17f) with { W = 1f },
+            // Hover moves away from the background: lighter on dark, deeper on light
+            (light ? Vector4.Lerp(accent, new Vector4(0f, 0f, 0f, 1f), 0.12f) : Vector4.Lerp(accent, Vector4.One, 0.17f)) with { W = 1f },
             Vector4.Lerp(accent, new Vector4(0f, 0f, 0f, 1f), 0.10f),
-            accent with { W = 0.16f },
+            accent with { W = light ? 0.20f : 0.16f },
             from, to);
     }
 
@@ -129,8 +187,30 @@ internal static class Theme {
 
     public static uint U32(Vector4 c) => ImGui.GetColorU32(c);
 
+    /// <summary>The UI spacing chosen in settings. Comfortable is the original spacing.</summary>
+    public static UiSpacing Spacing => P?.Config?.UiSpacing ?? UiSpacing.Comfortable;
+
+    /// <summary>How much <see cref="Space"/> (gaps and padding) shrinks at the current UI spacing.</summary>
+    public static float SpaceScale => Spacing switch {
+        UiSpacing.Compact => 0.7f,
+        UiSpacing.Dense => 0.5f,
+        _ => 1f,
+    };
+
+    /// <summary>How much hand-drawn rows, tiles and their icons shrink at the current UI spacing.</summary>
+    public static float RowScale => Spacing switch {
+        UiSpacing.Compact => 0.85f,
+        UiSpacing.Dense => 0.72f,
+        _ => 1f,
+    };
+
+    /// <summary>Gaps and padding, unscaled. They shrink with <see cref="Spacing"/>.</summary>
     public static class Space {
-        public const float Xs = 4f, Sm = 8f, Md = 12f, Lg = 16f, Xl = 24f;
+        public static float Xs => 4f * SpaceScale;
+        public static float Sm => 8f * SpaceScale;
+        public static float Md => 12f * SpaceScale;
+        public static float Lg => 16f * SpaceScale;
+        public static float Xl => 24f * SpaceScale;
     }
 
     public static class Radius {
@@ -138,6 +218,22 @@ internal static class Theme {
     }
 
     public static float Px(float v) => v * ImGuiHelpers.GlobalScale;
+
+    /// <summary>
+    ///     The scaled height of a hand-drawn row, tile or icon, shrunk with <see cref="Spacing"/> but never
+    ///     below <paramref name="min"/> (already scaled), so what is drawn inside still fits.
+    /// </summary>
+    public static float Row(float v, float min = 0f) => MathF.Max(Px(v) * RowScale, min);
+
+    /// <summary>A one-line row: <see cref="Row"/> that always fits a line of text (or a badge) with a little room.</summary>
+    public static float LineRow(float v) => Row(v, TextLines(1) + Px(6f));
+
+    /// <summary>A two-line row: <see cref="Row"/> that always fits two lines <paramref name="gap"/> apart with a little room.</summary>
+    public static float TwoLineRow(float v, float gap = 2f) => Row(v, TextLines(2, gap) + Px(8f));
+
+    /// <summary>The height of <paramref name="lines"/> lines of text stacked <paramref name="gap"/> (scaled) apart.</summary>
+    public static float TextLines(int lines, float gap = 2f) =>
+        ImGui.GetTextLineHeight() * lines + Px(gap) * Math.Max(0, lines - 1);
     public static Vector2 Px(float x, float y) => new(x * ImGuiHelpers.GlobalScale, y * ImGuiHelpers.GlobalScale);
 
     /// <summary>Pushes the theme's colours and style vars; dispose to restore.</summary>
@@ -187,7 +283,7 @@ internal static class Theme {
         s.Color(ImGuiCol.TableBorderStrong, BorderStrong);
         s.Color(ImGuiCol.TableBorderLight, Border);
         s.Color(ImGuiCol.TableRowBg, Vector4.Zero);
-        s.Color(ImGuiCol.TableRowBgAlt, new Vector4(1f, 1f, 1f, 0.03f));
+        s.Color(ImGuiCol.TableRowBgAlt, Pal.RowAlt);
 
         s.Color(ImGuiCol.ScrollbarBg, Vector4.Zero);
         s.Color(ImGuiCol.ScrollbarGrab, BorderStrong);
@@ -201,7 +297,7 @@ internal static class Theme {
         s.Var(ImGuiStyleVar.PopupRounding, Px(Radius.Md));
         s.Var(ImGuiStyleVar.ScrollbarRounding, Px(Radius.Pill));
         s.Var(ImGuiStyleVar.TabRounding, Px(Radius.Sm));
-        s.Var(ImGuiStyleVar.FramePadding, Px(Space.Sm, 5f));
+        s.Var(ImGuiStyleVar.FramePadding, Px(Space.Sm, Spacing switch { UiSpacing.Compact => 4f, UiSpacing.Dense => 2f, _ => 5f }));
         s.Var(ImGuiStyleVar.ItemSpacing, Px(Space.Sm, Space.Sm));
         s.Var(ImGuiStyleVar.WindowPadding, Px(Space.Lg, Space.Lg));
         s.Var(ImGuiStyleVar.ScrollbarSize, Px(10f));
@@ -258,4 +354,14 @@ internal static class Theme {
             if (_vars > 0) ImGui.PopStyleVar(_vars);
         }
     }
+}
+
+/// <summary>How tightly Artisan's windows are laid out.</summary>
+public enum UiSpacing {
+    /// <summary>The original, roomy spacing.</summary>
+    Comfortable,
+    /// <summary>Tighter gaps and padding, slightly shorter rows.</summary>
+    Compact,
+    /// <summary>As little space as possible while staying readable.</summary>
+    Dense,
 }

@@ -9,6 +9,7 @@ global using Artisan.Resources.ListBuilder;
 global using Artisan.Resources.Lists;
 global using Artisan.Resources.Macros;
 global using Artisan.Resources.Overview;
+global using Artisan.Resources.PatchNotes;
 global using Artisan.Resources.RaphaelCache;
 global using Artisan.Resources.Settings;
 global using Artisan.Resources.Simulator;

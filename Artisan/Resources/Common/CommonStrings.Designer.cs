@@ -178,7 +178,7 @@ namespace Artisan.Resources.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Endurance.
+        ///   Looks up a localized string similar to Repeat Crafting.
         /// </summary>
         internal static string Endurance {
             get {
@@ -412,6 +412,24 @@ namespace Artisan.Resources.Common {
         internal static string Simulator {
             get {
                 return ResourceManager.GetString("Simulator", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch to the dark theme.
+        /// </summary>
+        internal static string SwitchToDarkTheme {
+            get {
+                return ResourceManager.GetString("SwitchToDarkTheme", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Switch to the light theme.
+        /// </summary>
+        internal static string SwitchToLightTheme {
+            get {
+                return ResourceManager.GetString("SwitchToLightTheme", resourceCulture);
             }
         }
         

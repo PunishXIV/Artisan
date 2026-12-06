@@ -124,7 +124,7 @@ namespace Artisan.FCWorkshops
 
             var item = project.ResultItem.Value;
             var iconTask = P.Icons.TryLoadIconAsync(item.Icon);
-            var iconSize = Theme.Px(40f);
+            var iconSize = Theme.Row(40f, Theme.TextLines(2));
             if (iconTask.IsCompletedSuccessfully && iconTask.Result is { } icon)
             {
                 ImGui.Image(icon.Handle, new Vector2(iconSize));

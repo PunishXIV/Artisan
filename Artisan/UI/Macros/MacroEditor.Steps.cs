@@ -377,7 +377,7 @@ namespace Artisan.UI
         /// </summary>
         private static bool StepRow(int index, MacroSolverSettings.MacroStep step, bool selected, Job job, MacroSimulation.StepResult? result, int spentCp, bool finishes, bool durabilityFailed)
         {
-            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(30f));
+            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(30f));
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton($"###selectedAction{index}", size);
             var hovered = ImGui.IsItemHovered();
@@ -408,7 +408,7 @@ namespace Artisan.UI
             var numberWidth = Theme.Px(20f);
             draw.AddText(new Vector2(pos.X + pad + numberWidth - ImGui.CalcTextSize(number).X - Theme.Px(4f), textY), Theme.U32(Theme.TextFaint), number);
 
-            var iconSize = Theme.Px(22f);
+            var iconSize = Theme.Row(22f);
             var x = pos.X + pad + numberWidth;
             DrawActionIcon(draw, step.Action, job, new Vector2(x, pos.Y + (size.Y - iconSize) / 2f), iconSize, inactive ? 0.4f : 1f);
             x += iconSize + Theme.Px(Theme.Space.Sm);
@@ -653,7 +653,7 @@ namespace Artisan.UI
         /// <summary>An action in the picker: icon and name. True when clicked.</summary>
         private static bool PickerEntry(Skills action, Job job)
         {
-            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(32f));
+            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(32f));
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton($"###pick{action}", size);
             var hovered = ImGui.IsItemHovered();
@@ -666,7 +666,7 @@ namespace Artisan.UI
                 draw.AddRectFilled(pos, pos + size, Theme.U32(Theme.SurfaceActive with { W = hoverT }), rounding);
 
             var pad = Theme.Px(Theme.Space.Xs);
-            var iconSize = Theme.Px(24f);
+            var iconSize = Theme.Row(24f);
             DrawActionIcon(draw, action, job, new Vector2(pos.X + pad, pos.Y + (size.Y - iconSize) / 2f), iconSize);
 
             draw.PushClipRect(pos, pos + size - new Vector2(pad, 0), true);
@@ -698,7 +698,7 @@ namespace Artisan.UI
         /// <summary>A field showing an action's icon and name; clicking it opens the picker to change it.</summary>
         private bool ActionField(string id, Skills current)
         {
-            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(34f));
+            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(34f));
             var pos = ImGui.GetCursorScreenPos();
             var clicked = ImGui.InvisibleButton(id, size);
             var hovered = ImGui.IsItemHovered();
@@ -711,7 +711,7 @@ namespace Artisan.UI
             draw.AddRect(pos, pos + size, Theme.U32(Theme.Lerp(Theme.BorderStrong, Theme.Accent, hoverT * 0.6f)), rounding, ImDrawFlags.None, 1f);
 
             var pad = Theme.Px(Theme.Space.Sm);
-            var iconSize = Theme.Px(24f);
+            var iconSize = Theme.Row(24f);
             DrawActionIcon(draw, current, IconJob, new Vector2(pos.X + pad, pos.Y + (size.Y - iconSize) / 2f), iconSize);
 
             var chevron = FontAwesomeIcon.AngleDown.ToIconString();

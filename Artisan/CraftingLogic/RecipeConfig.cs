@@ -459,7 +459,7 @@ public class RecipeConfig
         }
         if (string.IsNullOrEmpty(solver.Name))
         {
-            ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.UnableToSelectDefaultSolverPleaseSelect);
+            ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.UnableToSelectDefaultSolverPleaseSelect);
         }
         var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.Solver);
@@ -503,7 +503,7 @@ public class RecipeConfig
             var expertProfile = CraftingProcessor.GetExpertProfileForRecipe(this);
             if (string.IsNullOrEmpty(expertProfile.Name))
             {
-                ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.UnableToSelectAnExpertSolverProfile);
+                ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.UnableToSelectAnExpertSolverProfile);
             }
 
             var labelStart = ImGui.GetCursorPosX();
@@ -545,20 +545,20 @@ public class RecipeConfig
     {
         if (craft.StatLevel >= 65 && !craft.UnlockedManipulation)
         {
-            CentredOrWrapped(ImGuiColors.DalamudYellow, SolversStrings.YouCanNowGoUnlockManipulationFor);
-            CentredOrWrapped(ImGuiColors.DalamudYellow, SolversStrings.ItIsHighlyRecommendedToDoSo);
+            CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.YouCanNowGoUnlockManipulationFor);
+            CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.ItIsHighlyRecommendedToDoSo);
         }
         if (!Crafting.EnoughDelinsForCraft(this, craft, out var req))
         {
-            CentredOrWrapped(ImGuiColors.DalamudRed, string.Format(SolversStrings.YouDoNotHaveEnoughXFor, LuminaSheets.Sheet<Item>().GetRow(28724).Name, req));
+            CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudRed), string.Format(SolversStrings.YouDoNotHaveEnoughXFor, LuminaSheets.Sheet<Item>().GetRow(28724).Name, req));
             if (this.CurrentSolverType.Contains("Raphael"))
             {
-                CentredOrWrapped(ImGuiColors.DalamudYellow, SolversStrings.AnAlternativeSolutionWillBeUsedGenerated);
+                CentredOrWrapped(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.AnAlternativeSolutionWillBeUsedGenerated);
             }
         }
 
         if (ConsumableChecker.SkippingConsumablesByConfig(craft.Recipe))
-            ImGuiEx.Text(ImGuiColors.DalamudRed, SolversStrings.ConsumablesWillNotBeUsedDueTo);
+            ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.ConsumablesWillNotBeUsedDueTo);
     }
 
     public unsafe void DrawSimulator(CraftState craft)

@@ -191,4 +191,10 @@ If unable to repair with Dark Matter, will try for a nearby repair NPC.</value>
   <data name="YouAreThe69ThPersonTo" xml:space="preserve">
     <value>You are the 69th person to find this secret. Nice!</value>
   </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>Switch to the dark theme</value>
+  </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>Switch to the light theme</value>
+  </data>
 </root>

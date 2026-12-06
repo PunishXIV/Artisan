@@ -191,4 +191,10 @@ Si la réparation avec de la matière sombre est impossible, un PNJ réparateur 
   <data name="YouAreThe69ThPersonTo" xml:space="preserve">
     <value>Vous êtes la 69e personne à trouver ce secret. Nice !</value>
   </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>Passer au thème clair</value>
+  </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>Passer au thème sombre</value>
+  </data>
 </root>

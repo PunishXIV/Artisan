@@ -446,4 +446,19 @@
   <data name="HighlightIntensity" xml:space="preserve">
     <value>ハイライトアニメーションの強さ</value>
   </data>
+  <data name="UISpacing" xml:space="preserve">
+    <value>UIの余白</value>
+  </data>
+  <data name="UISpacingHelp" xml:space="preserve">
+    <value>Artisanのウィンドウのレイアウトをどれだけ詰めるかを設定します。「コンパクト」と「高密度」では余白や行の高さが小さくなり、画面により多くの情報を表示できます。</value>
+  </data>
+  <data name="UISpacingComfortable" xml:space="preserve">
+    <value>標準</value>
+  </data>
+  <data name="UISpacingCompact" xml:space="preserve">
+    <value>コンパクト</value>
+  </data>
+  <data name="UISpacingDense" xml:space="preserve">
+    <value>高密度</value>
+  </data>
 </root>

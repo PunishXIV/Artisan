@@ -446,4 +446,19 @@
   <data name="HighlightIntensity" xml:space="preserve">
     <value>Intensität der Hervorhebungsanimation</value>
   </data>
+  <data name="UISpacing" xml:space="preserve">
+    <value>UI-Abstände</value>
+  </data>
+  <data name="UISpacingHelp" xml:space="preserve">
+    <value>Wie eng die Fenster von Artisan angeordnet sind. „Kompakt“ und „Dicht“ verringern Abstände, Innenabstände und Zeilenhöhen, damit mehr auf den Bildschirm passt.</value>
+  </data>
+  <data name="UISpacingComfortable" xml:space="preserve">
+    <value>Komfortabel</value>
+  </data>
+  <data name="UISpacingCompact" xml:space="preserve">
+    <value>Kompakt</value>
+  </data>
+  <data name="UISpacingDense" xml:space="preserve">
+    <value>Dicht</value>
+  </data>
 </root>

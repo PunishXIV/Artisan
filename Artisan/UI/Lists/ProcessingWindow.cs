@@ -101,7 +101,7 @@ namespace Artisan.UI
             var item = LuminaSheets.RecipeSheet[CraftingListUI.CurrentProcessedItem].ItemResult.Value;
             var name = item.Name.ToDalamudString().ToString();
 
-            var iconSize = Theme.Px(IconSize);
+            var iconSize = Theme.Row(IconSize, Theme.TextLines(2));
             var pos = ImGui.GetCursorScreenPos();
             var width = ImGui.GetContentRegionAvail().X;
             var draw = ImGui.GetWindowDrawList();
@@ -197,7 +197,7 @@ namespace Artisan.UI
         private static void DrawButtons(bool paused)
         {
             var spacing = Theme.Px(Theme.Space.Sm);
-            var size = new Vector2((ImGui.GetContentRegionAvail().X - spacing) / 2f, Theme.Px(ButtonHeight));
+            var size = new Vector2((ImGui.GetContentRegionAvail().X - spacing) / 2f, Theme.LineRow(ButtonHeight));
 
             if (!paused)
             {
@@ -237,8 +237,8 @@ namespace Artisan.UI
             var accent = Theme.Accent;
             using var colours = ImRaii.PushColor(ImGuiCol.Button, accent)
                 .Push(ImGuiCol.ButtonHovered, Theme.AccentHover)
-                .Push(ImGuiCol.ButtonActive, Theme.Lerp(accent, Theme.Bg, 0.15f))
-                .Push(ImGuiCol.Text, Theme.Luminance(accent) > 0.3f ? Theme.Bg : Theme.Text);
+                .Push(ImGuiCol.ButtonActive, Theme.Lerp(accent, Theme.Ink, 0.15f))
+                .Push(ImGuiCol.Text, Theme.OnColour(accent));
             return ImGui.Button(label, size);
         }
 

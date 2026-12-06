@@ -191,4 +191,10 @@
   <data name="YouAreThe69ThPersonTo" xml:space="preserve">
     <value>당신은 이 비밀을 발견한 69번째 사람입니다. 나이스!</value>
   </data>
+  <data name="SwitchToLightTheme" xml:space="preserve">
+    <value>밝은 테마로 전환</value>
+  </data>
+  <data name="SwitchToDarkTheme" xml:space="preserve">
+    <value>어두운 테마로 전환</value>
+  </data>
 </root>

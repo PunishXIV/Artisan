@@ -125,7 +125,8 @@ namespace Artisan.UI
             }
         }
 
-        private static float IconSize => Theme.Px(32f);
+        // Shrinks with the UI spacing, but the row it sets the height of still fits two lines of text
+        private static float IconSize => Theme.Row(32f, Theme.TextLines(2) - RowPad * 2f);
         private static float RowPad => Theme.Px(Theme.Space.Sm);
         private static float ChevronSlot => Theme.Px(22f);
 
@@ -231,7 +232,7 @@ namespace Artisan.UI
             // Text: one line centred against the icon, or two stacked
             var textX = iconMax.X + Theme.Px(Theme.Space.Md);
             var line = ImGui.GetTextLineHeight();
-            var primary = Theme.Lerp(Theme.Text, Vector4.One, hoverT) with { W = alpha };
+            var primary = Theme.Lerp(Theme.Text, Theme.TextStrong, hoverT) with { W = alpha };
             if (row.Secondary.Length == 0)
             {
                 draw.AddText(new Vector2(textX, pos.Y + (size.Y - line) / 2f), Theme.U32(primary), row.Primary);

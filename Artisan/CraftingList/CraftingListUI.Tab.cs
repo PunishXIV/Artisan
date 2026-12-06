@@ -282,9 +282,9 @@ namespace Artisan.CraftingLists
             var disabled = (Processing && isSelected) || list.Locked;
             var result = RowAction.None;
 
-            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(40f));
+            var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(40f));
             var pos = ImGui.GetCursorScreenPos();
-            var iconButton = Theme.Px(30f);
+            var iconButton = Theme.LineRow(30f);
             var showActions = editable && !reorderMode && !disabled;
             var actionsWidth = showActions ? iconButton * 2f + Theme.Px(Theme.Space.Xs) : 0f;
 

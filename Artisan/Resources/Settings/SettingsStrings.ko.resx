@@ -446,4 +446,19 @@
   <data name="HighlightIntensity" xml:space="preserve">
     <value>강조 애니메이션 강도</value>
   </data>
+  <data name="UISpacing" xml:space="preserve">
+    <value>UI 간격</value>
+  </data>
+  <data name="UISpacingHelp" xml:space="preserve">
+    <value>Artisan 창의 배치를 얼마나 촘촘하게 할지 정합니다. '좁게'와 '조밀하게'는 여백과 행 높이를 줄여 화면에 더 많이 표시합니다.</value>
+  </data>
+  <data name="UISpacingComfortable" xml:space="preserve">
+    <value>기본</value>
+  </data>
+  <data name="UISpacingCompact" xml:space="preserve">
+    <value>좁게</value>
+  </data>
+  <data name="UISpacingDense" xml:space="preserve">
+    <value>조밀하게</value>
+  </data>
 </root>

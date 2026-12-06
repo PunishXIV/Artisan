@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Artisan 更新内容</value>
+  </data>
+  <data name="ButtonLabel" xml:space="preserve">
+    <value>更新内容</value>
+  </data>
+  <data name="LatestReleaseX" xml:space="preserve">
+    <value>{0}（最新）</value>
+  </data>
+  <data name="HeadingNewLook" xml:space="preserve">
+    <value>全新外观</value>
+  </data>
+  <data name="HeadingLanguages" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="HeadingCraftingLists" xml:space="preserve">
+    <value>制作清单</value>
+  </data>
+  <data name="HeadingSimulator" xml:space="preserve">
+    <value>模拟器</value>
+  </data>
+  <data name="HeadingMacros" xml:space="preserve">
+    <value>宏</value>
+  </data>
+  <data name="HeadingWhileCrafting" xml:space="preserve">
+    <value>制作时</value>
+  </data>
+  <data name="HeadingMisc" xml:space="preserve">
+    <value>其他</value>
+  </data>
+  <data name="HeadingRemoved" xml:space="preserve">
+    <value>已移除</value>
+  </data>
+  <data name="HeadingForOtherPlugins" xml:space="preserve">
+    <value>面向其他插件</value>
+  </data>
+  <data name="V501LightTheme" xml:space="preserve">
+    <value>使用侧边栏底部强调色旁的太阳/月亮按钮，可在浅色和深色主题之间选择。</value>
+  </data>
+  <data name="V501UISpacing" xml:space="preserve">
+    <value>想在屏幕上显示更多内容？在 {0} &gt; {1} &gt; {2} 中选择“{3}”或“{4}”布局，可缩小整个 Artisan 的间距和行高。</value>
+  </data>
+  <data name="V501ListProgressBars" xml:space="preserve">
+    <value>{0} &gt; {1} 中新增选项“{2}”。开启后，清单运行时的进度条只计算已完成的制作，不包括正在进行的那一次。</value>
+  </data>
+  <data name="V500Redesign" xml:space="preserve">
+    <value>Artisan 的窗口采用全新主题重新设计：卡片、开关、分区标题，以及单一的强调色。</value>
+  </data>
+  <data name="V500AccentColour" xml:space="preserve">
+    <value>可在侧边栏底部的六种预设中选择强调色。</value>
+  </data>
+  <data name="V500SettingsSearch" xml:space="preserve">
+    <value>设置页面新增搜索框，可筛选出匹配的选项。</value>
+  </data>
+  <data name="V500Tabs" xml:space="preserve">
+    <value>所有标签页都已更新为更好的布局，其中{0}和{1}进行了全面重新设计。</value>
+  </data>
+  <data name="V500Languages" xml:space="preserve">
+    <value>Artisan 现已支持德语、法语、日语、韩语、简体中文和繁体中文。</value>
+  </data>
+  <data name="V500LanguageDefault" xml:space="preserve">
+    <value>默认跟随 Dalamud 的语言，也可以在设置中选择其他语言。</value>
+  </data>
+  <data name="V500ListEditor" xml:space="preserve">
+    <value>清单编辑器已重新制作。</value>
+  </data>
+  <data name="V500Ingredients" xml:space="preserve">
+    <value>“{0}”标签页现在会按来源分组显示仍需要的物品及获取途径，已满足的部分会被折叠。经典表格仍可作为选项使用。</value>
+  </data>
+  <data name="V500Preflight" xml:space="preserve">
+    <value>如果清单会在中途用完某种制作出的材料，开始前会先发出警告，并提供添加所缺制作的选项。</value>
+  </data>
+  <data name="V500BellWalk" xml:space="preserve">
+    <value>不在传唤铃旁时从雇员处补货，现在会提供前往视野内传唤铃的选项（需要 vnavmesh）。</value>
+  </data>
+  <data name="V500TimeRemaining" xml:space="preserve">
+    <value>清单运行时显示的窗口会根据你的实际速度估算剩余时间。</value>
+  </data>
+  <data name="V500SimulatorMerged" xml:space="preserve">
+    <value>模拟器的旧版 GUI 模式与{0}现已合并。</value>
+  </data>
+  <data name="V500MacroSim" xml:space="preserve">
+    <value>现在可以在编写宏时进行模拟：在宏编辑器中选择配方，每一步都会显示剩余的制作力和耐久。</value>
+  </data>
+  <data name="V500MacroSimAssumptions" xml:space="preserve">
+    <value>模拟始终假设状态为“{0}”且每个技能都会成功，因此显示的是宏的基准结果，而不是运气好或运气差的情况。</value>
+  </data>
+  <data name="V500MacroSimNoRecipe" xml:space="preserve">
+    <value>未选择配方时，每一步会显示到目前为止消耗的制作力。</value>
+  </data>
+  <data name="V500MacroList" xml:space="preserve">
+    <value>宏列表会直观显示每个宏的步骤数和制作力消耗，并且可以拖动宏来调整顺序。</value>
+  </data>
+  <data name="V500NextActionToast" xml:space="preserve">
+    <value>新增 Artisan 风格的“{0}”弹窗，取代游戏自带的提示。可以移动位置并设置显示时长。</value>
+  </data>
+  <data name="V500HotbarHighlight" xml:space="preserve">
+    <value>热键栏上提示下一个技能的高亮效果已全面重做，更加美观、现代。</value>
+  </data>
+  <data name="V500CompactCraftingWindow" xml:space="preserve">
+    <value>制作窗口新增紧凑模式，只显示标题栏和状态。</value>
+  </data>
+  <data name="V500Controller" xml:space="preserve">
+    <value>手柄支持得到改进，现在可以在制作笔记等窗口中操作游戏原生的按钮和输入框。</value>
+  </data>
+  <data name="V500EquipmentFix" xml:space="preserve">
+    <value>修复了需要装备的制作不会自动填充的问题。</value>
+  </data>
+  <data name="V500RestockSmarter" xml:space="preserve">
+    <value>补货时会更聪明地减少往返雇员的次数，先从一个雇员处取出所有物品，再前往下一个。</value>
+  </data>
+  <data name="V500ScriptSolverRemoved" xml:space="preserve">
+    <value>脚本求解器已移除。它已无法正常工作，而且对普通用户来说过于复杂。</value>
+  </data>
+  <data name="V500IpcEnglishNames" xml:space="preserve">
+    <value>接受求解器名称的 IPC 调用仍然接受英文名称，无论 Artisan 以何种语言显示。</value>
+  </data>
+</root>

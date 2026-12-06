@@ -446,4 +446,19 @@
   <data name="HighlightIntensity" xml:space="preserve">
     <value>醒目提示動畫強度</value>
   </data>
+  <data name="UISpacing" xml:space="preserve">
+    <value>介面間距</value>
+  </data>
+  <data name="UISpacingHelp" xml:space="preserve">
+    <value>Artisan 視窗版面的緊湊程度。「緊湊」與「密集」會縮小間距、內距與列高，讓畫面上顯示更多內容。</value>
+  </data>
+  <data name="UISpacingComfortable" xml:space="preserve">
+    <value>舒適</value>
+  </data>
+  <data name="UISpacingCompact" xml:space="preserve">
+    <value>緊湊</value>
+  </data>
+  <data name="UISpacingDense" xml:space="preserve">
+    <value>密集</value>
+  </data>
 </root>

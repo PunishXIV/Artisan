@@ -1,0 +1,178 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="WindowTitle" xml:space="preserve">
+    <value>Neuigkeiten in Artisan</value>
+  </data>
+  <data name="ButtonLabel" xml:space="preserve">
+    <value>Neuigkeiten</value>
+  </data>
+  <data name="LatestReleaseX" xml:space="preserve">
+    <value>{0} (aktuell)</value>
+  </data>
+  <data name="HeadingNewLook" xml:space="preserve">
+    <value>Neues Aussehen</value>
+  </data>
+  <data name="HeadingLanguages" xml:space="preserve">
+    <value>Sprachen</value>
+  </data>
+  <data name="HeadingCraftingLists" xml:space="preserve">
+    <value>Herstellungslisten</value>
+  </data>
+  <data name="HeadingSimulator" xml:space="preserve">
+    <value>Simulator</value>
+  </data>
+  <data name="HeadingMacros" xml:space="preserve">
+    <value>Makros</value>
+  </data>
+  <data name="HeadingWhileCrafting" xml:space="preserve">
+    <value>Beim Herstellen</value>
+  </data>
+  <data name="HeadingMisc" xml:space="preserve">
+    <value>Sonstiges</value>
+  </data>
+  <data name="HeadingRemoved" xml:space="preserve">
+    <value>Entfernt</value>
+  </data>
+  <data name="HeadingForOtherPlugins" xml:space="preserve">
+    <value>Für andere Plugins</value>
+  </data>
+  <data name="V501LightTheme" xml:space="preserve">
+    <value>Wähle mit dem Sonne/Mond-Knopf neben den Akzentfarben unten in der Seitenleiste ein helles oder dunkles Design.</value>
+  </data>
+  <data name="V501UISpacing" xml:space="preserve">
+    <value>Mehr auf dem Bildschirm? Unter {0} &gt; {1} &gt; {2} gibt es die Layouts „{3}“ und „{4}“, die Abstände und Zeilenhöhen in ganz Artisan verringern.</value>
+  </data>
+  <data name="V501ListProgressBars" xml:space="preserve">
+    <value>Neue Option unter {0} &gt; {1}: „{2}“. Ist sie aktiv, zählen die Fortschrittsbalken während einer laufenden Liste nur abgeschlossene Herstellungen, nicht die gerade laufende.</value>
+  </data>
+  <data name="V500Redesign" xml:space="preserve">
+    <value>Die Fenster von Artisan wurden mit einem neuen Design überarbeitet: Karten, Umschalter, Abschnittsüberschriften und eine einzige Akzentfarbe.</value>
+  </data>
+  <data name="V500AccentColour" xml:space="preserve">
+    <value>Wähle deine Akzentfarbe aus sechs Vorgaben unten in der Seitenleiste.</value>
+  </data>
+  <data name="V500SettingsSearch" xml:space="preserve">
+    <value>Die Einstellungen haben jetzt ein Suchfeld, das die Seite auf passende Optionen filtert.</value>
+  </data>
+  <data name="V500Tabs" xml:space="preserve">
+    <value>Alle Tabs wurden an ein besseres Layout angepasst; besonders hervorzuheben sind {0} und {1}, die komplett neu gestaltet wurden.</value>
+  </data>
+  <data name="V500Languages" xml:space="preserve">
+    <value>Artisan ist jetzt auf Deutsch, Französisch, Japanisch, Koreanisch, vereinfachtem Chinesisch und traditionellem Chinesisch verfügbar.</value>
+  </data>
+  <data name="V500LanguageDefault" xml:space="preserve">
+    <value>Standardmäßig folgt es der Sprache von Dalamud; in den Einstellungen kannst du eine andere wählen.</value>
+  </data>
+  <data name="V500ListEditor" xml:space="preserve">
+    <value>Der Listen-Editor wurde überarbeitet.</value>
+  </data>
+  <data name="V500Ingredients" xml:space="preserve">
+    <value>Der Tab „{0}“ zeigt jetzt, was dir noch fehlt und wo du es bekommst, nach Quelle gruppiert; bereits Abgedecktes wird eingeklappt. Die klassische Tabelle ist weiterhin als Option verfügbar.</value>
+  </data>
+  <data name="V500Preflight" xml:space="preserve">
+    <value>Wenn eine Liste mittendrin ein hergestelltes Material aufbrauchen würde, wirst du jetzt vor dem Start gewarnt und kannst die fehlenden Herstellungen hinzufügen.</value>
+  </data>
+  <data name="V500BellWalk" xml:space="preserve">
+    <value>Wenn du beim Auffüllen über Gehilfen nicht an einer Krämerklingel stehst, bietet Artisan jetzt an, dich zu einer sichtbaren zu führen (benötigt vnavmesh).</value>
+  </data>
+  <data name="V500TimeRemaining" xml:space="preserve">
+    <value>Das Fenster, das während einer laufenden Liste angezeigt wird, schätzt die Restzeit anhand deines tatsächlichen Tempos.</value>
+  </data>
+  <data name="V500SimulatorMerged" xml:space="preserve">
+    <value>Der alte GUI-Modus des Simulators und die {0} wurden zusammengeführt.</value>
+  </data>
+  <data name="V500MacroSim" xml:space="preserve">
+    <value>Du kannst ein Makro jetzt schon beim Erstellen simulieren: Wähle im Makro-Editor ein Rezept, und jeder Schritt zeigt die verbleibenden HP und die verbleibende Belastbarkeit.</value>
+  </data>
+  <data name="V500MacroSimAssumptions" xml:space="preserve">
+    <value>Die Simulation geht durchgehend vom Zustand „{0}“ aus und davon, dass jede Aktion gelingt. Sie zeigt also den Grundverlauf des Makros statt eines glücklichen oder unglücklichen Durchlaufs.</value>
+  </data>
+  <data name="V500MacroSimNoRecipe" xml:space="preserve">
+    <value>Ohne ausgewähltes Rezept zeigt jeder Schritt die bisher verbrauchten HP.</value>
+  </data>
+  <data name="V500MacroList" xml:space="preserve">
+    <value>Die Makroliste zeigt die Schrittzahl und die HP-Kosten jedes Makros auf einen Blick, und Makros lassen sich per Ziehen neu anordnen.</value>
+  </data>
+  <data name="V500NextActionToast" xml:space="preserve">
+    <value>Neues Pop-up „{0}“ im eigenen Stil von Artisan, das die Einblendungen des Spiels ersetzt. Du kannst es verschieben und festlegen, wie lange es angezeigt wird.</value>
+  </data>
+  <data name="V500HotbarHighlight" xml:space="preserve">
+    <value>Die Hervorhebung der nächsten Aktion in den Kommandomenüs wurde komplett überarbeitet und ist jetzt ansprechender und moderner.</value>
+  </data>
+  <data name="V500CompactCraftingWindow" xml:space="preserve">
+    <value>Das Herstellungsfenster hat einen kompakten Modus, der nur die Kopfzeile und den Status zeigt.</value>
+  </data>
+  <data name="V500Controller" xml:space="preserve">
+    <value>Verbesserte Controller-Unterstützung: Du kannst jetzt durch die nativen Schaltflächen und Eingabefelder im Handwerker-Notizbuch und in anderen Fenstern navigieren.</value>
+  </data>
+  <data name="V500EquipmentFix" xml:space="preserve">
+    <value>Ein Fehler wurde behoben, durch den Herstellungen, die ein Ausrüstungsteil benötigen, nicht automatisch ausgefüllt wurden.</value>
+  </data>
+  <data name="V500RestockSmarter" xml:space="preserve">
+    <value>Das Auffüllen vermeidet jetzt etwas geschickter unnötige Wege zu Gehilfen und entnimmt zuerst alles von einem Gehilfen, bevor es zum nächsten geht.</value>
+  </data>
+  <data name="V500ScriptSolverRemoved" xml:space="preserve">
+    <value>Der Skript-Solver wurde entfernt. Er war fehlerhaft und für die meisten Nutzer zu kompliziert.</value>
+  </data>
+  <data name="V500IpcEnglishNames" xml:space="preserve">
+    <value>IPC-Aufrufe, die einen Solver-Namen erwarten, akzeptieren weiterhin die englischen Namen, egal in welcher Sprache Artisan angezeigt wird.</value>
+  </data>
+</root>

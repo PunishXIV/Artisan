@@ -126,7 +126,7 @@ namespace Artisan.UI
 
             Widgets.ToggleSwitchLabeled(AssignerStrings.ShowWhichCraftsHaveBeenAssignedAs, ref Notification);
             ImGui.Spacing();
-            if (ImGui.Button($"{AssignerStrings.AssignToAll} ({matchingRecipes.Count})", new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(32f))))
+            if (ImGui.Button($"{AssignerStrings.AssignToAll} ({matchingRecipes.Count})", new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(32f))))
             {
                 foreach (var rec in matchingRecipes)
                 {

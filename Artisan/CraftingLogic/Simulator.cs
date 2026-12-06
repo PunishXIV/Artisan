@@ -2,6 +2,7 @@
 using Artisan.GameInterop;
 using Artisan.GameInterop.CSExt;
 using Artisan.RawInformation.Character;
+using Artisan.UI;
 using Dalamud.Interface.Colors;
 using Lumina.Excel.Sheets;
 using System;
@@ -125,7 +126,7 @@ public static class Simulator
 
     public unsafe static string SimulatorResult(Recipe recipe, RecipeConfig config, CraftState craft, out Vector4 hintColor, bool assumeMaxStartingQuality = false)
     {
-        hintColor = ImGuiColors.DalamudWhite;
+        hintColor = Theme.Text;
         var solver = CraftingProcessor.GetSolverForRecipe(config, craft).CreateSolver(craft);
         if (solver == null) return SimulatorStrings.ResultNoValidSolver;
         var startingQuality = GetStartingQuality(recipe, assumeMaxStartingQuality, craft.StatLevel);
@@ -154,9 +155,9 @@ public static class Simulator
         };
 
 
-        hintColor = status switch
+        hintColor = Theme.Readable(status switch
         {
-            CraftStatus.InProgress => ImGuiColors.DalamudWhite,
+            CraftStatus.InProgress => Theme.Text,
             CraftStatus.FailedDurability => ImGuiColors.DalamudRed,
             CraftStatus.FailedMinQuality => ImGuiColors.DalamudRed,
             CraftStatus.SucceededQ1 => new Vector4(0.7f, 0.5f, 0.5f, 1f),
@@ -166,9 +167,9 @@ public static class Simulator
             CraftStatus.SucceededSomeQuality => new Vector4(1 - (hq / 100f), 0 + (hq / 100f), 1 - (hq / 100f), 255),
             CraftStatus.SucceededNoQualityReq => ImGuiColors.ParsedGreen,
             CraftStatus.SucceededMetQualityReq => ImGuiColors.ParsedGreen,
-            CraftStatus.Count => ImGuiColors.DalamudWhite,
-            _ => ImGuiColors.DalamudWhite,
-        };
+            CraftStatus.Count => Theme.Text,
+            _ => Theme.Text,
+        });
 
         return solverHint;
     }

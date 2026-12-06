@@ -451,7 +451,7 @@ namespace Artisan.UI.Tables
 
             // Whole pixels: ImGui truncates the cursor after every item, so a fractional row height at an
             // odd UI scale would drift away from what the clipper expects, a little more with each row.
-            var rowHeight = MathF.Floor(Theme.Px(52f));
+            var rowHeight = MathF.Floor(Theme.TwoLineRow(52f, 5f));
             var gap = MathF.Floor(Theme.Px(Theme.Space.Xs));
             using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, gap)))
                 ImGuiClip.ClippedDraw(inSection, row => DrawRow(row, rowHeight), rowHeight + gap);
@@ -505,7 +505,7 @@ namespace Artisan.UI.Tables
 
             var size = new Vector2(ImGui.GetContentRegionAvail().X, height);
             var pos = ImGui.GetCursorScreenPos();
-            var menuButton = Theme.Px(28f);
+            var menuButton = Theme.LineRow(28f);
             var popupId = "###ingredientMenu";
             // Rows the list will run short of get a button to add the crafts, beside the menu button
             var canAdd = row.Short > 0 && row.Section != Section.Supplied && CanEditList;
@@ -538,7 +538,7 @@ namespace Artisan.UI.Tables
             var bottom = top + lineHeight + lineGap;
 
             // Icon
-            var iconSize = Theme.Px(34f);
+            var iconSize = MathF.Min(Theme.Row(34f), size.Y - Theme.Px(4f));
             var x = pos.X + pad;
             if (item.Icon is not null)
                 draw.AddImageRounded(item.Icon.Handle, new Vector2(x, pos.Y + (size.Y - iconSize) / 2f), new Vector2(x + iconSize, pos.Y + (size.Y + iconSize) / 2f),

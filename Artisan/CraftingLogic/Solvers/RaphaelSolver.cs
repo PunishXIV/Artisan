@@ -405,7 +405,7 @@ namespace Artisan.CraftingLogic.Solvers
                 if (!hasSolution)
                 {
                     if (solverIsRaph)
-                        ImGuiEx.TextCentered(ImGuiColors.DalamudRed, SolversStrings.NoRaphaelSolutionGenerated);
+                        ImGuiEx.TextCentered(Theme.Readable(ImGuiColors.DalamudRed), SolversStrings.NoRaphaelSolutionGenerated);
                     if (P.Config.RaphaelSolverConfig.AutoGenerate && CraftingProcessor.GetAvailableSolversForRecipe(craft, true).Any() && (!craft.CraftExpert || (craft.CraftExpert && P.Config.RaphaelSolverConfig.GenerateOnExperts)))
                     {
                         Build(craft, curConfig);
@@ -425,7 +425,7 @@ namespace Artisan.CraftingLogic.Solvers
 
                 if (showReliability || showBackload || showSpecialist)
                 {
-                    ImGuiEx.Text(ImGuiColors.DalamudGrey, CommonStrings.RaphaelSolverSettings);
+                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudGrey), CommonStrings.RaphaelSolverSettings);
                 }
                 else
                 {
@@ -490,7 +490,7 @@ namespace Artisan.CraftingLogic.Solvers
 
                 if (curConfig.UseHeartAndSoul || curConfig.UseQuickInno)
                 {
-                    ImGuiEx.Text(ImGuiColors.DalamudYellow, SolversStrings.SpecialistActionsAreEnabledThisCanSlow);
+                    ImGuiEx.Text(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.SpecialistActionsAreEnabledThisCanSlow);
                 }
 
                 if (inProgress)
@@ -764,7 +764,7 @@ namespace Artisan.CraftingLogic.Solvers
                 string ConditionString = LuminaSheets.AddonSheet[215].Text.ToString();
 
                 ImGui.Dummy(new Vector2(0, 2f));
-                ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, SolversStrings.RaphaelSettingsCanAffectYourPerformanceAnd);
+                ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), SolversStrings.RaphaelSettingsCanAffectYourPerformanceAnd);
 
                 ImGui.Indent();
 

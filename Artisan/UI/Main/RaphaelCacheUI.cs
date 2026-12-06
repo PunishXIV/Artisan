@@ -123,12 +123,12 @@ namespace Artisan.UI
                 DrawToolbar();
 
                 // Rows fill what is left above the delete buttons
-                var buttonHeight = Theme.Px(34f);
+                var buttonHeight = Theme.LineRow(34f);
                 var listHeight = MathF.Max(Theme.Px(120f), ImGui.GetContentRegionAvail().Y - buttonHeight - ImGui.GetStyle().ItemSpacing.Y);
                 RaphaelOptions? toDelete = null;
                 using (ImRaii.Child("###raphaelCacheRows", new Vector2(0, listHeight), false))
                 {
-                    var rowHeight = Theme.Px(58f);
+                    var rowHeight = Theme.TwoLineRow(58f, 6f);
                     var gap = Theme.Px(Theme.Space.Xs);
                     using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, gap)))
                     {
@@ -218,7 +218,7 @@ namespace Artisan.UI
         {
             var size = new Vector2(ImGui.GetContentRegionAvail().X, height);
             var pos = ImGui.GetCursorScreenPos();
-            var iconButton = Theme.Px(30f);
+            var iconButton = Theme.LineRow(30f);
             var actionsWidth = iconButton + Theme.Px(Theme.Space.Sm);
 
             var hovered = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseHoveringRect(pos, pos + size);

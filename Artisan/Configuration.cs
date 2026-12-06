@@ -99,6 +99,10 @@ namespace Artisan
         public bool HideQuestHelper = false;
         /// <summary>The accent colour of Artisan's theme; one of <see cref="UI.Theme.AccentPresets"/> unless edited by hand.</summary>
         public System.Numerics.Vector4 AccentColor = new(1f, 0.451f, 0.345f, 1f); // coral #FF7358
+        /// <summary>Use the light palette of Artisan's theme instead of the dark one.</summary>
+        public bool LightMode = false;
+        /// <summary>How tightly Artisan's windows are laid out.</summary>
+        public UI.UiSpacing UiSpacing = UI.UiSpacing.Comfortable;
         public bool RequestToStopDuty = false;
         public bool RequestToResumeDuty = false;
         public int RequestToResumeDelay = 5;
@@ -179,7 +183,7 @@ namespace Artisan
         public bool SimulatorHoverMode = true;
         public bool HideRecipeWindowSimulator = false;
         public bool CompactMiniMenu = false;
-        /// <summary>The <see cref="UI.PatchNotesWindow.NotesId"/> of the patch notes last read; the pop-up shows when it isn't the current one.</summary>
+        /// <summary>The <see cref="UI.PatchNotesWindow.NotesId"/> of the newest patch notes read; the pop-up shows when it isn't the newest listed.</summary>
         public string PatchNotesSeen = string.Empty;
         public bool DisableSimulatorActionTooltips = false;
 

@@ -446,4 +446,19 @@
   <data name="HighlightIntensity" xml:space="preserve">
     <value>Intensité de l'animation de surbrillance</value>
   </data>
+  <data name="UISpacing" xml:space="preserve">
+    <value>Espacement de l'interface</value>
+  </data>
+  <data name="UISpacingHelp" xml:space="preserve">
+    <value>Densité de la disposition des fenêtres d'Artisan. « Compact » et « Dense » réduisent les espacements, les marges et la hauteur des lignes pour afficher davantage à l'écran.</value>
+  </data>
+  <data name="UISpacingComfortable" xml:space="preserve">
+    <value>Confortable</value>
+  </data>
+  <data name="UISpacingCompact" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="UISpacingDense" xml:space="preserve">
+    <value>Dense</value>
+  </data>
 </root>

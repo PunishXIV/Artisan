@@ -245,7 +245,7 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, string.Format(ExpertSolverStrings.TheseSettingsApplyAfterTheOpenerBut, Buffs.InnerQuiet.NameOfBuff()));
+            ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), string.Format(ExpertSolverStrings.TheseSettingsApplyAfterTheOpenerBut, Buffs.InnerQuiet.NameOfBuff()));
 
             // Pre-quality dura/CP settings
             ImGui.Dummy(new Vector2(0, 5f));
@@ -435,7 +435,7 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, string.Format(ExpertSolverStrings.TheseSettingsApplyAfterReachingMaxX, Buffs.InnerQuiet.NameOfBuff()));
+            ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), string.Format(ExpertSolverStrings.TheseSettingsApplyAfterReachingMaxX, Buffs.InnerQuiet.NameOfBuff()));
 
             // Mid-quality dura/CP settings
             ImGui.Dummy(new Vector2(0, 5f));
@@ -505,7 +505,7 @@ internal class ExpertSolverSettingsUI
         bool changed = false;
         try
         {
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, string.Format(ExpertSolverStrings.TheseSettingsApplyWhenCloseToMax, QualityString.ToLower()));
+            ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), string.Format(ExpertSolverStrings.TheseSettingsApplyWhenCloseToMax, QualityString.ToLower()));
 
             ImGui.Dummy(new Vector2(0, 5f));
             DrawIconText(ExpertSolverStrings.UseSCarefulObservationToTryAndProc);
@@ -594,7 +594,7 @@ internal class ExpertSolverSettingsUI
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
-            ImGuiEx.TextWrapped(ImGuiColors.DalamudYellow, ExpertSolverStrings.IMPORTANTTheseSettingsHaveBeenSelectedFor);
+            ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), ExpertSolverStrings.IMPORTANTTheseSettingsHaveBeenSelectedFor);
             if (Widgets.ToggleSwitchLabeled(ExpertSolverStrings.IUnderstandLetMeIn, ref P.Config.AcknowledgeExpertSettings))
             {
                 P.Config.Save();
@@ -745,7 +745,7 @@ internal class ExpertSolverSettingsUI
         if (args == null)
             args = [];
         if (color == null)
-            color = ImGuiColors.DalamudWhite;
+            color = Theme.Text;
 
 
         SkillIconID skillIcon;
@@ -766,7 +766,7 @@ internal class ExpertSolverSettingsUI
                 string c = part[3..^1];
                 if (ConditionColors.TryGetValue(c, out condColor))
                 {
-                    ImGuiEx.Text(condColor, "● ");
+                    ImGuiEx.Text(c == "Normal" ? Theme.Text : Theme.Readable(condColor), "● ");
                     ImGui.SameLine(0.0f, 0.0f);
                 }
                 if (Enum.TryParse(c, out condition))
