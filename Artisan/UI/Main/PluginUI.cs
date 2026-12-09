@@ -1,5 +1,6 @@
 ﻿using Artisan.Autocraft;
 using Artisan.CraftingLists;
+using Artisan.CraftingLogic;
 using Artisan.FCWorkshops;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
@@ -813,19 +814,6 @@ namespace Artisan.UI
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableAutoEquippingRequiredItemsForSpecial, ref P.Config.DontEquipItems);
                 ImGuiComponents.HelpMarker(SettingsStrings.ExamplesIncludeTheIxalSocietyQuestAnd);
 
-                ImGui.Dummy(new Vector2(0, 5f));
-                SettingsSearch.Row(SettingsStrings.ResetAllCosmicExplorationRecipeConfigs);
-                if (ImGuiEx.ButtonCtrl(SettingsStrings.ResetAllCosmicExplorationRecipeConfigs))
-                {
-                    var copy = P.Config.RecipeConfigs;
-                    foreach (var c in copy)
-                    {
-                        if (LuminaSheets.Sheet<Recipe>().GetRow(c.Key).Number == 0)
-                            P.Config.RecipeConfigs.Remove(c.Key);
-                    }
-                    P.Config.Save();
-                }
-
                 ImGui.Unindent();
 
                 ImGui.Unindent();
@@ -1228,10 +1216,79 @@ namespace Artisan.UI
                 ImGui.Dummy(new Vector2(0, 10f));
             }
 
+            if (SettingsSearch.Section("settingsReset", SettingsStrings.ResetData))
+            using (var settingsReset = Widgets.CollapsibleCard("settingsReset", FontAwesomeIcon.Undo, SettingsStrings.ResetData, forceOpen: SettingsSearch.ForceOpen))
+            if (settingsReset.Open)
+                DrawResetData();
+
             if (changed)
             {
                 P.Config.Save();
             }
+        }
+
+        /// <summary>
+        ///     Buttons that put a setting back to the default on every recipe that has its own, all in one place. Each says
+        ///     how many recipes it would change, and needs Ctrl held to click, as none of them can be undone.
+        /// </summary>
+        private static void DrawResetData()
+        {
+            ImGui.Dummy(new Vector2(0, 2f));
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.TextWrapped(SettingsStrings.ResetDataHelp);
+            ImGui.Spacing();
+
+            var configs = P.Config.RecipeConfigs;
+            var defaultsPath = $"{CommonStrings.Settings} > {SettingsStrings.GeneralSettings} > {SettingsStrings.DefaultConsumables}";
+
+            ResetRow("resetFood", SettingsStrings.ResetFoodAllRecipes, string.Format(SettingsStrings.ResetConsumableHelp, defaultsPath),
+                configs.Where(c => c.Value.requiredFood != RecipeConfig.Default).Select(c => c.Key),
+                c => { c.requiredFood = RecipeConfig.Default; c.requiredFoodHQ = true; });
+
+            ResetRow("resetMedicine", SettingsStrings.ResetMedicineAllRecipes, string.Format(SettingsStrings.ResetConsumableHelp, defaultsPath),
+                configs.Where(c => c.Value.requiredPotion != RecipeConfig.Default).Select(c => c.Key),
+                c => { c.requiredPotion = RecipeConfig.Default; c.requiredPotionHQ = true; });
+
+            ResetRow("resetManuals", SettingsStrings.ResetManualsAllRecipes, string.Format(SettingsStrings.ResetConsumableHelp, defaultsPath),
+                configs.Where(c => c.Value.requiredManual != RecipeConfig.Default || c.Value.requiredSquadronManual != RecipeConfig.Default).Select(c => c.Key),
+                c => { c.requiredManual = RecipeConfig.Default; c.requiredSquadronManual = RecipeConfig.Default; });
+
+            ResetRow("resetSolvers", SettingsStrings.ResetSolversAllRecipes, SettingsStrings.ResetSolversHelp,
+                configs.Where(c => c.Value.SolverType != "" || c.Value.SolverFlavour != 0).Select(c => c.Key),
+                c => { c.SolverType = ""; c.SolverFlavour = 0; });
+
+            // Cosmic Exploration recipes lose their settings altogether, as they always have
+            var cosmic = configs.Keys.Where(k => LuminaSheets.Sheet<Recipe>().GetRowOrDefault(k)?.Number == 0).ToList();
+            ResetRow("resetCosmic", SettingsStrings.ResetAllCosmicExplorationRecipeConfigs, SettingsStrings.ResetCosmicHelp, cosmic, null);
+
+            ImGui.Dummy(new Vector2(0, 5f));
+        }
+
+        /// <summary>
+        ///     One reset: a Ctrl-click button naming how many recipes it would change (greyed out if none), and what it does
+        ///     on hover. <paramref name="reset"/> is applied to each of those recipes' settings, or, if null, they're removed.
+        /// </summary>
+        private static void ResetRow(string id, string label, string help, System.Collections.Generic.IEnumerable<uint> recipes, Action<RecipeConfig>? reset)
+        {
+            var ids = recipes.ToList();
+            SettingsSearch.Row(label);
+            using (ImRaii.Disabled(ids.Count == 0))
+            {
+                if (ImGuiEx.ButtonCtrl($"{label} ({ids.Count})###{id}"))
+                {
+                    foreach (var key in ids)
+                    {
+                        if (reset == null)
+                            P.Config.RecipeConfigs.Remove(key);
+                        else if (P.Config.RecipeConfigs.TryGetValue(key, out var config))
+                            reset(config);
+                    }
+                    P.Config.Save();
+                    Notify.Success(string.Format(SettingsStrings.ResetDone, ids.Count));
+                }
+            }
+            ImGui.SameLine();
+            Widgets.HelpMarker(help);
         }
 
         private void ShowEnduranceMessage()

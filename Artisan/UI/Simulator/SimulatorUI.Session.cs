@@ -24,7 +24,6 @@ namespace Artisan.UI
             /// <summary>Added by hand, not chosen by the solver.</summary>
             public bool Manual;
             public bool Failed;
-            public string Comment = "";
         }
 
         /// <summary>A stop for solvers that never finish, so a run can't loop forever.</summary>
@@ -107,7 +106,6 @@ namespace Artisan.UI
                 SuccessRoll = successRoll,
                 ConditionRoll = conditionRoll,
                 Failed = result == Simulator.ExecuteResult.Failed,
-                Comment = _nextRec.Comment ?? "",
             });
             _nextRec = Simulator.Status(_craft, next) == Simulator.CraftStatus.InProgress ? SafeSolve(next) : default;
             return true;
@@ -212,7 +210,6 @@ namespace Artisan.UI
                     ConditionRoll = old.ConditionRoll,
                     Manual = old.Manual,
                     Failed = result == Simulator.ExecuteResult.Failed,
-                    Comment = old.Comment,
                 });
                 state = next;
             }

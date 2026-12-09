@@ -306,4 +306,28 @@ Um die Verwendung durch den Raphael-Solver zu ändern, gehe zu Einstellungen &gt
   <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
     <value>{0} wird einmal mit dem Nur-Fortschritt-Solver hergestellt, der Rest dann per Schnellsynthese.</value>
   </data>
+  <data name="ExpectedResult" xml:space="preserve">
+    <value>Erwartetes Ergebnis</value>
+  </data>
+  <data name="ExpectedResultHelp" xml:space="preserve">
+    <value>Wie diese Herstellung enden sollte, wenn der Plan des Solvers ab hier umgesetzt wird, jede Aktion gelingt und jeder Zustand „Ausreichend“ ist. Wird nach jedem Schritt neu berechnet.</value>
+  </data>
+  <data name="ExpectedFails" xml:space="preserve">
+    <value>Scheitert</value>
+  </data>
+  <data name="ExpectedMaxQuality" xml:space="preserve">
+    <value>Maximale Qualität</value>
+  </data>
+  <data name="ExpectedHQ" xml:space="preserve">
+    <value>HQ {0} %</value>
+  </data>
+  <data name="ExpectedTier" xml:space="preserve">
+    <value>Stufe {0}</value>
+  </data>
+  <data name="ExpectedQualityMet" xml:space="preserve">
+    <value>Qualität erreicht</value>
+  </data>
+  <data name="ExpectedCompletes" xml:space="preserve">
+    <value>Gelingt</value>
+  </data>
 </root>

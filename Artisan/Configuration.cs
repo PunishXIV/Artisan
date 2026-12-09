@@ -280,6 +280,17 @@ namespace Artisan
             catch (Exception e)
             {
                 Svc.Log.Error($"Failed to load config from {Svc.PluginInterface.ConfigFile.FullName}: {e}");
+                // The next save writes the fallback over the file, so keep a copy of what couldn't be read
+                try
+                {
+                    var backup = $"{Svc.PluginInterface.ConfigFile.FullName}.{DateTime.Now:yyyyMMdd-HHmmss}.bak";
+                    File.Copy(Svc.PluginInterface.ConfigFile.FullName, backup, false);
+                    Svc.Log.Warning($"Kept a copy of the unreadable config at {backup}");
+                }
+                catch (Exception copyError)
+                {
+                    Svc.Log.Error($"Could not back up the unreadable config: {copyError}");
+                }
                 return fallback;
             }
         }

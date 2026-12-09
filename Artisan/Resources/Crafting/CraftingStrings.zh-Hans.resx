@@ -306,4 +306,28 @@
   <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
     <value>将使用仅进展求解器制作一次{0}，其余进行简易制作。</value>
   </data>
+  <data name="ExpectedResult" xml:space="preserve">
+    <value>预计结果</value>
+  </data>
+  <data name="ExpectedResultHelp" xml:space="preserve">
+    <value>从这里开始按求解器的计划进行、每个技能都成功且每个状态都是“通常”时，这次制作的预计结果。每一步之后都会重新计算。</value>
+  </data>
+  <data name="ExpectedFails" xml:space="preserve">
+    <value>失败</value>
+  </data>
+  <data name="ExpectedMaxQuality" xml:space="preserve">
+    <value>品质最大</value>
+  </data>
+  <data name="ExpectedHQ" xml:space="preserve">
+    <value>HQ {0}%</value>
+  </data>
+  <data name="ExpectedTier" xml:space="preserve">
+    <value>第{0}档</value>
+  </data>
+  <data name="ExpectedQualityMet" xml:space="preserve">
+    <value>品质达标</value>
+  </data>
+  <data name="ExpectedCompletes" xml:space="preserve">
+    <value>完成</value>
+  </data>
 </root>

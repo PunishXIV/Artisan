@@ -306,4 +306,28 @@ To change Raphael solver usage, go to Settings &gt; Raphael Solver Settings.</va
   <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
     <value>Crafting {0} once with the Progress Only Solver, then quick synthesising the rest.</value>
   </data>
+  <data name="ExpectedResult" xml:space="preserve">
+    <value>Expected result</value>
+  </data>
+  <data name="ExpectedResultHelp" xml:space="preserve">
+    <value>Where this craft should end up if the solver's plan goes ahead from here, every action succeeds and every condition is Normal. It's worked out again after each step.</value>
+  </data>
+  <data name="ExpectedFails" xml:space="preserve">
+    <value>Fails</value>
+  </data>
+  <data name="ExpectedMaxQuality" xml:space="preserve">
+    <value>Max quality</value>
+  </data>
+  <data name="ExpectedHQ" xml:space="preserve">
+    <value>HQ {0}%</value>
+  </data>
+  <data name="ExpectedTier" xml:space="preserve">
+    <value>Threshold {0}</value>
+  </data>
+  <data name="ExpectedQualityMet" xml:space="preserve">
+    <value>Quality met</value>
+  </data>
+  <data name="ExpectedCompletes" xml:space="preserve">
+    <value>Completes</value>
+  </data>
 </root>

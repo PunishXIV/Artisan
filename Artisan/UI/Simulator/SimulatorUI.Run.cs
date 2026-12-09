@@ -299,14 +299,6 @@ namespace Artisan.UI
             ImGui.SameLine();
             ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted(_nextRec.Action.NameOfAction());
-            if (!string.IsNullOrEmpty(_nextRec.Comment))
-            {
-                ImGui.SameLine();
-                ImGui.AlignTextToFramePadding();
-                Muted($"({_nextRec.Comment})");
-                if (_nextRec.Explain != null)
-                    Widgets.HelpMarker(_nextRec.Explain());
-            }
         }
 
         // ---------------------------------------------------------------- action palette
@@ -548,12 +540,6 @@ namespace Artisan.UI
                     }))
                         ImGui.TextUnformatted(e.Text);
                 }
-            }
-
-            if (step.Comment.Length > 0)
-            {
-                ImGui.Separator();
-                Muted(step.Comment);
             }
 
             ImGui.Separator();
@@ -820,8 +806,6 @@ namespace Artisan.UI
                 ImGui.TableNextColumn();
                 CollectBuffs(craft, after);
                 var note = string.Join(", ", BuffBadges.Select(b => b.Text));
-                if (step.Comment.Length > 0)
-                    note = note.Length > 0 ? $"{step.Comment} · {note}" : step.Comment;
                 using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
                     ImGui.TextWrapped(note);
             }

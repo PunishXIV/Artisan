@@ -456,7 +456,7 @@ public unsafe class Artisan : IDalamudPlugin
             "settings" => OpenWindow.Main,
             "macros" => OpenWindow.Macro,
             "builder" => OpenWindow.SpecialList,
-            "workshop" => OpenWindow.FCWorkshop,
+            "workshop" or "workshops" => OpenWindow.FCWorkshop,
             "sim" => OpenWindow.Simulator,
             _ => PluginUi.OpenWindow
         };

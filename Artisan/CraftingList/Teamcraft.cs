@@ -40,8 +40,9 @@ namespace Artisan.CraftingLists
 
             foreach (var item in sublist)
             {
-                int number = item.Quantity;
                 var recipe = LuminaSheets.RecipeSheet[item.ID];
+                // Teamcraft counts items, the list counts crafts
+                int number = item.Quantity * Math.Max(1, (int)recipe.AmountResult);
                 var ItemId = recipe.ItemResult.Value.RowId;
 
                 exportItems += $"{ItemId},null,{number};";
@@ -173,7 +174,8 @@ namespace Artisan.CraftingLists
                 if (parts.Length < 2 || parts[0][^1] != 'x')
                     continue;
 
-                int numberOfItem = int.Parse(parts[0][..^1]);
+                if (!int.TryParse(parts[0][..^1], System.Globalization.NumberStyles.AllowThousands, System.Globalization.CultureInfo.InvariantCulture, out var numberOfItem))
+                    continue; // not an item line
                 var item = string.Join(" ", parts.Skip(1));
                 if (logItems || DebugTab.Debug)
                     Svc.Log.Debug($"{numberOfItem} x {item}");

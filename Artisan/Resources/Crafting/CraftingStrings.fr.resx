@@ -306,4 +306,28 @@ Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; 
   <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
     <value>Fabrication de {0} une fois avec le solveur de progression uniquement, puis du reste en synthèse rapide.</value>
   </data>
+  <data name="ExpectedResult" xml:space="preserve">
+    <value>Résultat prévu</value>
+  </data>
+  <data name="ExpectedResultHelp" xml:space="preserve">
+    <value>Le résultat attendu de cette fabrication si le plan du solveur est suivi à partir d'ici, que chaque action réussit et que chaque état est « Normal ». Recalculé après chaque étape.</value>
+  </data>
+  <data name="ExpectedFails" xml:space="preserve">
+    <value>Échec</value>
+  </data>
+  <data name="ExpectedMaxQuality" xml:space="preserve">
+    <value>Qualité maximale</value>
+  </data>
+  <data name="ExpectedHQ" xml:space="preserve">
+    <value>HQ {0} %</value>
+  </data>
+  <data name="ExpectedTier" xml:space="preserve">
+    <value>Palier {0}</value>
+  </data>
+  <data name="ExpectedQualityMet" xml:space="preserve">
+    <value>Qualité atteinte</value>
+  </data>
+  <data name="ExpectedCompletes" xml:space="preserve">
+    <value>Réussite</value>
+  </data>
 </root>

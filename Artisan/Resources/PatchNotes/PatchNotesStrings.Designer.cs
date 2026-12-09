@@ -439,6 +439,15 @@ namespace Artisan.Resources.PatchNotes {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The crafting window has a new &quot;{0}&quot; line under the craft&apos;s numbers. It shows how the craft should end if the solver&apos;s plan goes ahead: the HQ chance, max quality, the collectable threshold reached, or a failure. A fainter fill on the {1} bar shows how far quality should get. Both update after every step, and hovering the line explains how it&apos;s worked out..
+        /// </summary>
+        internal static string V502ExpectedResult {
+            get {
+                return ResourceManager.GetString("V502ExpectedResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The {0} now looks ahead too. Expert conditions are too random for a fixed plan, so before each action it plays the rest of the craft out many times with conditions rolled the way the recipe rolls them, and uses a different action from its usual rules when that comes out clearly better on average. To go back to the old behaviour, turn off {1} &gt; {2} &gt; &quot;{3}&quot;..
         /// </summary>
         internal static string V502ExpertLookahead {
@@ -489,6 +498,15 @@ namespace Artisan.Resources.PatchNotes {
         internal static string V502ProgressOnlyUnlock {
             get {
                 return ResourceManager.GetString("V502ProgressOnlyUnlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to There&apos;s a new {0} &gt; &quot;{1}&quot; section. It can put food, medicine, manuals or solvers back to the default on every recipe at once, and shows how many recipes each would change. &quot;{2}&quot; has moved there from {3}..
+        /// </summary>
+        internal static string V502ResetData {
+            get {
+                return ResourceManager.GetString("V502ResetData", resourceCulture);
             }
         }
         

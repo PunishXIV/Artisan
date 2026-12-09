@@ -491,4 +491,34 @@
   <data name="StandardOpenerHelp" xml:space="preserve">
     <value>品質を狙う製作をソルバーがどう始めるかを選びます。{0}は序盤に工程を大きく進めます。{1}はすぐに品質を上げ始め、耐久の低いレシピに向いています。「{2}」は製作のはじめに{0}と{1}のどちらが目標の品質に届く見込みが高いかを計算し、そちらで始めます。</value>
   </data>
+  <data name="ResetData" xml:space="preserve">
+    <value>データのリセット</value>
+  </data>
+  <data name="ResetDataHelp" xml:space="preserve">
+    <value>各ボタンは、個別に設定しているすべてのレシピで1つの設定をデフォルトに戻し、対象のレシピ数を表示します。元に戻せないため、Ctrlを押しながらクリックしてください。</value>
+  </data>
+  <data name="ResetFoodAllRecipes" xml:space="preserve">
+    <value>すべてのレシピの食事をリセット</value>
+  </data>
+  <data name="ResetMedicineAllRecipes" xml:space="preserve">
+    <value>すべてのレシピの薬品をリセット</value>
+  </data>
+  <data name="ResetManualsAllRecipes" xml:space="preserve">
+    <value>すべてのレシピのマニュアルをリセット</value>
+  </data>
+  <data name="ResetSolversAllRecipes" xml:space="preserve">
+    <value>すべてのレシピのソルバーをリセット</value>
+  </data>
+  <data name="ResetConsumableHelp" xml:space="preserve">
+    <value>個別に選んでいるレシピは、{0}で設定したデフォルトに戻ります。</value>
+  </data>
+  <data name="ResetSolversHelp" xml:space="preserve">
+    <value>個別にソルバーを選んでいるレシピは、変更したことのないレシピと同じく、Artisanが選ぶようになります。</value>
+  </data>
+  <data name="ResetCosmicHelp" xml:space="preserve">
+    <value>コスモエクスプローラーのレシピに保存されたすべての設定（ソルバー、消耗品、高難度設定）を削除します。</value>
+  </data>
+  <data name="ResetDone" xml:space="preserve">
+    <value>リセットしたレシピ: {0}</value>
+  </data>
 </root>

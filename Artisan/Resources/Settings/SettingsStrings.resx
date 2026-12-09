@@ -491,4 +491,34 @@
   <data name="StandardOpenerHelp" xml:space="preserve">
     <value>How the solver starts crafts that go for quality. {0} makes a lot of progress early on. {1} gets quality going straight away and tends to suit recipes with lower durability. "{2}" works out at the start of each craft whether {0} or {1} gives the best chance of reaching the quality you want, and starts with that one.</value>
   </data>
+  <data name="ResetData" xml:space="preserve">
+    <value>Reset Data</value>
+  </data>
+  <data name="ResetDataHelp" xml:space="preserve">
+    <value>Each button puts one setting back to the default on every recipe that has its own, and shows how many recipes that is. None of them can be undone, so hold Ctrl to click.</value>
+  </data>
+  <data name="ResetFoodAllRecipes" xml:space="preserve">
+    <value>Reset food on all recipes</value>
+  </data>
+  <data name="ResetMedicineAllRecipes" xml:space="preserve">
+    <value>Reset medicine on all recipes</value>
+  </data>
+  <data name="ResetManualsAllRecipes" xml:space="preserve">
+    <value>Reset manuals on all recipes</value>
+  </data>
+  <data name="ResetSolversAllRecipes" xml:space="preserve">
+    <value>Reset solvers on all recipes</value>
+  </data>
+  <data name="ResetConsumableHelp" xml:space="preserve">
+    <value>Recipes with their own choice go back to the default set in {0}.</value>
+  </data>
+  <data name="ResetSolversHelp" xml:space="preserve">
+    <value>Recipes with their own solver go back to having Artisan pick one, as it does for a recipe you've never changed.</value>
+  </data>
+  <data name="ResetCosmicHelp" xml:space="preserve">
+    <value>Removes every setting saved for Cosmic Exploration recipes: solver, consumables and expert settings.</value>
+  </data>
+  <data name="ResetDone" xml:space="preserve">
+    <value>Recipes reset: {0}</value>
+  </data>
 </root>

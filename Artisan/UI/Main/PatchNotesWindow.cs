@@ -124,6 +124,7 @@ namespace Artisan.UI
                 ]),
                 new(() => PatchNotesStrings.HeadingWhileCrafting,
                 [
+                    new Change(() => string.Format(PatchNotesStrings.V502ExpectedResult, CraftingStrings.ExpectedResult, RaphaelCacheStrings.Quality)),
                     new Change(() => string.Format(PatchNotesStrings.V502StandardLookahead, SolversStrings.StandardRecipeSolver, CommonStrings.Settings,
                         SettingsStrings.StandardRecipeSolverSettings, SettingsStrings.StandardSolverLookahead), DrawStandardLookaheadToggle),
                     new Change(() => string.Format(PatchNotesStrings.V502DynamicOpener, SolversStrings.StandardRecipeSolver, CommonStrings.Settings,
@@ -136,6 +137,8 @@ namespace Artisan.UI
                 new(() => PatchNotesStrings.HeadingMisc,
                 [
                     new Change(() => string.Format(PatchNotesStrings.V502CrystalHighlight, CommonStrings.Settings, SettingsStrings.UISettings, SettingsStrings.HighlightMissingCrystals)),
+                    new Change(() => string.Format(PatchNotesStrings.V502ResetData, CommonStrings.Settings, SettingsStrings.ResetData,
+                        SettingsStrings.ResetAllCosmicExplorationRecipeConfigs, SettingsStrings.GeneralSettings)),
                     new Change(() => string.Format(PatchNotesStrings.V502PatchNotesSetting, CommonStrings.Settings, SettingsStrings.UISettings,
                         SettingsStrings.ShowPatchNotesAfterUpdate, PatchNotesStrings.ButtonLabel), DrawShowOnUpdateToggle),
                 ]),

@@ -318,7 +318,7 @@ namespace Artisan.CraftingLists
             var needToRepair = selectedList.Repair && RepairManager.GetMinEquippedPercent() < selectedList.RepairPercent && (RepairManager.CanRepairAny() || RepairManager.RepairNPCNearby(out _));
             PreCrafting.CraftType type = (options?.NQOnly ?? false) && recipe.CanQuickSynth && P.ri.HasRecipeCrafted(recipe.RowId) ? PreCrafting.CraftType.Quick : PreCrafting.CraftType.Normal;
 
-            if (Crafting.QuickSynthState.Max > 0 && (needToRepair || Crafting.QuickSynthCompleted || selectedList.Materia && Spiritbond.IsSpiritbondReadyAny() && CharacterInfo.MateriaExtractionUnlocked()))
+            if (Crafting.QuickSynthState.Max > 0 && (needToRepair || Crafting.QuickSynthCompleted || selectedList.Materia && Spiritbond.IsSpiritbondReadyAny() && CharacterInfo.MateriaExtractionUnlocked() && CharacterOther.GetInventoryFreeSlotCount() > 0))
             {
                 Operations.CloseQuickSynthWindow();
             }
@@ -354,6 +354,7 @@ namespace Artisan.CraftingLists
                         if (CurrentIndex == selectedList.ExpandedList.Count)
                             return;
                     }
+                    return; // the next recipe is picked up next tick, like the other skips
                 }
             }
 
@@ -446,7 +447,7 @@ namespace Artisan.CraftingLists
             if (P.Config.AbortIfNoFoodPot && needConsumables && !hasConsumables)
             {
                 PreCrafting.MissingConsumablesMessage(recipe, config);
-                Paused = false;
+                Paused = true;
                 return;
             }
 

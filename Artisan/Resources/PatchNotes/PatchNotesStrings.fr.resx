@@ -211,4 +211,10 @@
   <data name="V502DynamicOpener" xml:space="preserve">
     <value>Le {0} propose un nouveau choix « {3} » pour le début des fabrications. Au début de chaque fabrication, il détermine si {4} ou {5} donne la meilleure chance d'atteindre la qualité voulue, et commence par celle-ci. Choisissez-le dans {1} &gt; {2} &gt; « {6} », qui remplace l'ancienne option pour commencer les fabrications par {5}.</value>
   </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>La fenêtre de fabrication a une nouvelle ligne « {0} » sous les valeurs de la fabrication. Elle indique comment la fabrication devrait se terminer si le plan du solveur est suivi : la chance de HQ, la qualité maximale, le palier de collection atteint ou un échec. Un remplissage plus pâle sur la barre « {1} » montre jusqu'où la qualité devrait aller. Les deux sont mis à jour à chaque étape, et survoler la ligne explique comment c'est calculé.</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>Une nouvelle section {0} &gt; « {1} » permet de remettre par défaut la nourriture, les remèdes, les manuels ou les solveurs de toutes les recettes d'un coup, en indiquant combien de recettes chaque bouton modifierait. « {2} » y a été déplacé depuis {3}.</value>
+  </data>
 </root>

@@ -188,8 +188,9 @@ public static class CraftingProcessor
             }
             if (_activeSolver.GetType().FullName.Contains("Expert"))
             {
-                var expertProfile = P.Config.ExpertSolverProfiles.FindExpertProfile(recipeConfig.ExpertProfileID) ?? P.Config.ExpertSolverProfiles.GetDefaultProfile();
-                expertProfile.SetPerRecipeSettings(recipeConfig);
+                // A recipe nobody has changed the settings for has no config of its own yet
+                var expertProfile = P.Config.ExpertSolverProfiles.FindExpertProfile(recipeConfig?.ExpertProfileID ?? 0) ?? P.Config.ExpertSolverProfiles.GetDefaultProfile();
+                expertProfile.SetPerRecipeSettings(recipeConfig ?? new());
                 _activeSolver.SetActiveProfile(expertProfile);
             }
             ActiveSolver = new(autoSolver.Name, _activeSolver);

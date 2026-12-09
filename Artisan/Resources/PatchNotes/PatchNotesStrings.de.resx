@@ -211,4 +211,10 @@
   <data name="V502DynamicOpener" xml:space="preserve">
     <value>Der {0} hat eine neue Auswahl „{3}“ dafür, wie Herstellungen beginnen. Zu Beginn jeder Herstellung ermittelt er, ob {4} oder {5} die besten Chancen bietet, die gewünschte Qualität zu erreichen, und beginnt damit. Wähle sie unter {1} &gt; {2} &gt; „{6}“; das ersetzt die alte Einstellung, Herstellungen mit {5} zu beginnen.</value>
   </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>Das Herstellungsfenster hat unter den Werten der Herstellung eine neue Zeile „{0}“. Sie zeigt, wie die Herstellung enden sollte, wenn der Plan des Solvers umgesetzt wird: die HQ-Chance, maximale Qualität, die erreichte Sammlerstufe oder ein Scheitern. Eine blassere Füllung im Balken „{1}“ zeigt, wie weit die Qualität kommen sollte. Beides wird nach jedem Schritt aktualisiert; mit der Maus über der Zeile wird erklärt, wie es berechnet wird.</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>Es gibt den neuen Bereich {0} &gt; „{1}“. Dort lassen sich Gericht, Arznei, Leitfäden oder Solver bei allen Rezepten auf einmal auf den Standard zurücksetzen, und es wird angezeigt, wie viele Rezepte jeweils betroffen wären. „{2}“ ist von {3} dorthin umgezogen.</value>
+  </data>
 </root>

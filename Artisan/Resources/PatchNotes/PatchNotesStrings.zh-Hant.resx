@@ -211,4 +211,10 @@
   <data name="V502DynamicOpener" xml:space="preserve">
     <value>{0}的起手方式新增了「{3}」選項。每次製作開始時，它會計算{4}和{5}哪個更有可能達到你想要的品質，並以它起手。可以在 {1} &gt; {2} &gt;「{6}」中選擇，它取代了原先以{5}起手的設定。</value>
   </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>製作視窗在製作數值下方新增了一行「{0}」。它顯示按求解器的計畫進行時製作會如何結束：HQ 機率、品質最大、達到的收藏價值檔位，或是失敗。「{1}」條上較淺的部分顯示品質預計能達到多少。兩者每一步都會更新，將滑鼠停在這一行上會說明計算方式。</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>新增了{0} &gt;「{1}」部分。可以一次把所有配方的食物、藥品、指南或求解器恢復為預設，並顯示每項會影響多少個配方。「{2}」已從{3}移到這裡。</value>
+  </data>
 </root>

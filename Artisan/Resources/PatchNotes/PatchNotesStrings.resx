@@ -211,4 +211,10 @@
   <data name="V502DynamicOpener" xml:space="preserve">
     <value>The {0} has a new "{3}" choice for how crafts start. At the start of each craft it works out whether {4} or {5} gives the best chance of reaching the quality you want, and opens with that one. Pick it in {1} &gt; {2} &gt; "{6}", which replaces the old setting for starting crafts with {5}.</value>
   </data>
+  <data name="V502ExpectedResult" xml:space="preserve">
+    <value>The crafting window has a new "{0}" line under the craft's numbers. It shows how the craft should end if the solver's plan goes ahead: the HQ chance, max quality, the collectable threshold reached, or a failure. A fainter fill on the {1} bar shows how far quality should get. Both update after every step, and hovering the line explains how it's worked out.</value>
+  </data>
+  <data name="V502ResetData" xml:space="preserve">
+    <value>There's a new {0} &gt; "{1}" section. It can put food, medicine, manuals or solvers back to the default on every recipe at once, and shows how many recipes each would change. "{2}" has moved there from {3}.</value>
+  </data>
 </root>

@@ -491,4 +491,34 @@
   <data name="StandardOpenerHelp" xml:space="preserve">
     <value>Wie der Solver Herstellungen beginnt, bei denen er auf Qualität geht. {0} bringt früh viel Fortschritt. {1} baut sofort Qualität auf und eignet sich eher für Rezepte mit geringer Haltbarkeit. „{2}“ ermittelt zu Beginn jeder Herstellung, ob {0} oder {1} die besten Chancen bietet, die gewünschte Qualität zu erreichen, und beginnt damit.</value>
   </data>
+  <data name="ResetData" xml:space="preserve">
+    <value>Daten zurücksetzen</value>
+  </data>
+  <data name="ResetDataHelp" xml:space="preserve">
+    <value>Jede Schaltfläche setzt eine Einstellung bei allen Rezepten, die eine eigene haben, auf den Standard zurück, und zeigt, wie viele Rezepte das sind. Nichts davon lässt sich rückgängig machen, daher zum Klicken Strg gedrückt halten.</value>
+  </data>
+  <data name="ResetFoodAllRecipes" xml:space="preserve">
+    <value>Gericht bei allen Rezepten zurücksetzen</value>
+  </data>
+  <data name="ResetMedicineAllRecipes" xml:space="preserve">
+    <value>Arznei bei allen Rezepten zurücksetzen</value>
+  </data>
+  <data name="ResetManualsAllRecipes" xml:space="preserve">
+    <value>Leitfäden bei allen Rezepten zurücksetzen</value>
+  </data>
+  <data name="ResetSolversAllRecipes" xml:space="preserve">
+    <value>Solver bei allen Rezepten zurücksetzen</value>
+  </data>
+  <data name="ResetConsumableHelp" xml:space="preserve">
+    <value>Rezepte mit eigener Auswahl verwenden wieder den Standard aus {0}.</value>
+  </data>
+  <data name="ResetSolversHelp" xml:space="preserve">
+    <value>Rezepte mit eigenem Solver lassen wieder Artisan einen wählen, wie bei einem Rezept, das du nie geändert hast.</value>
+  </data>
+  <data name="ResetCosmicHelp" xml:space="preserve">
+    <value>Entfernt alle für Rezepte der Kosmo-Erkundung gespeicherten Einstellungen: Solver, Verbrauchsgegenstände und Experten-Einstellungen.</value>
+  </data>
+  <data name="ResetDone" xml:space="preserve">
+    <value>Zurückgesetzte Rezepte: {0}</value>
+  </data>
 </root>

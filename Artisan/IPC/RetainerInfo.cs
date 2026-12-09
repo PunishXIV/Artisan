@@ -328,7 +328,7 @@ namespace Artisan.IPC
                                 {
                                     var item = ret[ItemId];
                                     item.ItemId = ItemId;
-                                    item.Quantity = GetRetainerInventoryItem(ItemId, retainerId);
+                                    item.Quantity = GetRetainerInventoryItem(ItemId, retainerId); item.HQQuantity = GetRetainerInventoryItem(ItemId, retainerId, true);
 
                                 }
                                 else
@@ -344,7 +344,7 @@ namespace Artisan.IPC
                                 {
                                     var item = ret[ItemId];
                                     item.ItemId = ItemId;
-                                    item.Quantity = GetRetainerInventoryItem(ItemId, retainerId);
+                                    item.Quantity = GetRetainerInventoryItem(ItemId, retainerId); item.HQQuantity = GetRetainerInventoryItem(ItemId, retainerId, true);
 
                                 }
                                 else

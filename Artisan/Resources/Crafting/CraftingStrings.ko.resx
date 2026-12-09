@@ -306,4 +306,28 @@ Raphael 솔버의 사용 방식을 바꾸려면 설정 &gt; Raphael 솔버 설�
   <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
     <value>{0}을(를) 진행도 전용 솔버로 한 번 제작한 뒤 나머지를 간이 제작합니다.</value>
   </data>
+  <data name="ExpectedResult" xml:space="preserve">
+    <value>예상 결과</value>
+  </data>
+  <data name="ExpectedResultHelp" xml:space="preserve">
+    <value>여기서부터 솔버의 계획대로 진행되고, 모든 행동이 성공하며, 모든 상태가 '보통'일 때 이 제작이 끝날 결과입니다. 매 단계마다 다시 계산합니다.</value>
+  </data>
+  <data name="ExpectedFails" xml:space="preserve">
+    <value>실패</value>
+  </data>
+  <data name="ExpectedMaxQuality" xml:space="preserve">
+    <value>품질 최대</value>
+  </data>
+  <data name="ExpectedHQ" xml:space="preserve">
+    <value>HQ {0}%</value>
+  </data>
+  <data name="ExpectedTier" xml:space="preserve">
+    <value>{0}단계</value>
+  </data>
+  <data name="ExpectedQualityMet" xml:space="preserve">
+    <value>품질 달성</value>
+  </data>
+  <data name="ExpectedCompletes" xml:space="preserve">
+    <value>완성</value>
+  </data>
 </root>

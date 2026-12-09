@@ -491,4 +491,34 @@
   <data name="StandardOpenerHelp" xml:space="preserve">
     <value>求解器在追求品质的制作中如何起手。{0}能在前期推进大量进展。{1}会立刻开始提升品质，更适合耐久较低的配方。“{2}”会在每次制作开始时计算{0}和{1}哪个更有可能达到你想要的品质，并以它起手。</value>
   </data>
+  <data name="ResetData" xml:space="preserve">
+    <value>重置数据</value>
+  </data>
+  <data name="ResetDataHelp" xml:space="preserve">
+    <value>每个按钮会把所有单独设置过的配方的某项设置恢复为默认，并显示涉及多少个配方。这些操作无法撤销，请按住 Ctrl 点击。</value>
+  </data>
+  <data name="ResetFoodAllRecipes" xml:space="preserve">
+    <value>重置所有配方的食物</value>
+  </data>
+  <data name="ResetMedicineAllRecipes" xml:space="preserve">
+    <value>重置所有配方的药品</value>
+  </data>
+  <data name="ResetManualsAllRecipes" xml:space="preserve">
+    <value>重置所有配方的指南</value>
+  </data>
+  <data name="ResetSolversAllRecipes" xml:space="preserve">
+    <value>重置所有配方的求解器</value>
+  </data>
+  <data name="ResetConsumableHelp" xml:space="preserve">
+    <value>单独选择过的配方会恢复为{0}中设置的默认值。</value>
+  </data>
+  <data name="ResetSolversHelp" xml:space="preserve">
+    <value>单独选择过求解器的配方会恢复为由 Artisan 选择，与从未修改过的配方一样。</value>
+  </data>
+  <data name="ResetCosmicHelp" xml:space="preserve">
+    <value>删除为宇宙探索配方保存的所有设置：求解器、消耗品和高难度设置。</value>
+  </data>
+  <data name="ResetDone" xml:space="preserve">
+    <value>已重置的配方：{0}</value>
+  </data>
 </root>

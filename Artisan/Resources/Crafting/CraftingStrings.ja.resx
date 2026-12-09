@@ -306,4 +306,28 @@ Raphaelソルバーでの使用を変更するには、設定 &gt; Raphaelソル
   <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
     <value>{0}を工数のみソルバーで一度製作し、残りを簡易製作します。</value>
   </data>
+  <data name="ExpectedResult" xml:space="preserve">
+    <value>予想される結果</value>
+  </data>
+  <data name="ExpectedResultHelp" xml:space="preserve">
+    <value>ここからソルバーの計画どおりに進み、すべてのアクションが成功し、状態がすべて「通常」だった場合の製作の結果です。1手ごとに計算し直します。</value>
+  </data>
+  <data name="ExpectedFails" xml:space="preserve">
+    <value>失敗</value>
+  </data>
+  <data name="ExpectedMaxQuality" xml:space="preserve">
+    <value>品質最大</value>
+  </data>
+  <data name="ExpectedHQ" xml:space="preserve">
+    <value>HQ {0}%</value>
+  </data>
+  <data name="ExpectedTier" xml:space="preserve">
+    <value>段階{0}</value>
+  </data>
+  <data name="ExpectedQualityMet" xml:space="preserve">
+    <value>品質到達</value>
+  </data>
+  <data name="ExpectedCompletes" xml:space="preserve">
+    <value>完成</value>
+  </data>
 </root>

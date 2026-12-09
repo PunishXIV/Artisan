@@ -280,7 +280,7 @@ public static class Simulator
         var rd = RecipeNoteRecipeData.Ptr();
         var re = rd != null ? rd->FindRecipeById(recipe.RowId) : null;
         var shqf = (float)recipe.MaterialQualityFactor / 100;
-        var lt = recipe.Number == 0 && characterLevel < 100 ? LuminaSheets.Sheet<RecipeLevelTable>().First(x => x.ClassJobLevel == characterLevel) : recipe.RecipeLevelTable.Value;
+        var lt = recipe.Number == 0 && characterLevel < 100 ? (LuminaSheets.Sheet<RecipeLevelTable>().Where(x => x.ClassJobLevel == characterLevel).Cast<RecipeLevelTable?>().FirstOrDefault() ?? recipe.RecipeLevelTable.Value) : recipe.RecipeLevelTable.Value;
         var startingQuality = assumeMaxStartingQuality ? (int)(Calculations.RecipeMaxQuality(recipe, lt) * shqf) : re != null ? Calculations.GetStartingQuality(recipe, re->GetAssignedHQIngredients(), lt) : 0;
         return startingQuality;
     }
@@ -638,8 +638,9 @@ public static class Simulator
         if (step.MaterialMiracleActive)
         {
             // initial testing suggests that all MM conditions have an equal chance
-            var MMConditions = new List<Condition> { Condition.Good, Condition.Centered, Condition.Sturdy, Condition.Pliant, Condition.Malleable, Condition.Primed };
-            return Random.Shared.GetItems(MMConditions.ToArray(), 1)[0];
+            // Picked by the roll like any other condition, so a replayed step (or a playout's shared rolls) comes out the same
+            ReadOnlySpan<Condition> mmConditions = [Condition.Good, Condition.Centered, Condition.Sturdy, Condition.Pliant, Condition.Malleable, Condition.Primed];
+            return mmConditions[Math.Clamp((int)(roll * mmConditions.Length), 0, mmConditions.Length - 1)];
         }
         for (int i = 1; i < craft.CraftConditionProbabilities.Length; ++i)
         {

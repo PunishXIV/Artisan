@@ -491,4 +491,34 @@
   <data name="StandardOpenerHelp" xml:space="preserve">
     <value>La façon dont le solveur commence les fabrications où il vise la qualité. {0} fait beaucoup progresser la fabrication dès le début. {1} lance la qualité tout de suite et convient plutôt aux recettes à faible durabilité. « {2} » détermine au début de chaque fabrication si {0} ou {1} donne la meilleure chance d'atteindre la qualité voulue, et commence par celle-ci.</value>
   </data>
+  <data name="ResetData" xml:space="preserve">
+    <value>Réinitialiser les données</value>
+  </data>
+  <data name="ResetDataHelp" xml:space="preserve">
+    <value>Chaque bouton remet un réglage par défaut sur toutes les recettes qui ont le leur, et indique combien de recettes sont concernées. Rien ne peut être annulé : maintenez Ctrl pour cliquer.</value>
+  </data>
+  <data name="ResetFoodAllRecipes" xml:space="preserve">
+    <value>Réinitialiser la nourriture de toutes les recettes</value>
+  </data>
+  <data name="ResetMedicineAllRecipes" xml:space="preserve">
+    <value>Réinitialiser les remèdes de toutes les recettes</value>
+  </data>
+  <data name="ResetManualsAllRecipes" xml:space="preserve">
+    <value>Réinitialiser les manuels de toutes les recettes</value>
+  </data>
+  <data name="ResetSolversAllRecipes" xml:space="preserve">
+    <value>Réinitialiser les solveurs de toutes les recettes</value>
+  </data>
+  <data name="ResetConsumableHelp" xml:space="preserve">
+    <value>Les recettes avec leur propre choix reviennent à la valeur par défaut définie dans {0}.</value>
+  </data>
+  <data name="ResetSolversHelp" xml:space="preserve">
+    <value>Les recettes avec leur propre solveur laissent de nouveau Artisan en choisir un, comme pour une recette jamais modifiée.</value>
+  </data>
+  <data name="ResetCosmicHelp" xml:space="preserve">
+    <value>Supprime tous les réglages enregistrés pour les recettes d'exploration cosmique : solveur, consommables et réglages experts.</value>
+  </data>
+  <data name="ResetDone" xml:space="preserve">
+    <value>Recettes réinitialisées : {0}</value>
+  </data>
 </root>

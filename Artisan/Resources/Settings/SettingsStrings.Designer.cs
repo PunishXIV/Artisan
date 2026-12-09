@@ -880,6 +880,78 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Recipes with their own choice go back to the default set in {0}..
+        /// </summary>
+        internal static string ResetConsumableHelp {
+            get {
+                return ResourceManager.GetString("ResetConsumableHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removes every setting saved for Cosmic Exploration recipes: solver, consumables and expert settings..
+        /// </summary>
+        internal static string ResetCosmicHelp {
+            get {
+                return ResourceManager.GetString("ResetCosmicHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset Data.
+        /// </summary>
+        internal static string ResetData {
+            get {
+                return ResourceManager.GetString("ResetData", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Each button puts one setting back to the default on every recipe that has its own, and shows how many recipes that is. None of them can be undone, so hold Ctrl to click..
+        /// </summary>
+        internal static string ResetDataHelp {
+            get {
+                return ResourceManager.GetString("ResetDataHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recipes reset: {0}.
+        /// </summary>
+        internal static string ResetDone {
+            get {
+                return ResourceManager.GetString("ResetDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset food on all recipes.
+        /// </summary>
+        internal static string ResetFoodAllRecipes {
+            get {
+                return ResourceManager.GetString("ResetFoodAllRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset manuals on all recipes.
+        /// </summary>
+        internal static string ResetManualsAllRecipes {
+            get {
+                return ResourceManager.GetString("ResetManualsAllRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset medicine on all recipes.
+        /// </summary>
+        internal static string ResetMedicineAllRecipes {
+            get {
+                return ResourceManager.GetString("ResetMedicineAllRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset Mini-Menu Position.
         /// </summary>
         internal static string ResetMiniMenuPosition {
@@ -894,6 +966,24 @@ namespace Artisan.Resources.Settings {
         internal static string ResetNumberOfTimesToAddAfter {
             get {
                 return ResourceManager.GetString("ResetNumberOfTimesToAddAfter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset solvers on all recipes.
+        /// </summary>
+        internal static string ResetSolversAllRecipes {
+            get {
+                return ResourceManager.GetString("ResetSolversAllRecipes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Recipes with their own solver go back to having Artisan pick one, as it does for a recipe you&apos;ve never changed..
+        /// </summary>
+        internal static string ResetSolversHelp {
+            get {
+                return ResourceManager.GetString("ResetSolversHelp", resourceCulture);
             }
         }
         

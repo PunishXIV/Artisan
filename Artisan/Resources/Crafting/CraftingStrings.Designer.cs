@@ -268,6 +268,78 @@ namespace Artisan.Resources.Crafting {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Completes.
+        /// </summary>
+        internal static string ExpectedCompletes {
+            get {
+                return ResourceManager.GetString("ExpectedCompletes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Fails.
+        /// </summary>
+        internal static string ExpectedFails {
+            get {
+                return ResourceManager.GetString("ExpectedFails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to HQ {0}%.
+        /// </summary>
+        internal static string ExpectedHQ {
+            get {
+                return ResourceManager.GetString("ExpectedHQ", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Max quality.
+        /// </summary>
+        internal static string ExpectedMaxQuality {
+            get {
+                return ResourceManager.GetString("ExpectedMaxQuality", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Quality met.
+        /// </summary>
+        internal static string ExpectedQualityMet {
+            get {
+                return ResourceManager.GetString("ExpectedQualityMet", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expected result.
+        /// </summary>
+        internal static string ExpectedResult {
+            get {
+                return ResourceManager.GetString("ExpectedResult", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where this craft should end up if the solver&apos;s plan goes ahead from here, every action succeeds and every condition is Normal. It&apos;s worked out again after each step..
+        /// </summary>
+        internal static string ExpectedResultHelp {
+            get {
+                return ResourceManager.GetString("ExpectedResultHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Threshold {0}.
+        /// </summary>
+        internal static string ExpectedTier {
+            get {
+                return ResourceManager.GetString("ExpectedTier", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to [ex] When to start.
         /// </summary>
         internal static string ExWhenToStart {

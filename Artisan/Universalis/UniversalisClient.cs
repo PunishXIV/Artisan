@@ -215,9 +215,13 @@ namespace Artisan.Universalis
                             marketBoardData.AllListings.Add(listing);
                     }
 
-                    marketBoardData.CurrentMinimumPrice = marketBoardData.AllListings.First().TotalPrice;
-                    marketBoardData.LowestWorld = marketBoardData.AllListings.First().World;
-                    marketBoardData.ListingQuantity = marketBoardData.AllListings.First().Quantity;
+                    // Every listing may have been on a test world
+                    if (marketBoardData.AllListings.Count > 0)
+                    {
+                        marketBoardData.CurrentMinimumPrice = marketBoardData.AllListings.First().TotalPrice;
+                        marketBoardData.LowestWorld = marketBoardData.AllListings.First().World;
+                        marketBoardData.ListingQuantity = marketBoardData.AllListings.First().Quantity;
+                    }
                 }
 
                 return marketBoardData;

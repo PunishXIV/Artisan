@@ -65,11 +65,14 @@ namespace Artisan.UI
         // window doesn't blank out for a moment every step.
         private Solver.Recommendation _shownRec;
 
-        // The explanation of the solver's note, built once per recommendation rather than every frame
-        private Func<string>? _explainSource;
-        private string _explainText = string.Empty;
         private StepState? _shownStep;
         private CraftState? _shownCraft;
+
+        /// <summary>
+        ///     The step the craft on show should end on if the solver's plan goes ahead, worked out again each step along
+        ///     with the time left. Null until the first answer is back, or when the playout didn't reach the end.
+        /// </summary>
+        private StepState? _expected;
         private bool _shownMasterWarning;
 
         private static TimeSpan QuickEach => QuickSynthTiming.Item;
@@ -213,6 +216,8 @@ namespace Artisan.UI
         private void OnCraftFinished(Recipe? recipe, CraftState craft, StepState finalStep, bool cancelled)
         {
             _doNextCounter = 0;
+            // Nothing queued for this craft can still go off, and a delay left after its last action shouldn't hold up the next
+            P.CTM.Abort();
             // A cancelled craft says nothing about how long the game takes between crafts
             _finishedAt = cancelled ? 0 : Environment.TickCount64;
             if (!cancelled)
@@ -290,12 +295,6 @@ namespace Artisan.UI
 
                 if (!compact)
                     DrawStatusCard();
-                else if (CraftingProcessor.ActiveSolver)
-                {
-                    if (!CraftingProcessor.Thinking)
-                        _shownRec = CraftingProcessor.NextRec;
-                    DrawSolverNote();
-                } // the plan is too useful to hide with the rest of the status
 
                 bool autoMode = P.Config.AutoMode;
                 if (Widgets.ToggleSwitchLabeled(CommonStrings.AutoActionMode, ref autoMode, true))
@@ -531,13 +530,7 @@ namespace Artisan.UI
                     SingleLine(action != Skills.None ? action.NameOfAction() : "-");
                 }
 
-                // The solver, then its note on this step (like which step of its plan this is) on a line of its own.
-                // The note's line is kept even when empty: the note changes every step, and the window shouldn't.
                 FittedLine(_shownSolver, Theme.TextMuted);
-                if (hasSolver)
-                    DrawSolverNote();
-                else
-                    ImGui.Dummy(new Vector2(0, ImGui.GetTextLineHeight()));
             }
 
             if (step is not null && craft is not null)
@@ -547,10 +540,11 @@ namespace Artisan.UI
 
                 Vital(CommonStrings.Progress, step.Progress, craft.CraftProgress, Theme.Success);
                 if (craft.CraftQualityMax > 0)
-                    Vital(RaphaelCacheStrings.Quality, step.Quality, craft.CraftQualityMax, Theme.Info);
+                    Vital(RaphaelCacheStrings.Quality, step.Quality, craft.CraftQualityMax, Theme.Info, _expected?.Quality);
                 // Durability turns red once another action or two would break the item
                 Vital(CommonStrings.Durability2, step.Durability, craft.CraftDurability, step.Durability <= 20 ? Theme.Danger : Theme.Warning);
                 Vital(CommonStrings.CP, step.RemainingCP, craft.StatCP, Theme.Accent);
+                DrawExpected(craft);
 
                 ImGui.Spacing();
             }
@@ -575,36 +569,12 @@ namespace Artisan.UI
             ImGui.PopTextWrapPos();
         }
 
-        /// <summary>
-        ///     The solver's note on this step (like which step of its plan this is), with a "(?)" whose tooltip says what
-        ///     it means and, for a plan, the actions still to come. The line is kept even when empty: the note changes
-        ///     every step, and the window shouldn't.
-        /// </summary>
-        private void DrawSolverNote()
-        {
-            var comment = _shownRec.Comment ?? string.Empty;
-            var explain = _shownRec.Explain;
-            if (comment.Length > 0 && explain != null)
-            {
-                if (!ReferenceEquals(explain, _explainSource))
-                {
-                    _explainSource = explain;
-                    _explainText = explain();
-                }
-                FittedLine(comment, Theme.TextMuted, HelpMarkerWidth(), _explainText);
-                Widgets.HelpMarker(_explainText);
-            }
-            else if (comment.Length > 0)
-                FittedLine(comment, Theme.TextMuted);
-            else
-                ImGui.Dummy(new Vector2(0, ImGui.GetTextLineHeight()));
-        }
-
         private void ForgetLastCraft()
         {
             _shownSolver = string.Empty;
             _shownStep = null;
             _shownCraft = null;
+            _expected = null;
             _shownMasterWarning = false;
             _noTime = false; // a quick synthesis takes as long as it takes, whatever solver came before
         }
@@ -621,12 +591,10 @@ namespace Artisan.UI
         ///     Text on one line that ends in "…" when it doesn't fit, so its height never changes; the whole of it
         ///     shows on hover.
         /// </summary>
-        /// <param name="reserve">Room to leave after the text, for something on the same line.</param>
-        /// <param name="tooltip">Shown on hover, after the whole text if that was cut off.</param>
-        private static void FittedLine(string text, Vector4 colour, float reserve = 0f, string? tooltip = null)
+        private static void FittedLine(string text, Vector4 colour)
         {
             const string ellipsis = "…";
-            var room = ImGui.GetContentRegionAvail().X - reserve;
+            var room = ImGui.GetContentRegionAvail().X;
             var shown = text;
             if (ImGui.CalcTextSize(text).X > room)
             {
@@ -646,27 +614,12 @@ namespace Artisan.UI
 
             using (ImRaii.PushColor(ImGuiCol.Text, colour))
                 SingleLine(shown);
-            var cut = !ReferenceEquals(shown, text);
-            if ((cut || tooltip != null) && ImGui.IsItemHovered())
+            if (!ReferenceEquals(shown, text) && ImGui.IsItemHovered())
             {
                 using (ImRaii.Tooltip())
                 using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 35f))
-                {
-                    if (cut)
-                        ImGui.TextUnformatted(text);
-                    if (cut && tooltip != null)
-                        ImGui.Separator();
-                    if (tooltip != null)
-                        ImGui.TextUnformatted(tooltip);
-                }
+                    ImGui.TextUnformatted(text);
             }
-        }
-
-        /// <summary>The room a <see cref="Widgets.HelpMarker"/> takes after an item on the same line.</summary>
-        private static float HelpMarkerWidth()
-        {
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-                return ImGui.CalcTextSize(FontAwesomeIcon.QuestionCircle.ToIconString()).X + ImGui.GetStyle().ItemSpacing.X;
         }
 
         private static void MutedLine(string text)
@@ -796,16 +749,71 @@ namespace Artisan.UI
         }
 
         /// <summary>One of the craft's numbers: its name, "now / most" at the right, and a slim bar underneath.</summary>
-        private static void Vital(string label, int value, int max, Vector4 colour)
+        private static void Vital(string label, int value, int max, Vector4 colour, int? ahead = null)
         {
             if (max <= 0)
                 return;
 
-            LabelledBar(label, $"{Math.Max(0, value)} / {max}", (float)value / max, colour);
+            LabelledBar(label, $"{Math.Max(0, value)} / {max}", (float)value / max, colour, ahead is { } a ? (float)a / max : null);
+        }
+
+        /// <summary>
+        ///     Where the solver's plan should take the craft: one line, the same height whatever it says, so the card
+        ///     doesn't jump about. The result is in words as well as colour; hovering explains it and gives the quality.
+        /// </summary>
+        private void DrawExpected(CraftState craft)
+        {
+            var (text, colour) = ExpectedText(craft, _expected);
+            var label = CraftingStrings.ExpectedResult;
+            var pos = ImGui.GetCursorScreenPos();
+            var width = ImGui.GetContentRegionAvail().X;
+            var textWidth = ImGui.CalcTextSize(text).X;
+
+            var draw = ImGui.GetWindowDrawList();
+            draw.PushClipRect(pos, new Vector2(pos.X + width - textWidth - Theme.Px(Theme.Space.Sm), pos.Y + ImGui.GetTextLineHeight()), true);
+            draw.AddText(pos, Theme.U32(Theme.TextMuted), label);
+            draw.PopClipRect();
+            draw.AddText(new Vector2(pos.X + width - textWidth, pos.Y), Theme.U32(colour), text);
+            ImGui.Dummy(new Vector2(width, ImGui.GetTextLineHeight()));
+
+            if (ImGui.IsItemHovered())
+            {
+                using (ImRaii.Tooltip())
+                using (ImRaii.TextWrapPos(ImGui.GetFontSize() * 25f))
+                {
+                    ImGui.TextUnformatted(CraftingStrings.ExpectedResultHelp);
+                    if (_expected is { } end && craft.CraftQualityMax > 0)
+                    {
+                        ImGui.Spacing();
+                        ImGui.TextUnformatted($"{RaphaelCacheStrings.Quality}: {end.Quality} / {craft.CraftQualityMax}");
+                    }
+                }
+            }
+        }
+
+        /// <summary>How the craft should end, in a few words, and the status colour that goes with it.</summary>
+        private static (string Text, Vector4 Colour) ExpectedText(CraftState craft, StepState? end)
+        {
+            if (end is null)
+                return ("-", Theme.TextMuted);
+
+            var hq = craft.CraftQualityMax > 0 ? Calculations.GetHQChance(end.Quality * 100.0 / craft.CraftQualityMax) : 100;
+            return Simulator.Status(craft, end) switch
+            {
+                Simulator.CraftStatus.FailedDurability or Simulator.CraftStatus.FailedMinQuality => (CraftingStrings.ExpectedFails, Theme.Danger),
+                Simulator.CraftStatus.SucceededMaxQuality => (CraftingStrings.ExpectedMaxQuality, Theme.Success),
+                Simulator.CraftStatus.SucceededSomeQuality => (string.Format(CraftingStrings.ExpectedHQ, hq), hq >= P.Config.MaxPercentage ? Theme.Success : Theme.Warning),
+                Simulator.CraftStatus.SucceededQ1 => (string.Format(CraftingStrings.ExpectedTier, 1), Theme.Warning),
+                Simulator.CraftStatus.SucceededQ2 => (string.Format(CraftingStrings.ExpectedTier, 2), Theme.Warning),
+                Simulator.CraftStatus.SucceededQ3 => (string.Format(CraftingStrings.ExpectedTier, 3), Theme.Success),
+                Simulator.CraftStatus.SucceededMetQualityReq => (CraftingStrings.ExpectedQualityMet, Theme.Success),
+                Simulator.CraftStatus.SucceededNoQualityReq => (CraftingStrings.ExpectedCompletes, Theme.Success),
+                _ => ("-", Theme.TextMuted),
+            };
         }
 
         /// <summary>A muted label at the left, a value at the right, and a slim bar underneath.</summary>
-        private static void LabelledBar(string label, string numbers, float fraction, Vector4? colour)
+        private static void LabelledBar(string label, string numbers, float fraction, Vector4? colour, float? ahead = null)
         {
             using var tight = ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, Theme.Px(3f)));
             var pos = ImGui.GetCursorScreenPos();
@@ -820,17 +828,24 @@ namespace Artisan.UI
             draw.AddText(new Vector2(pos.X + width - numbersWidth, pos.Y), Theme.U32(Theme.Text), numbers);
             ImGui.Dummy(new Vector2(width, ImGui.GetTextLineHeight()));
 
-            ThinBar(fraction, colour);
+            ThinBar(fraction, colour, ahead);
             ImGui.Dummy(new Vector2(0, Theme.Px(2f)));
         }
 
         /// <summary>A slim progress bar across the available width, in the accent gradient unless given a colour.</summary>
-        private static void ThinBar(float fraction, Vector4? colour = null)
+        /// <remarks><paramref name="ahead"/>, if given, is where the bar should get to: drawn as a fainter fill beyond the real one.</remarks>
+        private static void ThinBar(float fraction, Vector4? colour = null, float? ahead = null)
         {
             var pos = ImGui.GetCursorScreenPos();
             var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.Px(5f));
             var draw = ImGui.GetWindowDrawList();
             draw.AddRectFilled(pos, pos + size, Theme.U32(Theme.Input), size.Y / 2f);
+            if (ahead is { } a && a > fraction)
+            {
+                draw.PushClipRect(pos, pos + new Vector2(size.X * Math.Clamp(a, 0f, 1f), size.Y), true);
+                draw.AddRectFilled(pos, pos + size, Theme.U32((colour ?? Theme.Accent) with { W = 0.35f }), size.Y / 2f);
+                draw.PopClipRect();
+            }
             var fill = size.X * Math.Clamp(fraction, 0f, 1f);
             if (fill > 0f)
             {
@@ -876,6 +891,7 @@ namespace Artisan.UI
         private void OnSolverStarted(Lumina.Excel.Sheets.Recipe recipe, SolverRef solver, CraftState craft, StepState initialStep)
         {
             _estimating = false;
+            _expected = null;
             if (!solver)
                 return;
 
@@ -938,27 +954,33 @@ namespace Artisan.UI
         /// </summary>
         private void UpdateEstimate(SolverRef solver, CraftState craft, StepState step, Skills action)
         {
-            if (_noTime)
-                return;
-
-            if (_estimating && _stepPredicted > TimeSpan.Zero && _activeMs > 0)
+            // The expert solver's crafts get no time (see _noTime), but where they should end is still worth showing
+            var timed = !_noTime;
+            if (timed)
             {
-                CraftTiming.LearnPace(_activeMs / _stepPredicted.TotalMilliseconds);
+                if (_estimating && _stepPredicted > TimeSpan.Zero && _activeMs > 0)
+                {
+                    CraftTiming.LearnPace(_activeMs / _stepPredicted.TotalMilliseconds);
+                }
+                _activeMs = 0;
+                _stepPredicted = SolverUtils.ActionDuration(action);
             }
-            _activeMs = 0;
-            _stepPredicted = SolverUtils.ActionDuration(action);
 
             // Copied now, between the solver answering for this step and being asked about the next. Until the answer
-            // is back, or if working it out fails, the countdown carries on from what was there.
+            // is back, or if working it out fails, the countdown and the expected result stay as they were.
             var copy = solver.Clone()!;
             var craftGeneration = _craftGeneration;
             var generation = ++_stepGeneration;
-            InBackground(() => SolverUtils.EstimateRemainingTime(copy, craft, step, action), remaining =>
+            InBackground(() => SolverUtils.PlayOut(copy, craft, step, action), result =>
             {
                 if (craftGeneration != _craftGeneration || generation != _stepGeneration)
                     return;
-                _currentRemaining = remaining * Pace;
-                _haveStepEstimate = true;
+                _expected = result.Final;
+                if (timed)
+                {
+                    _currentRemaining = result.Time * Pace;
+                    _haveStepEstimate = true;
+                }
             });
         }
 
@@ -976,15 +998,29 @@ namespace Artisan.UI
             }
             UpdateEstimate(solver, craft, step, recommendation.Action);
             ShowRecommendation(recommendation.Action);
-            if (P.Config.AutoMode || Endurance.IPCOverride || _doNextCounter > 1)
+            // The do-next count has already gone down for the step this is for (the first of them was pressed by hand)
+            if (P.Config.AutoMode || Endurance.IPCOverride || _doNextCounter > 0)
             {
                 Svc.Log.Debug($"{_doNextCounter} donext");
+
+                // Pressed only while this step is waiting for an action. While one is going off the game would queue it
+                // up for the step after; and if something else was used instead (a Material Miracle by hand, say), the
+                // craft is past this step and it's out of date, so it's dropped rather than landing a step late.
+                var forStep = step;
+                var action = recommendation.Action;
                 if (!P.Config.ReplicateMacroDelay)
                     P.CTM.DelayNext(P.Config.AutoDelay);
-                P.CTM.Enqueue(() => Crafting.CurState == Crafting.State.InProgress, 3000, true, "WaitForStateToUseAction");
-                P.CTM.Enqueue(() => ActionManagerEx.UseSkill(recommendation.Action));
+                // Steps are records, so this is by reference: the next craft's first step can equal this one in every value
+                P.CTM.Enqueue(() => !ReferenceEquals(Crafting.CurStep, forStep) || Crafting.CurState == Crafting.State.InProgress, 3000, true, "WaitForStateToUseAction");
+                P.CTM.Enqueue(() =>
+                {
+                    // Out of date, or the player has since turned off whatever was pressing actions for them
+                    if (!ReferenceEquals(Crafting.CurStep, forStep) || !(P.Config.AutoMode || Endurance.IPCOverride || _doNextCounter > 0))
+                        return true;
+                    return Crafting.CurState == Crafting.State.InProgress && ActionManagerEx.UseSkill(action);
+                }, "UseRecommendedAction");
                 if (P.Config.ReplicateMacroDelay)
-                    P.CTM.DelayNext(Calculations.ActionIsLengthyAnimation(recommendation.Action) ? 3000 : 2000);
+                    P.CTM.DelayNext(Calculations.ActionIsLengthyAnimation(action) ? 3000 : 2000);
             }
         }
     }
