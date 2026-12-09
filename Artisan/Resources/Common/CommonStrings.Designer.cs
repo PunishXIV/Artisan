@@ -160,6 +160,15 @@ namespace Artisan.Resources.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to You&apos;re on Dalamud&apos;s &quot;{0}&quot; branch. Problems may come from Dalamud rather than Artisan, and are only fixed once they also happen on release..
+        /// </summary>
+        internal static string DalamudTestingBranchWarning {
+            get {
+                return ResourceManager.GetString("DalamudTestingBranchWarning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to DEBUG.
         /// </summary>
         internal static string DEBUG {
@@ -259,15 +268,6 @@ namespace Artisan.Resources.Common {
         internal static string ListBuilder {
             get {
                 return ResourceManager.GetString("ListBuilder", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Listen buddy, you&apos;re on Dalamud staging, there&apos;s every chance any problems you might encounter is specific to Dalamud&apos;s testing and not Artisan. I don&apos;t make this plugin to work on staging, so don&apos;t expect any fixes unless the problem makes it to Dalamud release..
-        /// </summary>
-        internal static string ListenBuddyYoureOnDalamudStagingTheres {
-            get {
-                return ResourceManager.GetString("ListenBuddyYoureOnDalamudStagingTheres", resourceCulture);
             }
         }
         

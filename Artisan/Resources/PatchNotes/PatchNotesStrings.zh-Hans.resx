@@ -175,4 +175,31 @@
   <data name="V500IpcEnglishNames" xml:space="preserve">
     <value>接受求解器名称的 IPC 调用仍然接受英文名称，无论 Artisan 以何种语言显示。</value>
   </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>不想在更新后弹出此窗口？请关闭 {0} &gt; {1} &gt;“{2}”。你仍可随时通过侧边栏底部的“{3}”按钮打开它。</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>采集材料和鱼类现在可以按所在区域分组。在清单的“{3}”标签页中，于“{1}”或“{2}”分组里开启“{0}”。</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan 现在可以自行查找商店。在材料的菜单中选择“{0}”，即可查看谁在出售、位置和价格，并在地图上插旗或传送到最近的以太之光。不再需要 Item Vendor Location，但如果已安装，仍会提供该选项。</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>怪物掉落也是如此：在材料的菜单中选择“{0}”，即可查看哪些怪物掉落、它们的等级和出现位置，并可使用相同的地图和传送按钮。不再需要 Monster Loot Hunter，但如果已安装，仍会提供该选项。</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>可通过分解获得的材料现在会显示这一点；若分解是最佳获取方式，则会归入单独的“{1}”分组。在材料的菜单中选择“{0}”，即可查看要分解什么、由哪个职业分解，以及你已持有多少。</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>更多材料现在会显示其来源：园艺、任务、副本、飞空艇与潜水艇探索、宝箱与宝藏图、精选、雇员探险以及危命任务。可栽培的归入“{0}”分组，其余归入“{1}”，云冠群岛的材料则归入“{2}”。在材料的菜单中选择“{3}”即可查看详情，包括你已持有多少种子、宝箱等，以及任务委托人和危命任务的地图与传送按钮。</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>“{0}”现在也包括带标签页的工票兑换，以及可换取物品的收藏品交易（例如辉耀工具的材料）。刺鱼获得的鱼现在也算作“{1}”。</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>开启 {0} &gt; {1} &gt; “{2}”后，设为简易制作但从未制作过的物品会先用仅进展求解器制作一次，其余再进行简易制作。适用于制作清单和{3}。</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>当所选配方需要的水晶不足时，制作笔记中的该水晶现在会加上边框，让缺少水晶更加醒目。可在 {0} &gt; {1} &gt; “{2}”中关闭。</value>
+  </data>
 </root>

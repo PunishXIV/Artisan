@@ -69,12 +69,27 @@ namespace Artisan.Autocraft
         /// <summary>How many crafts the run in progress set out to make, when it is a "craft X times" run; 0 otherwise.</summary>
         internal static int RunTotal;
 
+        /// <summary>
+        ///     The player stopping Repeat Crafting. Stops it, and if a quick synthesis is under way, quits that too
+        ///     (the window's Quit button) rather than letting the rest of the batch run on.
+        /// </summary>
+        internal static void StopByPlayer()
+        {
+            ToggleEndurance(false);
+            // The timer is told, so it counts down only the synthesis the game still finishes
+            if (Crafting.CurState == Crafting.State.QuickCraft && Operations.CloseQuickSynthWindow())
+                QuickSynthTiming.StoppedRepeating();
+        }
+
         internal static void ToggleEndurance(bool enable)
         {
             if (RecipeID > 0 && enable)
             {
                 if (!Enable)
+                {
                     RunTotal = P.Config.CraftingX ? P.Config.CraftX : 0;
+                    QuickSynthTiming.RunStarted();
+                }
                 Enable = enable;
             }
             else if (Enable)
@@ -226,7 +241,7 @@ namespace Artisan.Autocraft
             {
                 var stillOn = true;
                 if (Widgets.ToggleSwitchLabeled(EnduranceStrings.EnableEnduranceMode, ref stillOn) && !stillOn)
-                    ToggleEndurance(false);
+                    StopByPlayer();
 
                 var min = ImGui.GetWindowPos();
                 Widgets.GradientOutline(min, min + ImGui.GetWindowSize(), Theme.Px(Theme.Radius.Md), Theme.Px(2f), 1f);
@@ -418,6 +433,9 @@ namespace Artisan.Autocraft
                             else
                                 P.TM.Enqueue(() => CraftingListFunctions.SetIngredients(SetIngredients), "EnduranceSetIngredientsLayout");
 
+                            // Quick synth mode, but this recipe's never been crafted: this craft unlocks it, so it only needs to finish
+                            if (CraftingLogic.CraftingProcessor.UnlocksQuickSynth(recipe, P.Config.QuickSynthMode))
+                                P.TM.Enqueue(() => CraftingListFunctions.StartUnlockingQuickSynth(recipe), "EnduranceUnlockQuickSynth");
                             P.TM.Enqueue(() => Operations.RepeatActualCraft(), 500, "EnduranceNormalStart");
                             P.TM.Enqueue(() => Crafting.CurState is Crafting.State.WaitStart, 500, "EnduranceNormalWaitStart");
                             P.TM.Enqueue(() =>

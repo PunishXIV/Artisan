@@ -153,13 +153,20 @@ namespace Artisan.UI.Tables
                     Options =
                     [
                         (ItemFilter.Crafted, ListsStrings.Crafted), (ItemFilter.Gathered, ListsStrings.Gathered), (ItemFilter.Fishing, ListsStrings.SourceFishing),
-                        (ItemFilter.Vendor, ListsStrings.SourceVendor), (ItemFilter.MonsterDrop, ListsStrings.SourceMonsterDrop), (ItemFilter.Unknown, ListsStrings.SourceUnknown),
+                        (ItemFilter.Vendor, ListsStrings.SourceVendor), (ItemFilter.MonsterDrop, ListsStrings.SourceMonsterDrop),
+                        (ItemFilter.Desynthesis, ListsStrings.SourceDesynthesis), (ItemFilter.Gardening, ListsStrings.SourceGardening),
+                        (ItemFilter.OtherSources, ListsStrings.SourceOther), (ItemFilter.SpecialContent, ListsStrings.SourceSpecialContent),
+                        (ItemFilter.Unknown, ListsStrings.SourceUnknown),
                     ],
                     Passes = item => (item.Sources.Contains(1) && Showing(ItemFilter.Crafted))
                         || (item.Sources.Contains(2) && Showing(ItemFilter.Gathered))
                         || (item.Sources.Contains(3) && Showing(ItemFilter.Fishing))
                         || (item.Sources.Contains(4) && Showing(ItemFilter.Vendor))
                         || (item.Sources.Contains(5) && Showing(ItemFilter.MonsterDrop))
+                        || (item.Sources.Contains(6) && Showing(ItemFilter.Desynthesis))
+                        || (item.Sources.Contains(7) && Showing(ItemFilter.Gardening))
+                        || (item.Sources.Contains(8) && Showing(ItemFilter.OtherSources))
+                        || (item.Sources.Contains(9) && Showing(ItemFilter.SpecialContent))
                         || (item.Sources.Contains(-1) && Showing(ItemFilter.Unknown)),
                     Compare = (l, r) => string.Compare(string.Join(", ", l.Sources), string.Join(", ", r.Sources), StringComparison.InvariantCulture),
                     Draw = item => ImGui.TextUnformatted(SourcesText(item)),

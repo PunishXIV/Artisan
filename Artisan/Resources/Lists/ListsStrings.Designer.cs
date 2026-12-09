@@ -160,6 +160,33 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Aetherial reduction.
+        /// </summary>
+        internal static string AetherialReduction {
+            get {
+                return ResourceManager.GetString("AetherialReduction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You haven&apos;t attuned to {0}.
+        /// </summary>
+        internal static string AetheryteNotAttunedX {
+            get {
+                return ResourceManager.GetString("AetheryteNotAttunedX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Airship voyages.
+        /// </summary>
+        internal static string AirshipVoyages {
+            get {
+                return ResourceManager.GetString("AirshipVoyages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to All items copied from {0} to {1}..
         /// </summary>
         internal static string AllItemsCopiedFromXToX {
@@ -457,6 +484,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Crossbreeding.
+        /// </summary>
+        internal static string Crossbreeding {
+            get {
+                return ResourceManager.GetString("Crossbreeding", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Current Craft / Total Crafts: {0} / {1}.
         /// </summary>
         internal static string CurrentItemProgressXX {
@@ -484,6 +520,33 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Desynthesised from.
+        /// </summary>
+        internal static string DesynthesisedFrom {
+            get {
+                return ResourceManager.GetString("DesynthesisedFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This comes from desynthesis, but which items give it isn&apos;t known yet..
+        /// </summary>
+        internal static string DesynthSourcesUnknown {
+            get {
+                return ResourceManager.GetString("DesynthSourcesUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Diadem inspection.
+        /// </summary>
+        internal static string DiademInspection {
+            get {
+                return ResourceManager.GetString("DiademInspection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Difficulty: {0} | Durability: {1} | Quality: {2}.
         /// </summary>
         internal static string DifficultyXDurabilityXQualityX {
@@ -502,11 +565,29 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dropped by.
+        /// </summary>
+        internal static string DroppedBy {
+            get {
+                return ResourceManager.GetString("DroppedBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Duplicate.
         /// </summary>
         internal static string Duplicate {
             get {
                 return ResourceManager.GetString("Duplicate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Duties.
+        /// </summary>
+        internal static string Duties {
+            get {
+                return ResourceManager.GetString("Duties", resourceCulture);
             }
         }
         
@@ -606,6 +687,33 @@ namespace Artisan.Resources.Lists {
         internal static string ExportRequiredIngredientsAsPlainText {
             get {
                 return ResourceManager.GetString("ExportRequiredIngredientsAsPlainText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FATE.
+        /// </summary>
+        internal static string Fate {
+            get {
+                return ResourceManager.GetString("Fate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Only appears during a FATE..
+        /// </summary>
+        internal static string FateOnlyHelp {
+            get {
+                return ResourceManager.GetString("FateOnlyHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to FATEs.
+        /// </summary>
+        internal static string Fates {
+            get {
+                return ResourceManager.GetString("Fates", resourceCulture);
             }
         }
         
@@ -763,6 +871,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Found in.
+        /// </summary>
+        internal static string FoundIn {
+            get {
+                return ResourceManager.GetString("FoundIn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Gather &amp; Chill could not add {0}..
         /// </summary>
         internal static string GatherChillCouldNotAddX {
@@ -835,6 +952,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Grown from.
+        /// </summary>
+        internal static string GrownFrom {
+            get {
+                return ResourceManager.GetString("GrownFrom", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Guide to importing lists.
         ///
         ///Step 1. Open a list on Teamcraft with the items you wish to craft.
@@ -877,6 +1003,15 @@ namespace Artisan.Resources.Lists {
         internal static string HoldShiftToChangeFromRemainingTo {
             get {
                 return ResourceManager.GetString("HoldShiftToChangeFromRemainingTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to How to get.
+        /// </summary>
+        internal static string HowToGet {
+            get {
+                return ResourceManager.GetString("HowToGet", resourceCulture);
             }
         }
         
@@ -998,29 +1133,20 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Item Level {0}.
+        /// </summary>
+        internal static string ItemLevelX {
+            get {
+                return ResourceManager.GetString("ItemLevelX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Item Name.
         /// </summary>
         internal static string ItemName {
             get {
                 return ResourceManager.GetString("ItemName", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Item Vendor Lookup.
-        /// </summary>
-        internal static string ItemVendorLookup {
-            get {
-                return ResourceManager.GetString("ItemVendorLookup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Item Vendor Lookup (Please install Item Vendor Location).
-        /// </summary>
-        internal static string ItemVendorLookupPleaseInstallItemVendor {
-            get {
-                return ResourceManager.GetString("ItemVendorLookupPleaseInstallItemVendor", resourceCulture);
             }
         }
         
@@ -1079,6 +1205,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Lv. {0}.
+        /// </summary>
+        internal static string LevelX {
+            get {
+                return ResourceManager.GetString("LevelX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Link copied to clipboard.
         /// </summary>
         internal static string LinkCopiedToClipboard {
@@ -1115,6 +1250,78 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Loading monster locations….
+        /// </summary>
+        internal static string LoadingMonsterLocations {
+            get {
+                return ResourceManager.GetString("LoadingMonsterLocations", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Checking what you already have.
+        /// </summary>
+        internal static string LoadingStepHoldings {
+            get {
+                return ResourceManager.GetString("LoadingStepHoldings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading ingredients.
+        /// </summary>
+        internal static string LoadingStepIngredients {
+            get {
+                return ResourceManager.GetString("LoadingStepIngredients", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Working out what the list needs.
+        /// </summary>
+        internal static string LoadingStepMaterials {
+            get {
+                return ResourceManager.GetString("LoadingStepMaterials", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Loading where items come from.
+        /// </summary>
+        internal static string LoadingStepSources {
+            get {
+                return ResourceManager.GetString("LoadingStepSources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Step {0} of {1}.
+        /// </summary>
+        internal static string LoadingStepXOfY {
+            get {
+                return ResourceManager.GetString("LoadingStepXOfY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} of {1}.
+        /// </summary>
+        internal static string LoadingXOfY {
+            get {
+                return ResourceManager.GetString("LoadingXOfY", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Location unknown.
+        /// </summary>
+        internal static string LocationUnknown {
+            get {
+                return ResourceManager.GetString("LocationUnknown", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Makes {0}, {1} used, {2} kept.
         /// </summary>
         internal static string MakesXUsedYKeptZ {
@@ -1142,24 +1349,6 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Monster Loot Lookup.
-        /// </summary>
-        internal static string MonsterLootLookup {
-            get {
-                return ResourceManager.GetString("MonsterLootLookup", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Monster Loot Lookup (Please install Monster Loot Hunter).
-        /// </summary>
-        internal static string MonsterLootLookupPleaseInstallMonsterLoot {
-            get {
-                return ResourceManager.GetString("MonsterLootLookupPleaseInstallMonsterLoot", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Name copied to clipboard.
         /// </summary>
         internal static string NameCopiedToClipboard {
@@ -1183,6 +1372,24 @@ namespace Artisan.Resources.Lists {
         internal static string NewList {
             get {
                 return ResourceManager.GetString("NewList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Planted next to {0}.
+        /// </summary>
+        internal static string NextToX {
+            get {
+                return ResourceManager.GetString("NextToX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No aetheryte to teleport to.
+        /// </summary>
+        internal static string NoAetheryteToTeleportTo {
+            get {
+                return ResourceManager.GetString("NoAetheryteToTeleportTo", resourceCulture);
             }
         }
         
@@ -1291,6 +1498,24 @@ namespace Artisan.Resources.Lists {
         internal static string OnlyShowHQCrafts {
             get {
                 return ResourceManager.GetString("OnlyShowHQCrafts", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open in Item Vendor Location.
+        /// </summary>
+        internal static string OpenInItemVendorLocation {
+            get {
+                return ResourceManager.GetString("OpenInItemVendorLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open in Monster Loot Hunter.
+        /// </summary>
+        internal static string OpenInMonsterLootHunter {
+            get {
+                return ResourceManager.GetString("OpenInMonsterLootHunter", resourceCulture);
             }
         }
         
@@ -1484,6 +1709,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Quests.
+        /// </summary>
+        internal static string Quests {
+            get {
+                return ResourceManager.GetString("Quests", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Quick Synth applied to all list items..
         /// </summary>
         internal static string QuickSynthAppliedToAllListItems {
@@ -1498,6 +1732,15 @@ namespace Artisan.Resources.Lists {
         internal static string QuickSynthesisThisItem {
             get {
                 return ResourceManager.GetString("QuickSynthesisThisItem", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Rank {0}.
+        /// </summary>
+        internal static string RankX {
+            get {
+                return ResourceManager.GetString("RankX", resourceCulture);
             }
         }
         
@@ -1651,6 +1894,15 @@ namespace Artisan.Resources.Lists {
         internal static string RetainersHoldX {
             get {
                 return ResourceManager.GetString("RetainersHoldX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Retainer ventures.
+        /// </summary>
+        internal static string RetainerVentures {
+            get {
+                return ResourceManager.GetString("RetainerVentures", resourceCulture);
             }
         }
         
@@ -1880,6 +2132,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Show on map.
+        /// </summary>
+        internal static string ShowOnMap {
+            get {
+                return ResourceManager.GetString("ShowOnMap", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Shows the crafting requirements: Progress needed to complete the craft, how much Durability the recipe has, and Quality target required to reach the highest Quality level (In case of a Collectible). Use this information to select an appropriate macro, if desired..
         /// </summary>
         internal static string ShowsTheCraftingRequirementsProgressNeededTo {
@@ -1943,11 +2204,47 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Sort by location.
+        /// </summary>
+        internal static string SortByLocation {
+            get {
+                return ResourceManager.GetString("SortByLocation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Groups gathered ingredients by the zone they&apos;re gathered in, so you can collect everything in one area before moving on..
+        /// </summary>
+        internal static string SortByLocationHelp {
+            get {
+                return ResourceManager.GetString("SortByLocationHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Groups fish by the zone they&apos;re caught in, so you can catch everything in one area before moving on..
+        /// </summary>
+        internal static string SortFishByLocationHelp {
+            get {
+                return ResourceManager.GetString("SortFishByLocationHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Source.
         /// </summary>
         internal static string Source {
             get {
                 return ResourceManager.GetString("Source", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Desynthesis.
+        /// </summary>
+        internal static string SourceDesynthesis {
+            get {
+                return ResourceManager.GetString("SourceDesynthesis", resourceCulture);
             }
         }
         
@@ -1961,6 +2258,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Gardening.
+        /// </summary>
+        internal static string SourceGardening {
+            get {
+                return ResourceManager.GetString("SourceGardening", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Monster Drop.
         /// </summary>
         internal static string SourceMonsterDrop {
@@ -1970,11 +2276,29 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Other sources.
+        /// </summary>
+        internal static string SourceOther {
+            get {
+                return ResourceManager.GetString("SourceOther", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sources.
         /// </summary>
         internal static string Sources {
             get {
                 return ResourceManager.GetString("Sources", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Special content.
+        /// </summary>
+        internal static string SourceSpecialContent {
+            get {
+                return ResourceManager.GetString("SourceSpecialContent", resourceCulture);
             }
         }
         
@@ -2069,6 +2393,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Submersible voyages.
+        /// </summary>
+        internal static string SubmersibleVoyages {
+            get {
+                return ResourceManager.GetString("SubmersibleVoyages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to You&apos;ve marked these as items you&apos;ll get yourself, so the list isn&apos;t expected to craft them..
         /// </summary>
         internal static string SuppliedHelp {
@@ -2110,6 +2443,15 @@ namespace Artisan.Resources.Lists {
         internal static string TableView {
             get {
                 return ResourceManager.GetString("TableView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Teleport to {0}.
+        /// </summary>
+        internal static string TeleportToX {
+            get {
+                return ResourceManager.GetString("TeleportToX", resourceCulture);
             }
         }
         
@@ -2254,6 +2596,15 @@ namespace Artisan.Resources.Lists {
         internal static string WalkThere {
             get {
                 return ResourceManager.GetString("WalkThere", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Where to buy.
+        /// </summary>
+        internal static string WhereToBuy {
+            get {
+                return ResourceManager.GetString("WhereToBuy", resourceCulture);
             }
         }
         

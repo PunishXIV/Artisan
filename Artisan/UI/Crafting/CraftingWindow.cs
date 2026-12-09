@@ -37,10 +37,9 @@ namespace Artisan.UI
         private uint _perCraftRecipe;
         /// <summary>Crafts still to come after the one in progress.</summary>
         private int _craftsAfterThis;
-        /// <summary>Measured time per action over predicted time per action.</summary>
-        private double _pace = 1;
-        /// <summary>Measured time from one craft finishing to the next starting.</summary>
-        private TimeSpan _gap = TimeSpan.FromSeconds(3);
+        // How actions and the gaps between crafts really go, learnt and kept between sessions
+        private static double Pace => CraftTiming.Pace;
+        private static TimeSpan Gap => CraftTiming.Gap;
         private long _finishedAt;
         private long _estimateTickedAt;
         /// <summary>Time spent acting since the last recommendation, and how long that action was predicted to take.</summary>
@@ -53,15 +52,28 @@ namespace Artisan.UI
         private CraftState? _shownCraft;
         private bool _shownMasterWarning;
 
-        /// <summary>The list position last seen, and when it changed: how far into a quick synthesis the list is.</summary>
-        private int _listIndex = -1;
-        private long _listIndexAt;
+        private static TimeSpan QuickEach => QuickSynthTiming.Item;
+
+        /// <summary>
+        ///     Whether Repeat Crafting is quick synthesising its recipe. A recipe that's never been crafted is
+        ///     crafted normally the first time, so a run can start with one solved craft before the quick ones.
+        /// </summary>
+        private static bool EnduranceQuickSynth =>
+            Endurance.Enable && P.Config.QuickSynthMode
+            && LuminaSheets.RecipeSheet!.TryGetValue(Endurance.RecipeID, out var recipe) && recipe.CanQuickSynth;
+
+        /// <summary>The quick synthesis batch under way, if there is one.</summary>
+        private static bool InQuickBatch(out int cur, out int max)
+        {
+            (cur, max) = Crafting.QuickSynthState;
+            return Crafting.CurState == Crafting.State.QuickCraft && max > 0;
+        }
 
         /// <summary>The crafts of the list from <paramref name="index"/> onwards, at the pace this session is going.</summary>
         private TimeSpan ListTimeFrom(int index)
         {
-            var (solved, solvedCount, quick) = CraftingListUI.ScheduleFrom(index);
-            return solved * _pace + solvedCount * _gap + quick;
+            var (solved, solvedCount, quick, batches) = CraftingListUI.ScheduleFrom(index);
+            return solved * Pace + solvedCount * Gap + quick * QuickEach + batches * QuickSynthTiming.Batch;
         }
 
         /// <summary>
@@ -79,14 +91,18 @@ namespace Artisan.UI
                 if (_estimating)
                     return _currentRemaining + ListTimeFrom(index + 1);
 
-                // Nothing is being solved: everything from here on is still to come. It counts down through a
-                // quick synthesis, or through the gap before the next craft, for as long as those usually last.
-                // Past that something else is going on (repairs, food, a pause), and the estimate holds.
-                var now = Environment.TickCount64;
-                var (since, limit) = Crafting.CurState == Crafting.State.QuickCraft
-                    ? (now - _listIndexAt, CraftingListUI.QuickSynthDuration)
-                    : (_finishedAt != 0 ? now - _finishedAt : 0, _gap);
-                var into = TimeSpan.FromMilliseconds(Math.Clamp(since, 0, (long)limit.TotalMilliseconds));
+                // A quick synthesis batch: what's left of it, then everything after it. The list moves on one
+                // place with each result, so the batch ends as many places on as it has results still to come.
+                if (InQuickBatch(out var cur, out var max))
+                    return QuickSynthTiming.BatchLeft(cur, max) + ListTimeFrom(index + Math.Max(0, QuickSynthTiming.EffectiveMax(cur, max) - cur));
+
+                // Nothing is being solved: everything from here on is still to come. It counts down through
+                // getting the next craft going, for as long as that usually takes. Past that something else is
+                // going on (repairs, food, a pause), and the estimate holds.
+                var nextIsQuick = CraftingListUI.ScheduleFrom(index).QuickCount > CraftingListUI.ScheduleFrom(index + 1).QuickCount;
+                var into = nextIsQuick
+                    ? QuickSynthTiming.IntoBatchStart
+                    : TimeSpan.FromMilliseconds(Math.Clamp(_finishedAt != 0 ? Environment.TickCount64 - _finishedAt : 0, 0, (long)Gap.TotalMilliseconds));
 
                 var left = ListTimeFrom(index) - into;
                 return left > TimeSpan.Zero ? left : TimeSpan.Zero;
@@ -101,7 +117,30 @@ namespace Artisan.UI
                     return ListRemaining;
 
                 if (_estimating)
-                    return _currentRemaining + _craftsAfterThis * (_perCraft * _pace + _gap);
+                {
+                    // A craft that unlocks quick synthesis: everything after it is quick synthesised
+                    if (EnduranceQuickSynth)
+                        return _currentRemaining + _craftsAfterThis * QuickEach + QuickSynthTiming.BatchesFor(_craftsAfterThis) * QuickSynthTiming.Batch;
+                    return _currentRemaining + _craftsAfterThis * (_perCraft * Pace + Gap);
+                }
+
+                // A "craft X times" run of quick syntheses, counting down through each as it goes
+                if (Endurance.Enable && P.Config.CraftingX && P.Config.CraftX > 0 && EnduranceQuickSynth)
+                {
+                    // What's left of the batch under way, then the rest in batches of their own. The count goes
+                    // down by one with each result, so the rest is what the batch won't cover.
+                    if (InQuickBatch(out var cur, out var max))
+                    {
+                        var rest = Math.Max(0, P.Config.CraftX - (QuickSynthTiming.EffectiveMax(cur, max) - cur));
+                        return QuickSynthTiming.BatchLeft(cur, max) + rest * QuickEach + QuickSynthTiming.BatchesFor(rest) * QuickSynthTiming.Batch;
+                    }
+                    var left = P.Config.CraftX * QuickEach + QuickSynthTiming.BatchesFor(P.Config.CraftX) * QuickSynthTiming.Batch - QuickSynthTiming.IntoBatchStart;
+                    return left > TimeSpan.Zero ? left : TimeSpan.Zero;
+                }
+
+                // A quick synthesis on its own: what's left of it
+                if (InQuickBatch(out var onItsOwnCur, out var onItsOwnMax))
+                    return QuickSynthTiming.BatchLeft(onItsOwnCur, onItsOwnMax);
 
                 // Between the crafts of a "craft X times" run: everything left is still to come
                 if (Endurance.Enable && P.Config.CraftingX && P.Config.CraftX > 0 && _perCraft > TimeSpan.Zero && _perCraftRecipe == Endurance.RecipeID)
@@ -109,8 +148,8 @@ namespace Artisan.UI
                     // The gap itself counts down too, for as long as a gap usually lasts. Past that something
                     // else is going on (repairs, food, a pause), and the estimate holds until the next craft.
                     var sinceFinish = _finishedAt != 0 ? TimeSpan.FromMilliseconds(Environment.TickCount64 - _finishedAt) : TimeSpan.Zero;
-                    var intoGap = sinceFinish < TimeSpan.Zero ? TimeSpan.Zero : sinceFinish > _gap ? _gap : sinceFinish;
-                    return P.Config.CraftX * (_perCraft * _pace + _gap) - intoGap;
+                    var intoGap = sinceFinish < TimeSpan.Zero ? TimeSpan.Zero : sinceFinish > Gap ? Gap : sinceFinish;
+                    return P.Config.CraftX * (_perCraft * Pace + Gap) - intoGap;
                 }
 
                 return TimeSpan.Zero;
@@ -152,6 +191,8 @@ namespace Artisan.UI
             _doNextCounter = 0;
             // A cancelled craft says nothing about how long the game takes between crafts
             _finishedAt = cancelled ? 0 : Environment.TickCount64;
+            if (!cancelled)
+                CraftTiming.Save();
         }
 
         public void Dispose()
@@ -258,7 +299,7 @@ namespace Artisan.UI
                 {
                     if (DangerButton(CraftingStrings.DisableEndurance))
                     {
-                        Endurance.ToggleEndurance(false);
+                        Endurance.StopByPlayer();
                         P.TM.Abort();
                         CraftingListFunctions.CLTM.Abort();
                         PreCrafting.Tasks.Clear();
@@ -327,12 +368,6 @@ namespace Artisan.UI
             var now = Environment.TickCount64;
             var elapsed = now - _estimateTickedAt;
             _estimateTickedAt = now;
-
-            if (_listIndex != CraftingListFunctions.CurrentIndex)
-            {
-                _listIndex = CraftingListFunctions.CurrentIndex;
-                _listIndexAt = now;
-            }
 
             // A long gap means the window wasn't being drawn, not that a second-long frame went by
             if (!_estimating || elapsed <= 0 || elapsed > 1000)
@@ -417,8 +452,10 @@ namespace Artisan.UI
             var listRun = CraftingListUI.Processing;
             // The estimate assumes Artisan is pressing the buttons; with the player doing it at their own
             // pace it means little, so semi-manual mode goes without
-            var timed = P.Config.AutoMode;
+            // Quick syntheses are the game's own doing, so the estimate holds for those in either mode
+            var timed = P.Config.AutoMode || OnlyQuickSynthLeft;
             var showEta = timed && EstimatedRemaining > TimeSpan.Zero;
+            var quickOnItsOwn = !listRun && !showRemaining && Crafting.CurState == Crafting.State.QuickCraft && Crafting.QuickSynthState.Max > 0;
 
             // What the last craft looked like is kept on show in the gap before the next one, so the card
             // (and the window with it) stays the same size all the way through a run
@@ -432,7 +469,7 @@ namespace Artisan.UI
             var showSolver = _shownSolver.Length > 0;
             var step = _shownStep;
             var craft = _shownCraft;
-            if (!showSolver && !showRemaining && !listRun && !showEta)
+            if (!showSolver && !showRemaining && !listRun && !showEta && !quickOnItsOwn)
                 return;
 
             using var card = Widgets.Card("craftingStatus");
@@ -490,6 +527,10 @@ namespace Artisan.UI
             else if (showRemaining)
             {
                 DrawRunCountdown(showEta);
+            }
+            else if (quickOnItsOwn)
+            {
+                DrawQuickSynthCountdown();
             }
             else if (showEta || (timed && showSolver))
             {
@@ -555,7 +596,36 @@ namespace Artisan.UI
                 return;
 
             // The whole run, at the pace it is going
-            Countdown(left, total, total * (_perCraft * _pace + _gap) - _gap, hasEstimate);
+            // A run's first batch doesn't wait between, as nothing came before it
+            var whole = EnduranceQuickSynth
+                ? total * QuickEach + QuickSynthTiming.BatchesFor(total) * QuickSynthTiming.Batch - QuickSynthTiming.Between
+                : total * (_perCraft * Pace + Gap) - Gap;
+            Countdown(left, total, whole, hasEstimate);
+        }
+
+        /// <summary>
+        ///     A quick synthesis that isn't part of a list or a "craft X times" run (started by the player, or
+        ///     by Repeat Crafting with no count): which one of how many, and the time left on them.
+        /// </summary>
+        private void DrawQuickSynthCountdown()
+        {
+            var (cur, max) = Crafting.QuickSynthState;
+            Countdown(Math.Clamp(max - cur, 0, max), max, max * QuickEach + QuickSynthTiming.Tail, true);
+        }
+
+        /// <summary>Whether everything still to do is quick synthesis, with nothing for a solver (or the player) to craft.</summary>
+        private bool OnlyQuickSynthLeft
+        {
+            get
+            {
+                if (_estimating)
+                    return false;
+                if (CraftingListUI.Processing)
+                    return CraftingListUI.ScheduleFrom(CraftingListFunctions.CurrentIndex).SolvedCount == 0;
+                if (Endurance.Enable && P.Config.CraftingX)
+                    return EnduranceQuickSynth && Crafting.CurState == Crafting.State.QuickCraft;
+                return Crafting.CurState == Crafting.State.QuickCraft;
+            }
         }
 
         /// <summary>
@@ -565,7 +635,7 @@ namespace Artisan.UI
         private void DrawCraftCountdown()
         {
             var remaining = EstimatedRemaining;
-            var whole = _perCraft * _pace;
+            var whole = _perCraft * Pace;
             // The craft can turn out longer than first predicted; the bar is then simply full for a while
             var fraction = whole > TimeSpan.Zero ? Math.Clamp((float)(remaining / whole), 0f, 1f) : 0f;
             var time = remaining.TotalHours >= 1
@@ -583,7 +653,11 @@ namespace Artisan.UI
                 return;
 
             var left = Math.Clamp(total - CraftingListFunctions.CurrentIndex, 0, total);
-            Countdown(left, total, ListTimeFrom(0), hasEstimate);
+            // Nor does a list's, if it starts with a quick synthesis
+            var whole = ListTimeFrom(0);
+            if (CraftingListUI.ScheduleFrom(0).QuickCount > CraftingListUI.ScheduleFrom(1).QuickCount)
+                whole -= QuickSynthTiming.Between;
+            Countdown(left, total, whole, hasEstimate);
         }
 
         /// <param name="left">Crafts still to do, counting the one in progress.</param>
@@ -695,10 +769,7 @@ namespace Artisan.UI
             // How long the game took to get from the last craft to this one
             if (_finishedAt != 0)
             {
-                var gap = Environment.TickCount64 - _finishedAt;
-                // Longer than this and something else was going on: repairs, food, a retainer trip
-                if (gap is > 0 and < 30_000)
-                    _gap += (TimeSpan.FromMilliseconds(gap) - _gap) * 0.5;
+                CraftTiming.LearnGap(Environment.TickCount64 - _finishedAt);
                 _finishedAt = 0;
             }
 
@@ -714,7 +785,7 @@ namespace Artisan.UI
             _perCraftRecipe = recipe.RowId;
             var count = P.Config.CraftingX && Endurance.Enable ? P.Config.CraftX : 1;
             _craftsAfterThis = Math.Max(0, count - 1);
-            _currentRemaining = _perCraft * _pace;
+            _currentRemaining = _perCraft * Pace;
             _activeMs = 0;
             _stepPredicted = TimeSpan.Zero;
             _estimating = true;
@@ -738,16 +809,14 @@ namespace Artisan.UI
 
             if (_stepPredicted > TimeSpan.Zero && _activeMs > 0)
             {
-                // One odd step (a hitch, a frame the window wasn't drawn) shouldn't swing the pace
-                var sample = Math.Clamp(_activeMs / _stepPredicted.TotalMilliseconds, 0.5, 2.5);
-                _pace += (sample - _pace) * 0.2;
+                CraftTiming.LearnPace(_activeMs / _stepPredicted.TotalMilliseconds);
             }
             _activeMs = 0;
             _stepPredicted = SolverUtils.ActionDuration(action);
 
             try
             {
-                _currentRemaining = SolverUtils.EstimateRemainingTime(solver.Clone()!, craft, step, action) * _pace;
+                _currentRemaining = SolverUtils.EstimateRemainingTime(solver.Clone()!, craft, step, action) * Pace;
             }
             catch
             {

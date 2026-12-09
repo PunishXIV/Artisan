@@ -91,6 +91,9 @@
   <data name="CraftingLists" xml:space="preserve">
     <value>製作リスト</value>
   </data>
+  <data name="DalamudTestingBranchWarning" xml:space="preserve">
+    <value>Dalamudの「{0}」ブランチを使用しています。問題はArtisanではなくDalamudが原因の可能性があり、リリース版でも発生する場合にのみ修正されます。</value>
+  </data>
   <data name="DEBUG" xml:space="preserve">
     <value>DEBUG</value>
   </data>
@@ -127,9 +130,6 @@
   </data>
   <data name="ListBuilder" xml:space="preserve">
     <value>リストビルダー</value>
-  </data>
-  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
-    <value>いいかい、君はDalamudのstaging版を使っている。遭遇する問題はArtisanではなく、Dalamudのテスト版に固有のものである可能性が高い。このプラグインはstaging版での動作を想定して作っていないので、問題がDalamudのリリース版でも発生しない限り、修正は期待しないでほしい。</value>
   </data>
   <data name="ListName" xml:space="preserve">
     <value>リスト名</value>

@@ -479,9 +479,9 @@ internal static class Widgets {
         TopHighlight(draw, min, max, rounding);
 
         var glyph = icon.ToIconString();
-        using (ImRaii.PushFont(UiBuilder.IconFont)) {
-            var glyphSize = ImGui.CalcTextSize(glyph) * 1.25f;
-            draw.AddText(ImGui.GetFont(), ImGui.GetFontSize() * 1.25f, centre - glyphSize / 2f, Theme.U32(Theme.Accent), glyph);
+        using (Fonts.LargeIcon.Push()) {
+            var glyphSize = ImGui.CalcTextSize(glyph);
+            draw.AddText(centre - glyphSize / 2f, Theme.U32(Theme.Accent), glyph);
         }
 
         ImGui.Dummy(new Vector2(tile));
@@ -489,14 +489,16 @@ internal static class Widgets {
 
         ImGui.BeginGroup();
         {
-            // The name, larger than body text; drawn by hand since there is only the one font size to hand
-            const float titleScale = 1.35f;
-            var titleSize = ImGui.CalcTextSize(title) * titleScale;
+            // The name, larger than body text, in a font built at that size so it stays sharp
+            Vector2 titleSize;
+            using (Fonts.Title.Push())
+                titleSize = ImGui.CalcTextSize(title);
             var titlePos = ImGui.GetCursorScreenPos();
             // Alone, the name sits level with the middle of the tile
             if (string.IsNullOrEmpty(intro))
                 titlePos.Y += MathF.Max(0f, (tile - titleSize.Y) / 2f);
-            draw.AddText(ImGui.GetFont(), ImGui.GetFontSize() * titleScale, titlePos, Theme.U32(Theme.Text), title);
+            using (Fonts.Title.Push())
+                draw.AddText(titlePos, Theme.U32(Theme.Text), title);
             ImGui.Dummy(new Vector2(titleSize.X, titlePos.Y - ImGui.GetCursorScreenPos().Y + titleSize.Y));
 
             if (!string.IsNullOrEmpty(intro)) {

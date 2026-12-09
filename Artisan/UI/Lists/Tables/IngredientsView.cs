@@ -31,7 +31,7 @@ namespace Artisan.UI.Tables
         private enum Cover { Missing, Craftable, Retainers, Inventory }
 
         /// <summary>The groups ingredients are shown in, in display order.</summary>
-        private enum Section { NotOnList, Gathered, Fishing, Vendor, MonsterDrop, Crafted, Unknown, Supplied, Done }
+        private enum Section { NotOnList, Gathered, Fishing, Vendor, MonsterDrop, Desynthesis, Gardening, OtherSources, SpecialContent, Crafted, Unknown, Supplied, Done }
 
         /// <param name="ListMakes">How many of a crafted ingredient the list's own recipes produce.</param>
         /// <param name="Short">How many of a crafted ingredient the list will run out of: needed, not held, and not made by the list.</param>
@@ -80,8 +80,9 @@ namespace Artisan.UI.Tables
             if (!subcraftCountsDirty) return;
             subcraftCountsDirty = false;
 
+            var owned = new Dictionary<uint, int>();
             foreach (var item in ListItems)
-                item.AmountUsedForSubcrafts = item.GetSubCraftCount();
+                item.AmountUsedForSubcrafts = item.GetSubCraftCount(owned);
         }
 
         // ---------------------------------------------------------------- data
@@ -92,6 +93,10 @@ namespace Artisan.UI.Tables
             Section.Fishing => ListsStrings.SourceFishing,
             Section.Vendor => ListsStrings.SourceVendor,
             Section.MonsterDrop => ListsStrings.SourceMonsterDrop,
+            Section.Desynthesis => ListsStrings.SourceDesynthesis,
+            Section.Gardening => ListsStrings.SourceGardening,
+            Section.OtherSources => ListsStrings.SourceOther,
+            Section.SpecialContent => ListsStrings.SourceSpecialContent,
             Section.NotOnList => ListsStrings.SectionNotOnList,
             Section.Supplied => ListsStrings.SectionSupplied,
             Section.Crafted => ListsStrings.SectionCraftedByList,
@@ -105,6 +110,10 @@ namespace Artisan.UI.Tables
             Section.Fishing => FontAwesomeIcon.Fish,
             Section.Vendor => FontAwesomeIcon.Store,
             Section.MonsterDrop => FontAwesomeIcon.Skull,
+            Section.Desynthesis => FontAwesomeIcon.Recycle,
+            Section.Gardening => FontAwesomeIcon.Seedling,
+            Section.OtherSources => FontAwesomeIcon.Route,
+            Section.SpecialContent => FontAwesomeIcon.Star,
             Section.NotOnList => FontAwesomeIcon.ExclamationTriangle,
             Section.Supplied => FontAwesomeIcon.HandHolding,
             Section.Crafted => FontAwesomeIcon.Hammer,
@@ -137,6 +146,10 @@ namespace Artisan.UI.Tables
             if (item.Sources.Contains(3)) names.Add(ListsStrings.SourceFishing);
             if (item.Sources.Contains(4)) names.Add(ListsStrings.SourceVendor);
             if (item.Sources.Contains(5)) names.Add(ListsStrings.SourceMonsterDrop);
+            if (item.Sources.Contains(6)) names.Add(ListsStrings.SourceDesynthesis);
+            if (item.Sources.Contains(7)) names.Add(ListsStrings.SourceGardening);
+            if (item.Sources.Contains(8)) names.Add(ListsStrings.SourceOther);
+            if (item.Sources.Contains(9)) names.Add(ListsStrings.SourceSpecialContent);
             if (item.Sources.Contains(-1)) names.Add(ListsStrings.SourceUnknown);
             return string.Join(", ", names);
         }
@@ -155,6 +168,8 @@ namespace Artisan.UI.Tables
             rowsForHq = hqOnly;
 
             var fresh = new List<Row>(ListItems.Count);
+            // Worked out once for every ingredient, rather than walking the whole list again for each
+            var madeByList = ListPlan.MadeByList(list);
             foreach (var item in ListItems)
             {
                 var hq = hqOnly && item.CanBeCrafted;
@@ -167,7 +182,7 @@ namespace Artisan.UI.Tables
 
                 // A crafted ingredient is only as good as the list's plan for it: what the list makes, plus
                 // what is already held, has to cover what the list uses.
-                var listMakes = item.CanBeCrafted ? ListPlan.AmountMadeByList(list, item.Data.RowId) : 0;
+                var listMakes = item.CanBeCrafted ? madeByList.GetValueOrDefault(item.Data.RowId) : 0;
                 var shortBy = item.CanBeCrafted ? Math.Max(0, item.Required - saved - have - retainer - listMakes) : 0;
 
                 var section = shortBy > 0 && listMakes == 0 ? (list.SuppliedItems.Contains(item.Data.RowId) ? Section.Supplied : Section.NotOnList)
@@ -177,6 +192,10 @@ namespace Artisan.UI.Tables
                     : item.Sources.Contains(3) ? Section.Fishing
                     : item.Sources.Contains(4) ? Section.Vendor
                     : item.Sources.Contains(5) ? Section.MonsterDrop
+                    : item.Sources.Contains(6) ? Section.Desynthesis
+                    : item.Sources.Contains(7) ? Section.Gardening
+                    : item.Sources.Contains(8) ? Section.OtherSources
+                    : item.Sources.Contains(9) ? Section.SpecialContent
                     : Section.Unknown;
 
                 fresh.Add(new Row(item, have, retainer, craftable, remaining, cover, section, listMakes, shortBy));
@@ -351,6 +370,10 @@ namespace Artisan.UI.Tables
             var open = !collapsed.Contains(section);
 
             // The bulk action sits at the right of the header, so work out its width first
+            // Gathered ingredients and fish can be grouped by zone, from a chip beside the bulk action
+            var sortable = section is Section.Gathered or Section.Fishing;
+            var sortWidth = sortable ? ImGui.CalcTextSize(ListsStrings.SortByLocation).X + Theme.Px(Theme.Space.Md) * 2f + ImGui.GetStyle().ItemSpacing.X : 0f;
+
             string? action = section switch
             {
                 Section.Gathered when GatherChill.IsEnabled() => ListsStrings.SendRemainingToGatherChill,
@@ -360,7 +383,7 @@ namespace Artisan.UI.Tables
             };
             var actionWidth = action is null ? 0f : ImGuiHelpers.GetButtonSize(action).X + ImGui.GetStyle().ItemSpacing.X;
 
-            var size = new Vector2(ImGui.GetContentRegionAvail().X - actionWidth, ImGui.GetFrameHeight());
+            var size = new Vector2(ImGui.GetContentRegionAvail().X - actionWidth - sortWidth, ImGui.GetFrameHeight());
             var pos = ImGui.GetCursorScreenPos();
             if (ImGui.InvisibleButton($"###section{section}", size))
             {
@@ -417,6 +440,21 @@ namespace Artisan.UI.Tables
                 draw.AddRectFilledMultiColor(new Vector2(x, lineY), new Vector2(pos.X + size.X, lineY + 1f),
                     Theme.U32(Theme.BorderStrong), Theme.U32(Theme.BorderStrong with { W = 0f }), Theme.U32(Theme.BorderStrong with { W = 0f }), Theme.U32(Theme.BorderStrong));
 
+            if (sortable)
+            {
+                ImGui.SameLine();
+                if (Widgets.Chip($"###sortByLocation{section}", ListsStrings.SortByLocation, ByLocation(section)))
+                {
+                    if (section == Section.Fishing)
+                        P.Config.IngredientsFishByLocation = !P.Config.IngredientsFishByLocation;
+                    else
+                        P.Config.IngredientsGatheredByLocation = !P.Config.IngredientsGatheredByLocation;
+                    P.Config.Save();
+                }
+                if (ImGui.IsItemHovered())
+                    ImGuiEx.Tooltip(section == Section.Fishing ? ListsStrings.SortFishByLocationHelp : ListsStrings.SortByLocationHelp);
+            }
+
             if (action is not null)
             {
                 ImGui.SameLine();
@@ -453,10 +491,68 @@ namespace Artisan.UI.Tables
             // odd UI scale would drift away from what the clipper expects, a little more with each row.
             var rowHeight = MathF.Floor(Theme.TwoLineRow(52f, 5f));
             var gap = MathF.Floor(Theme.Px(Theme.Space.Xs));
-            using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, gap)))
-                ImGuiClip.ClippedDraw(inSection, row => DrawRow(row, rowHeight), rowHeight + gap);
+            if (ByLocation(section))
+            {
+                // One run of rows per zone, each under its own heading; the rows keep their order within it
+                foreach (var zone in inSection.GroupBy(r => r.Item.GatherZone.RowId).OrderBy(g => ZoneOrder(g.First().Item)))
+                {
+                    var zoneRows = zone.ToList();
+                    DrawZoneHeading(zoneRows[0].Item, zoneRows.Count);
+                    using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, gap)))
+                        ImGuiClip.ClippedDraw(zoneRows, row => DrawRow(row, rowHeight), rowHeight + gap);
+                }
+            }
+            else
+            {
+                using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, gap)))
+                    ImGuiClip.ClippedDraw(inSection, row => DrawRow(row, rowHeight), rowHeight + gap);
+            }
 
             ImGui.Spacing();
+        }
+
+        /// <summary>True when the section is set to group its rows by zone.</summary>
+        private static bool ByLocation(Section section) => section switch
+        {
+            Section.Gathered => P.Config.IngredientsGatheredByLocation,
+            Section.Fishing => P.Config.IngredientsFishByLocation,
+            _ => false,
+        };
+
+        /// <summary>True when the ingredient's gathering or fishing zone is known (row 1 is the placeholder for none).</summary>
+        private static bool HasZone(Ingredient item) => item.GatherZone.RowId != 1;
+
+        /// <summary>
+        ///     Zones in the order the game introduced them: by expansion, then region, then name. Zones that
+        ///     aren't known go last.
+        /// </summary>
+        private static (bool, uint, string, string) ZoneOrder(Ingredient item)
+        {
+            if (!HasZone(item))
+                return (true, 0, string.Empty, string.Empty);
+            var zone = item.GatherZone;
+            return (false, zone.ExVersion.RowId, zone.PlaceNameRegion.ValueNullable?.Name.ToString() ?? string.Empty, zone.PlaceName.Value.Name.ToString());
+        }
+
+        /// <summary>A small heading over one zone's gathered ingredients: a map pin, the zone, its region, and a count.</summary>
+        private static void DrawZoneHeading(Ingredient item, int count)
+        {
+            ImGui.Dummy(new Vector2(0, Theme.Px(2f)));
+            var muted = Theme.TextMuted;
+            using (ImRaii.PushColor(ImGuiCol.Text, HasZone(item) ? Theme.Accent : muted))
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+            {
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextUnformatted((HasZone(item) ? FontAwesomeIcon.MapMarkerAlt : FontAwesomeIcon.Question).ToIconString());
+            }
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            ImGui.TextUnformatted(HasZone(item) ? item.GatherZone.PlaceName.Value.Name.ToString() : ListsStrings.LocationUnknown);
+
+            var region = HasZone(item) ? item.GatherZone.PlaceNameRegion.ValueNullable?.Name.ToString() ?? string.Empty : string.Empty;
+            var suffix = region.Length > 0 ? $"{region} · {count}" : count.ToString();
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            using (ImRaii.PushColor(ImGuiCol.Text, muted))
+                ImGui.TextUnformatted(suffix);
         }
 
         private void SendToGatherChill()
@@ -813,6 +909,8 @@ namespace Artisan.UI.Tables
             DrawSearchItem(item);
             DrawItemVendorLookup(item);
             DrawMonsterLootLookup(item);
+            DrawDesynthLookup(item);
+            DrawHowToGet(item);
             DrawMarketBoardLookup(item);
             DrawMarketActions(item);
             DrawFocus(item);
@@ -929,29 +1027,29 @@ namespace Artisan.UI.Tables
             }
         }
 
+        private static void DrawDesynthLookup(Ingredient item)
+        {
+            if (item.Data.RowId != 0 && item.Sources.Contains(6) && ImGui.Selectable(ListsStrings.DesynthesisedFrom))
+                DesynthWindow.Open(item.Data.RowId);
+        }
+
+        private static void DrawHowToGet(Ingredient item)
+        {
+            if (item.Data.RowId != 0 && SourcesWindow.Has(item.Data.RowId) && ImGui.Selectable(ListsStrings.HowToGet))
+                SourcesWindow.Open(item.Data.RowId);
+        }
+
         private static void DrawMonsterLootLookup(Ingredient item)
         {
             if (item.Data.RowId == 0)
                 return;
 
-            if (MonsterLookup)
-            {
-                if (!ImGui.Selectable(ListsStrings.MonsterLootLookup))
-                    return;
+            // Artisan's own list of monsters; Monster Loot Hunter's is offered as well when it's installed
+            if (MonsterDrops.HasDrop(item.Data.RowId) && ImGui.Selectable(ListsStrings.DroppedBy))
+                MonsterWindow.Open(item.Data.RowId);
 
-                try
-                {
-                    Chat.SendMessage($"/mloot {item.Data.Name.ToString()}");
-                }
-                catch (Exception e)
-                {
-                    e.Log();
-                }
-            }
-            else
-            {
-                ImGui.TextDisabled(ListsStrings.MonsterLootLookupPleaseInstallMonsterLoot);
-            }
+            if (MonsterLookup && item.Sources.Contains(5) && ImGui.Selectable(ListsStrings.OpenInMonsterLootHunter))
+                MonsterWindow.OpenInMonsterLootHunter(item.Data.Name.ToString());
         }
 
         private static void DrawItemVendorLookup(Ingredient item)
@@ -959,26 +1057,20 @@ namespace Artisan.UI.Tables
             if (item.Data.RowId == 0)
                 return;
 
-            if (ItemVendor)
-            {
-                if (ItemVendorLocation.ItemHasVendor(item.Data.RowId))
-                {
-                    if (!ImGui.Selectable(ListsStrings.ItemVendorLookup))
-                        return;
+            // Artisan's own list of vendors; Item Vendor Location's is offered as well when it's installed
+            if (Vendors.Sells(item.Data.RowId) && ImGui.Selectable(ListsStrings.WhereToBuy))
+                VendorWindow.Open(item.Data.RowId);
 
-                    try
-                    {
-                        ItemVendorLocation.OpenContextMenu(item.Data.RowId);
-                    }
-                    catch (Exception e)
-                    {
-                        e.Log();
-                    }
-                }
-            }
-            else
+            if (ItemVendor && ItemVendorLocation.ItemHasVendor(item.Data.RowId) && ImGui.Selectable(ListsStrings.OpenInItemVendorLocation))
             {
-                ImGui.TextDisabled(ListsStrings.ItemVendorLookupPleaseInstallItemVendor);
+                try
+                {
+                    ItemVendorLocation.OpenContextMenu(item.Data.RowId);
+                }
+                catch (Exception e)
+                {
+                    e.Log();
+                }
             }
         }
 
@@ -1151,6 +1243,10 @@ namespace Artisan.UI.Tables
         Vendor = 32,
         MonsterDrop = 64,
         Unknown = 128,
+        Desynthesis = 1024,
+        Gardening = 65536,
+        OtherSources = 131072,
+        SpecialContent = 262144,
 
         NonCrystals = 256,
         Crystals = 512,
@@ -1161,7 +1257,7 @@ namespace Artisan.UI.Tables
         NonTimedNode = 32768,
 
         All = MissingItems + NoMissingItems +
-                Crafted + Gathered + Fishing + Vendor + MonsterDrop + Unknown +
+                Crafted + Gathered + Fishing + Vendor + MonsterDrop + Desynthesis + Gardening + OtherSources + SpecialContent + Unknown +
                 NonCrystals + Crystals +
                 GatherZone + NoGatherZone + TimedNode + NonTimedNode,
     }

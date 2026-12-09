@@ -115,16 +115,18 @@ public unsafe struct CraftingEventHandler
     [FieldOffset(0x000)] public EventHandler EventHandler;
     [FieldOffset(0x000)] public void** VTable;
 
-    [FieldOffset(0x44C)] public StepFlags SynthStepFlags;
-    [FieldOffset(0x450)] public int SynthStartingQuality;
-    [FieldOffset(0x454)] public ushort CurRecipeId; // both for usual and quick synth
-    [FieldOffset(0x456)] public ushort SynthStep;
-    [FieldOffset(0x458)] public int SynthCollectibilityBreakpoint1;
-    [FieldOffset(0x45C)] public int SynthCollectibilityBreakpoint2;
-    [FieldOffset(0x460)] public int SynthCollectibilityBreakpoint3;
-    [FieldOffset(0x464)] public byte QuickSynthMax;
-    [FieldOffset(0x465)] public byte QuickSynthCur;
-    [FieldOffset(0x467)] public byte ConditionPlus1; // Condition enum + 1
+    // Checked against the client: the crafting event handler's Update (op 1, 2, 9, 12) and the quick synthesis
+    // ActorControl (category 335) write these
+    [FieldOffset(0x40C)] public StepFlags SynthStepFlags;
+    [FieldOffset(0x410)] public int SynthStartingQuality;
+    [FieldOffset(0x414)] public ushort CurRecipeId; // both for usual and quick synth
+    [FieldOffset(0x416)] public ushort SynthStep;
+    [FieldOffset(0x418)] public int SynthCollectibilityBreakpoint1;
+    [FieldOffset(0x41C)] public int SynthCollectibilityBreakpoint2;
+    [FieldOffset(0x420)] public int SynthCollectibilityBreakpoint3;
+    [FieldOffset(0x424)] public byte QuickSynthMax;
+    [FieldOffset(0x425)] public byte QuickSynthCur;
+    [FieldOffset(0x427)] public byte ConditionPlus1; // Condition enum + 1
 
     public static CraftingEventHandler* Instance() => (CraftingEventHandler*)EventFramework.Instance()->GetEventHandlerById(0x000A0001);
 

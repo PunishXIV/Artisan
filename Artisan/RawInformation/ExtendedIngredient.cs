@@ -13,8 +13,11 @@ namespace Artisan.RawInformation
 {
     public class Ingredient
     {
-        private DateTime RetainerCheck;
-        private DateTime RemainingCheck;
+        // When each cached count is next due a re-read, in Environment.TickCount64 milliseconds. A tick count
+        // rather than DateTime.Now, which converts to local time on every call and is read thousands of times a refresh
+        private long RetainerCheck;
+        private long RetainerHQCheck;
+        private long RemainingCheck;
 
         public int AmountUsedForSubcrafts;
         public bool CanBeCrafted = false;
@@ -22,7 +25,9 @@ namespace Artisan.RawInformation
         public Recipe CraftedRecipe;
         public Item Data;
         public TerritoryType GatherZone;
-        public IDalamudTextureWrap? Icon;
+        /// <summary>The item's icon once it has loaded; null until then. Loading isn't waited for, so building a big table doesn't stop for each one.</summary>
+        public IDalamudTextureWrap? Icon => iconTask is { IsCompletedSuccessfully: true } ? iconTask.Result : null;
+        private readonly System.Threading.Tasks.Task<IDalamudTextureWrap>? iconTask;
         public NewCraftingList OriginList;
         public Dictionary<uint, int> OriginListMaterials;
         public int Required;
@@ -41,13 +46,17 @@ namespace Artisan.RawInformation
         public Ingredient(uint ItemId, int required, NewCraftingList originList, Dictionary<uint, int> materials, IngredientHelpers ingredientHelpers)
         {
             Data = LuminaSheets.ItemSheet[ItemId];
-            Icon = P.Icons.TryLoadIconAsync(Data.Icon).Result;
+            iconTask = P.Icons.TryLoadIconAsync(Data.Icon);
             Required = required;
             if (LuminaSheets.RecipesByResultItem![ItemId].TryGetFirst(x => true, out CraftedRecipe)) { Sources.Add(1); CanBeCrafted = true; }
             if (LuminaSheets.GatheringItemByItemId!.ContainsKey(ItemId)) Sources.Add(2);
             if (LuminaSheets.FishingSpotItemIds!.Contains(ItemId)) Sources.Add(3);
-            if (ItemVendorLocation.ItemHasVendor(ItemId)) Sources.Add(4);
-            if (LuminaSheets.RetainerVentureItemIds!.Contains(ItemId) || DropSources.HasDrop(ItemId)) Sources.Add(5);
+            if (Vendors.Sells(ItemId)) Sources.Add(4);
+            if (LuminaSheets.RetainerVentureItemIds!.Contains(ItemId) || MonsterDrops.HasDrop(ItemId)) Sources.Add(5);
+            if (Desynthesis.Gives(ItemId)) Sources.Add(6);
+            if (OtherSources.IsGrown(ItemId)) Sources.Add(7);
+            if (OtherSources.IsOther(ItemId)) Sources.Add(8);
+            if (OtherSources.IsSpecialContent(ItemId)) Sources.Add(9);
 
             if (Sources.Count == 0) Sources.Add(-1);
             GatherZone = LuminaSheets.Sheet<TerritoryType>()!.GetRow(1);
@@ -84,17 +93,24 @@ namespace Artisan.RawInformation
                 }
             }
 
+            // Fish aren't on gathering nodes; their zone comes from the fishing spots instead
+            if (GatherZone.RowId == 1 && LuminaSheets.FishingZoneByItem!.TryGetValue(Data.RowId, out var fishingZone))
+                GatherZone = fishingZone;
+
             Category = Data.ItemSearchCategory.RowId;
             OriginList = originList;
             OriginListMaterials = materials;
-            foreach (var recipe in OriginList.Recipes)
+            // Looked up in the helper's index of the list, rather than walking the list for every ingredient
+            if (ingredientHelpers.RecipesUsing.TryGetValue(ItemId, out var users))
+                UsedInCrafts.AddRange(users);
+            UsedInMaterialsList = new();
+            foreach (var craft in LuminaSheets.RecipesByIngredient![Data.RowId])
             {
-                if (LuminaSheets.RecipeSheet[recipe.ID].Ingredients().Any(x => x.Item.RowId == ItemId) && !UsedInCrafts.Contains(recipe.ID))
-                    UsedInCrafts.Add(recipe.ID);
+                var result = craft.ItemResult.RowId;
+                if (materials.TryGetValue(result, out var amount))
+                    UsedInMaterialsList.TryAdd(result, amount);
             }
-            var craftsUsingThis = LuminaSheets.RecipesByIngredient![Data.RowId].Select(x => x.ItemResult.RowId).ToHashSet();
-            UsedInMaterialsList = materials.Where(x => craftsUsingThis.Contains(x.Key)).ToDictionary(x => x.Key, x => x.Value);
-            RecipeOnList = originList.Recipes.Any(x => LuminaSheets.RecipeSheet[x.ID].ItemResult.RowId == ItemId);
+            RecipeOnList = ingredientHelpers.ResultsOnList.Contains(ItemId);
             // Market data is fetched in one batch for the whole table by IngredientHelpers.GenerateList.
             IngredientHelper = ingredientHelpers;
         }
@@ -108,7 +124,7 @@ namespace Artisan.RawInformation
         {
             get
             {
-                if (DateTime.Now > RemainingCheck)
+                if (Environment.TickCount64 > RemainingCheck)
                 {
                     var current = Math.Max(0, Required - Inventory - RetainerCount - (CanBeCrafted ? TotalCraftable : 0) - (OriginList.SkipIfEnough && OriginList.SkipLiteral ? 0 : AmountUsedForSubcrafts));
                     if (remaining != current)
@@ -116,7 +132,7 @@ namespace Artisan.RawInformation
                         remaining = current;
                         OnRemainingChange?.Invoke(this, true);
                     }
-                    RemainingCheck = DateTime.Now.AddSeconds(0.5);
+                    RemainingCheck = Environment.TickCount64 + 500;
                 }
                 return remaining;
             }
@@ -126,10 +142,10 @@ namespace Artisan.RawInformation
         {
             get
             {
-                if (DateTime.Now > RetainerCheck)
+                if (Environment.TickCount64 > RetainerCheck)
                 {
                     retainerCount = RetainerInfo.GetRetainerItemCount(Data.RowId);
-                    RetainerCheck = DateTime.Now.AddSeconds(0.5);
+                    RetainerCheck = Environment.TickCount64 + 500;
                 }
                 return retainerCount;
             }
@@ -139,10 +155,11 @@ namespace Artisan.RawInformation
         {
             get
             {
-                if (DateTime.Now > RetainerCheck)
+                // Its own timer: sharing the plain count's meant whichever was read second got a stale (often 0) value
+                if (Environment.TickCount64 > RetainerHQCheck)
                 {
                     retainerCountHQ = RetainerInfo.GetRetainerItemCount(Data.RowId, true, true);
-                    RetainerCheck = DateTime.Now.AddSeconds(0.5);
+                    RetainerHQCheck = Environment.TickCount64 + 500;
                 }
                 return retainerCountHQ;
             }
@@ -152,32 +169,43 @@ namespace Artisan.RawInformation
         {
             get
             {
-                if (DateTime.Now > CraftableCheck)
+                if (Environment.TickCount64 > CraftableCheck)
                 {
                     totalCraftable = NumberCraftable(Data.RowId);
-                    CraftableCheck = DateTime.Now.AddSeconds(0.5);
+                    CraftableCheck = Environment.TickCount64 + 500;
                 }
                 return totalCraftable;
             }
         }
 
-        private DateTime CraftableCheck;
+        private long CraftableCheck;
         private int totalCraftable;
         private int retainerCount;
         private int retainerCountHQ;
 
-        public int GetSubCraftCount()
+        /// <param name="ownedCache">
+        ///     Held counts (inventory and retainers) already read in this pass, shared across every ingredient
+        ///     being recounted: on a big list one item is checked for thousands of ingredients.
+        /// </param>
+        public int GetSubCraftCount(Dictionary<uint, int>? ownedCache = null)
         {
             int output = 0;
             SubSubMaterials.Clear();
             UsedInMaterialsListCount.Clear();
+            // What's already in SubSubMaterials, so checking doesn't search every list in it each time
+            var subSubSeen = new HashSet<uint>();
 
             foreach (var craft in UsedInCrafts)
             {
                 var recipe = LuminaSheets.RecipeSheet[craft];
-                var owned = RetainerInfo.GetRetainerItemCount(recipe.ItemResult.RowId) + CraftingListUI.NumberOfIngredient(recipe.ItemResult.RowId);
+                var result = recipe.ItemResult.RowId;
+                if (ownedCache is null || !ownedCache.TryGetValue(result, out var owned))
+                {
+                    owned = RetainerInfo.GetRetainerItemCount(result) + CraftingListUI.NumberOfIngredient(result);
+                    ownedCache?.TryAdd(result, owned);
+                }
                 var numberUsedInRecipe = recipe.Ingredients().First(x => x.Item.RowId == Data.RowId).Amount;
-                var numberOnList = OriginList.Recipes.First(x => x.ID == craft).Quantity; // * recipe.AmountResult; Did I want to multiply that? Answers on a postcard
+                var numberOnList = IngredientHelper.EntryByRecipe.TryGetValue(craft, out var onList) ? onList.Quantity : OriginList.Recipes.First(x => x.ID == craft).Quantity; // * recipe.AmountResult; Did I want to multiply that? Answers on a postcard
                 if (IngredientHelper.HelperLookup.TryGetValue(recipe.ItemResult.RowId, out var subing))
                 {
                     if (subing.UsedInCrafts.Count > 0)
@@ -189,7 +217,7 @@ namespace Artisan.RawInformation
 
                             if (SubSubMaterials.ContainsKey(recipe.RowId))
                             {
-                                if (SubSubMaterials.Values.Any(x => x.Any(y => y.Item1 == i.Key)))
+                                if (subSubSeen.Contains(i.Key))
                                     continue;
                                 SubSubMaterials[recipe.RowId].Add(new Tuple<uint, int, int>(i.Key, i.Value * numberUsedInRecipe, i.Value));
                             }
@@ -197,6 +225,7 @@ namespace Artisan.RawInformation
                             {
                                 SubSubMaterials[recipe.RowId] = new() { new Tuple<uint, int, int>(i.Key, i.Value * numberUsedInRecipe, i.Value) };
                             }
+                            subSubSeen.Add(i.Key);
                         }
                     }
                 }

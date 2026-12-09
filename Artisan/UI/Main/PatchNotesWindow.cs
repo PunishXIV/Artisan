@@ -29,20 +29,38 @@ namespace Artisan.UI
         ///     Headings, each with the changes beneath it. Each is a lookup into <see cref="PatchNotesStrings"/>
         ///     rather than the text itself, so it follows the language Artisan is set to, even after a change.
         /// </param>
-        private sealed record Release(string Id, Version Version, Version HideFrom, (Func<string> Heading, Func<string>[] Changes)[] Sections)
+        private sealed record Release(string Id, Version Version, Version HideFrom, Section[] Sections)
         {
             /// <summary>The version as shown: three parts, missing ones as 0, so 5.0 reads "v5.0.0".</summary>
             public string Label => $"v{Math.Max(0, Version.Major)}.{Math.Max(0, Version.Minor)}.{Math.Max(0, Version.Build)}";
         }
 
+        /// <summary>A heading with the changes beneath it.</summary>
+        /// <param name="Heading">The heading, looked up when drawn.</param>
+        /// <param name="Changes">The changes, each looked up when drawn.</param>
+        /// <param name="Control">
+        ///     Drawn after the changes, lined up with their text: a way to act on what the notes describe
+        ///     (turn the new option on, say) without going to find it.
+        /// </param>
+        private sealed record Section(Func<string> Heading, Func<string>[] Changes, Action? Control = null);
+
         /// <summary>The running plugin's version.</summary>
         private static Version CurrentVersion => typeof(PatchNotesWindow).Assembly.GetName().Version ?? new Version(0, 0);
 
+        /// <summary>A version to three parts, missing ones as 0, so 5.0.2 and 5.0.2.0 compare as equal.</summary>
+        private static Version ThreeParts(Version v) => new(Math.Max(0, v.Major), Math.Max(0, v.Minor), Math.Max(0, v.Build));
+
+        /// <summary>
+        ///     The releases up to the running version, newest first. Notes written ahead of a release stay out of
+        ///     sight until the plugin's version reaches them.
+        /// </summary>
+        private static Release[] Released => History.Where(r => ThreeParts(r.Version) <= ThreeParts(CurrentVersion)).ToArray();
+
         /// <summary>The newest release still current at the running version, or null when none is.</summary>
-        private static Release? Latest => History.FirstOrDefault(r => CurrentVersion < r.HideFrom);
+        private static Release? Latest => Released.FirstOrDefault(r => CurrentVersion < r.HideFrom);
 
         /// <summary>True while there is any release to look back on.</summary>
-        public static bool HasNotes => History.Length > 0;
+        public static bool HasNotes => Released.Length > 0;
 
         /// <summary>
         ///     Names the newest current notes. A player is shown the pop-up when the notes they last read are a
@@ -60,7 +78,7 @@ namespace Artisan.UI
         /// <summary>Set when the notes were asked for by hand, so they show even at the title screen.</summary>
         private bool requested;
 
-        /// <summary>The release being shown, as an index into <see cref="History"/>.</summary>
+        /// <summary>The release being shown, as an index into <see cref="Released"/>.</summary>
         private int selected;
 
         /// <summary>Shows the notes again, whether or not they have been read.</summary>
@@ -81,34 +99,57 @@ namespace Artisan.UI
         /// </summary>
         private static readonly Release[] History =
         [
+            new("5.0.2", new Version(5, 0, 2), new Version(5, 0, 3, 0),
+            [
+                new(() => PatchNotesStrings.HeadingCraftingLists,
+                [
+                    () => string.Format(PatchNotesStrings.V502IngredientsByLocation, ListsStrings.SortByLocation, ListsStrings.Gathered, ListsStrings.SourceFishing, ListsStrings.Ingredients),
+                    () => string.Format(PatchNotesStrings.V502WhereToBuy, ListsStrings.WhereToBuy),
+                    () => string.Format(PatchNotesStrings.V502DroppedBy, ListsStrings.DroppedBy),
+                    () => string.Format(PatchNotesStrings.V502Desynthesis, ListsStrings.DesynthesisedFrom, ListsStrings.SourceDesynthesis),
+                    () => string.Format(PatchNotesStrings.V502MoreSources, ListsStrings.SourceGardening, ListsStrings.SourceOther,
+                        ListsStrings.SourceSpecialContent, ListsStrings.HowToGet),
+                    () => string.Format(PatchNotesStrings.V502MoreVendors, ListsStrings.WhereToBuy, ListsStrings.SourceFishing),
+                ]),
+                new(() => PatchNotesStrings.HeadingWhileCrafting,
+                [
+                    () => string.Format(PatchNotesStrings.V502ProgressOnlyUnlock, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.ProgressOnlyToUnlockQuickSynth, CommonStrings.Endurance),
+                    () => string.Format(PatchNotesStrings.V502CrystalHighlight, CommonStrings.Settings, SettingsStrings.UISettings, SettingsStrings.HighlightMissingCrystals),
+                ]),
+                new(() => PatchNotesStrings.HeadingMisc,
+                [
+                    () => string.Format(PatchNotesStrings.V502PatchNotesSetting, CommonStrings.Settings, SettingsStrings.UISettings,
+                        SettingsStrings.ShowPatchNotesAfterUpdate, PatchNotesStrings.ButtonLabel),
+                ], DrawShowOnUpdateToggle),
+            ]),
             new("5.0.1", new Version(5, 0, 1), new Version(5, 0, 2, 0),
             [
-                (() => PatchNotesStrings.HeadingNewLook,
+                new(() => PatchNotesStrings.HeadingNewLook,
                 [
                     () => PatchNotesStrings.V501LightTheme,
                     () => string.Format(PatchNotesStrings.V501UISpacing, CommonStrings.Settings, SettingsStrings.UISettings, SettingsStrings.UISpacing,
                         SettingsStrings.UISpacingCompact, SettingsStrings.UISpacingDense),
                 ]),
-                (() => PatchNotesStrings.HeadingCraftingLists,
+                new(() => PatchNotesStrings.HeadingCraftingLists,
                 [
                     () => string.Format(PatchNotesStrings.V501ListProgressBars, CommonStrings.Settings, CommonStrings.ListSettings, SettingsStrings.ListProgressBarsFinishedOnly),
                 ]),
             ]),
             new("ui-overhaul", new Version(5, 0, 0), new Version(5, 1, 0, 0),
             [
-                (() => PatchNotesStrings.HeadingNewLook,
+                new(() => PatchNotesStrings.HeadingNewLook,
                 [
                     () => PatchNotesStrings.V500Redesign,
                     () => PatchNotesStrings.V500AccentColour,
                     () => PatchNotesStrings.V500SettingsSearch,
                     () => string.Format(PatchNotesStrings.V500Tabs, CommonStrings.ListBuilder, CommonStrings.FCWorkshops),
                 ]),
-                (() => PatchNotesStrings.HeadingLanguages,
+                new(() => PatchNotesStrings.HeadingLanguages,
                 [
                     () => PatchNotesStrings.V500Languages,
                     () => PatchNotesStrings.V500LanguageDefault,
                 ]),
-                (() => PatchNotesStrings.HeadingCraftingLists,
+                new(() => PatchNotesStrings.HeadingCraftingLists,
                 [
                     () => PatchNotesStrings.V500ListEditor,
                     () => string.Format(PatchNotesStrings.V500Ingredients, ListsStrings.Ingredients),
@@ -116,34 +157,34 @@ namespace Artisan.UI
                     () => PatchNotesStrings.V500BellWalk,
                     () => PatchNotesStrings.V500TimeRemaining,
                 ]),
-                (() => PatchNotesStrings.HeadingSimulator,
+                new(() => PatchNotesStrings.HeadingSimulator,
                 [
                     () => string.Format(PatchNotesStrings.V500SimulatorMerged, SimulatorStrings.MassSimulation),
                 ]),
-                (() => PatchNotesStrings.HeadingMacros,
+                new(() => PatchNotesStrings.HeadingMacros,
                 [
                     () => PatchNotesStrings.V500MacroSim,
                     () => string.Format(PatchNotesStrings.V500MacroSimAssumptions, MacrosStrings.Normal),
                     () => PatchNotesStrings.V500MacroSimNoRecipe,
                     () => PatchNotesStrings.V500MacroList,
                 ]),
-                (() => PatchNotesStrings.HeadingWhileCrafting,
+                new(() => PatchNotesStrings.HeadingWhileCrafting,
                 [
                     () => string.Format(PatchNotesStrings.V500NextActionToast, SimulatorStrings.NextAction),
                     () => PatchNotesStrings.V500HotbarHighlight,
                     () => PatchNotesStrings.V500CompactCraftingWindow,
                 ]),
-                (() => PatchNotesStrings.HeadingMisc,
+                new(() => PatchNotesStrings.HeadingMisc,
                 [
                     () => PatchNotesStrings.V500Controller,
                     () => PatchNotesStrings.V500EquipmentFix,
                     () => PatchNotesStrings.V500RestockSmarter,
                 ]),
-                (() => PatchNotesStrings.HeadingRemoved,
+                new(() => PatchNotesStrings.HeadingRemoved,
                 [
                     () => PatchNotesStrings.V500ScriptSolverRemoved,
                 ]),
-                (() => PatchNotesStrings.HeadingForOtherPlugins,
+                new(() => PatchNotesStrings.HeadingForOtherPlugins,
                 [
                     () => PatchNotesStrings.V500IpcEnglishNames,
                 ]),
@@ -161,7 +202,7 @@ namespace Artisan.UI
             };
             instance = this;
             RespectCloseHotkey = true;
-            IsOpen = Latest is not null && P.Config.PatchNotesSeen != NotesId;
+            IsOpen = P.Config.ShowPatchNotesOnUpdate && Latest is not null && P.Config.PatchNotesSeen != NotesId;
         }
 
         // Nothing to show it over at the title screen, and it would be gone again before anyone was playing
@@ -179,7 +220,7 @@ namespace Artisan.UI
         public override void OnOpen()
         {
             // Open on the newest current release, or the newest of all when none is current
-            selected = Latest is { } latest ? Array.IndexOf(History, latest) : 0;
+            selected = Latest is { } latest ? Array.IndexOf(Released, latest) : 0;
 
             // In the middle of the screen, where a one-off announcement won't be missed
             var viewport = ImGui.GetMainViewport();
@@ -201,13 +242,14 @@ namespace Artisan.UI
         {
             Theme.TitleBarAccent();
 
-            selected = Math.Clamp(selected, 0, History.Length - 1);
-            DrawReleaseHeader();
+            var released = Released;
+            selected = Math.Clamp(selected, 0, released.Length - 1);
+            DrawReleaseHeader(released);
 
             // The notes scroll; the header and the button stay put around them
             var footer = ImGui.GetFrameHeightWithSpacing() + ImGui.GetStyle().ItemSpacing.Y;
             if (ImGui.BeginChild("##PatchNotes", new Vector2(0, -footer)))
-                DrawSections(History[selected]);
+                DrawSections(released[selected]);
             ImGui.EndChild();
 
             ImGui.Separator();
@@ -217,34 +259,36 @@ namespace Artisan.UI
                 IsOpen = false;
         }
 
-        private static string ReleaseLabel(int index) => index == 0 ? string.Format(PatchNotesStrings.LatestReleaseX, History[index].Label) : History[index].Label;
+        private static string ReleaseLabel(Release[] released, int index) =>
+            index == 0 ? string.Format(PatchNotesStrings.LatestReleaseX, released[index].Label) : released[index].Label;
 
         /// <summary>The shown release's version as a heading, with a dropdown of every release beside it.</summary>
-        private void DrawReleaseHeader()
+        private void DrawReleaseHeader(Release[] released)
         {
-            var release = History[selected];
+            var release = released[selected];
 
-            // The version, larger than body text; drawn by hand since there is only the one font size to hand
-            const float scale = 1.25f;
+            // The version, larger than body text, in a font built at that size so it stays sharp
             var label = release.Label;
-            var size = ImGui.CalcTextSize(label) * scale;
+            Vector2 size;
+            using (Fonts.Large.Push())
+                size = ImGui.CalcTextSize(label);
             var rowHeight = MathF.Max(size.Y, ImGui.GetFrameHeight());
             var pos = ImGui.GetCursorScreenPos();
-            ImGui.GetWindowDrawList().AddText(ImGui.GetFont(), ImGui.GetFontSize() * scale,
-                pos + new Vector2(0, (rowHeight - size.Y) / 2f), Theme.U32(Theme.Text), label);
+            using (Fonts.Large.Push())
+                ImGui.GetWindowDrawList().AddText(pos + new Vector2(0, (rowHeight - size.Y) / 2f), Theme.U32(Theme.Text), label);
             ImGui.Dummy(new Vector2(size.X, rowHeight));
 
-            if (History.Length > 1)
+            if (released.Length > 1)
             {
                 var comboWidth = Theme.Px(170f);
                 ImGui.SameLine(ImGui.GetContentRegionMax().X - comboWidth);
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (rowHeight - ImGui.GetFrameHeight()) / 2f);
                 ImGui.SetNextItemWidth(comboWidth);
-                if (ImGui.BeginCombo("###PatchNotesRelease", ReleaseLabel(selected)))
+                if (ImGui.BeginCombo("###PatchNotesRelease", ReleaseLabel(released, selected)))
                 {
-                    for (var i = 0; i < History.Length; i++)
+                    for (var i = 0; i < released.Length; i++)
                     {
-                        if (ImGui.Selectable(ReleaseLabel(i), i == selected))
+                        if (ImGui.Selectable(ReleaseLabel(released, i), i == selected))
                             selected = i;
                         if (i == selected)
                             ImGui.SetItemDefaultFocus();
@@ -259,18 +303,34 @@ namespace Artisan.UI
         /// <summary>A release's sections, each heading with its changes beneath.</summary>
         private static void DrawSections(Release release)
         {
-            foreach (var (heading, changes) in release.Sections)
+            foreach (var section in release.Sections)
             {
-                Widgets.GroupLabel(heading());
-                foreach (var change in changes)
+                Widgets.GroupLabel(section.Heading());
+                foreach (var change in section.Changes)
                 {
                     ImGui.Bullet();
                     ImGui.SameLine();
                     ImGui.TextWrapped(change());
                 }
 
+                if (section.Control is { } control)
+                {
+                    // Lined up with the text of the bullets above
+                    var indent = ImGui.GetTreeNodeToLabelSpacing();
+                    ImGui.Indent(indent);
+                    control();
+                    ImGui.Unindent(indent);
+                }
+
                 ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
             }
+        }
+
+        /// <summary>The "show patch notes after an update" setting, the same one as in UI Settings.</summary>
+        private static void DrawShowOnUpdateToggle()
+        {
+            if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.ShowPatchNotesAfterUpdate}###patchNotesShowOnUpdate", ref P.Config.ShowPatchNotesOnUpdate))
+                P.Config.Save();
         }
     }
 }

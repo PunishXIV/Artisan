@@ -175,4 +175,31 @@
   <data name="V500IpcEnglishNames" xml:space="preserve">
     <value>ソルバー名を受け取るIPC呼び出しは、Artisanの表示言語にかかわらず、引き続き英語名を受け付けます。</value>
   </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>アップデート後にこのウィンドウを表示したくない場合は、{0} &gt; {1} &gt;「{2}」をオフにしてください。サイドバー下部の「{3}」ボタンからいつでも開けます。</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>採集素材と魚を、入手できるエリアごとにまとめて表示できるようになりました。リストの「{3}」タブにある「{1}」または「{2}」セクションで「{0}」をオンにしてください。</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisanが自分でショップを探せるようになりました。素材のメニューから「{0}」を選ぶと、販売しているNPC、場所、価格が表示され、マップにフラグを立てたり、最寄りのエーテライトへテレポしたりできます。Item Vendor Locationは不要になりましたが、インストールされていれば引き続き利用できます。</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>モンスタードロップも同様です。素材のメニューから「{0}」を選ぶと、ドロップするモンスター、レベル、出現場所が表示され、同じくマップ表示とテレポのボタンが使えます。Monster Loot Hunterは不要になりましたが、インストールされていれば引き続き利用できます。</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>分解で入手できる素材にその旨が表示され、それが最適な入手方法の場合は専用の「{1}」セクションに入ります。素材のメニューから「{0}」を選ぶと、分解する対象、分解するクラス、すでに所持している数が表示されます。</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>園芸、クエスト、コンテンツ、飛空艇・潜水艦探索、宝箱や宝の地図、精選、リテイナーベンチャー、F.A.T.E.など、さらに多くの素材に入手方法が表示されるようになりました。栽培できるものは「{0}」セクションに、それ以外は「{1}」に、ディアデム諸島の素材は「{2}」に入ります。素材のメニューから「{3}」を選ぶと詳細が表示され、種や宝箱などをすでにいくつ持っているかや、クエストの依頼者とF.A.T.E.のマップ・テレポボタンも使えます。</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>「{0}」がタブ付きのスクリップ交換や、アイテムがもらえる収集品交換（リスプレンデントツールの素材など）にも対応しました。銛で獲った魚も「{1}」として扱われるようになりました。</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>{0} &gt; {1} &gt; 「{2}」をオンにすると、簡易製作に設定されていて一度も製作していないものは、まず工数のみソルバーで一度製作し、残りを簡易製作します。製作リストと{3}の両方で使えます。</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>選択したレシピに必要なクリスタルが足りない場合、製作手帳でそのクリスタルが枠で囲まれるようになり、不足に気付きやすくなりました。{0} &gt; {1} &gt; 「{2}」でオフにできます。</value>
+  </data>
 </root>

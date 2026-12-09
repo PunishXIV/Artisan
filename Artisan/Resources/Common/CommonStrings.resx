@@ -91,6 +91,9 @@
   <data name="CraftingLists" xml:space="preserve">
     <value>Crafting Lists</value>
   </data>
+  <data name="DalamudTestingBranchWarning" xml:space="preserve">
+    <value>You're on Dalamud's "{0}" branch. Problems may come from Dalamud rather than Artisan, and are only fixed once they also happen on release.</value>
+  </data>
   <data name="DEBUG" xml:space="preserve">
     <value>DEBUG</value>
   </data>
@@ -127,9 +130,6 @@ If unable to repair with Dark Matter, will try for a nearby repair NPC.</value>
   </data>
   <data name="ListBuilder" xml:space="preserve">
     <value>List Builder</value>
-  </data>
-  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
-    <value>Listen buddy, you're on Dalamud staging, there's every chance any problems you might encounter is specific to Dalamud's testing and not Artisan. I don't make this plugin to work on staging, so don't expect any fixes unless the problem makes it to Dalamud release.</value>
   </data>
   <data name="ListName" xml:space="preserve">
     <value>List Name</value>

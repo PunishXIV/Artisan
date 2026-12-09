@@ -303,4 +303,7 @@ Um die Verwendung durch den Raphael-Solver zu ändern, gehe zu Einstellungen &gt
   <data name="TimeLeft" xml:space="preserve">
     <value>Restzeit</value>
   </data>
+  <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
+    <value>{0} wird einmal mit dem Nur-Fortschritt-Solver hergestellt, der Rest dann per Schnellsynthese.</value>
+  </data>
 </root>

@@ -91,6 +91,9 @@
   <data name="CraftingLists" xml:space="preserve">
     <value>制作清单</value>
   </data>
+  <data name="DalamudTestingBranchWarning" xml:space="preserve">
+    <value>你正在使用 Dalamud 的“{0}”分支。遇到的问题可能来自 Dalamud 而非 Artisan，只有在正式版中也出现时才会修复。</value>
+  </data>
   <data name="DEBUG" xml:space="preserve">
     <value>DEBUG</value>
   </data>
@@ -127,9 +130,6 @@
   </data>
   <data name="ListBuilder" xml:space="preserve">
     <value>清单生成器</value>
-  </data>
-  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
-    <value>听着，朋友，你用的是 Dalamud staging 版，你遇到的任何问题都很可能是 Dalamud 测试版特有的，而不是 Artisan 的问题。我做这个插件不是为了在 staging 版上运行的，所以除非问题也出现在 Dalamud 正式版中，否则别指望会有修复。</value>
   </data>
   <data name="ListName" xml:space="preserve">
     <value>清单名称</value>

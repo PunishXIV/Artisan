@@ -91,6 +91,9 @@
   <data name="CraftingLists" xml:space="preserve">
     <value>Herstellungslisten</value>
   </data>
+  <data name="DalamudTestingBranchWarning" xml:space="preserve">
+    <value>Du nutzt den Dalamud-Branch „{0}“. Probleme können von Dalamud statt von Artisan kommen und werden erst behoben, wenn sie auch im Release-Branch auftreten.</value>
+  </data>
   <data name="DEBUG" xml:space="preserve">
     <value>DEBUG</value>
   </data>
@@ -127,9 +130,6 @@ Ist eine Reparatur mit Dunkelmaterie nicht möglich, wird ein Reparatur-NPC in d
   </data>
   <data name="ListBuilder" xml:space="preserve">
     <value>Listen-Generator</value>
-  </data>
-  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
-    <value>Hör mal, Kumpel, du bist auf Dalamud Staging. Es ist gut möglich, dass alle Probleme, auf die du stößt, an Dalamuds Testversion liegen und nicht an Artisan. Ich entwickle dieses Plugin nicht für Staging, also erwarte keine Korrekturen, solange das Problem nicht auch in der Release-Version von Dalamud auftritt.</value>
   </data>
   <data name="ListName" xml:space="preserve">
     <value>Listenname</value>

@@ -57,20 +57,37 @@ namespace Artisan.IPC
             }
         }
 
+        /// <summary>
+        ///     Whether Allagan Tools is installed, enabled, and ready. Asked many times a frame by the UI (once per
+        ///     ingredient row, for one), and finding the plugin goes through reflection, so the answer is kept for
+        ///     a second at a time. Turning the setting off still takes effect at once.
+        /// </summary>
         public static bool ATools
         {
             get
             {
-                try
-                {
-                    return !P.Config.DisableAllaganTools && AToolsEnabled;
-                }
-                catch
-                {
+                if (P.Config.DisableAllaganTools)
                     return false;
+
+                var now = Environment.TickCount64;
+                if (now - aToolsCheckedAt >= 1000)
+                {
+                    aToolsCheckedAt = now;
+                    try
+                    {
+                        aToolsEnabled = AToolsEnabled;
+                    }
+                    catch
+                    {
+                        aToolsEnabled = false;
+                    }
                 }
+                return aToolsEnabled;
             }
         }
+
+        private static bool aToolsEnabled;
+        private static long aToolsCheckedAt = long.MinValue / 2;
 
         private static int firstFoundQuantity = 0;
 
@@ -209,6 +226,9 @@ namespace Artisan.IPC
                 }
                 else
                 {
+                    // Nothing to count for items that can't be HQ (crystals, most materials): saves seven calls a retainer
+                    if (LuminaSheets.ItemSheet!.TryGetValue(ItemId, out var item) && !item.CanBeHq)
+                        return 0;
                     return _ItemCountHQ.InvokeFunc(ItemId, retainerId, 10000) +
                             _ItemCountHQ.InvokeFunc(ItemId, retainerId, 10001) +
                             _ItemCountHQ.InvokeFunc(ItemId, retainerId, 10002) +
@@ -249,15 +269,22 @@ namespace Artisan.IPC
                     {
                         if (tryCache && TryGetCachedCount(ItemId, hqOnly, out var cached))
                             return cached;
-                        
+
+                        // This character's known retainers, looked up once rather than twice for each of the ten
+                        // slots (it's read for every item not yet counted, thousands on a big list). Looked up
+                        // again if a retainer is added below, as that can change which one a later slot is
+                        var contentId = Svc.PlayerState.ContentId;
+                        ulong[] KnownRetainers() => P.Config.RetainerIDs.Where(x => x.Value == contentId).Select(x => x.Key).ToArray();
+                        var known = KnownRetainers();
+
                         for (int i = 0; i < 10; i++)
                         {
                             ulong retainerId = 0;
                         var retainer = RetainerManager.Instance()->GetRetainerBySortedIndex((uint)i);
 
-                        if (P.Config.RetainerIDs.Count(x => x.Value == Svc.PlayerState.ContentId) > i)
+                        if (known.Length > i)
                         {
-                            retainerId = P.Config.RetainerIDs.Where(x => x.Value == Svc.PlayerState.ContentId).Select(x => x.Key).ToArray()[i];
+                            retainerId = known[i];
                         }
                         else
                         {
@@ -271,6 +298,7 @@ namespace Artisan.IPC
                             {
                                 P.Config.RetainerIDs.Add(retainer->RetainerId, Svc.PlayerState.ContentId);
                                 P.Config.Save();
+                                known = KnownRetainers();
                             }
                         }
 

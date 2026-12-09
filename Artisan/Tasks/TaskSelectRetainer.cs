@@ -101,70 +101,90 @@ internal unsafe static class RetainerHandlers
         return TrySelectSpecificEntry(text);
     }
 
+    private static readonly InventoryType[] RetainerInventories =
+    [
+        InventoryType.RetainerPage1,
+        InventoryType.RetainerPage2,
+        InventoryType.RetainerPage3,
+        InventoryType.RetainerPage4,
+        InventoryType.RetainerPage5,
+        InventoryType.RetainerPage6,
+        InventoryType.RetainerPage7,
+        InventoryType.RetainerCrystals,
+    ];
+
+    /// <summary>
+    ///     The retainer's stack of the item to take next: an HQ one first when <paramref name="preferHQ"/>, and
+    ///     otherwise (or once no HQ is left) any. Read from the retainer's inventory as it is now, so a withdrawal
+    ///     taken in several goes moves on to the normal stacks after the HQ ones are gone.
+    /// </summary>
+    private static (InventoryType Inventory, int Slot)? FindRetainerStack(uint itemId, bool preferHQ)
+    {
+        foreach (var wantHQ in preferHQ ? new[] { true, false } : new[] { false })
+        {
+            foreach (var inv in RetainerInventories)
+            {
+                var container = InventoryManager.Instance()->GetInventoryContainer(inv);
+                if (container == null)
+                    continue;
+                for (int i = 0; i < container->Size; i++)
+                {
+                    var slot = container->GetInventorySlot(i);
+                    if (slot != null && slot->ItemId == itemId && (!wantHQ || slot->Flags.HasFlag(InventoryItem.ItemFlags.HighQuality)))
+                        return (inv, i);
+                }
+            }
+        }
+        return null;
+    }
+
+    /// <param name="lookingForHQ">Take HQ stacks first. Normal ones are still taken when there's no HQ left.</param>
     internal static bool? OpenItemContextMenu(uint ItemId, bool lookingForHQ, out int quantity)
     {
         quantity = 0;
-        var inventories = new List<InventoryType>
+        if (FindRetainerStack(ItemId, lookingForHQ) is { } found)
         {
-            InventoryType.RetainerPage1,
-            InventoryType.RetainerPage2,
-            InventoryType.RetainerPage3,
-            InventoryType.RetainerPage4,
-            InventoryType.RetainerPage5,
-            InventoryType.RetainerPage6,
-            InventoryType.RetainerPage7,
-            InventoryType.RetainerCrystals
-        };
+            var inv = found.Inventory;
+            var i = found.Slot;
+            var item = InventoryManager.Instance()->GetInventoryContainer(inv)->GetInventorySlot(i);
+            quantity = item->Quantity;
+            Svc.Log.Debug($"Found item? {item->Quantity}");
+            var ag = AgentInventoryContext.Instance();
+            ag->OpenForItemSlot(inv, i, 0, AgentModule.Instance()->GetAgentByInternalId(AgentId.Retainer)->GetAddonId());
+            var contextMenu = (AtkUnitBase*)Svc.GameGui.GetAddonByName("ContextMenu", 1).Address;
+            var contextAgent = AgentInventoryContext.Instance();
+            var indexOfRetrieveAll = -1;
+            var indexOfRetrieveQuantity = -1;
 
-        foreach (var inv in inventories)
-        {
-            //Svc.Log.Debug($"RETAINER PAGE {inv} WITH SIZE {InventoryManager.Instance()->GetInventoryContainer(inv)->Size}");
-            for (int i = 0; i < InventoryManager.Instance()->GetInventoryContainer(inv)->Size; i++)
+            int looper = 0;
+            foreach (var contextObj in contextAgent->EventParams)
             {
-                var item = InventoryManager.Instance()->GetInventoryContainer(inv)->GetInventorySlot(i);
-                //Svc.Log.Debug($"ITEM {item->ItemId.NameOfItem()} IN {item->Slot}");
-                if (item->ItemId == ItemId && ((lookingForHQ && item->Flags == InventoryItem.ItemFlags.HighQuality) || (!lookingForHQ)))
+                if (contextObj.Type == AtkValueType.String)
                 {
-                    quantity = item->Quantity;
-                    Svc.Log.Debug($"Found item? {item->Quantity}");
-                    var ag = AgentInventoryContext.Instance();
-                    ag->OpenForItemSlot(inv, i, 0, AgentModule.Instance()->GetAgentByInternalId(AgentId.Retainer)->GetAddonId());
-                    var contextMenu = (AtkUnitBase*)Svc.GameGui.GetAddonByName("ContextMenu", 1).Address;
-                    var contextAgent = AgentInventoryContext.Instance();
-                    var indexOfRetrieveAll = -1;
-                    var indexOfRetrieveQuantity = -1;
+                    var label = MemoryHelper.ReadSeStringNullTerminated(new IntPtr(contextObj.String));
 
-                    int looper = 0;
-                    foreach (var contextObj in contextAgent->EventParams)
-                    {
-                        if (contextObj.Type == AtkValueType.String)
-                        {
-                            var label = MemoryHelper.ReadSeStringNullTerminated(new IntPtr(contextObj.String));
+                    // Compared against the game's own menu text, so this must be the client's language rather than Artisan's.
+                    var clientAddon = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Addon>();
+                    if (clientAddon.GetRow(98).Text == label.TextValue) indexOfRetrieveAll = looper;
+                    if (clientAddon.GetRow(773).Text == label.TextValue) indexOfRetrieveQuantity = looper;
 
-                            // Compared against the game's own menu text, so this must be the client's language rather than Artisan's.
-                            var clientAddon = LuminaSheets.ClientSheet<Lumina.Excel.Sheets.Addon>();
-                            if (clientAddon.GetRow(98).Text == label.TextValue) indexOfRetrieveAll = looper;
-                            if (clientAddon.GetRow(773).Text == label.TextValue) indexOfRetrieveQuantity = looper;
-
-                            looper++;
-                        }
-                    }
-
-                    if (contextMenu != null)
-                    {
-                        if (item->Quantity == 1 || item->ItemId <= 19)
-                        {
-                            if (indexOfRetrieveAll == -1) return true;
-                            Callback.Fire(contextMenu, true, 0, indexOfRetrieveAll, 0, 0, 0);
-                        }
-                        else
-                        {
-                            if (indexOfRetrieveQuantity == -1) return true;
-                            Callback.Fire(contextMenu, true, 0, indexOfRetrieveQuantity, 0, 0, 0);
-                        }
-                        return true;
-                    }
+                    looper++;
                 }
+            }
+
+            if (contextMenu != null)
+            {
+                if (item->Quantity == 1 || item->ItemId <= 19)
+                {
+                    if (indexOfRetrieveAll == -1) return true;
+                    Callback.Fire(contextMenu, true, 0, indexOfRetrieveAll, 0, 0, 0);
+                }
+                else
+                {
+                    if (indexOfRetrieveQuantity == -1) return true;
+                    Callback.Fire(contextMenu, true, 0, indexOfRetrieveQuantity, 0, 0, 0);
+                }
+                return true;
             }
         }
         return false;

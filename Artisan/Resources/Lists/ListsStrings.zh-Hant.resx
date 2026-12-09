@@ -290,12 +290,6 @@
   <data name="ItemName" xml:space="preserve">
     <value>物品名稱</value>
   </data>
-  <data name="ItemVendorLookup" xml:space="preserve">
-    <value>查詢販售商人</value>
-  </data>
-  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
-    <value>查詢販售商人（請安裝 Item Vendor Location）</value>
-  </data>
   <data name="LeftClickAListToOpenThe" xml:space="preserve">
     <value>左鍵點擊清單開啟編輯器。右鍵點擊清單可選取而不開啟編輯器。</value>
   </data>
@@ -316,12 +310,6 @@
   </data>
   <data name="Method" xml:space="preserve">
     <value>方式</value>
-  </data>
-  <data name="MonsterLootLookup" xml:space="preserve">
-    <value>查詢怪物掉落</value>
-  </data>
-  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
-    <value>查詢怪物掉落（請安裝 Monster Loot Hunter）</value>
   </data>
   <data name="NameCopiedToClipboard" xml:space="preserve">
     <value>名稱已複製到剪貼簿</value>
@@ -847,5 +835,134 @@
   </data>
   <data name="LessRequiredSubcraft" xml:space="preserve">
     <value>└ {0} 需要使用 {1},你持有 {2} 個 {0},因此 {4} 的所需數量減少 {3}。</value>
+  </data>
+  <data name="SortByLocation" xml:space="preserve">
+    <value>依地點排序</value>
+  </data>
+  <data name="SortByLocationHelp" xml:space="preserve">
+    <value>依採集區域將採集材料分組，方便在一個區域收集完畢後再前往下一處。</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>地點未知</value>
+  </data>
+  <data name="SortFishByLocationHelp" xml:space="preserve">
+    <value>依釣魚區域將魚類分組，方便在一個區域釣完後再前往下一處。</value>
+  </data>
+  <data name="WhereToBuy" xml:space="preserve">
+    <value>購買地點</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>在地圖上顯示</value>
+  </data>
+  <data name="OpenInItemVendorLocation" xml:space="preserve">
+    <value>在 Item Vendor Location 中開啟</value>
+  </data>
+  <data name="TeleportToX" xml:space="preserve">
+    <value>傳送到{0}</value>
+  </data>
+  <data name="AetheryteNotAttunedX" xml:space="preserve">
+    <value>尚未與{0}共鳴</value>
+  </data>
+  <data name="NoAetheryteToTeleportTo" xml:space="preserve">
+    <value>沒有可傳送的以太之光</value>
+  </data>
+  <data name="DroppedBy" xml:space="preserve">
+    <value>掉落來源</value>
+  </data>
+  <data name="LoadingMonsterLocations" xml:space="preserve">
+    <value>正在載入怪物位置…</value>
+  </data>
+  <data name="OpenInMonsterLootHunter" xml:space="preserve">
+    <value>在 Monster Loot Hunter 中開啟</value>
+  </data>
+  <data name="LevelX" xml:space="preserve">
+    <value>{0}級</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>危命任務</value>
+  </data>
+  <data name="FateOnlyHelp" xml:space="preserve">
+    <value>僅在危命任務期間出現。</value>
+  </data>
+  <data name="SourceDesynthesis" xml:space="preserve">
+    <value>分解</value>
+  </data>
+  <data name="DesynthesisedFrom" xml:space="preserve">
+    <value>分解獲得</value>
+  </data>
+  <data name="ItemLevelX" xml:space="preserve">
+    <value>品級{0}</value>
+  </data>
+  <data name="SourceGardening" xml:space="preserve">
+    <value>園藝</value>
+  </data>
+  <data name="SourceOther" xml:space="preserve">
+    <value>其他來源</value>
+  </data>
+  <data name="SourceSpecialContent" xml:space="preserve">
+    <value>特殊內容</value>
+  </data>
+  <data name="HowToGet" xml:space="preserve">
+    <value>取得方式</value>
+  </data>
+  <data name="GrownFrom" xml:space="preserve">
+    <value>栽培獲得</value>
+  </data>
+  <data name="Quests" xml:space="preserve">
+    <value>任務</value>
+  </data>
+  <data name="Duties" xml:space="preserve">
+    <value>副本</value>
+  </data>
+  <data name="AirshipVoyages" xml:space="preserve">
+    <value>飛空艇探索</value>
+  </data>
+  <data name="SubmersibleVoyages" xml:space="preserve">
+    <value>潛水艇探索</value>
+  </data>
+  <data name="FoundIn" xml:space="preserve">
+    <value>開啟獲得</value>
+  </data>
+  <data name="AetherialReduction" xml:space="preserve">
+    <value>精選</value>
+  </data>
+  <data name="RetainerVentures" xml:space="preserve">
+    <value>僱員探險</value>
+  </data>
+  <data name="Fates" xml:space="preserve">
+    <value>危命任務</value>
+  </data>
+  <data name="DiademInspection" xml:space="preserve">
+    <value>雲冠群島檢驗</value>
+  </data>
+  <data name="RankX" xml:space="preserve">
+    <value>等級 {0}</value>
+  </data>
+  <data name="Crossbreeding" xml:space="preserve">
+    <value>雜交</value>
+  </data>
+  <data name="NextToX" xml:space="preserve">
+    <value>種在{0}旁邊</value>
+  </data>
+  <data name="DesynthSourcesUnknown" xml:space="preserve">
+    <value>可透過分解獲得，但目前還不知道分解哪些物品會得到它。</value>
+  </data>
+  <data name="LoadingStepMaterials" xml:space="preserve">
+    <value>正在計算清單所需材料</value>
+  </data>
+  <data name="LoadingStepSources" xml:space="preserve">
+    <value>正在載入取得途徑</value>
+  </data>
+  <data name="LoadingStepIngredients" xml:space="preserve">
+    <value>正在讀取材料</value>
+  </data>
+  <data name="LoadingStepHoldings" xml:space="preserve">
+    <value>正在檢查已持有數量</value>
+  </data>
+  <data name="LoadingStepXOfY" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="LoadingXOfY" xml:space="preserve">
+    <value>{0}/{1}</value>
   </data>
 </root>

@@ -461,4 +461,22 @@
   <data name="UISpacingDense" xml:space="preserve">
     <value>高密度</value>
   </data>
+  <data name="ShowPatchNotesAfterUpdate" xml:space="preserve">
+    <value>アップデート後にパッチノートを表示する</value>
+  </data>
+  <data name="ShowPatchNotesAfterUpdateHelp" xml:space="preserve">
+    <value>新しいお知らせがあるアップデートの後、Artisanを初めて読み込んだときに「{0}」ウィンドウを開きます。サイドバー下部のボタンからいつでも開くことができます。</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynth" xml:space="preserve">
+    <value>簡易製作の解放に工数のみソルバーを使用</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynthHelp" xml:space="preserve">
+    <value>簡易製作に設定されたもの（製作リスト内、または「{1}」をオンにした{0}）を一度も製作していない場合、最初の製作は選択したソルバーではなく工数のみソルバーで行い、残りは簡易製作します。</value>
+  </data>
+  <data name="HighlightMissingCrystals" xml:space="preserve">
+    <value>足りないクリスタルを強調表示</value>
+  </data>
+  <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
+    <value>選択したレシピに必要なクリスタルが足りない場合、製作手帳でそのクリスタルを枠で囲みます。</value>
+  </data>
 </root>

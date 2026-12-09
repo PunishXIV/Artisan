@@ -12,19 +12,23 @@ internal static class CraftingListHelpers
 {
     internal static ConcurrentDictionary<uint, bool> SelectedRecipesCraftable = new();
 
-    public static void AddRecipeIngredientsToList(Recipe? recipe, ref Dictionary<uint, int> ingredientList, bool addSublist = true, NewCraftingList? selectedList = null)
+    /// <param name="quantity">
+    ///     How many times the recipe is made. When not given, it's looked up on <paramref name="selectedList"/>
+    ///     (or 1 without a list); callers walking a list's own entries should pass it, as the lookup searches the list.
+    /// </param>
+    public static void AddRecipeIngredientsToList(Recipe? recipe, ref Dictionary<uint, int> ingredientList, bool addSublist = true, NewCraftingList? selectedList = null, int? quantity = null)
     {
         try
         {
             if (recipe == null) return;
 
-            var quantity = selectedList is null
+            quantity ??= selectedList is null
                 ? 1
                 : selectedList.Recipes.First(x => x.ID == recipe.Value.RowId).Quantity;
 
             foreach (var ing in recipe.Value.Ingredients().Where(x => x.Amount > 0 && x.Item.RowId != 0))
             {
-                var amount = ing.Amount * quantity;
+                var amount = ing.Amount * quantity.Value;
                 if (!ingredientList.TryAdd(ing.Item.RowId, amount))
                     ingredientList[ing.Item.RowId] += amount;
 
@@ -55,7 +59,7 @@ internal static class CraftingListHelpers
         foreach (var recipe in list.Recipes)
         {
             Recipe r = LuminaSheets.RecipeSheet[recipe.ID];
-            AddRecipeIngredientsToList(r, ref tempMaterialList, false, list);
+            AddRecipeIngredientsToList(r, ref tempMaterialList, false, list, recipe.Quantity);
         }
 
         foreach (var requiredItem in tempMaterialList)

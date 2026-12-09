@@ -1,4 +1,5 @@
 ﻿using Artisan.Autocraft;
+using Artisan.CraftingLogic;
 using Artisan.GameInterop;
 using Artisan.RawInformation;
 using Artisan.RawInformation.Character;
@@ -186,18 +187,22 @@ namespace Artisan.CraftingLists
         public static Dictionary<uint, int> ListMaterials(this NewCraftingList list)
         {
             var output = new Dictionary<uint, int>();
+            // Entries made before options existed get them here; saved once at the end rather than for each one
+            var filledIn = false;
             foreach (var item in list.Recipes)
             {
                 if (item.ListItemOptions == null)
                 {
                     item.ListItemOptions = new ListItemOptions();
-                    P.Config.Save();
+                    filledIn = true;
                 }
                 if (item.ListItemOptions.Skipping || item.Quantity == 0) continue;
                 Recipe r = LuminaSheets.RecipeSheet[item.ID];
-                CraftingListHelpers.AddRecipeIngredientsToList(r, ref output, false, list);
+                CraftingListHelpers.AddRecipeIngredientsToList(r, ref output, false, list, item.Quantity);
             }
 
+            if (filledIn)
+                P.Config.Save();
             return output;
         }
 
@@ -506,8 +511,12 @@ namespace Artisan.CraftingLists
                     }
                     else if (type == PreCrafting.CraftType.Normal)
                     {
+                        // Set to quick synth but never crafted: this craft unlocks quick synthesis, so it only needs to finish
+                        var unlocking = CraftingProcessor.UnlocksQuickSynth(recipe, options?.NQOnly ?? false);
                         CLTM.DelayNext((int)(Math.Min(P.Config.ListCraftThrottle2, 2) * 1000));
                         CLTM.Enqueue(() => SetIngredients(), "SettingIngredients");
+                        if (unlocking)
+                            CLTM.Enqueue(() => StartUnlockingQuickSynth(recipe), "ListUnlockQuickSynth");
                         CLTM.Enqueue(() => Operations.RepeatActualCraft(), "ListCraft");
                         CLTM.Enqueue(() => Crafting.CurState is Crafting.State.InProgress or Crafting.State.QuickCraft, 2000, "ListNormalWaitStart");
                         return;
@@ -516,6 +525,13 @@ namespace Artisan.CraftingLists
                 }
 
             }
+        }
+
+        /// <summary>Says why this craft isn't a quick synth, and has it made with the Progress Only solver.</summary>
+        internal static void StartUnlockingQuickSynth(Recipe recipe)
+        {
+            DuoLog.Information(string.Format(CraftingStrings.CraftingXOnceToUnlockQuickSynth, recipe.ItemResult.Value.Name.ToDalamudString()));
+            CraftingProcessor.UseProgressOnlyForNextCraft(recipe.RowId);
         }
 
         private static int CheckWhatExpected(NewCraftingList selectedList, Recipe recipe, int count)

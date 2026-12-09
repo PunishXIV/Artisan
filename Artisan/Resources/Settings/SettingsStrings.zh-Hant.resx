@@ -461,4 +461,22 @@
   <data name="UISpacingDense" xml:space="preserve">
     <value>密集</value>
   </data>
+  <data name="ShowPatchNotesAfterUpdate" xml:space="preserve">
+    <value>更新後顯示更新說明</value>
+  </data>
+  <data name="ShowPatchNotesAfterUpdateHelp" xml:space="preserve">
+    <value>在包含新內容的更新後首次載入 Artisan 時開啟「{0}」視窗。你隨時可以透過側邊欄底部的按鈕自行開啟。</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynth" xml:space="preserve">
+    <value>使用僅進展求解器解鎖簡易製作</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynthHelp" xml:space="preserve">
+    <value>當設為簡易製作的物品（在製作清單中，或在開啟「{1}」的{0}中）從未製作過時，首次製作將使用僅進展求解器而非為其選擇的求解器，其餘則進行簡易製作。</value>
+  </data>
+  <data name="HighlightMissingCrystals" xml:space="preserve">
+    <value>醒目顯示數量不足的水晶</value>
+  </data>
+  <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
+    <value>當所選配方需要的水晶不足時，在製作筆記中為該水晶加上邊框。</value>
+  </data>
 </root>

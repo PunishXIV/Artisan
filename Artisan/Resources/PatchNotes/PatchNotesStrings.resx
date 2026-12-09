@@ -175,4 +175,31 @@
   <data name="V500IpcEnglishNames" xml:space="preserve">
     <value>IPC calls that take a solver name still accept the English names, whatever language Artisan is displayed in.</value>
   </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>Don't want this window popping up after updates? Turn off {0} &gt; {1} &gt; "{2}". You can still open it any time with the "{3}" button at the bottom of the sidebar.</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>Gathered ingredients and fish can now be grouped by where they're found. Turn on "{0}" in the {1} or {2} section of a list's {3} tab.</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan now finds vendors itself. Choose "{0}" from an ingredient's menu to see who sells it, where they are and what it costs, then put a flag on the map or teleport to the nearest aetheryte. Item Vendor Location is no longer needed, though it's still offered if you have it.</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>Monster drops work the same way: choose "{0}" from an ingredient's menu to see which monsters drop it, their level and where they spawn, with the same map and teleport buttons. Monster Loot Hunter is no longer needed, though it's still offered if you have it.</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>Ingredients that can come from desynthesis now say so, and go in their own {1} section when that's the best way to get them. Choose "{0}" from an ingredient's menu to see what to desynthesise, which class does it, and how many you already have.</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>Many more ingredients now say where they come from: gardening, quests, duties, airship and submersible voyages, coffers and treasure maps, aetherial reduction, ventures and FATEs. Grown ones go in a {0} section, the rest in {1}, and Diadem materials in {2}. Choose "{3}" from an ingredient's menu for the details, including how many seeds, coffers and the like you already have, and map and teleport buttons for quest givers and FATEs.</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>"{0}" now also covers the scrip exchanges with tabs and the collectables exchanges that give items, such as Resplendent materials. Spearfished fish now count as {1} too.</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>Turn on {0} &gt; {1} &gt; "{2}" and anything set to quick synth that you've never made gets crafted once with the Progress Only Solver, then the rest are quick synthesised. This works in crafting lists and in {3}.</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>Crystals you don't have enough of for the selected recipe now have a box around them in the crafting log, so running out is harder to miss. It can be turned off with {0} &gt; {1} &gt; "{2}".</value>
+  </data>
 </root>

@@ -175,4 +175,31 @@
   <data name="V500IpcEnglishNames" xml:space="preserve">
     <value>Les appels IPC qui prennent un nom de solveur acceptent toujours les noms anglais, quelle que soit la langue d'affichage d'Artisan.</value>
   </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>Vous ne voulez plus que cette fenêtre s'ouvre après les mises à jour ? Désactivez {0} &gt; {1} &gt; « {2} ». Vous pouvez toujours l'ouvrir avec le bouton « {3} » en bas de la barre latérale.</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>Les ingrédients récoltés et les poissons peuvent désormais être regroupés par zone. Activez « {0} » dans la section « {1} » ou « {2} » de l'onglet « {3} » d'une liste.</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan trouve désormais les marchands lui-même. Choisissez « {0} » dans le menu d'un ingrédient pour voir qui le vend, où, et à quel prix, puis placer un repère sur la carte ou vous téléporter vers l'éthérite le plus proche. Item Vendor Location n'est plus nécessaire, mais reste proposé s'il est installé.</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>Le butin de monstre fonctionne de la même façon : choisissez « {0} » dans le menu d'un ingrédient pour voir quels monstres le laissent tomber, leur niveau et où ils apparaissent, avec les mêmes boutons de carte et de téléportation. Monster Loot Hunter n'est plus nécessaire, mais reste proposé s'il est installé.</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>Les ingrédients obtenables par recyclage l'indiquent désormais, et vont dans une section « {1} » dédiée quand c'est le meilleur moyen de les obtenir. Choisissez « {0} » dans le menu d'un ingrédient pour voir quoi recycler, par quelle classe, et combien vous en possédez déjà.</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>Bien plus d'ingrédients indiquent désormais leur provenance : jardinage, quêtes, missions, expéditions en aéronef et en sous-marin, coffres et cartes au trésor, éthérolyse, tâches de servant et ALÉA. Ceux qui se cultivent vont dans une section « {0} », les autres dans « {1} », et les matériaux du Diadème dans « {2} ». Choisissez « {3} » dans le menu d'un ingrédient pour les détails, dont le nombre de graines, coffres et autres que vous possédez déjà, et des boutons carte et téléportation pour les donneurs de quêtes et les ALÉA.</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>« {0} » couvre désormais aussi les échanges d'assignats à onglets et les échanges d'objets de collection qui donnent des objets, comme les matériaux pour outils resplendissants. Les poissons pêchés au harpon comptent aussi comme « {1} ».</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>Activez {0} &gt; {1} &gt; « {2} » : tout objet prévu en synthèse rapide mais jamais fabriqué sera d’abord fabriqué une fois avec le solveur de progression uniquement, puis le reste sera fait en synthèse rapide. Fonctionne dans les listes de fabrication et en {3}.</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>Les cristaux dont vous n'avez pas assez pour la recette sélectionnée sont désormais encadrés dans le carnet d'artisanat, pour qu'un manque ne passe plus inaperçu. Désactivable dans {0} &gt; {1} &gt; « {2} ».</value>
+  </data>
 </root>

@@ -461,4 +461,22 @@
   <data name="UISpacingDense" xml:space="preserve">
     <value>Dense</value>
   </data>
+  <data name="ShowPatchNotesAfterUpdate" xml:space="preserve">
+    <value>Afficher les nouveautés après une mise à jour</value>
+  </data>
+  <data name="ShowPatchNotesAfterUpdateHelp" xml:space="preserve">
+    <value>Ouvre la fenêtre « {0} » au premier chargement d'Artisan après une mise à jour apportant des nouveautés. Vous pouvez toujours l'ouvrir vous-même avec le bouton en bas de la barre latérale.</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynth" xml:space="preserve">
+    <value>Utiliser le solveur de progression uniquement pour débloquer la synthèse rapide</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynthHelp" xml:space="preserve">
+    <value>Lorsqu’un objet prévu en synthèse rapide (dans une liste de fabrication, ou en {0} avec « {1} » activé) n’a jamais été fabriqué, la première fabrication utilise le solveur de progression uniquement au lieu de celui choisi, puis le reste est fait en synthèse rapide.</value>
+  </data>
+  <data name="HighlightMissingCrystals" xml:space="preserve">
+    <value>Mettre en évidence les cristaux en quantité insuffisante</value>
+  </data>
+  <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
+    <value>Encadre un cristal dans le carnet d'artisanat lorsque vous n'en avez pas assez pour la recette sélectionnée.</value>
+  </data>
 </root>

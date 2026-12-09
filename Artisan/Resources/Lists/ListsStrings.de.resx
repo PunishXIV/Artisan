@@ -290,12 +290,6 @@ Schritt 5. Gib deiner Liste einen Namen und klicke auf Importieren.</value>
   <data name="ItemName" xml:space="preserve">
     <value>Gegenstandsname</value>
   </data>
-  <data name="ItemVendorLookup" xml:space="preserve">
-    <value>Händlersuche für Gegenstand</value>
-  </data>
-  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
-    <value>Händlersuche für Gegenstand (bitte Item Vendor Location installieren)</value>
-  </data>
   <data name="LeftClickAListToOpenThe" xml:space="preserve">
     <value>Linksklick auf eine Liste, um den Editor zu öffnen. Rechtsklick auf eine Liste, um sie auszuwählen, ohne den Editor zu öffnen.</value>
   </data>
@@ -316,12 +310,6 @@ Schritt 5. Gib deiner Liste einen Namen und klicke auf Importieren.</value>
   </data>
   <data name="Method" xml:space="preserve">
     <value>Methode</value>
-  </data>
-  <data name="MonsterLootLookup" xml:space="preserve">
-    <value>Monsterbeute-Suche</value>
-  </data>
-  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
-    <value>Monsterbeute-Suche (bitte Monster Loot Hunter installieren)</value>
   </data>
   <data name="NameCopiedToClipboard" xml:space="preserve">
     <value>Name in die Zwischenablage kopiert</value>
@@ -847,5 +835,134 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
   </data>
   <data name="LessRequiredSubcraft" xml:space="preserve">
     <value>└ {0} verwendet {1}; du hast {2} {0}, daher werden {3}x {4} weniger benötigt.</value>
+  </data>
+  <data name="SortByLocation" xml:space="preserve">
+    <value>Nach Ort sortieren</value>
+  </data>
+  <data name="SortByLocationHelp" xml:space="preserve">
+    <value>Gruppiert gesammelte Zutaten nach ihrem Sammelgebiet, damit du alles in einem Gebiet erledigen kannst, bevor du weiterziehst.</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>Ort unbekannt</value>
+  </data>
+  <data name="SortFishByLocationHelp" xml:space="preserve">
+    <value>Gruppiert Fische nach dem Gebiet, in dem sie gefangen werden, damit du alles in einem Gebiet erledigen kannst, bevor du weiterziehst.</value>
+  </data>
+  <data name="WhereToBuy" xml:space="preserve">
+    <value>Wo kaufen</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>Auf der Karte zeigen</value>
+  </data>
+  <data name="OpenInItemVendorLocation" xml:space="preserve">
+    <value>In Item Vendor Location öffnen</value>
+  </data>
+  <data name="TeleportToX" xml:space="preserve">
+    <value>Teleport nach {0}</value>
+  </data>
+  <data name="AetheryteNotAttunedX" xml:space="preserve">
+    <value>Du hast dich noch nicht auf {0} eingestimmt</value>
+  </data>
+  <data name="NoAetheryteToTeleportTo" xml:space="preserve">
+    <value>Kein Ätheryt zum Teleportieren</value>
+  </data>
+  <data name="DroppedBy" xml:space="preserve">
+    <value>Erbeutet von</value>
+  </data>
+  <data name="LoadingMonsterLocations" xml:space="preserve">
+    <value>Monsterfundorte werden geladen …</value>
+  </data>
+  <data name="OpenInMonsterLootHunter" xml:space="preserve">
+    <value>In Monster Loot Hunter öffnen</value>
+  </data>
+  <data name="LevelX" xml:space="preserve">
+    <value>St. {0}</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>FATE</value>
+  </data>
+  <data name="FateOnlyHelp" xml:space="preserve">
+    <value>Erscheint nur während eines FATEs.</value>
+  </data>
+  <data name="SourceDesynthesis" xml:space="preserve">
+    <value>Verwertung</value>
+  </data>
+  <data name="DesynthesisedFrom" xml:space="preserve">
+    <value>Verwertet aus</value>
+  </data>
+  <data name="ItemLevelX" xml:space="preserve">
+    <value>Gegenstandsstufe {0}</value>
+  </data>
+  <data name="SourceGardening" xml:space="preserve">
+    <value>Gärtnerei</value>
+  </data>
+  <data name="SourceOther" xml:space="preserve">
+    <value>Andere Quellen</value>
+  </data>
+  <data name="SourceSpecialContent" xml:space="preserve">
+    <value>Sonderinhalte</value>
+  </data>
+  <data name="HowToGet" xml:space="preserve">
+    <value>Wie erhalten</value>
+  </data>
+  <data name="GrownFrom" xml:space="preserve">
+    <value>Gezüchtet aus</value>
+  </data>
+  <data name="Quests" xml:space="preserve">
+    <value>Aufträge</value>
+  </data>
+  <data name="Duties" xml:space="preserve">
+    <value>Inhalte</value>
+  </data>
+  <data name="AirshipVoyages" xml:space="preserve">
+    <value>Luftschiff-Erkundungen</value>
+  </data>
+  <data name="SubmersibleVoyages" xml:space="preserve">
+    <value>Tauchboot-Erkundungen</value>
+  </data>
+  <data name="FoundIn" xml:space="preserve">
+    <value>Enthalten in</value>
+  </data>
+  <data name="AetherialReduction" xml:space="preserve">
+    <value>Raffinieren</value>
+  </data>
+  <data name="RetainerVentures" xml:space="preserve">
+    <value>Unternehmungen</value>
+  </data>
+  <data name="Fates" xml:space="preserve">
+    <value>FATEs</value>
+  </data>
+  <data name="DiademInspection" xml:space="preserve">
+    <value>Diadem-Begutachtung</value>
+  </data>
+  <data name="RankX" xml:space="preserve">
+    <value>Rang {0}</value>
+  </data>
+  <data name="Crossbreeding" xml:space="preserve">
+    <value>Kreuzung</value>
+  </data>
+  <data name="NextToX" xml:space="preserve">
+    <value>Neben {0} gepflanzt</value>
+  </data>
+  <data name="DesynthSourcesUnknown" xml:space="preserve">
+    <value>Dies erhält man durch Verwertung, aber welche Gegenstände es liefern, ist noch nicht bekannt.</value>
+  </data>
+  <data name="LoadingStepMaterials" xml:space="preserve">
+    <value>Ermittle, was die Liste braucht</value>
+  </data>
+  <data name="LoadingStepSources" xml:space="preserve">
+    <value>Lade Bezugsquellen</value>
+  </data>
+  <data name="LoadingStepIngredients" xml:space="preserve">
+    <value>Lese Zutaten</value>
+  </data>
+  <data name="LoadingStepHoldings" xml:space="preserve">
+    <value>Prüfe, was du schon hast</value>
+  </data>
+  <data name="LoadingStepXOfY" xml:space="preserve">
+    <value>Schritt {0} von {1}</value>
+  </data>
+  <data name="LoadingXOfY" xml:space="preserve">
+    <value>{0} von {1}</value>
   </data>
 </root>

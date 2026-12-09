@@ -91,6 +91,9 @@
   <data name="CraftingLists" xml:space="preserve">
     <value>제작 목록</value>
   </data>
+  <data name="DalamudTestingBranchWarning" xml:space="preserve">
+    <value>Dalamud '{0}' 브랜치를 사용 중입니다. 문제는 Artisan이 아닌 Dalamud 때문일 수 있으며, 정식(release) 버전에서도 발생하는 경우에만 수정됩니다.</value>
+  </data>
   <data name="DEBUG" xml:space="preserve">
     <value>DEBUG</value>
   </data>
@@ -127,9 +130,6 @@
   </data>
   <data name="ListBuilder" xml:space="preserve">
     <value>목록 생성기</value>
-  </data>
-  <data name="ListenBuddyYoureOnDalamudStagingTheres" xml:space="preserve">
-    <value>이봐 친구, 지금 Dalamud 스테이징 버전을 쓰고 있잖아. 겪는 문제는 Artisan이 아니라 Dalamud 테스트 버전 때문일 가능성이 커. 난 이 플러그인을 스테이징에서 돌아가라고 만드는 게 아니니까, 문제가 Dalamud 정식 버전에서도 생기지 않는 한 수정은 기대하지 마.</value>
   </data>
   <data name="ListName" xml:space="preserve">
     <value>목록 이름</value>

@@ -303,4 +303,7 @@ Pour modifier l'utilisation par le solveur Raphael, allez dans Paramètres &gt; 
   <data name="TimeLeft" xml:space="preserve">
     <value>Temps restant</value>
   </data>
+  <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
+    <value>Fabrication de {0} une fois avec le solveur de progression uniquement, puis du reste en synthèse rapide.</value>
+  </data>
 </root>

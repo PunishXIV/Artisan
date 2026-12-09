@@ -290,12 +290,6 @@ Step 5. Give your list a name and click import.</value>
   <data name="ItemName" xml:space="preserve">
     <value>Item Name</value>
   </data>
-  <data name="ItemVendorLookup" xml:space="preserve">
-    <value>Item Vendor Lookup</value>
-  </data>
-  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
-    <value>Item Vendor Lookup (Please install Item Vendor Location)</value>
-  </data>
   <data name="LeftClickAListToOpenThe" xml:space="preserve">
     <value>Left click a list to open the editor. Right click a list to select it without opening the editor.</value>
   </data>
@@ -316,12 +310,6 @@ Step 5. Give your list a name and click import.</value>
   </data>
   <data name="Method" xml:space="preserve">
     <value>Method</value>
-  </data>
-  <data name="MonsterLootLookup" xml:space="preserve">
-    <value>Monster Loot Lookup</value>
-  </data>
-  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
-    <value>Monster Loot Lookup (Please install Monster Loot Hunter)</value>
   </data>
   <data name="NameCopiedToClipboard" xml:space="preserve">
     <value>Name copied to clipboard</value>
@@ -847,5 +835,134 @@ This will also adjust the ingredient table's remaining column and colour validat
   </data>
   <data name="LessRequiredSubcraft" xml:space="preserve">
     <value>└ {0} uses {1}, you have {2} {0} so {3}x {4} less is required as a result.</value>
+  </data>
+  <data name="SortByLocation" xml:space="preserve">
+    <value>Sort by location</value>
+  </data>
+  <data name="SortByLocationHelp" xml:space="preserve">
+    <value>Groups gathered ingredients by the zone they're gathered in, so you can collect everything in one area before moving on.</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>Location unknown</value>
+  </data>
+  <data name="SortFishByLocationHelp" xml:space="preserve">
+    <value>Groups fish by the zone they're caught in, so you can catch everything in one area before moving on.</value>
+  </data>
+  <data name="WhereToBuy" xml:space="preserve">
+    <value>Where to buy</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>Show on map</value>
+  </data>
+  <data name="OpenInItemVendorLocation" xml:space="preserve">
+    <value>Open in Item Vendor Location</value>
+  </data>
+  <data name="TeleportToX" xml:space="preserve">
+    <value>Teleport to {0}</value>
+  </data>
+  <data name="AetheryteNotAttunedX" xml:space="preserve">
+    <value>You haven't attuned to {0}</value>
+  </data>
+  <data name="NoAetheryteToTeleportTo" xml:space="preserve">
+    <value>No aetheryte to teleport to</value>
+  </data>
+  <data name="DroppedBy" xml:space="preserve">
+    <value>Dropped by</value>
+  </data>
+  <data name="LoadingMonsterLocations" xml:space="preserve">
+    <value>Loading monster locations…</value>
+  </data>
+  <data name="OpenInMonsterLootHunter" xml:space="preserve">
+    <value>Open in Monster Loot Hunter</value>
+  </data>
+  <data name="LevelX" xml:space="preserve">
+    <value>Lv. {0}</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>FATE</value>
+  </data>
+  <data name="FateOnlyHelp" xml:space="preserve">
+    <value>Only appears during a FATE.</value>
+  </data>
+  <data name="SourceDesynthesis" xml:space="preserve">
+    <value>Desynthesis</value>
+  </data>
+  <data name="DesynthesisedFrom" xml:space="preserve">
+    <value>Desynthesised from</value>
+  </data>
+  <data name="ItemLevelX" xml:space="preserve">
+    <value>Item Level {0}</value>
+  </data>
+  <data name="SourceGardening" xml:space="preserve">
+    <value>Gardening</value>
+  </data>
+  <data name="SourceOther" xml:space="preserve">
+    <value>Other sources</value>
+  </data>
+  <data name="SourceSpecialContent" xml:space="preserve">
+    <value>Special content</value>
+  </data>
+  <data name="HowToGet" xml:space="preserve">
+    <value>How to get</value>
+  </data>
+  <data name="GrownFrom" xml:space="preserve">
+    <value>Grown from</value>
+  </data>
+  <data name="Quests" xml:space="preserve">
+    <value>Quests</value>
+  </data>
+  <data name="Duties" xml:space="preserve">
+    <value>Duties</value>
+  </data>
+  <data name="AirshipVoyages" xml:space="preserve">
+    <value>Airship voyages</value>
+  </data>
+  <data name="SubmersibleVoyages" xml:space="preserve">
+    <value>Submersible voyages</value>
+  </data>
+  <data name="FoundIn" xml:space="preserve">
+    <value>Found in</value>
+  </data>
+  <data name="AetherialReduction" xml:space="preserve">
+    <value>Aetherial reduction</value>
+  </data>
+  <data name="RetainerVentures" xml:space="preserve">
+    <value>Retainer ventures</value>
+  </data>
+  <data name="Fates" xml:space="preserve">
+    <value>FATEs</value>
+  </data>
+  <data name="DiademInspection" xml:space="preserve">
+    <value>Diadem inspection</value>
+  </data>
+  <data name="RankX" xml:space="preserve">
+    <value>Rank {0}</value>
+  </data>
+  <data name="Crossbreeding" xml:space="preserve">
+    <value>Crossbreeding</value>
+  </data>
+  <data name="NextToX" xml:space="preserve">
+    <value>Planted next to {0}</value>
+  </data>
+  <data name="DesynthSourcesUnknown" xml:space="preserve">
+    <value>This comes from desynthesis, but which items give it isn't known yet.</value>
+  </data>
+  <data name="LoadingStepMaterials" xml:space="preserve">
+    <value>Working out what the list needs</value>
+  </data>
+  <data name="LoadingStepSources" xml:space="preserve">
+    <value>Loading where items come from</value>
+  </data>
+  <data name="LoadingStepIngredients" xml:space="preserve">
+    <value>Reading ingredients</value>
+  </data>
+  <data name="LoadingStepHoldings" xml:space="preserve">
+    <value>Checking what you already have</value>
+  </data>
+  <data name="LoadingStepXOfY" xml:space="preserve">
+    <value>Step {0} of {1}</value>
+  </data>
+  <data name="LoadingXOfY" xml:space="preserve">
+    <value>{0} of {1}</value>
   </data>
 </root>

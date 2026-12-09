@@ -83,7 +83,8 @@ namespace Artisan.UI
 #if DEBUG
             yield return (OpenWindow.Debug, FontAwesomeIcon.Bug, CommonStrings.DEBUG);
 #else
-            if (GenericHelpers.IsKeyPressed(Keys.LControlKey) && GenericHelpers.IsKeyPressed(Keys.LShiftKey))
+            // Fully qualified: a using for it would look unused in Debug builds and get tidied away
+            if (GenericHelpers.IsKeyPressed(ECommons.WindowsFormsReflector.Keys.LControlKey) && GenericHelpers.IsKeyPressed(ECommons.WindowsFormsReflector.Keys.LShiftKey))
                 yield return (OpenWindow.Debug, FontAwesomeIcon.Bug, CommonStrings.DEBUG);
 #endif
         }
@@ -243,26 +244,64 @@ namespace Artisan.UI
             }
         }
 
+        /// <summary>
+        ///     The banner across the top of the main window while Dalamud is on staging: an amber card with a
+        ///     warning icon, so it can't be mistaken for anything else or missed.
+        /// </summary>
+        private static void DrawStagingWarning(string branch)
+        {
+            var stripe = Theme.Px(4f);
+
+            using (Widgets.Card("stagingWarning", Theme.Space.Md, Theme.Warning with { W = 0.08f }, Theme.Warning with { W = 0.45f }, raised: false))
+            {
+                // A solid amber stripe down the left edge, over the card's tint, rounded to match its corners
+                var cardMin = ImGui.GetWindowPos();
+                ImGui.GetWindowDrawList().AddRectFilled(cardMin, cardMin + new Vector2(stripe, ImGui.GetWindowSize().Y),
+                    Theme.U32(Theme.Warning), Theme.Px(Theme.Radius.Md), ImDrawFlags.RoundCornersLeft);
+
+                // Clear of the stripe
+                ImGui.SetCursorPosX(ImGui.GetCursorPosX() + stripe);
+
+                // The icon in a soft amber disc
+                var glyph = FontAwesomeIcon.ExclamationTriangle.ToIconString();
+                Vector2 glyphSize;
+                using (Fonts.LargeIcon.Push())
+                    glyphSize = ImGui.CalcTextSize(glyph);
+                var disc = MathF.Max(glyphSize.X, glyphSize.Y) * 1.7f;
+                var discPos = ImGui.GetCursorScreenPos();
+                var draw = ImGui.GetWindowDrawList();
+                var centre = discPos + new Vector2(disc / 2f);
+                draw.AddCircleFilled(centre, disc / 2f, Theme.U32(Theme.Warning with { W = 0.18f }), 32);
+                using (Fonts.LargeIcon.Push())
+                    draw.AddText(centre - glyphSize / 2f, Theme.U32(Theme.Warning), glyph);
+                ImGui.Dummy(new Vector2(disc));
+
+                // The message beside it, larger than body text, its first line level with the middle of the disc
+                ImGui.SameLine(0, Theme.Px(Theme.Space.Md));
+                using (Fonts.Large.Push())
+                {
+                    ImGui.SetCursorPosY(ImGui.GetCursorPosY() + MathF.Max(0f, (disc - ImGui.GetTextLineHeight()) / 2f));
+                    using (ImRaii.PushColor(ImGuiCol.Text, Theme.Text))
+                    {
+                        ImGui.PushTextWrapPos(0f);
+                        ImGui.TextUnformatted(string.Format(CommonStrings.DalamudTestingBranchWarning, branch));
+                        ImGui.PopTextWrapPos();
+                    }
+                }
+            }
+
+            ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
+        }
+
         public override void Draw()
         {
             try
             {
                 Theme.TitleBarAccent();
 
-                if (DalamudInfo.IsOnStaging())
-                {
-                    var scale = ImGui.GetIO().FontGlobalScale;
-                    ImGui.GetIO().FontGlobalScale = scale * 1.5f;
-                    using (var f = ImRaii.PushFont(ImGui.GetFont()))
-                    {
-                        ImGuiEx.TextWrapped(CommonStrings.ListenBuddyYoureOnDalamudStagingTheres);
-                        ImGui.Separator();
+                if (DalamudInfo.TestingBranch is { } branch)
+                    DrawStagingWarning(branch);
 
-                        ImGui.Spacing();
-                        ImGui.GetIO().FontGlobalScale = scale;
-                    }
-
-                }
                 var region = ImGui.GetContentRegionAvail();
                 var itemSpacing = ImGui.GetStyle().ItemSpacing;
 
@@ -577,17 +616,6 @@ namespace Artisan.UI
 
             SettingsSearch.Begin();
 
-            // The one thing worth knowing before changing anything, as an info note
-            if (!SettingsSearch.Active)
-            using (Widgets.Card("settingsNote", Theme.Space.Sm, Theme.Info with { W = 0.08f }, Theme.Info with { W = 0.35f }, raised: false))
-            {
-                using (ImRaii.PushColor(ImGuiCol.Text, Theme.Info))
-                using (ImRaii.PushFont(UiBuilder.IconFont))
-                    ImGui.TextUnformatted(FontAwesomeIcon.InfoCircle.ToIconString());
-                ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
-                ImGui.TextWrapped(SettingsStrings.InOrderToUseArtisansManualRecommendation);
-            }
-
             // Nested groups are indented twice; a smaller step keeps them from eating the width
             using var indentStep = ImRaii.PushStyle(ImGuiStyleVar.IndentSpacing, Theme.Px(12f));
             bool autoEnabled = P.Config.AutoMode;
@@ -708,6 +736,10 @@ namespace Artisan.UI
                 ImGui.Unindent();
                 Widgets.GroupLabel(SettingsStrings.Misc);
                 ImGui.Indent();
+
+                // Lists and Repeat Crafting both quick synth, so it lives here rather than with either
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ProgressOnlyToUnlockQuickSynth, ref P.Config.ProgressOnlyToUnlockQuickSynth);
+                ImGuiComponents.HelpMarker(string.Format(SettingsStrings.ProgressOnlyToUnlockQuickSynthHelp, CommonStrings.Endurance, EnduranceStrings.UseQuickSynthesisWherePossible));
 
                 ImGui.PushItemWidth(250);
                 var currentLanguage = Localization.SupportedLanguages.FirstOrDefault(x => x.Code == P.Config.Language).Name ?? SettingsStrings.LanguageAutomatic;
@@ -920,6 +952,16 @@ namespace Artisan.UI
 
                 if (!P.Config.DisableHighlightedAction)
                 {
+                    // What the highlights need to work, beside the setting that turns them off
+                    using (Widgets.Card("highlightNote", Theme.Space.Sm, Theme.Info with { W = 0.08f }, Theme.Info with { W = 0.35f }, raised: false))
+                    {
+                        using (ImRaii.PushColor(ImGuiCol.Text, Theme.Info))
+                        using (ImRaii.PushFont(UiBuilder.IconFont))
+                            ImGui.TextUnformatted(FontAwesomeIcon.InfoCircle.ToIconString());
+                        ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+                        ImGui.TextWrapped(SettingsStrings.InOrderToUseArtisansManualRecommendation);
+                    }
+
                     // Shown as a percentage: 100% is the standard animation, 0% a still frame
                     var intensity = P.Config.HighlightIntensity * 100f;
                     ImGui.SetNextItemWidth(Theme.Px(200f));
@@ -997,6 +1039,9 @@ namespace Artisan.UI
                 }
                 ImGuiComponents.HelpMarker(SettingsStrings.UISpacingHelp);
 
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ShowPatchNotesAfterUpdate, ref P.Config.ShowPatchNotesOnUpdate);
+                ImGuiComponents.HelpMarker(string.Format(SettingsStrings.ShowPatchNotesAfterUpdateHelp, PatchNotesWindow.ButtonLabel));
+
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DockMiniMenuPositionToCraftingLog, ref P.Config.LockMiniMenuR);
 
                 ImGui.Indent();
@@ -1025,6 +1070,9 @@ namespace Artisan.UI
 
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ExpandedCraftingLogSearchBar, ref P.Config.ReplaceSearch);
                 ImGuiComponents.HelpMarker(SettingsStrings.ExpandsTheSearchBarInTheCrafting);
+
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.HighlightMissingCrystals, ref P.Config.HighlightMissingCrystals);
+                ImGuiComponents.HelpMarker(SettingsStrings.HighlightMissingCrystalsHelp);
 
                 //changed |= Widgets.ToggleSwitchLabeled("Use Native Craft-X Buttons in Recipe Log", ref P.Config.UseNativeButtons);
                 //ImGuiComponents.HelpMarker("This will change the Craft-X button interface to one using native game assets.");

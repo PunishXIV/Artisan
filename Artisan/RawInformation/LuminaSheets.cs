@@ -23,6 +23,8 @@ namespace Artisan.RawInformation
         public static ILookup<uint, GatheringPointBase>? GatheringPointBasesByGatheringItem;
         public static Dictionary<uint, GatheringPoint>? GatheringPointByBase;
         public static HashSet<uint>? FishingSpotItemIds;
+        /// <summary>The zone of the first fishing spot found for each fish; fish only caught where there's no zone (ocean fishing) are left out.</summary>
+        public static Dictionary<uint, TerritoryType>? FishingZoneByItem;
         public static HashSet<uint>? RetainerVentureItemIds;
         public static Dictionary<uint, GatheringItem>? GatheringItemSheet;
         public static Dictionary<uint, SpearfishingItem>? SpearfishingItemSheet;
@@ -172,6 +174,31 @@ namespace Artisan.RawInformation
             FishingSpotItemIds = LuminaSheets.Sheet<FishingSpot>()
                 .SelectMany(x => x.Item.Select(y => y.RowId))
                 .ToHashSet();
+
+            FishingZoneByItem = new();
+            foreach (var spot in LuminaSheets.Sheet<FishingSpot>())
+            {
+                if (!spot.TerritoryType.IsValid || spot.TerritoryType.Value.PlaceName.RowId == 0)
+                    continue;
+                foreach (var fish in spot.Item)
+                    if (fish.RowId > 0)
+                        FishingZoneByItem.TryAdd(fish.RowId, spot.TerritoryType.Value);
+            }
+
+            // Spearfishing has its own sheet of fish. Its spots are notebook entries, each with a zone and a
+            // gathering point whose items are rows of that sheet
+            var spearfish = LuminaSheets.Sheet<SpearfishingItem>();
+            foreach (var spear in spearfish)
+                if (spear.Item.RowId != 0)
+                    FishingSpotItemIds.Add(spear.Item.RowId);
+            foreach (var spot in LuminaSheets.Sheet<SpearfishingNotebook>())
+            {
+                if (!spot.TerritoryType.IsValid || spot.TerritoryType.Value.PlaceName.RowId == 0 || !spot.GatheringPointBase.IsValid)
+                    continue;
+                foreach (var entry in spot.GatheringPointBase.Value.Item)
+                    if (entry.RowId != 0 && spearfish.TryGetRow(entry.RowId, out var spear) && spear.Item.RowId != 0)
+                        FishingZoneByItem.TryAdd(spear.Item.RowId, spot.TerritoryType.Value);
+            }
 
             RetainerVentureItemIds = LuminaSheets.Sheet<RetainerTaskNormal>()
                 .Where(x => x.GatheringLog.RowId == 0 && x.FishingLog.RowId == 0)

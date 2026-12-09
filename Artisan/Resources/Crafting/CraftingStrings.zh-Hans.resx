@@ -303,4 +303,7 @@
   <data name="TimeLeft" xml:space="preserve">
     <value>剩余时间</value>
   </data>
+  <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
+    <value>将使用仅进展求解器制作一次{0}，其余进行简易制作。</value>
+  </data>
 </root>

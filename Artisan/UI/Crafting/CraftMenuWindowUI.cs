@@ -125,7 +125,7 @@ namespace Artisan.UI
                 // Endurance is started with the native Craft button in the crafting log; from here it can only be stopped
                 if (enable && Widgets.ToggleSwitchLabeled(CraftingStrings.EnduranceModeToggle, ref enable) && !enable)
                 {
-                    Endurance.ToggleEndurance(false);
+                    Endurance.StopByPlayer();
                 }
 
                 if (!CraftingListFunctions.HasItemsForRecipe(Endurance.RecipeID) && !Endurance.Enable)

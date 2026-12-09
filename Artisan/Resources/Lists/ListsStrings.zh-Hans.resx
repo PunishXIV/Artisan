@@ -290,12 +290,6 @@
   <data name="ItemName" xml:space="preserve">
     <value>物品名称</value>
   </data>
-  <data name="ItemVendorLookup" xml:space="preserve">
-    <value>查询出售商人</value>
-  </data>
-  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
-    <value>查询出售商人（请安装 Item Vendor Location）</value>
-  </data>
   <data name="LeftClickAListToOpenThe" xml:space="preserve">
     <value>左键点击清单打开编辑器。右键点击清单可选中而不打开编辑器。</value>
   </data>
@@ -316,12 +310,6 @@
   </data>
   <data name="Method" xml:space="preserve">
     <value>方式</value>
-  </data>
-  <data name="MonsterLootLookup" xml:space="preserve">
-    <value>查询怪物掉落</value>
-  </data>
-  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
-    <value>查询怪物掉落（请安装 Monster Loot Hunter）</value>
   </data>
   <data name="NameCopiedToClipboard" xml:space="preserve">
     <value>名称已复制到剪贴板</value>
@@ -847,5 +835,134 @@
   </data>
   <data name="LessRequiredSubcraft" xml:space="preserve">
     <value>└ {0} 需要使用 {1},你持有 {2} 个 {0},因此 {4} 的所需数量减少 {3}。</value>
+  </data>
+  <data name="SortByLocation" xml:space="preserve">
+    <value>按地点排序</value>
+  </data>
+  <data name="SortByLocationHelp" xml:space="preserve">
+    <value>按采集区域对采集材料分组，方便在一个区域收集完毕后再前往下一处。</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>地点未知</value>
+  </data>
+  <data name="SortFishByLocationHelp" xml:space="preserve">
+    <value>按钓鱼区域对鱼类分组，方便在一个区域钓完后再前往下一处。</value>
+  </data>
+  <data name="WhereToBuy" xml:space="preserve">
+    <value>购买地点</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>在地图上显示</value>
+  </data>
+  <data name="OpenInItemVendorLocation" xml:space="preserve">
+    <value>在 Item Vendor Location 中打开</value>
+  </data>
+  <data name="TeleportToX" xml:space="preserve">
+    <value>传送到{0}</value>
+  </data>
+  <data name="AetheryteNotAttunedX" xml:space="preserve">
+    <value>尚未与{0}共鸣</value>
+  </data>
+  <data name="NoAetheryteToTeleportTo" xml:space="preserve">
+    <value>没有可传送的以太之光</value>
+  </data>
+  <data name="DroppedBy" xml:space="preserve">
+    <value>掉落来源</value>
+  </data>
+  <data name="LoadingMonsterLocations" xml:space="preserve">
+    <value>正在加载怪物位置…</value>
+  </data>
+  <data name="OpenInMonsterLootHunter" xml:space="preserve">
+    <value>在 Monster Loot Hunter 中打开</value>
+  </data>
+  <data name="LevelX" xml:space="preserve">
+    <value>{0}级</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>危命任务</value>
+  </data>
+  <data name="FateOnlyHelp" xml:space="preserve">
+    <value>仅在危命任务期间出现。</value>
+  </data>
+  <data name="SourceDesynthesis" xml:space="preserve">
+    <value>分解</value>
+  </data>
+  <data name="DesynthesisedFrom" xml:space="preserve">
+    <value>分解获得</value>
+  </data>
+  <data name="ItemLevelX" xml:space="preserve">
+    <value>品级{0}</value>
+  </data>
+  <data name="SourceGardening" xml:space="preserve">
+    <value>园艺</value>
+  </data>
+  <data name="SourceOther" xml:space="preserve">
+    <value>其他来源</value>
+  </data>
+  <data name="SourceSpecialContent" xml:space="preserve">
+    <value>特殊内容</value>
+  </data>
+  <data name="HowToGet" xml:space="preserve">
+    <value>获取方式</value>
+  </data>
+  <data name="GrownFrom" xml:space="preserve">
+    <value>栽培获得</value>
+  </data>
+  <data name="Quests" xml:space="preserve">
+    <value>任务</value>
+  </data>
+  <data name="Duties" xml:space="preserve">
+    <value>副本</value>
+  </data>
+  <data name="AirshipVoyages" xml:space="preserve">
+    <value>飞空艇探索</value>
+  </data>
+  <data name="SubmersibleVoyages" xml:space="preserve">
+    <value>潜水艇探索</value>
+  </data>
+  <data name="FoundIn" xml:space="preserve">
+    <value>开启获得</value>
+  </data>
+  <data name="AetherialReduction" xml:space="preserve">
+    <value>精选</value>
+  </data>
+  <data name="RetainerVentures" xml:space="preserve">
+    <value>雇员探险</value>
+  </data>
+  <data name="Fates" xml:space="preserve">
+    <value>危命任务</value>
+  </data>
+  <data name="DiademInspection" xml:space="preserve">
+    <value>云冠群岛检验</value>
+  </data>
+  <data name="RankX" xml:space="preserve">
+    <value>等级 {0}</value>
+  </data>
+  <data name="Crossbreeding" xml:space="preserve">
+    <value>杂交</value>
+  </data>
+  <data name="NextToX" xml:space="preserve">
+    <value>种在{0}旁边</value>
+  </data>
+  <data name="DesynthSourcesUnknown" xml:space="preserve">
+    <value>可通过分解获得，但目前还不知道分解哪些物品会得到它。</value>
+  </data>
+  <data name="LoadingStepMaterials" xml:space="preserve">
+    <value>正在计算清单所需材料</value>
+  </data>
+  <data name="LoadingStepSources" xml:space="preserve">
+    <value>正在加载获取途径</value>
+  </data>
+  <data name="LoadingStepIngredients" xml:space="preserve">
+    <value>正在读取材料</value>
+  </data>
+  <data name="LoadingStepHoldings" xml:space="preserve">
+    <value>正在检查已持有数量</value>
+  </data>
+  <data name="LoadingStepXOfY" xml:space="preserve">
+    <value>第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="LoadingXOfY" xml:space="preserve">
+    <value>{0}/{1}</value>
   </data>
 </root>

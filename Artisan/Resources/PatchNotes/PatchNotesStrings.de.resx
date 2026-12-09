@@ -175,4 +175,31 @@
   <data name="V500IpcEnglishNames" xml:space="preserve">
     <value>IPC-Aufrufe, die einen Solver-Namen erwarten, akzeptieren weiterhin die englischen Namen, egal in welcher Sprache Artisan angezeigt wird.</value>
   </data>
+  <data name="V502PatchNotesSetting" xml:space="preserve">
+    <value>Soll dieses Fenster nach Updates nicht mehr erscheinen? Deaktiviere {0} &gt; {1} &gt; „{2}“. Über den Knopf „{3}“ unten in der Seitenleiste kannst du es trotzdem jederzeit öffnen.</value>
+  </data>
+  <data name="V502IngredientsByLocation" xml:space="preserve">
+    <value>Gesammelte Zutaten und Fische lassen sich jetzt nach ihrem Fundort gruppieren. Aktiviere „{0}“ im Abschnitt „{1}“ oder „{2}“ des Tabs „{3}“ einer Liste.</value>
+  </data>
+  <data name="V502WhereToBuy" xml:space="preserve">
+    <value>Artisan findet Händler jetzt selbst. Wähle „{0}“ im Menü einer Zutat, um zu sehen, wer sie verkauft, wo und zu welchem Preis, und setze eine Markierung auf der Karte oder teleportiere dich zum nächsten Ätheryten. Item Vendor Location wird nicht mehr benötigt, wird aber weiterhin angeboten, wenn du es installiert hast.</value>
+  </data>
+  <data name="V502DroppedBy" xml:space="preserve">
+    <value>Monsterbeute funktioniert genauso: Wähle „{0}“ im Menü einer Zutat, um zu sehen, welche Monster sie fallen lassen, ihre Stufe und wo sie erscheinen, mit denselben Karten- und Teleport-Knöpfen. Monster Loot Hunter wird nicht mehr benötigt, wird aber weiterhin angeboten, wenn du es installiert hast.</value>
+  </data>
+  <data name="V502Desynthesis" xml:space="preserve">
+    <value>Zutaten, die man durch Verwertung erhalten kann, zeigen das jetzt an und landen in einem eigenen Abschnitt „{1}“, wenn das der beste Weg ist. Wähle „{0}“ im Menü einer Zutat, um zu sehen, was du verwerten kannst, welche Klasse es verwertet und wie viele du schon hast.</value>
+  </data>
+  <data name="V502MoreSources" xml:space="preserve">
+    <value>Viele weitere Zutaten zeigen jetzt, woher sie stammen: Gärtnerei, Aufträge, Inhalte, Luftschiff- und Tauchboot-Erkundungen, Truhen und Schatzkarten, Raffinieren, Unternehmungen und FATEs. Gezüchtete landen im Abschnitt „{0}“, der Rest in „{1}“, und Materialien aus dem Diadem in „{2}“. Wähle „{3}“ im Menü einer Zutat für die Details, darunter wie viele Samen, Truhen und Ähnliches du schon hast, sowie Karten- und Teleport-Knöpfe für Auftraggeber und FATEs.</value>
+  </data>
+  <data name="V502MoreVendors" xml:space="preserve">
+    <value>„{0}“ umfasst jetzt auch die Schein-Tauschhändler mit Reitern und die Sammlerstück-Tauschhändler, die Gegenstände geben, etwa Komponenten für Prachtwerkzeuge. Speerfische zählen jetzt ebenfalls als „{1}“.</value>
+  </data>
+  <data name="V502ProgressOnlyUnlock" xml:space="preserve">
+    <value>Aktiviere {0} &gt; {1} &gt; „{2}“, und alles, was per Schnellsynthese hergestellt werden soll, aber noch nie hergestellt wurde, wird einmal mit dem Nur-Fortschritt-Solver hergestellt. Der Rest wird dann per Schnellsynthese hergestellt. Das funktioniert in Herstellungslisten und in {3}.</value>
+  </data>
+  <data name="V502CrystalHighlight" xml:space="preserve">
+    <value>Kristalle, von denen du für das ausgewählte Rezept nicht genug hast, werden im Handwerker-Notizbuch jetzt umrahmt, damit fehlende Kristalle nicht übersehen werden. Abschalten lässt sich das unter {0} &gt; {1} &gt; „{2}“.</value>
+  </data>
 </root>

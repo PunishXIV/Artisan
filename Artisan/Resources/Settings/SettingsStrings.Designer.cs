@@ -484,6 +484,24 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Highlight crystals you don&apos;t have enough of.
+        /// </summary>
+        internal static string HighlightMissingCrystals {
+            get {
+                return ResourceManager.GetString("HighlightMissingCrystals", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Puts a box around a crystal in the crafting log when you don&apos;t have enough of it for the selected recipe..
+        /// </summary>
+        internal static string HighlightMissingCrystalsHelp {
+            get {
+                return ResourceManager.GetString("HighlightMissingCrystalsHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to If disabled, each craft will start with [s!MuscleMemory]..
         /// </summary>
         internal static string IfDisabledEachCraftWillStartWith {
@@ -781,6 +799,24 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Use Progress Only to unlock quick synthesis.
+        /// </summary>
+        internal static string ProgressOnlyToUnlockQuickSynth {
+            get {
+                return ResourceManager.GetString("ProgressOnlyToUnlockQuickSynth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to When something set to quick synth (in a crafting list, or in {0} with &quot;{1}&quot; on) has never been crafted, the first craft is made with the Progress Only Solver instead of the solver chosen for it, and the rest are quick synthesised..
+        /// </summary>
+        internal static string ProgressOnlyToUnlockQuickSynthHelp {
+            get {
+                return ResourceManager.GetString("ProgressOnlyToUnlockQuickSynthHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reducing this can help save CP..
         /// </summary>
         internal static string ReducingThisCanHelpSaveCP {
@@ -931,6 +967,24 @@ namespace Artisan.Resources.Settings {
         internal static string ShowOtherCategoriesCompletionInCraftingLog {
             get {
                 return ResourceManager.GetString("ShowOtherCategoriesCompletionInCraftingLog", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Show patch notes after an update.
+        /// </summary>
+        internal static string ShowPatchNotesAfterUpdate {
+            get {
+                return ResourceManager.GetString("ShowPatchNotesAfterUpdate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens the &quot;{0}&quot; window the first time Artisan loads after an update that has new notes. You can always open it yourself from the button at the bottom of the sidebar..
+        /// </summary>
+        internal static string ShowPatchNotesAfterUpdateHelp {
+            get {
+                return ResourceManager.GetString("ShowPatchNotesAfterUpdateHelp", resourceCulture);
             }
         }
         

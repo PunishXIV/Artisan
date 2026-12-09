@@ -55,13 +55,14 @@ namespace Artisan.CraftingLists
         }
 
         /// <summary>The recipes the list would skip right now for already holding enough of what they make.</summary>
-        public static HashSet<uint> SkippedRecipes(NewCraftingList list)
+        /// <param name="materials">The list's materials, when the caller already has them.</param>
+        public static HashSet<uint> SkippedRecipes(NewCraftingList list, Dictionary<uint, int>? materials = null)
         {
             var skipped = new HashSet<uint>();
             if (!list.SkipIfEnough)
                 return skipped;
 
-            var materials = list.ListMaterials();
+            materials ??= list.ListMaterials();
             foreach (var entry in list.Recipes)
             {
                 if (entry.Quantity <= 0 || entry.ListItemOptions is { Skipping: true })
@@ -76,6 +77,26 @@ namespace Artisan.CraftingLists
             }
 
             return skipped;
+        }
+
+        /// <summary>
+        ///     How many of each item the list's own (unskipped) recipes produce, in one pass. For looking up
+        ///     many items at once, where <see cref="AmountMadeByList"/> would walk the whole list for each.
+        /// </summary>
+        public static Dictionary<uint, int> MadeByList(NewCraftingList list)
+        {
+            var made = new Dictionary<uint, int>();
+            foreach (var entry in list.Recipes)
+            {
+                if (entry.Quantity <= 0 || entry.ListItemOptions is { Skipping: true })
+                    continue;
+                if (LuminaSheets.RecipeSheet!.TryGetValue(entry.ID, out var recipe))
+                {
+                    var result = recipe.ItemResult.RowId;
+                    made[result] = made.GetValueOrDefault(result) + entry.Quantity * recipe.AmountResult;
+                }
+            }
+            return made;
         }
 
         /// <summary>How many of an item the list's own (unskipped) recipes produce.</summary>
@@ -116,13 +137,23 @@ namespace Artisan.CraftingLists
         }
 
         /// <param name="afterRestock">Count what a restock from retainers would bring into the inventory as already there.</param>
-        public static Result Examine(NewCraftingList list, bool afterRestock = false)
+        /// <param name="materials">The list's materials, when the caller already has them.</param>
+        public static Result Examine(NewCraftingList list, bool afterRestock = false, Dictionary<uint, int>? materials = null)
         {
-            var materials = list.ListMaterials();
+            materials ??= list.ListMaterials();
             var onHand = new Dictionary<uint, int>();
             // What was actually held before anything happened, to measure inventory space against
             var held0 = new Dictionary<uint, int>();
-            int ExtraSlots() => onHand.Sum(x => SlotsFor(x.Key, x.Value) - SlotsFor(x.Key, held0[x.Key]));
+            // The extra slots in use compared with the start, kept up to date as amounts change rather than
+            // added up again after every recipe (which, on a list of thousands, is millions of lookups)
+            var extraSlots = 0;
+            int ExtraSlots() => extraSlots;
+            void SetOnHand(uint itemId, int amount)
+            {
+                var before = onHand.TryGetValue(itemId, out var n) ? n : held0.GetValueOrDefault(itemId);
+                extraSlots += SlotsFor(itemId, amount) - SlotsFor(itemId, before);
+                onHand[itemId] = amount;
+            }
 
             // A restock tops each of the list's ingredients up to what the list uses, as far as the retainers can
             int Restocked(uint itemId, int held)
@@ -140,7 +171,8 @@ namespace Artisan.CraftingLists
                     return n;
                 var held = CraftingListUI.NumberOfIngredient(itemId);
                 held0[itemId] = held;
-                return onHand[itemId] = held + Restocked(itemId, held);
+                SetOnHand(itemId, held + Restocked(itemId, held));
+                return onHand[itemId];
             }
 
             // The restock happens before the first craft, so its items are all in the inventory at once
@@ -178,21 +210,23 @@ namespace Artisan.CraftingLists
                     if (have < needed)
                     {
                         var known = shortages.TryGetValue(itemId, out var s) ? s : (0, new List<uint>());
-                        if (!known.Item2.Contains(entry.ID)) known.Item2.Add(entry.ID);
+                        // Each recipe is walked once, so only the last one added can be this one (and a crystal can be short for thousands)
+                        if (known.Item2.Count == 0 || known.Item2[^1] != entry.ID) known.Item2.Add(entry.ID);
                         shortages[itemId] = (known.Item1 + needed - have, known.Item2);
                     }
-                    onHand[itemId] = Math.Max(0, have - needed);
+                    SetOnHand(itemId, Math.Max(0, have - needed));
                 }
 
                 // Assume the craft goes ahead, so one shortage isn't reported again for everything made from it
-                onHand[result] = OnHand(result) + produced;
+                SetOnHand(result, OnHand(result) + produced);
 
                 // Fullest at the end of each recipe: its ingredients are at their lowest but its products are all made
                 peakSlots = Math.Max(peakSlots, ExtraSlots());
             }
 
+            var made = MadeByList(list);
             var gaps = shortages
-                .Select(x => new Gap(LuminaSheets.ItemSheet![x.Key], x.Value.Short, CraftingListHelpers.GetIngredientRecipe(x.Key) is not null && !list.SuppliedItems.Contains(x.Key), AmountMadeByList(list, x.Key), x.Value.UsedBy))
+                .Select(x => new Gap(LuminaSheets.ItemSheet![x.Key], x.Value.Short, CraftingListHelpers.GetIngredientRecipe(x.Key) is not null && !list.SuppliedItems.Contains(x.Key), made.GetValueOrDefault(x.Key), x.Value.UsedBy))
                 .OrderBy(x => x.Item.Name.ToString()).ToList();
 
             return new Result(gaps, peakSlots, Math.Max(0, restockSlots));

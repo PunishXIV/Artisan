@@ -461,4 +461,22 @@
   <data name="UISpacingDense" xml:space="preserve">
     <value>조밀하게</value>
   </data>
+  <data name="ShowPatchNotesAfterUpdate" xml:space="preserve">
+    <value>업데이트 후 패치 노트 표시</value>
+  </data>
+  <data name="ShowPatchNotesAfterUpdateHelp" xml:space="preserve">
+    <value>새 소식이 있는 업데이트 후 Artisan을 처음 불러올 때 '{0}' 창을 엽니다. 사이드바 아래쪽 버튼으로 언제든지 직접 열 수 있습니다.</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynth" xml:space="preserve">
+    <value>간이 제작 해제에 진행도 전용 솔버 사용</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynthHelp" xml:space="preserve">
+    <value>간이 제작으로 설정된 항목(제작 목록, 또는 '{1}'을(를) 켠 {0})을 한 번도 제작하지 않았다면, 첫 제작은 선택한 솔버 대신 진행도 전용 솔버로 하고 나머지는 간이 제작합니다.</value>
+  </data>
+  <data name="HighlightMissingCrystals" xml:space="preserve">
+    <value>부족한 크리스탈 강조 표시</value>
+  </data>
+  <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
+    <value>선택한 레시피에 필요한 크리스탈이 부족하면 제작 수첩에서 해당 크리스탈에 테두리를 표시합니다.</value>
+  </data>
 </root>

@@ -290,12 +290,6 @@
   <data name="ItemName" xml:space="preserve">
     <value>Nom de l'objet</value>
   </data>
-  <data name="ItemVendorLookup" xml:space="preserve">
-    <value>Recherche de marchand pour l'objet</value>
-  </data>
-  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
-    <value>Recherche de marchand pour l'objet (veuillez installer Item Vendor Location)</value>
-  </data>
   <data name="LeftClickAListToOpenThe" xml:space="preserve">
     <value>Clic gauche sur une liste pour ouvrir l'éditeur. Clic droit sur une liste pour la sélectionner sans ouvrir l'éditeur.</value>
   </data>
@@ -316,12 +310,6 @@
   </data>
   <data name="Method" xml:space="preserve">
     <value>Méthode</value>
-  </data>
-  <data name="MonsterLootLookup" xml:space="preserve">
-    <value>Recherche de butin de monstre</value>
-  </data>
-  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
-    <value>Recherche de butin de monstre (veuillez installer Monster Loot Hunter)</value>
   </data>
   <data name="NameCopiedToClipboard" xml:space="preserve">
     <value>Nom copié dans le presse-papiers</value>
@@ -847,5 +835,134 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
   </data>
   <data name="LessRequiredSubcraft" xml:space="preserve">
     <value>└ {0} utilise {1} ; vous avez {2} {0}, donc {3}x {4} de moins sont requis.</value>
+  </data>
+  <data name="SortByLocation" xml:space="preserve">
+    <value>Trier par lieu</value>
+  </data>
+  <data name="SortByLocationHelp" xml:space="preserve">
+    <value>Regroupe les ingrédients récoltés par zone de récolte, pour tout récupérer dans une zone avant de passer à la suivante.</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>Lieu inconnu</value>
+  </data>
+  <data name="SortFishByLocationHelp" xml:space="preserve">
+    <value>Regroupe les poissons par zone de pêche, pour tout attraper dans une zone avant de passer à la suivante.</value>
+  </data>
+  <data name="WhereToBuy" xml:space="preserve">
+    <value>Où acheter</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>Afficher sur la carte</value>
+  </data>
+  <data name="OpenInItemVendorLocation" xml:space="preserve">
+    <value>Ouvrir dans Item Vendor Location</value>
+  </data>
+  <data name="TeleportToX" xml:space="preserve">
+    <value>Téléportation vers {0}</value>
+  </data>
+  <data name="AetheryteNotAttunedX" xml:space="preserve">
+    <value>{0} n'est pas encore débloqué</value>
+  </data>
+  <data name="NoAetheryteToTeleportTo" xml:space="preserve">
+    <value>Aucun éthérite vers lequel se téléporter</value>
+  </data>
+  <data name="DroppedBy" xml:space="preserve">
+    <value>Butin de</value>
+  </data>
+  <data name="LoadingMonsterLocations" xml:space="preserve">
+    <value>Chargement des emplacements des monstres…</value>
+  </data>
+  <data name="OpenInMonsterLootHunter" xml:space="preserve">
+    <value>Ouvrir dans Monster Loot Hunter</value>
+  </data>
+  <data name="LevelX" xml:space="preserve">
+    <value>Nv {0}</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>ALÉA</value>
+  </data>
+  <data name="FateOnlyHelp" xml:space="preserve">
+    <value>N'apparaît que pendant un ALÉA.</value>
+  </data>
+  <data name="SourceDesynthesis" xml:space="preserve">
+    <value>Recyclage</value>
+  </data>
+  <data name="DesynthesisedFrom" xml:space="preserve">
+    <value>Recyclé à partir de</value>
+  </data>
+  <data name="ItemLevelX" xml:space="preserve">
+    <value>Niveau d'objet {0}</value>
+  </data>
+  <data name="SourceGardening" xml:space="preserve">
+    <value>Jardinage</value>
+  </data>
+  <data name="SourceOther" xml:space="preserve">
+    <value>Autres sources</value>
+  </data>
+  <data name="SourceSpecialContent" xml:space="preserve">
+    <value>Contenu spécial</value>
+  </data>
+  <data name="HowToGet" xml:space="preserve">
+    <value>Comment l'obtenir</value>
+  </data>
+  <data name="GrownFrom" xml:space="preserve">
+    <value>Cultivé à partir de</value>
+  </data>
+  <data name="Quests" xml:space="preserve">
+    <value>Quêtes</value>
+  </data>
+  <data name="Duties" xml:space="preserve">
+    <value>Missions</value>
+  </data>
+  <data name="AirshipVoyages" xml:space="preserve">
+    <value>Expéditions en aéronef</value>
+  </data>
+  <data name="SubmersibleVoyages" xml:space="preserve">
+    <value>Expéditions en sous-marin</value>
+  </data>
+  <data name="FoundIn" xml:space="preserve">
+    <value>Contenu dans</value>
+  </data>
+  <data name="AetherialReduction" xml:space="preserve">
+    <value>Éthérolyse</value>
+  </data>
+  <data name="RetainerVentures" xml:space="preserve">
+    <value>Tâches de servant</value>
+  </data>
+  <data name="Fates" xml:space="preserve">
+    <value>ALÉA</value>
+  </data>
+  <data name="DiademInspection" xml:space="preserve">
+    <value>Inspection au Diadème</value>
+  </data>
+  <data name="RankX" xml:space="preserve">
+    <value>Rang {0}</value>
+  </data>
+  <data name="Crossbreeding" xml:space="preserve">
+    <value>Croisement</value>
+  </data>
+  <data name="NextToX" xml:space="preserve">
+    <value>Planté à côté de {0}</value>
+  </data>
+  <data name="DesynthSourcesUnknown" xml:space="preserve">
+    <value>Cet objet s'obtient par recyclage, mais on ne sait pas encore quels objets le donnent.</value>
+  </data>
+  <data name="LoadingStepMaterials" xml:space="preserve">
+    <value>Calcul des besoins de la liste</value>
+  </data>
+  <data name="LoadingStepSources" xml:space="preserve">
+    <value>Chargement des provenances</value>
+  </data>
+  <data name="LoadingStepIngredients" xml:space="preserve">
+    <value>Lecture des ingrédients</value>
+  </data>
+  <data name="LoadingStepHoldings" xml:space="preserve">
+    <value>Vérification de ce que vous possédez</value>
+  </data>
+  <data name="LoadingStepXOfY" xml:space="preserve">
+    <value>Étape {0} sur {1}</value>
+  </data>
+  <data name="LoadingXOfY" xml:space="preserve">
+    <value>{0} sur {1}</value>
   </data>
 </root>

@@ -290,12 +290,6 @@
   <data name="ItemName" xml:space="preserve">
     <value>아이템 이름</value>
   </data>
-  <data name="ItemVendorLookup" xml:space="preserve">
-    <value>판매 상인 찾기</value>
-  </data>
-  <data name="ItemVendorLookupPleaseInstallItemVendor" xml:space="preserve">
-    <value>판매 상인 찾기 (Item Vendor Location을 설치해 주세요)</value>
-  </data>
   <data name="LeftClickAListToOpenThe" xml:space="preserve">
     <value>목록을 왼쪽 클릭하면 편집기가 열립니다. 오른쪽 클릭하면 편집기를 열지 않고 선택합니다.</value>
   </data>
@@ -316,12 +310,6 @@
   </data>
   <data name="Method" xml:space="preserve">
     <value>방법</value>
-  </data>
-  <data name="MonsterLootLookup" xml:space="preserve">
-    <value>몬스터 전리품 찾기</value>
-  </data>
-  <data name="MonsterLootLookupPleaseInstallMonsterLoot" xml:space="preserve">
-    <value>몬스터 전리품 찾기 (Monster Loot Hunter를 설치해 주세요)</value>
   </data>
   <data name="NameCopiedToClipboard" xml:space="preserve">
     <value>이름을 클립보드에 복사했습니다</value>
@@ -847,5 +835,134 @@
   </data>
   <data name="LessRequiredSubcraft" xml:space="preserve">
     <value>└ {0}에 {1}이(가) 사용됩니다. {0}을(를) {2}개 보유하고 있어 {4}이(가) {3}개 덜 필요합니다.</value>
+  </data>
+  <data name="SortByLocation" xml:space="preserve">
+    <value>위치별 정렬</value>
+  </data>
+  <data name="SortByLocationHelp" xml:space="preserve">
+    <value>채집 재료를 채집 지역별로 묶어 보여 줍니다. 한 지역에서 모두 모은 뒤 다음 지역으로 이동할 수 있습니다.</value>
+  </data>
+  <data name="LocationUnknown" xml:space="preserve">
+    <value>위치 알 수 없음</value>
+  </data>
+  <data name="SortFishByLocationHelp" xml:space="preserve">
+    <value>물고기를 잡을 수 있는 지역별로 묶어 보여 줍니다. 한 지역에서 모두 잡은 뒤 다음 지역으로 이동할 수 있습니다.</value>
+  </data>
+  <data name="WhereToBuy" xml:space="preserve">
+    <value>구매처</value>
+  </data>
+  <data name="ShowOnMap" xml:space="preserve">
+    <value>지도에 표시</value>
+  </data>
+  <data name="OpenInItemVendorLocation" xml:space="preserve">
+    <value>Item Vendor Location에서 열기</value>
+  </data>
+  <data name="TeleportToX" xml:space="preserve">
+    <value>{0}(으)로 텔레포</value>
+  </data>
+  <data name="AetheryteNotAttunedX" xml:space="preserve">
+    <value>아직 {0}와(과) 교감하지 않았습니다</value>
+  </data>
+  <data name="NoAetheryteToTeleportTo" xml:space="preserve">
+    <value>텔레포할 에테라이트가 없습니다</value>
+  </data>
+  <data name="DroppedBy" xml:space="preserve">
+    <value>드롭하는 몬스터</value>
+  </data>
+  <data name="LoadingMonsterLocations" xml:space="preserve">
+    <value>몬스터 위치를 불러오는 중…</value>
+  </data>
+  <data name="OpenInMonsterLootHunter" xml:space="preserve">
+    <value>Monster Loot Hunter에서 열기</value>
+  </data>
+  <data name="LevelX" xml:space="preserve">
+    <value>Lv. {0}</value>
+  </data>
+  <data name="Fate" xml:space="preserve">
+    <value>돌발 임무</value>
+  </data>
+  <data name="FateOnlyHelp" xml:space="preserve">
+    <value>돌발 임무 중에만 나타납니다.</value>
+  </data>
+  <data name="SourceDesynthesis" xml:space="preserve">
+    <value>분해</value>
+  </data>
+  <data name="DesynthesisedFrom" xml:space="preserve">
+    <value>분해해서 얻기</value>
+  </data>
+  <data name="ItemLevelX" xml:space="preserve">
+    <value>아이템 레벨 {0}</value>
+  </data>
+  <data name="SourceGardening" xml:space="preserve">
+    <value>원예</value>
+  </data>
+  <data name="SourceOther" xml:space="preserve">
+    <value>기타 획득처</value>
+  </data>
+  <data name="SourceSpecialContent" xml:space="preserve">
+    <value>특수 콘텐츠</value>
+  </data>
+  <data name="HowToGet" xml:space="preserve">
+    <value>획득 방법</value>
+  </data>
+  <data name="GrownFrom" xml:space="preserve">
+    <value>재배해서 얻기</value>
+  </data>
+  <data name="Quests" xml:space="preserve">
+    <value>퀘스트</value>
+  </data>
+  <data name="Duties" xml:space="preserve">
+    <value>임무</value>
+  </data>
+  <data name="AirshipVoyages" xml:space="preserve">
+    <value>비공정 탐사</value>
+  </data>
+  <data name="SubmersibleVoyages" xml:space="preserve">
+    <value>잠수함 탐사</value>
+  </data>
+  <data name="FoundIn" xml:space="preserve">
+    <value>열어서 얻기</value>
+  </data>
+  <data name="AetherialReduction" xml:space="preserve">
+    <value>정제</value>
+  </data>
+  <data name="RetainerVentures" xml:space="preserve">
+    <value>집사 임무</value>
+  </data>
+  <data name="Fates" xml:space="preserve">
+    <value>돌발 임무</value>
+  </data>
+  <data name="DiademInspection" xml:space="preserve">
+    <value>디아뎀 제도 검수</value>
+  </data>
+  <data name="RankX" xml:space="preserve">
+    <value>랭크 {0}</value>
+  </data>
+  <data name="Crossbreeding" xml:space="preserve">
+    <value>교배</value>
+  </data>
+  <data name="NextToX" xml:space="preserve">
+    <value>{0} 옆에 심기</value>
+  </data>
+  <data name="DesynthSourcesUnknown" xml:space="preserve">
+    <value>분해로 얻을 수 있지만, 어떤 아이템에서 나오는지는 아직 알려지지 않았습니다.</value>
+  </data>
+  <data name="LoadingStepMaterials" xml:space="preserve">
+    <value>목록에 필요한 것을 계산하는 중</value>
+  </data>
+  <data name="LoadingStepSources" xml:space="preserve">
+    <value>획득처를 불러오는 중</value>
+  </data>
+  <data name="LoadingStepIngredients" xml:space="preserve">
+    <value>재료를 읽는 중</value>
+  </data>
+  <data name="LoadingStepHoldings" xml:space="preserve">
+    <value>보유 수량을 확인하는 중</value>
+  </data>
+  <data name="LoadingStepXOfY" xml:space="preserve">
+    <value>{1}단계 중 {0}단계</value>
+  </data>
+  <data name="LoadingXOfY" xml:space="preserve">
+    <value>{0}/{1}</value>
   </data>
 </root>

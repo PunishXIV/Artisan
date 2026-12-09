@@ -3,6 +3,7 @@ using Artisan.CraftingLogic.Solvers;
 using Artisan.GameInterop.CSExt;
 using ECommons;
 using ECommons.Automation;
+using ECommons.Automation.UIInput;
 using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.UI;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -86,27 +87,36 @@ public static unsafe class Operations
         }
     }
 
-    public unsafe static void CloseQuickSynthWindow()
+    /// <summary>The quick synthesis window's Quit button (its node id, as the window sets it up).</summary>
+    private const uint QuickSynthQuitButton = 22;
+
+    /// <summary>
+    ///     Quits the quick synthesis under way by clicking the window's Quit button, so the game handles it as
+    ///     if the player had: it disables the button once clicked, sends the quit and says so in the log. Does
+    ///     nothing if the window isn't up, or the button is already disabled (it's been clicked).
+    /// </summary>
+    /// <returns>Whether Quit was clicked.</returns>
+    public unsafe static bool CloseQuickSynthWindow()
     {
         try
         {
-            if (Crafting.CanCancelQS)
-            {
-                var quickSynthPTR = Svc.GameGui.GetAddonByName("SynthesisSimple", 1);
-                if (quickSynthPTR == nint.Zero)
-                    return;
+            if (!Crafting.CanCancelQS)
+                return false;
+            if (!TryGetAddonByName<AtkUnitBase>("SynthesisSimple", out var addon) || !IsAddonReady(addon))
+                return false;
 
-                var quickSynthWindow = (AtkUnitBase*)quickSynthPTR.Address;
-                if (quickSynthWindow == null)
-                    return;
+            var quit = addon->GetComponentButtonById(QuickSynthQuitButton);
+            if (quit == null || !quit->IsEnabled)
+                return false;
 
-                Callback.Fire(quickSynthWindow, true, -1);
-                Crafting.CanCancelQS = false;
-            }
+            quit->ClickAddonButton(addon);
+            Crafting.CanCancelQS = false;
+            return true;
         }
         catch (Exception e)
         {
             e.Log();
+            return false;
         }
     }
 

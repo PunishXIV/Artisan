@@ -461,4 +461,22 @@
   <data name="UISpacingDense" xml:space="preserve">
     <value>Dense</value>
   </data>
+  <data name="ShowPatchNotesAfterUpdate" xml:space="preserve">
+    <value>Show patch notes after an update</value>
+  </data>
+  <data name="ShowPatchNotesAfterUpdateHelp" xml:space="preserve">
+    <value>Opens the "{0}" window the first time Artisan loads after an update that has new notes. You can always open it yourself from the button at the bottom of the sidebar.</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynth" xml:space="preserve">
+    <value>Use Progress Only to unlock quick synthesis</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynthHelp" xml:space="preserve">
+    <value>When something set to quick synth (in a crafting list, or in {0} with "{1}" on) has never been crafted, the first craft is made with the Progress Only Solver instead of the solver chosen for it, and the rest are quick synthesised.</value>
+  </data>
+  <data name="HighlightMissingCrystals" xml:space="preserve">
+    <value>Highlight crystals you don't have enough of</value>
+  </data>
+  <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
+    <value>Puts a box around a crystal in the crafting log when you don't have enough of it for the selected recipe.</value>
+  </data>
 </root>

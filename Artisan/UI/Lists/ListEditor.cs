@@ -66,7 +66,11 @@ internal class ListEditor : Window, IDisposable
 
     NewCraftingList? copyList;
 
+    /// <summary>The helper for the table being built (or last built). Each build gets a new one, so a cancelled build can't move the progress shown for its replacement.</summary>
     IngredientHelpers IngredientHelper = new();
+
+    /// <summary>When the current build started, to key the progress bar's easing so a new build starts from empty.</summary>
+    private long buildStartedAt;
 
     private bool hqSim = false;
 
@@ -92,10 +96,10 @@ internal class ListEditor : Window, IDisposable
         if (P.Config.DefaultHQCrafts) HQSubcraftsOnly = true;
     }
 
-    public void GenerateTable(CancellationTokenSource source)
+    public void GenerateTable(CancellationTokenSource source, IngredientHelpers helper)
     {
         Table?.Dispose();
-        var list = IngredientHelper.GenerateList(SelectedList, source.Token);
+        var list = helper.GenerateList(SelectedList, source.Token);
         if (list is null || source.IsCancellationRequested)
         {
             Svc.Log.Debug($"Table list empty, aborting.");
@@ -115,11 +119,13 @@ internal class ListEditor : Window, IDisposable
     {
         token = source.Token;
         Table = null;
+        var helper = IngredientHelper = new IngredientHelpers();
+        buildStartedAt = Environment.TickCount64;
         P.UniversalsisClient.PlayerWorld = Svc.ClientState.IsLoggedIn ? Svc.Objects.LocalPlayer?.CurrentWorld.RowId : 0;
         if (RegenerateTask == null || RegenerateTask.IsCompleted)
         {
             Svc.Log.Debug($"Starting regeneration");
-            RegenerateTask = Task.Run(() => GenerateTable(source), token);
+            RegenerateTask = Task.Run(() => GenerateTable(source, helper), token);
         }
         else
         {
@@ -129,7 +135,8 @@ internal class ListEditor : Window, IDisposable
 
             source = new();
             token = source.Token;
-            RegenerateTask = Task.Run(() => GenerateTable(source), token);
+            var restarted = source;
+            RegenerateTask = Task.Run(() => GenerateTable(restarted, helper), token);
         }
     }
 
@@ -928,17 +935,153 @@ internal class ListEditor : Window, IDisposable
         }
         if (Table == null)
         {
-            ImGui.TextUnformatted(ListsStrings.IngredientTableIsStillPopulatingPleaseWait);
-            var a = IngredientHelper.CurrentIngredient;
-            var b = IngredientHelper.MaxIngredient;
-            var progress = b == 0 ? 0 : (float)a / b;
-            ImGui.ProgressBar(progress, new(ImGui.GetContentRegionAvail().X, default), $"{progress * 100:f2}%");
+            DrawLoading();
             return;
         }
         var frameTimer = System.Diagnostics.Stopwatch.StartNew();
         Table.Draw(ref HQSubcraftsOnly);
         if (frameTimer.ElapsedMilliseconds > 50)
             Svc.Log.Debug($"[Ingredients] Slow frame: {frameTimer.ElapsedMilliseconds} ms for {Table.ListItems.Count} items");
+    }
+
+    /// <summary>What each loading step is called, in order.</summary>
+    private static string LoadingStepName(IngredientHelpers.LoadStage stage) => stage switch
+    {
+        IngredientHelpers.LoadStage.Materials => ListsStrings.LoadingStepMaterials,
+        IngredientHelpers.LoadStage.Sources => ListsStrings.LoadingStepSources,
+        IngredientHelpers.LoadStage.Ingredients => ListsStrings.LoadingStepIngredients,
+        _ => ListsStrings.LoadingStepHoldings,
+    };
+
+    /// <summary>
+    ///     A card while the ingredient table builds: the step it's on, a bar for the whole build (each step
+    ///     given its share, so it doesn't race through one and stall on the next), and a count where the
+    ///     step works through the ingredients.
+    /// </summary>
+    private void DrawLoading()
+    {
+        var helper = IngredientHelper;
+        var stage = helper.Stage;
+        var stepCount = Enum.GetValues<IngredientHelpers.LoadStage>().Length;
+        var fraction = Anim.Ease(ImGui.GetID($"###loading{buildStartedAt}"), helper.Fraction, 6f);
+
+        ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Lg)));
+        var avail = ImGui.GetContentRegionAvail().X;
+        var width = MathF.Min(avail, Theme.Px(520f));
+        ImGui.SetCursorPosX(ImGui.GetCursorPosX() + (avail - width) / 2f);
+
+        // A child of the card's width, so the card (which fills what's left of the row) comes out centred
+        using (ImRaii.Child("###loadingCard", new Vector2(width, 0), false, ImGuiWindowFlags.NoBackground | ImGuiWindowFlags.NoScrollbar))
+        using (Widgets.Card("ingredientsLoading"))
+        {
+            var line = ImGui.GetTextLineHeight();
+            var inner = ImGui.GetContentRegionAvail().X;
+            var time = (float)ImGui.GetTime();
+
+            // Heading: a spinning icon, the step, and the percentage at the right
+            var iconVertices = ImGui.GetWindowDrawList().VtxBuffer.Size;
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.Accent))
+            using (ImRaii.PushFont(UiBuilder.IconFont))
+                ImGui.TextUnformatted(FontAwesomeIcon.CircleNotch.ToIconString());
+            Spin(iconVertices, ImGui.GetItemRectMin(), ImGui.GetItemRectMax(), time);
+            ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
+            using (Fonts.Large.Push())
+            {
+                ImGui.SetCursorPosY(ImGui.GetCursorPosY() - (ImGui.GetTextLineHeight() - line) / 2f);
+                ImGui.TextUnformatted(LoadingStepName(stage));
+                var percent = $"{fraction * 100f:0}%";
+                ImGui.SameLine(inner - ImGui.CalcTextSize(percent).X + ImGui.GetStyle().WindowPadding.X);
+                using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextStrong))
+                    ImGui.TextUnformatted(percent);
+            }
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+                ImGui.TextWrapped(ListsStrings.IngredientTableIsStillPopulatingPleaseWait);
+            ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
+
+            LoadingBar(fraction, inner, time);
+
+            // Under the bar: which step of how many, and the count through the ingredients
+            using (ImRaii.PushColor(ImGuiCol.Text, Theme.TextMuted))
+            {
+                ImGui.TextUnformatted(string.Format(ListsStrings.LoadingStepXOfY, (int)stage + 1, stepCount));
+                if (stage is IngredientHelpers.LoadStage.Ingredients or IngredientHelpers.LoadStage.Holdings && helper.Total > 0)
+                {
+                    var count = string.Format(ListsStrings.LoadingXOfY, helper.Done.ToString("N0"), helper.Total.ToString("N0"));
+                    ImGui.SameLine(inner - ImGui.CalcTextSize(count).X + ImGui.GetStyle().WindowPadding.X);
+                    ImGui.TextUnformatted(count);
+                }
+            }
+
+            // One pip per step: done, current (pulsing), still to come
+            ImGui.Dummy(new Vector2(0, Theme.Px(2f)));
+            var draw = ImGui.GetWindowDrawList();
+            var pos = ImGui.GetCursorScreenPos();
+            var gap = Theme.Px(Theme.Space.Xs);
+            var pipWidth = (inner - gap * (stepCount - 1)) / stepCount;
+            var pipHeight = Theme.Px(3f);
+            for (var i = 0; i < stepCount; i++)
+            {
+                var min = new Vector2(pos.X + i * (pipWidth + gap), pos.Y);
+                var colour = i < (int)stage ? Theme.Accent
+                    : i == (int)stage ? Theme.Accent with { W = 0.45f + 0.35f * (0.5f + 0.5f * MathF.Sin(time * 4f)) }
+                    : Theme.Input;
+                draw.AddRectFilled(min, min + new Vector2(pipWidth, pipHeight), Theme.U32(colour), pipHeight / 2f);
+            }
+            ImGui.Dummy(new Vector2(inner, pipHeight));
+        }
+    }
+
+    /// <summary>Turns the icon just drawn, by rotating the vertices it added (from <paramref name="start"/>) about its centre.</summary>
+    private static void Spin(int start, Vector2 min, Vector2 max, float time)
+    {
+        var draw = ImGui.GetWindowDrawList();
+        var end = draw.VtxBuffer.Size;
+        var centre = (min + max) / 2f;
+        var angle = time * 6f;
+        var (sin, cos) = MathF.SinCos(angle);
+        for (var i = start; i < end; i++)
+        {
+            ref var v = ref draw.VtxBuffer.Ref<ImDrawVert>(i);
+            var d = v.Pos - centre;
+            v.Pos = centre + new Vector2(d.X * cos - d.Y * sin, d.X * sin + d.Y * cos);
+        }
+    }
+
+    /// <summary>The bar itself: a rounded track, a gradient fill, and a soft highlight sweeping across the fill so it reads as working.</summary>
+    private static void LoadingBar(float fraction, float width, float time)
+    {
+        var draw = ImGui.GetWindowDrawList();
+        var pos = ImGui.GetCursorScreenPos();
+        var size = new Vector2(width, Theme.Px(10f));
+        var radius = size.Y / 2f;
+        draw.AddRectFilled(pos, pos + size, Theme.U32(Theme.Input), radius);
+
+        // Never quite empty, so there's always something moving
+        var fill = MathF.Max(size.Y * 2f, size.X * fraction);
+        var from = Theme.AccentFrom;
+        var tip = Theme.Lerp(from, Theme.AccentTo, fill / size.X);
+        var cy = pos.Y + radius;
+        draw.AddCircleFilled(new Vector2(pos.X + radius, cy), radius, Theme.U32(from));
+        draw.AddCircleFilled(new Vector2(pos.X + fill - radius, cy), radius, Theme.U32(tip));
+        draw.AddRectFilledMultiColor(new Vector2(pos.X + radius, pos.Y), new Vector2(pos.X + fill - radius, pos.Y + size.Y),
+            Theme.U32(from), Theme.U32(tip), Theme.U32(tip), Theme.U32(from));
+
+        // A highlight that sweeps along the filled part every second and a half
+        var band = MathF.Min(Theme.Px(80f), fill);
+        var sweep = (time % 1.5f) / 1.5f;
+        var x = pos.X - band + (fill + band) * sweep;
+        var clear = Theme.U32(Vector4.One with { W = 0f });
+        var bright = Theme.U32(Vector4.One with { W = 0.28f });
+        draw.PushClipRect(pos, new Vector2(pos.X + fill, pos.Y + size.Y), true);
+        draw.AddRectFilledMultiColor(new Vector2(x, pos.Y), new Vector2(x + band / 2f, pos.Y + size.Y), clear, bright, bright, clear);
+        draw.AddRectFilledMultiColor(new Vector2(x + band / 2f, pos.Y), new Vector2(x + band, pos.Y + size.Y), bright, clear, clear, bright);
+        draw.PopClipRect();
+
+        // A soft glow under the tip
+        draw.AddCircleFilled(new Vector2(pos.X + fill - radius, cy), radius * 1.9f, Theme.U32(tip with { W = 0.18f }));
+
+        ImGui.Dummy(size);
+        ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
     }
 
     private long skippedCountedAt;
@@ -1539,7 +1682,7 @@ internal class RecipeSelector : ItemSelector<ListItem>
         /// <summary>How many of the result the rest of the list uses up.</summary>
         public int Used;
         /// <summary>The other recipes on the list this one feeds.</summary>
-        public List<string> FeedsInto = new();
+        public List<uint> FeedsInto = new();
         /// <summary>How many more of the result the list needs than it makes and the player holds.</summary>
         public int Short;
         /// <summary>The list would skip this for already holding enough of it.</summary>
@@ -1550,20 +1693,75 @@ internal class RecipeSelector : ItemSelector<ListItem>
     private long rowInfoAt;
     private float nameColumn, quantityColumn, totalColumn;
 
+    /// <summary>Recipe names and icons, which don't change, kept across refreshes.</summary>
+    private readonly Dictionary<uint, (string Name, Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? Icon)> looks = new();
+
+    protected override void BeforeRows()
+    {
+        FillInOptions();
+        RefreshRowInfo();
+    }
+
     /// <summary>
-    ///     Reads the inventory and walks the list, so it runs twice a second rather than for every row of
-    ///     every frame. Also measures the columns, so quantities line up down the list.
+    ///     Entries made before options existed get them, with one save for the lot. Done in the draw for each
+    ///     row, that was a save of the whole config per entry, which on an imported list of thousands hangs the game.
+    /// </summary>
+    private void FillInOptions()
+    {
+        if (Items.Count == optionsCheckedFor)
+            return;
+        optionsCheckedFor = Items.Count;
+
+        var filledIn = false;
+        foreach (var entry in Items)
+        {
+            if (entry.ListItemOptions is null)
+            {
+                entry.ListItemOptions = new();
+                filledIn = true;
+            }
+        }
+        if (filledIn)
+            P.Config.Save();
+    }
+
+    private int optionsCheckedFor = -1;
+
+    /// <summary>
+    ///     Reads the inventory and walks the list, so it runs twice a second rather than every frame (and
+    ///     straight away when recipes are added). Every step is one pass over the list, so it stays quick on
+    ///     lists of thousands. Also measures the columns, so quantities line up down the list.
     /// </summary>
     private void RefreshRowInfo()
     {
         var now = Environment.TickCount64;
-        if (now - rowInfoAt < 500 && Items.All(x => rowInfo.ContainsKey(x.ID)))
+        if (now - rowInfoAt < 500 && Items.Count == rowInfoCount)
             return;
         rowInfoAt = now;
+        rowInfoCount = Items.Count;
 
         var materials = List.ListMaterials();
-        var skipped = ListPlan.SkippedRecipes(List);
-        var shorts = ListPlan.Examine(List).Gaps.ToDictionary(x => x.Item.RowId, x => x.Short);
+        var skipped = ListPlan.SkippedRecipes(List, materials);
+        var shorts = ListPlan.Examine(List, materials: materials).Gaps.ToDictionary(x => x.Item.RowId, x => x.Short);
+
+        // Which of the list's active recipes use each item, so finding what a recipe feeds is a lookup
+        var usedBy = new Dictionary<uint, List<uint>>();
+        foreach (var other in List.Recipes)
+        {
+            if (other.Quantity <= 0 || other.ListItemOptions is { Skipping: true })
+                continue;
+            if (!LuminaSheets.RecipeSheet!.TryGetValue(other.ID, out var otherRecipe))
+                continue;
+            foreach (var ingredient in otherRecipe.Ingredients())
+            {
+                if (ingredient.Amount <= 0 || ingredient.Item.RowId == 0)
+                    continue;
+                if (!usedBy.TryGetValue(ingredient.Item.RowId, out var users))
+                    usedBy[ingredient.Item.RowId] = users = new();
+                if (users.Count == 0 || users[^1] != other.ID)
+                    users.Add(other.ID);
+            }
+        }
 
         rowInfo.Clear();
         nameColumn = quantityColumn = totalColumn = 0f;
@@ -1573,33 +1771,48 @@ internal class RecipeSelector : ItemSelector<ListItem>
                 continue;
 
             var result = recipe.ItemResult.RowId;
-            var item = recipe.ItemResult.Value;
-            var iconTask = P.Icons.TryLoadIconAsync(item.Icon);
+            if (!looks.TryGetValue(entry.ID, out var look) || look.Icon is null)
+            {
+                var iconTask = P.Icons.TryLoadIconAsync(recipe.ItemResult.Value.Icon);
+                var name = look.Name ?? entry.ID.NameOfRecipe();
+                looks[entry.ID] = look = (name, iconTask.IsCompletedSuccessfully ? iconTask.Result : null);
+                // Measured once per name: it's the slow part of laying out thousands of rows
+                nameWidths[entry.ID] = ImGui.CalcTextSize(name).X;
+            }
+
             var info = new RowInfo
             {
-                Name = entry.ID.NameOfRecipe(),
-                Icon = iconTask.IsCompletedSuccessfully ? iconTask.Result : null,
+                Name = look.Name,
+                Icon = look.Icon,
                 Makes = entry.Quantity * recipe.AmountResult,
                 Used = materials.TryGetValue(result, out var used) ? used : 0,
                 Short = shorts.TryGetValue(result, out var shortBy) ? shortBy : 0,
                 HaveEnough = skipped.Contains(entry.ID),
             };
-            foreach (var other in List.Recipes)
-            {
-                if (other.ID == entry.ID || other.Quantity <= 0 || other.ListItemOptions is { Skipping: true })
-                    continue;
-                if (LuminaSheets.RecipeSheet.TryGetValue(other.ID, out var otherRecipe) && otherRecipe.Ingredients().Any(x => x.Amount > 0 && x.Item.RowId == result))
-                    info.FeedsInto.Add(other.ID.NameOfRecipe());
-            }
+            if (usedBy.TryGetValue(result, out var users))
+                foreach (var user in users)
+                    if (user != entry.ID)
+                        info.FeedsInto.Add(user);
             rowInfo[entry.ID] = info;
 
-            nameColumn = MathF.Max(nameColumn, ImGui.CalcTextSize(info.Name).X);
-            quantityColumn = MathF.Max(quantityColumn, ImGui.CalcTextSize($"\u00d7{entry.Quantity}").X);
+            nameColumn = MathF.Max(nameColumn, nameWidths[entry.ID]);
+            quantityColumn = MathF.Max(quantityColumn, ImGui.CalcTextSize($"×{entry.Quantity}").X);
             if (info.Makes != entry.Quantity)
                 totalColumn = MathF.Max(totalColumn, ImGui.CalcTextSize(string.Format(ListsStrings.XTotal, info.Makes)).X);
         }
 
         maxSize = ImGui.GetTextLineHeight() + nameColumn + quantityColumn + totalColumn + ImGui.GetTextLineHeight() * 2f + Theme.Px(Theme.Space.Sm) * 5f;
+    }
+
+    private readonly Dictionary<uint, float> nameWidths = new();
+    private int rowInfoCount = -1;
+
+    /// <summary>The recipes a row feeds, by name, for its tooltip: the first few, then how many more.</summary>
+    private static string FeedsIntoText(List<uint> feeds)
+    {
+        const int shown = 10;
+        var names = string.Join(", ", feeds.Take(shown).Select(id => id.NameOfRecipe()));
+        return feeds.Count > shown ? $"{names}, … (+{feeds.Count - shown})" : names;
     }
 
     /// <summary>
@@ -1611,13 +1824,9 @@ internal class RecipeSelector : ItemSelector<ListItem>
     {
         changes = false;
         var entry = Items[idx];
-        if (entry.ListItemOptions is null)
-        {
-            entry.ListItemOptions = new();
-            P.Config.Save();
-        }
+        // Normally filled in for every entry before the rows are drawn; this covers one added since
+        entry.ListItemOptions ??= new();
 
-        RefreshRowInfo();
         rowInfo.TryGetValue(entry.ID, out var info);
         info ??= new RowInfo { Name = entry.ID.NameOfRecipe() };
 
@@ -1717,7 +1926,7 @@ internal class RecipeSelector : ItemSelector<ListItem>
             // What the recipe is on the list for
             ImGui.TextUnformatted(info.FeedsInto.Count == 0
                 ? ListsStrings.RoleFinalProduct
-                : string.Format(ListsStrings.RoleSubcraftForX, string.Join(", ", info.FeedsInto)));
+                : string.Format(ListsStrings.RoleSubcraftForX, FeedsIntoText(info.FeedsInto)));
 
             if (info.FeedsInto.Count > 0 && entry.Quantity > 0)
                 ImGui.TextUnformatted(string.Format(ListsStrings.MakesXUsedYKeptZ, info.Makes, Math.Min(info.Used, info.Makes), Math.Max(0, info.Makes - info.Used)));

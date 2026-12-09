@@ -461,4 +461,22 @@
   <data name="UISpacingDense" xml:space="preserve">
     <value>Dicht</value>
   </data>
+  <data name="ShowPatchNotesAfterUpdate" xml:space="preserve">
+    <value>Patchnotes nach einem Update anzeigen</value>
+  </data>
+  <data name="ShowPatchNotesAfterUpdateHelp" xml:space="preserve">
+    <value>Öffnet das Fenster „{0}“, wenn Artisan nach einem Update mit neuen Hinweisen zum ersten Mal geladen wird. Du kannst es jederzeit selbst über den Knopf unten in der Seitenleiste öffnen.</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynth" xml:space="preserve">
+    <value>Nur-Fortschritt-Solver zum Freischalten der Schnellsynthese verwenden</value>
+  </data>
+  <data name="ProgressOnlyToUnlockQuickSynthHelp" xml:space="preserve">
+    <value>Wurde etwas, das per Schnellsynthese hergestellt werden soll (in einer Herstellungsliste oder in {0} mit aktiviertem „{1}“), noch nie hergestellt, wird die erste Herstellung mit dem Nur-Fortschritt-Solver statt mit dem dafür gewählten Solver durchgeführt, und der Rest per Schnellsynthese.</value>
+  </data>
+  <data name="HighlightMissingCrystals" xml:space="preserve">
+    <value>Kristalle hervorheben, von denen du nicht genug hast</value>
+  </data>
+  <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
+    <value>Zeigt im Handwerker-Notizbuch einen Rahmen um einen Kristall an, wenn du für das ausgewählte Rezept nicht genug davon hast.</value>
+  </data>
 </root>

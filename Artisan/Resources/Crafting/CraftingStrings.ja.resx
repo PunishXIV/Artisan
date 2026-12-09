@@ -303,4 +303,7 @@ Raphaelソルバーでの使用を変更するには、設定 &gt; Raphaelソル
   <data name="TimeLeft" xml:space="preserve">
     <value>残り時間</value>
   </data>
+  <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
+    <value>{0}を工数のみソルバーで一度製作し、残りを簡易製作します。</value>
+  </data>
 </root>

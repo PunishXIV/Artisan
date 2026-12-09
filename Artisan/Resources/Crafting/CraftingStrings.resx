@@ -303,4 +303,7 @@ To change Raphael solver usage, go to Settings &gt; Raphael Solver Settings.</va
   <data name="TimeLeft" xml:space="preserve">
     <value>Time left</value>
   </data>
+  <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
+    <value>Crafting {0} once with the Progress Only Solver, then quick synthesising the rest.</value>
+  </data>
 </root>

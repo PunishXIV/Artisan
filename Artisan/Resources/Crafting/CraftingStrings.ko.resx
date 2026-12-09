@@ -303,4 +303,7 @@ Raphael 솔버의 사용 방식을 바꾸려면 설정 &gt; Raphael 솔버 설�
   <data name="TimeLeft" xml:space="preserve">
     <value>남은 시간</value>
   </data>
+  <data name="CraftingXOnceToUnlockQuickSynth" xml:space="preserve">
+    <value>{0}을(를) 진행도 전용 솔버로 한 번 제작한 뒤 나머지를 간이 제작합니다.</value>
+  </data>
 </root>
