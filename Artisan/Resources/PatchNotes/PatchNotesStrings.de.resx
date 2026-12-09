@@ -202,4 +202,13 @@
   <data name="V502CrystalHighlight" xml:space="preserve">
     <value>Kristalle, von denen du für das ausgewählte Rezept nicht genug hast, werden im Handwerker-Notizbuch jetzt umrahmt, damit fehlende Kristalle nicht übersehen werden. Abschalten lässt sich das unter {0} &gt; {1} &gt; „{2}“.</value>
   </data>
+  <data name="V502StandardLookahead" xml:space="preserve">
+    <value>Der {0} plant jetzt voraus. Er sucht ähnlich wie Raphael eine ganze Rotation, schnell genug, um während des Herstellens zu laufen, und plant neu, wenn ein Zustand etwas ändert. Mit denselben Werten erreicht er deutlich mehr Qualität, verschwendet weniger Schritte und lässt weniger Herstellungen scheitern. Um zum alten Verhalten zurückzukehren, deaktiviere {1} &gt; {2} &gt; „{3}“.</value>
+  </data>
+  <data name="V502ExpertLookahead" xml:space="preserve">
+    <value>Auch der {0} schaut jetzt voraus. Die Zustände bei Expertenrezepten sind für einen festen Plan zu zufällig, daher spielt er vor jeder Aktion den Rest der Herstellung viele Male mit so gewürfelten Zuständen durch, wie das Rezept sie würfelt, und nimmt eine andere Aktion als nach seinen üblichen Regeln, wenn sie im Schnitt deutlich besser abschneidet. Um zum alten Verhalten zurückzukehren, deaktiviere {1} &gt; {2} &gt; „{3}“.</value>
+  </data>
+  <data name="V502DynamicOpener" xml:space="preserve">
+    <value>Der {0} hat eine neue Auswahl „{3}“ dafür, wie Herstellungen beginnen. Zu Beginn jeder Herstellung ermittelt er, ob {4} oder {5} die besten Chancen bietet, die gewünschte Qualität zu erreichen, und beginnt damit. Wähle sie unter {1} &gt; {2} &gt; „{6}“; das ersetzt die alte Einstellung, Herstellungen mit {5} zu beginnen.</value>
+  </data>
 </root>

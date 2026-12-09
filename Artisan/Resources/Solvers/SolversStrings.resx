@@ -277,4 +277,57 @@ If you have low amounts of RAM, try not to change these settings. At least 2GB o
   <data name="ProgressOnlySolver" xml:space="preserve">
     <value>Progress Only Solver</value>
   </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>Looked ahead (rules said {0})</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>Plan, step {0} of {1}</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisan has worked out the rest of this craft in advance, as {1} actions in a row, and this is action {0}. To make the plan, it tries out many possible sequences and keeps the one that should reach the most quality while still finishing the craft.
+
+The plan expects the condition to stay normal. When a better or worse condition turns up, or the craft goes differently from what the plan expected, Artisan makes a new plan from that point, so the count can start again.
+
+You can turn this off with "{2}" in the {3} settings.</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>Artisan's usual rules would have used {0} here. Artisan played the rest of the craft out both ways, and this action should end with a better result, so it's being used instead.
+
+You can turn this off with "{1}" in the {2} settings.</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>Opener, then the plan</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0} is the opener from your settings, so the craft always starts with it. From the next step on, Artisan follows a plan for the rest of the craft, worked out in advance by trying many possible action sequences and keeping the one that should reach the most quality while still finishing.
+
+The plan expects the condition to stay normal, and is made again whenever the craft goes differently.
+
+You can turn planning off with "{1}" in the {2} settings.</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0} is the opener from the expert solver settings, so the craft always starts with it. From the next step on, before each action Artisan plays the rest of the craft out many times, with conditions rolled at random the way this recipe rolls them, and uses whichever action comes out best.
+
+You can turn this off with "{1}" in the {2} settings.</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>Plan, step {0} of about {1}</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>Expert conditions are too random to follow one fixed plan, so Artisan makes a new one at every step. It plays the rest of the craft out {0} times, with conditions rolled at random the way this recipe rolls them, for every action that makes sense now, and picks the one that comes out best. The step count is how long a typical one of those playouts takes, so it's an estimate and changes as conditions turn up.</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>The expert rules would have used {0} here, but this action came out clearly ahead.</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>You can turn this off with "{0}" in the {1} settings.</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>Dynamic opener</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>"{2}" picked {0} to start this craft. Artisan played the rest of the craft out many times after {0} and after {1}, with conditions rolled at random and the solver choosing every action the way it really will, and {0} reached the quality you want more often.
+
+You can change this with "{4}" in the {3} settings.</value>
+  </data>
 </root>

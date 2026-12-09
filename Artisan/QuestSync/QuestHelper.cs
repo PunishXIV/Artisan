@@ -58,6 +58,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             try
             {
                 BuildSections();

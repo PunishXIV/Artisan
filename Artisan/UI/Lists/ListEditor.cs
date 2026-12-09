@@ -160,6 +160,7 @@ internal class ListEditor : Window, IDisposable
 
     public async override void Draw()
     {
+        using var content = Theme.WindowContent();
         try
         {
             // Dalamud scales Size by the global scale when it applies it, so remember it unscaled

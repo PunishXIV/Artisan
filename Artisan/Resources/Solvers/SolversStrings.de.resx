@@ -277,4 +277,57 @@ Wenn du wenig RAM hast, ändere diese Einstellungen möglichst nicht. Mindestens
   <data name="ProgressOnlySolver" xml:space="preserve">
     <value>Nur-Fortschritt-Solver</value>
   </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>Vorausgeplant (Regeln: {0})</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>Plan, Schritt {0} von {1}</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisan hat den Rest dieser Herstellung im Voraus berechnet: {1} Aktionen hintereinander, und dies ist Aktion {0}. Dafür probiert Artisan viele mögliche Abfolgen aus und behält die, die voraussichtlich die meiste Qualität erreicht und die Herstellung trotzdem abschließt.
+
+Der Plan geht davon aus, dass der Zustand normal bleibt. Tritt ein besserer oder schlechterer Zustand auf oder verläuft die Herstellung anders als erwartet, erstellt Artisan ab dort einen neuen Plan. Die Zählung kann dann von vorn beginnen.
+
+Du kannst das mit „{2}“ in den Einstellungen des {3} ausschalten.</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>Nach den üblichen Regeln hätte Artisan hier {0} benutzt. Artisan hat den Rest der Herstellung auf beide Arten durchgespielt, und diese Aktion sollte ein besseres Ergebnis bringen, deshalb wird sie stattdessen benutzt.
+
+Du kannst das mit „{1}“ in den Einstellungen des {2} ausschalten.</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>Eröffnung, dann der Plan</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0} ist die Eröffnung aus deinen Einstellungen, daher beginnt die Herstellung immer damit. Ab dem nächsten Schritt folgt Artisan einem Plan für den Rest der Herstellung. Dieser wird im Voraus berechnet, indem viele mögliche Abfolgen ausprobiert werden und die behalten wird, die voraussichtlich die meiste Qualität erreicht und die Herstellung trotzdem abschließt.
+
+Der Plan geht davon aus, dass der Zustand normal bleibt, und wird neu erstellt, sobald die Herstellung anders verläuft.
+
+Du kannst die Planung mit „{1}“ in den Einstellungen des {2} ausschalten.</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0} ist die Eröffnung aus den Einstellungen des Experten-Solvers, daher beginnt die Herstellung immer damit. Ab dem nächsten Schritt spielt Artisan vor jeder Aktion den Rest der Herstellung viele Male mit so zufällig gewürfelten Zuständen durch, wie dieses Rezept sie würfelt, und nimmt die Aktion, die am besten abschneidet.
+
+Du kannst das mit „{1}“ in den Einstellungen des {2} ausschalten.</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>Plan, Schritt {0} von etwa {1}</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>Die Zustände bei Expertenrezepten sind zu zufällig, um einem festen Plan zu folgen, daher erstellt Artisan bei jedem Schritt einen neuen. Für jede jetzt sinnvolle Aktion spielt es den Rest der Herstellung {0}-mal durch, mit so zufällig gewürfelten Zuständen, wie dieses Rezept sie würfelt, und wählt die Aktion, die am besten abschneidet. Die Schrittzahl gibt an, wie lange ein typischer dieser Durchläufe dauert; sie ist daher eine Schätzung und ändert sich, wenn Zustände auftreten.</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>Nach den Expertenregeln wäre hier {0} benutzt worden, aber diese Aktion schnitt deutlich besser ab.</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>Du kannst das mit „{0}“ in den Einstellungen des {1} ausschalten.</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>Dynamische Eröffnung</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>„{2}“ hat {0} zum Beginn dieser Herstellung gewählt. Artisan hat den Rest der Herstellung nach {0} und nach {1} viele Male durchgespielt, mit zufällig gewürfelten Zuständen und so, wie der Solver jede Aktion tatsächlich wählen wird, und mit {0} wurde die gewünschte Qualität öfter erreicht.
+
+Du kannst das mit „{4}“ in den Einstellungen des {3} ändern.</value>
+  </data>
 </root>

@@ -295,6 +295,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             try
             {
                 Theme.TitleBarAccent();
@@ -454,6 +455,34 @@ namespace Artisan.UI
             UiSpacing.Dense => SettingsStrings.UISpacingDense,
             _ => SettingsStrings.UISpacingComfortable,
         };
+
+        private static string StandardOpenerName(StandardOpener opener) => opener switch
+        {
+            StandardOpener.Reflect => string.Format(ExpertSolverStrings.SetAlwaysUseX, Skills.Reflect.NameOfAction()),
+            StandardOpener.Dynamic => SettingsStrings.StandardDynamicOpener,
+            _ => string.Format(ExpertSolverStrings.SetAlwaysUseX, Skills.MuscleMemory.NameOfAction()),
+        };
+
+        /// <summary>The standard solver's opener choice, shared by its settings card and the patch notes. True when it changed.</summary>
+        internal static bool DrawStandardOpener(string id)
+        {
+            bool changed = false;
+            ImGui.SetNextItemWidth(Theme.Px(250f));
+            if (ImGui.BeginCombo($"{SettingsStrings.StandardOpener}###{id}", StandardOpenerName(P.Config.StandardOpener)))
+            {
+                foreach (var opener in Enum.GetValues<StandardOpener>())
+                {
+                    if (ImGui.Selectable(StandardOpenerName(opener), P.Config.StandardOpener == opener))
+                    {
+                        P.Config.StandardOpener = opener;
+                        changed = true;
+                    }
+                }
+                ImGui.EndCombo();
+            }
+            ImGuiComponents.HelpMarker(string.Format(SettingsStrings.StandardOpenerHelp, Skills.MuscleMemory.NameOfAction(), Skills.Reflect.NameOfAction(), SettingsStrings.StandardDynamicOpener));
+            return changed;
+        }
 
         private void DrawOverview()
         {
@@ -828,6 +857,10 @@ namespace Artisan.UI
 
                 ImGui.Indent();
 
+                changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.StandardSolverLookahead, ref P.Config.StandardSolverLookahead);
+                ImGuiComponents.HelpMarker(SettingsStrings.StandardSolverLookaheadHelp);
+                ImGui.Dummy(new Vector2(0, 2f));
+
                 Widgets.GroupLabel(SettingsStrings.ActionUsage);
                 ImGui.Indent();
 
@@ -841,8 +874,9 @@ namespace Artisan.UI
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.UseSpecialistActions, ref P.Config.UseSpecialist);
                 P.PluginUi.ExpertSettingsUI.HelpMarkerWithIcons([SettingsStrings.IfTheCurrentJobIsASpecialist, SettingsStrings.SCarefulObservationWillBeUsedWheneverThe, SettingsStrings.SHeartAndSoulWillBeUsedForAn]);
 
-                changed |= P.PluginUi.ExpertSettingsUI.CheckboxWithIcons("useQualityStarter", ref P.Config.UseQualityStarter, SettingsStrings.StartCraftsWithSReflect);
-                P.PluginUi.ExpertSettingsUI.HelpMarkerWithIcons([SettingsStrings.ThisTendsToBeMoreFavourableFor, SettingsStrings.IfDisabledEachCraftWillStartWith]);
+                SettingsSearch.Row(SettingsStrings.StandardOpener);
+                SettingsSearch.Row(SettingsStrings.StandardDynamicOpener);
+                changed |= DrawStandardOpener("settingsStandardOpener");
 
                 //if (Widgets.ToggleSwitchLabeled("Low Stat Mode", ref P.Config.LowStatsMode))
                 //    P.Config.Save();

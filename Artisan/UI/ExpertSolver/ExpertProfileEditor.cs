@@ -34,6 +34,7 @@ internal class ExpertProfileEditor : Window, IDisposable
 
     public async override void Draw()
     {
+        using var content = Theme.WindowContent();
         bool changed = false;
         try
         {

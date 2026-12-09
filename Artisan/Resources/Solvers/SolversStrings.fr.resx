@@ -277,4 +277,57 @@ Si vous disposez de peu de RAM, évitez de modifier ces paramètres. Au moins 2 
   <data name="ProgressOnlySolver" xml:space="preserve">
     <value>Solveur de progression uniquement</value>
   </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>Anticipé (règles : {0})</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>Plan, étape {0} sur {1}</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisan a calculé à l'avance la suite de cette fabrication : {1} actions à la suite, et celle-ci est l'action {0}. Pour établir ce plan, il essaie de nombreuses séquences possibles et garde celle qui devrait atteindre la meilleure qualité tout en terminant la fabrication.
+
+Le plan suppose que l'état reste normal. Si un état meilleur ou pire apparaît, ou si la fabrication ne se déroule pas comme prévu, Artisan refait un plan à partir de ce point, et le compte peut alors repartir de zéro.
+
+Vous pouvez désactiver cela avec « {2} » dans les paramètres du {3}.</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>Selon ses règles habituelles, Artisan aurait utilisé {0} ici. Artisan a simulé la suite de la fabrication dans les deux cas, et cette action devrait donner un meilleur résultat : elle est donc utilisée à la place.
+
+Vous pouvez désactiver cela avec « {1} » dans les paramètres du {2}.</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>Ouverture, puis le plan</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0} est l'action d'ouverture définie dans vos paramètres : la fabrication commence donc toujours par elle. À partir de l'étape suivante, Artisan suit un plan pour le reste de la fabrication, calculé à l'avance en essayant de nombreuses séquences possibles et en gardant celle qui devrait atteindre la meilleure qualité tout en terminant la fabrication.
+
+Le plan suppose que l'état reste normal et est refait dès que la fabrication se déroule autrement.
+
+Vous pouvez désactiver la planification avec « {1} » dans les paramètres du {2}.</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0} est l'action d'ouverture définie dans les paramètres du solveur avancé : la fabrication commence donc toujours par elle. À partir de l'étape suivante, avant chaque action, Artisan simule de nombreuses fois la suite de la fabrication, avec des états tirés au hasard comme cette recette les tire, et utilise l'action qui donne le meilleur résultat.
+
+Vous pouvez désactiver cela avec « {1} » dans les paramètres du {2}.</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>Plan, étape {0} sur environ {1}</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>Les états des recettes avancées sont trop aléatoires pour suivre un plan fixe : Artisan en refait donc un à chaque étape. Pour chaque action pertinente à ce moment, il simule {0} fois la suite de la fabrication, avec des états tirés au hasard comme cette recette les tire, et choisit celle qui donne le meilleur résultat. Le nombre d'étapes est la durée d'une simulation typique : c'est donc une estimation, qui change à mesure que les états apparaissent.</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>Les règles avancées auraient utilisé {0} ici, mais cette action a donné nettement de meilleurs résultats.</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>Vous pouvez désactiver cela avec « {0} » dans les paramètres du {1}.</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>Ouverture dynamique</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>« {2} » a choisi {0} pour commencer cette fabrication. Artisan a simulé de nombreuses fois la suite de la fabrication après {0} et après {1}, avec des états tirés au hasard et le solveur choisissant chaque action comme il le fera vraiment, et {0} a atteint la qualité voulue plus souvent.
+
+Vous pouvez changer cela avec « {4} » dans les paramètres du {3}.</value>
+  </data>
 </root>

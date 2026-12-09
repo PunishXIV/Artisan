@@ -120,6 +120,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             Theme.TitleBarAccent();
 
             if (!LuminaSheets.ItemSheet!.TryGetValue(itemId, out var item))

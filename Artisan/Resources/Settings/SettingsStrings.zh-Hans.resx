@@ -190,9 +190,6 @@
   <data name="HideQuestHelper" xml:space="preserve">
     <value>隐藏任务助手</value>
   </data>
-  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
-    <value>禁用时，每次制作将以 [s!MuscleMemory] 开始。</value>
-  </data>
   <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
     <value>启用后，你需要为每件物品点击按钮才能获取其价格。</value>
   </data>
@@ -359,9 +356,6 @@
   <data name="StandardRecipeSolverSettings" xml:space="preserve">
     <value>标准配方求解器设置</value>
   </data>
-  <data name="StartCraftsWithSReflect" xml:space="preserve">
-    <value>以 [s!Reflect] 开始制作</value>
-  </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>在最优的时机，无论此设置如何都会使用 [s!TricksOfTrade]。</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
     <value>此设置会让每个自动技能产生延迟，就像在使用带有 &lt;wait.2&gt; 或 &lt;wait.3&gt; 的游戏内宏一样。禁用时，你可以手动设置 Artisan 在每个技能之后等待的时间。</value>
-  </data>
-  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
-    <value>这通常对耐久较低的配方更有利。</value>
   </data>
   <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
     <value>在增益效果持续期间，将标准求解器切换为专家求解器。奇迹素材是有时限的增益效果，而不是带层数的永久效果；使用标准求解器模拟配方时，会根据每个技能的动画时长估算该效果的持续时间。</value>
@@ -478,5 +469,26 @@
   </data>
   <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
     <value>当所选配方需要的水晶不足时，在制作笔记中为该水晶加上边框。</value>
+  </data>
+  <data name="StandardSolverLookahead" xml:space="preserve">
+    <value>预先规划制作</value>
+  </data>
+  <data name="StandardSolverLookaheadHelp" xml:space="preserve">
+    <value>求解器会像 Raphael 一样预先规划整个制作过程，而且速度快到可以在制作时运行：它假设状态均为通常，寻找以最少步骤达到最高品质的流程，并在状态改变局面时重新规划。它还会将其他所有可用的行动与常规规则比较，保留完成效果最好的那个。关闭后将只按求解器的规则行动。</value>
+  </data>
+  <data name="ExpertSolverLookahead" xml:space="preserve">
+    <value>用随机状态预先推演</value>
+  </data>
+  <data name="ExpertSolverLookaheadHelp" xml:space="preserve">
+    <value>每次行动前，求解器都会把剩余的制作过程推演很多遍：状态按高难度配方的方式随机出现，之后的每个行动都由它的常规规则选择。它会对常规选择和其他所有合理的行动都这样推演，只有当另一个行动平均来看明显更好时才会改用。每一步的计算会稍微久一点。关闭后将只按求解器的规则行动。</value>
+  </data>
+  <data name="StandardDynamicOpener" xml:space="preserve">
+    <value>动态起手</value>
+  </data>
+  <data name="StandardOpener" xml:space="preserve">
+    <value>起手</value>
+  </data>
+  <data name="StandardOpenerHelp" xml:space="preserve">
+    <value>求解器在追求品质的制作中如何起手。{0}能在前期推进大量进展。{1}会立刻开始提升品质，更适合耐久较低的配方。“{2}”会在每次制作开始时计算{0}和{1}哪个更有可能达到你想要的品质，并以它起手。</value>
   </data>
 </root>

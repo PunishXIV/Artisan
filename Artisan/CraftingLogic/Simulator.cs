@@ -1,5 +1,6 @@
 ﻿using Artisan.RawInformation;
 using Artisan.GameInterop;
+using ECommons.DalamudServices;
 using Artisan.GameInterop.CSExt;
 using Artisan.RawInformation.Character;
 using Artisan.UI;
@@ -10,6 +11,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 using System.Numerics;
+using System.Threading.Tasks;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
 
 namespace Artisan.CraftingLogic;
@@ -124,12 +126,113 @@ public static class Simulator
         }
     }
 
+    /// <summary>What a recipe's simulated result depends on, so it can be kept instead of worked out every frame.</summary>
+    private readonly record struct ResultKey(uint RecipeId, int StartingQuality, ISolverDefinition.Desc Solver, CraftState Craft, int Settings);
+
+    /// <summary>
+    ///     A recipe's simulated result: the line to show, its colour before the theme adjusts it (null for plain
+    ///     text), when it was worked out, and the simulation working it out afresh, if one is running.
+    /// </summary>
+    private sealed class ResultEntry
+    {
+        public string? Hint;
+        public Vector4? Colour;
+        public long Tick;
+        public long CostMs; // how long the last simulation took
+        public Task<(string Hint, Vector4? Colour)>? Pending;
+    }
+
+    private static readonly Dictionary<ResultKey, ResultEntry> ResultCache = new();
+
+    /// <summary>The last result shown for each recipe, to keep on screen while a changed setting is simulated again.</summary>
+    private static readonly Dictionary<uint, (string Hint, Vector4? Colour)> LastResult = new();
+
+    /// <summary>
+    ///     How long a kept result stays good. Solver settings and recipe stats are part of the key, so most changes
+    ///     show at once; this catches the rest (an edited macro, a Raphael solution arriving).
+    /// </summary>
+    private const long ResultLifetimeMs = 2000;
+
+    /// <summary>A result is kept at least this many times as long as it took to simulate: a 100 ms simulation stays for 5 s.</summary>
+    private const long ResultCostMultiple = 50;
+
+    /// <summary>The settings the standard solver and the time estimate read.</summary>
+    private static int ResultSettingsKey() => HashCode.Combine(
+        HashCode.Combine(P.Config.MaxPercentage, P.Config.SolverCollectibleMode, P.Config.StandardOpener, P.Config.UseTricksGood, P.Config.UseTricksExcellent, P.Config.UseSpecialist, P.Config.MaxIQPrepTouch),
+        HashCode.Combine(P.Config.StandardMMUses, P.Config.StandardMMSteps, P.Config.StandardSolverLookahead, P.Config.ExpertSolverLookahead),
+        HashCode.Combine(P.Config.AutoDelay, P.Config.DelayRecommendation, P.Config.RecommendationDelay, P.Config.ReplicateMacroDelay));
+
+    /// <summary>
+    ///     The one-line simulated result shown under a recipe. Recipe windows draw this every frame, and the standard
+    ///     solver plans a craft out before its first action, which can take a good part of a second the first time a
+    ///     recipe is seen. So the craft is played out off the game thread; until it's done the last result for the
+    ///     recipe stays up (or "Simulating…" the first time), and results are kept for a short while after.
+    /// </summary>
     public unsafe static string SimulatorResult(Recipe recipe, RecipeConfig config, CraftState craft, out Vector4 hintColor, bool assumeMaxStartingQuality = false)
     {
-        hintColor = Theme.Text;
-        var solver = CraftingProcessor.GetSolverForRecipe(config, craft).CreateSolver(craft);
-        if (solver == null) return SimulatorStrings.ResultNoValidSolver;
+        var desc = CraftingProcessor.GetSolverForRecipe(config, craft);
         var startingQuality = GetStartingQuality(recipe, assumeMaxStartingQuality, craft.StatLevel);
+        // The condition odds and sheet rows don't change the playout (it assumes Normal conditions) and would make every frame's craft look new
+        var key = new ResultKey(recipe.RowId, startingQuality, desc, craft with { CraftConditionProbabilities = Array.Empty<float>(), Recipe = default, LevelTable = default }, ResultSettingsKey());
+        var now = Environment.TickCount64;
+
+        if (!ResultCache.TryGetValue(key, out var entry))
+        {
+            if (ResultCache.Count > 64)
+                ResultCache.Clear();
+            ResultCache[key] = entry = new();
+        }
+
+        if (entry.Pending is { IsCompleted: true } done)
+        {
+            entry.Pending = null;
+            entry.Tick = now;
+            if (done.IsCompletedSuccessfully)
+            {
+                (entry.Hint, entry.Colour) = done.Result;
+                LastResult[recipe.RowId] = done.Result;
+            }
+            else
+            {
+                Svc.Log.Error(done.Exception, "Simulating a recipe failed");
+                entry.Hint ??= SimulatorStrings.ResultShouldNotSee;
+            }
+        }
+
+        // A result is simulated again now and then, but a costly one (a solver that looks ahead) rarely, as each
+        // run takes CPU from the game while the recipe window is up
+        if (entry.Pending == null && (entry.Hint == null || now - entry.Tick >= Math.Max(ResultLifetimeMs, entry.CostMs * ResultCostMultiple)))
+        {
+            // Solvers are made here, on the game thread, as some read game state; only the playout moves off it
+            var solver = desc.CreateSolver(craft);
+            if (solver == null)
+            {
+                (entry.Hint, entry.Colour, entry.Tick) = (SimulatorStrings.ResultNoValidSolver, null, now);
+            }
+            else
+            {
+                var simCraft = craft;
+                var started = now;
+                var simEntry = entry;
+                entry.Pending = Task.Run(() =>
+                {
+                    var result = SimulateHint(solver, simCraft, startingQuality);
+                    simEntry.CostMs = Environment.TickCount64 - started;
+                    return result;
+                });
+            }
+        }
+
+        var shown = entry.Hint != null ? (entry.Hint, entry.Colour)
+            : LastResult.TryGetValue(recipe.RowId, out var last) ? last
+            : (SimulatorStrings.ResultSimulating, null);
+        hintColor = shown.Item2 is { } colour ? Theme.Readable(colour) : Theme.Text;
+        return shown.Item1;
+    }
+
+    /// <summary>Plays a craft out with <paramref name="solver"/> and describes how it ends. Safe off the game thread.</summary>
+    private static (string Hint, Vector4? Colour) SimulateHint(Solver solver, CraftState craft, int startingQuality)
+    {
         var time = SolverUtils.EstimateCraftTime(solver, craft, startingQuality);
         var result = SolverUtils.SimulateSolverExecution(solver, craft, startingQuality);
         var status = result != null ? Status(craft, result) : CraftStatus.InProgress;
@@ -154,10 +257,9 @@ public static class Simulator
             _ => SimulatorStrings.ResultShouldNotSee,
         };
 
-
-        hintColor = Theme.Readable(status switch
+        // The theme adjusts these when they're drawn, so a theme switch shows straight away
+        Vector4? colour = status switch
         {
-            CraftStatus.InProgress => Theme.Text,
             CraftStatus.FailedDurability => ImGuiColors.DalamudRed,
             CraftStatus.FailedMinQuality => ImGuiColors.DalamudRed,
             CraftStatus.SucceededQ1 => new Vector4(0.7f, 0.5f, 0.5f, 1f),
@@ -167,11 +269,10 @@ public static class Simulator
             CraftStatus.SucceededSomeQuality => new Vector4(1 - (hq / 100f), 0 + (hq / 100f), 1 - (hq / 100f), 255),
             CraftStatus.SucceededNoQualityReq => ImGuiColors.ParsedGreen,
             CraftStatus.SucceededMetQualityReq => ImGuiColors.ParsedGreen,
-            CraftStatus.Count => Theme.Text,
-            _ => Theme.Text,
-        });
+            _ => null,
+        };
 
-        return solverHint;
+        return (solverHint, colour);
     }
 
     public unsafe static int GetStartingQuality(Recipe recipe, bool assumeMaxStartingQuality, int characterLevel)

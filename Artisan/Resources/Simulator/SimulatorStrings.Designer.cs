@@ -592,6 +592,15 @@ namespace Artisan.Resources.Simulator {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Simulating….
+        /// </summary>
+        internal static string ResultSimulating {
+            get {
+                return ResourceManager.GetString("ResultSimulating", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Craft completed but didn&apos;t max out quality ({0}%) in {1}s.
         /// </summary>
         internal static string ResultSomeQuality {

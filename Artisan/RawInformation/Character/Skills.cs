@@ -60,10 +60,30 @@ namespace Artisan.RawInformation.Character
         private static Dictionary<uint, Skills> _actionToSkill = new();
         private static uint[,] _skillToAction = new uint[Enum.GetValues(typeof(Skills)).Length, 8];
 
+        // Where each skill sits in the enum, looked up once: the solvers' simulations ask for action IDs (for levels and
+        // CP costs) millions of times a craft, and Enum.GetValues makes a new array every time it's called
+        private static readonly Dictionary<Skills, int> _skillIndex = BuildSkillIndex();
+
+        private static Dictionary<Skills, int> BuildSkillIndex()
+        {
+            var values = Enum.GetValues<Skills>();
+            var index = new Dictionary<Skills, int>(values.Length);
+            for (var i = 0; i < values.Length; i++)
+                index.TryAdd(values[i], i); // the first, as Array.IndexOf finds
+            return index;
+        }
+
+        private static int SkillIndex(Skills skill) => Math.Max(_skillIndex.TryGetValue(skill, out var i) ? i : -1, (int)Skills.None);
+
         public static Skills ActionToSkill(uint actionId) => _actionToSkill.GetValueOrDefault(actionId);
 
-        public static int Level(this Skills skill) => skill.ActionId(Job.CRP) >= 100000 ? LuminaSheets.CraftActions[skill.ActionId(Job.CRP)].ClassJobLevel : LuminaSheets.ActionSheet[skill.ActionId(Job.CRP)].ClassJobLevel;
-        public static uint ActionId(this Skills skill, Job job) => skill is Skills.MaterialMiracle ? (uint)Skills.MaterialMiracle : skill is Skills.SteadyHand ? (uint)Skills.SteadyHand : job is >= Job.CRP and <= Job.CUL ? _skillToAction[Math.Max(Array.IndexOf(Enum.GetValues(typeof(Skills)), skill), (int)Skills.None), job - Job.CRP] : 0;
+        public static int Level(this Skills skill)
+        {
+            var id = skill.ActionId(Job.CRP);
+            return id >= 100000 ? LuminaSheets.CraftActions[id].ClassJobLevel : LuminaSheets.ActionSheet[id].ClassJobLevel;
+        }
+
+        public static uint ActionId(this Skills skill, Job job) => skill is Skills.MaterialMiracle ? (uint)Skills.MaterialMiracle : skill is Skills.SteadyHand ? (uint)Skills.SteadyHand : job is >= Job.CRP and <= Job.CUL ? _skillToAction[SkillIndex(skill), job - Job.CRP] : 0;
 
         static SkillActionMap()
         {
@@ -81,7 +101,7 @@ namespace Artisan.RawInformation.Character
 
             for (Job i = Job.CRP; i <= Job.CUL; i++)
             {
-                var enumIndex = Array.IndexOf(Enum.GetValues(typeof(Skills)), skill);
+                var enumIndex = SkillIndex(skill);
                 var convertedId = id >= 100000 ? LuminaSheets.CraftActions.Values.FirstOrDefault(x => x.ClassJobCategory.RowId == (int)i + 1 && x.Name.ToString() == skillName).RowId : LuminaSheets.ActionSheet.Values.FirstOrDefault(x => x.ClassJob.RowId == (int)i && x.Name.ToString() == skillName).RowId;
                 ref var entry = ref _skillToAction[enumIndex, i - Job.CRP];
                 if (entry != 0)

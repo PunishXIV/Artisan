@@ -594,6 +594,12 @@ internal class ExpertSolverSettingsUI
             }
 
             ImGui.Dummy(new Vector2(0, 5f));
+            // Not one of the tuned rules below, so it stays out from behind the acknowledgement
+            SettingsSearch.Row(SettingsStrings.ExpertSolverLookahead);
+            changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.ExpertSolverLookahead, ref P.Config.ExpertSolverLookahead);
+            ImGuiComponents.HelpMarker(SettingsStrings.ExpertSolverLookaheadHelp);
+
+            ImGui.Dummy(new Vector2(0, 5f));
             ImGuiEx.TextWrapped(Theme.Readable(ImGuiColors.DalamudYellow), ExpertSolverStrings.IMPORTANTTheseSettingsHaveBeenSelectedFor);
             if (Widgets.ToggleSwitchLabeled(ExpertSolverStrings.IUnderstandLetMeIn, ref P.Config.AcknowledgeExpertSettings))
             {

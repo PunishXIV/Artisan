@@ -190,9 +190,6 @@
   <data name="HideQuestHelper" xml:space="preserve">
     <value>Hide Quest Helper</value>
   </data>
-  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
-    <value>If disabled, each craft will start with [s!MuscleMemory].</value>
-  </data>
   <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
     <value>If enabled, you will have to click a button for each item to fetch its price.</value>
   </data>
@@ -359,9 +356,6 @@
   <data name="StandardRecipeSolverSettings" xml:space="preserve">
     <value>Standard Recipe Solver Settings</value>
   </data>
-  <data name="StartCraftsWithSReflect" xml:space="preserve">
-    <value>Start crafts with [s!Reflect]</value>
-  </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade] will be used regardless when it's optimal to do so.</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
     <value>This setting will delay each automatic action as if you're using an in-game macro with &lt;wait.2&gt; or &lt;wait.3&gt;. While disabled, you can manually set how long Artisan should wait after each action.</value>
-  </data>
-  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
-    <value>This tends to be more favourable for recipes with lower durability.</value>
   </data>
   <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
     <value>This will switch the Standard Solver over to the Expert Solver for the duration of the buff. Material Miracle is a timed buff, not a permanent one with stacks; when simulating recipes with the Standard Solver, it will estimate how long the buff lasts based on the length of each skill's animation.</value>
@@ -478,5 +469,26 @@
   </data>
   <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
     <value>Puts a box around a crystal in the crafting log when you don't have enough of it for the selected recipe.</value>
+  </data>
+  <data name="StandardSolverLookahead" xml:space="preserve">
+    <value>Plan crafts ahead</value>
+  </data>
+  <data name="StandardSolverLookaheadHelp" xml:space="preserve">
+    <value>The solver plans the whole craft ahead, much as Raphael does but fast enough to run while you craft: it searches for the rotation that reaches the most quality in the fewest steps, assuming Normal conditions, and plans again whenever a condition changes things. It also tries every other action it could use against its usual rules, and keeps whichever finishes best. Turn this off to go back to the solver's rules alone.</value>
+  </data>
+  <data name="ExpertSolverLookahead" xml:space="preserve">
+    <value>Look ahead with random conditions</value>
+  </data>
+  <data name="ExpertSolverLookaheadHelp" xml:space="preserve">
+    <value>Before each action, the solver plays the rest of the craft out many times, with conditions rolled at random the way expert recipes roll them and its usual rules choosing every later action. It does this for its usual choice and for every other sensible action, and only uses a different action when that comes out clearly better on average. Each step takes a little longer to work out. Turn this off to go back to the solver's rules alone.</value>
+  </data>
+  <data name="StandardDynamicOpener" xml:space="preserve">
+    <value>Dynamic opener</value>
+  </data>
+  <data name="StandardOpener" xml:space="preserve">
+    <value>Opener</value>
+  </data>
+  <data name="StandardOpenerHelp" xml:space="preserve">
+    <value>How the solver starts crafts that go for quality. {0} makes a lot of progress early on. {1} gets quality going straight away and tends to suit recipes with lower durability. "{2}" works out at the start of each craft whether {0} or {1} gives the best chance of reaching the quality you want, and starts with that one.</value>
   </data>
 </root>

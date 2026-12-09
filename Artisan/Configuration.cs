@@ -17,7 +17,7 @@ namespace Artisan
     public class Configuration : IPluginConfiguration
     {
         /// <summary>The config layout this build writes; older files are brought up to it by <see cref="ConvertConfig"/>.</summary>
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
         public int Version { get; set; } = CurrentVersion;
         public bool AutoMode
         {
@@ -41,6 +41,11 @@ namespace Artisan
         public int StandardMMUses => TempMaxMaterialMiracles ?? MaxMaterialMiracles;
         public int StandardMMSteps => TempMinimumStepsBeforeMiracle ?? MinimumStepsBeforeMiracle;
         public int MaxPercentage = 100;
+        /// <summary>The standard solver tries other actions and plays each craft out before choosing, rather than going by its rules alone.</summary>
+        public bool StandardSolverLookahead = true;
+        /// <summary>How the standard solver starts a craft that goes for quality.</summary>
+        public StandardOpener StandardOpener = StandardOpener.MuscleMemory;
+        public bool ExpertSolverLookahead = true;
         public bool UseTricksGood = false;
         public int MaxIQPrepTouch = 10;
         public bool UseTricksExcellent = false;
@@ -158,7 +163,6 @@ namespace Artisan
         public bool SkipMacroStepIfUnable = false;
         public bool DisableAllaganTools = false;
         public bool DisableMacroArtisanRecommendation = false;
-        public bool UseQualityStarter = false;
         public bool HideContextMenus = false;
         public int ContextMenuLoops = 1;
         public float ListCraftThrottle2 = 1f;
@@ -337,6 +341,23 @@ namespace Artisan
                 if (json["ShowItemsV1"] is JValue { Type: JTokenType.Integer } filter)
                     json["ShowItemsV1"] = (long)filter | (long)(UI.Tables.ItemFilter.Gardening | UI.Tables.ItemFilter.OtherSources | UI.Tables.ItemFilter.SpecialContent);
             }
+
+            if (version <= 4)
+            {
+                // "Start crafts with Reflect" became one of the three opener choices
+                if ((bool?)json["UseQualityStarter"] == true)
+                    json["StandardOpener"] = (int)StandardOpener.Reflect;
+                json.Remove("UseQualityStarter");
+            }
         }
+    }
+
+    /// <summary>The action the standard solver opens a quality craft with.</summary>
+    public enum StandardOpener
+    {
+        MuscleMemory,
+        Reflect,
+        /// <summary>Plays the craft out after both and picks whichever reaches the quality target more often.</summary>
+        Dynamic,
     }
 }

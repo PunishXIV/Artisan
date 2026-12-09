@@ -1,3 +1,5 @@
+﻿using Artisan.RawInformation;
+using Artisan.RawInformation.Character;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Windowing;
 using ECommons.DalamudServices;
@@ -37,12 +39,21 @@ namespace Artisan.UI
 
         /// <summary>A heading with the changes beneath it.</summary>
         /// <param name="Heading">The heading, looked up when drawn.</param>
-        /// <param name="Changes">The changes, each looked up when drawn.</param>
+        /// <param name="Changes">The changes, each with the setting it describes, if any.</param>
+        private sealed record Section(Func<string> Heading, Change[] Changes)
+        {
+            /// <summary>A section whose changes have no setting of their own.</summary>
+            public Section(Func<string> heading, Func<string>[] changes)
+                : this(heading, changes.Select(c => new Change(c)).ToArray()) { }
+        }
+
+        /// <summary>One change.</summary>
+        /// <param name="Text">The note, looked up when drawn.</param>
         /// <param name="Control">
-        ///     Drawn after the changes, lined up with their text: a way to act on what the notes describe
+        ///     Drawn right beneath the note, lined up with its text: a way to act on what it describes
         ///     (turn the new option on, say) without going to find it.
         /// </param>
-        private sealed record Section(Func<string> Heading, Func<string>[] Changes, Action? Control = null);
+        private sealed record Change(Func<string> Text, Action? Control = null);
 
         /// <summary>The running plugin's version.</summary>
         private static Version CurrentVersion => typeof(PatchNotesWindow).Assembly.GetName().Version ?? new Version(0, 0);
@@ -113,14 +124,21 @@ namespace Artisan.UI
                 ]),
                 new(() => PatchNotesStrings.HeadingWhileCrafting,
                 [
-                    () => string.Format(PatchNotesStrings.V502ProgressOnlyUnlock, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.ProgressOnlyToUnlockQuickSynth, CommonStrings.Endurance),
-                    () => string.Format(PatchNotesStrings.V502CrystalHighlight, CommonStrings.Settings, SettingsStrings.UISettings, SettingsStrings.HighlightMissingCrystals),
+                    new Change(() => string.Format(PatchNotesStrings.V502StandardLookahead, SolversStrings.StandardRecipeSolver, CommonStrings.Settings,
+                        SettingsStrings.StandardRecipeSolverSettings, SettingsStrings.StandardSolverLookahead), DrawStandardLookaheadToggle),
+                    new Change(() => string.Format(PatchNotesStrings.V502DynamicOpener, SolversStrings.StandardRecipeSolver, CommonStrings.Settings,
+                        SettingsStrings.StandardRecipeSolverSettings, SettingsStrings.StandardDynamicOpener, Skills.MuscleMemory.NameOfAction(), Skills.Reflect.NameOfAction(), SettingsStrings.StandardOpener),
+                        DrawStandardOpener),
+                    new Change(() => string.Format(PatchNotesStrings.V502ExpertLookahead, SolversStrings.ExpertRecipeSolver, CommonStrings.Settings,
+                        SettingsStrings.ExpertRecipeSolverSettings, SettingsStrings.ExpertSolverLookahead), DrawExpertLookaheadToggle),
+                    new Change(() => string.Format(PatchNotesStrings.V502ProgressOnlyUnlock, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.ProgressOnlyToUnlockQuickSynth, CommonStrings.Endurance)),
                 ]),
                 new(() => PatchNotesStrings.HeadingMisc,
                 [
-                    () => string.Format(PatchNotesStrings.V502PatchNotesSetting, CommonStrings.Settings, SettingsStrings.UISettings,
-                        SettingsStrings.ShowPatchNotesAfterUpdate, PatchNotesStrings.ButtonLabel),
-                ], DrawShowOnUpdateToggle),
+                    new Change(() => string.Format(PatchNotesStrings.V502CrystalHighlight, CommonStrings.Settings, SettingsStrings.UISettings, SettingsStrings.HighlightMissingCrystals)),
+                    new Change(() => string.Format(PatchNotesStrings.V502PatchNotesSetting, CommonStrings.Settings, SettingsStrings.UISettings,
+                        SettingsStrings.ShowPatchNotesAfterUpdate, PatchNotesStrings.ButtonLabel), DrawShowOnUpdateToggle),
+                ]),
             ]),
             new("5.0.1", new Version(5, 0, 1), new Version(5, 0, 2, 0),
             [
@@ -240,6 +258,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             Theme.TitleBarAccent();
 
             var released = Released;
@@ -310,23 +329,45 @@ namespace Artisan.UI
                 {
                     ImGui.Bullet();
                     ImGui.SameLine();
-                    ImGui.TextWrapped(change());
-                }
-
-                if (section.Control is { } control)
-                {
-                    // Lined up with the text of the bullets above
-                    var indent = ImGui.GetTreeNodeToLabelSpacing();
-                    ImGui.Indent(indent);
-                    control();
-                    ImGui.Unindent(indent);
+                    ImGui.TextWrapped(change.Text());
+                    DrawControl(change.Control);
                 }
 
                 ImGui.Dummy(new Vector2(0, Theme.Px(Theme.Space.Xs)));
             }
         }
 
-        /// <summary>The "show patch notes after an update" setting, the same one as in UI Settings.</summary>
+        /// <summary>A note's setting, lined up with the text of the bullets above it.</summary>
+        private static void DrawControl(Action? control)
+        {
+            if (control == null)
+                return;
+            var indent = ImGui.GetTreeNodeToLabelSpacing();
+            ImGui.Indent(indent);
+            control();
+            ImGui.Unindent(indent);
+        }
+
+        // The settings below are the same ones as in their settings cards
+
+        private static void DrawStandardLookaheadToggle()
+        {
+            if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.StandardSolverLookahead}###patchNotesLookahead", ref P.Config.StandardSolverLookahead))
+                P.Config.Save();
+        }
+
+        private static void DrawStandardOpener()
+        {
+            if (PluginUI.DrawStandardOpener("patchNotesStandardOpener"))
+                P.Config.Save();
+        }
+
+        private static void DrawExpertLookaheadToggle()
+        {
+            if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.ExpertSolverLookahead}###patchNotesExpertLookahead", ref P.Config.ExpertSolverLookahead))
+                P.Config.Save();
+        }
+
         private static void DrawShowOnUpdateToggle()
         {
             if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.ShowPatchNotesAfterUpdate}###patchNotesShowOnUpdate", ref P.Config.ShowPatchNotesOnUpdate))

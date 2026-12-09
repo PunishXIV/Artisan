@@ -202,4 +202,13 @@
   <data name="V502CrystalHighlight" xml:space="preserve">
     <value>Les cristaux dont vous n'avez pas assez pour la recette sélectionnée sont désormais encadrés dans le carnet d'artisanat, pour qu'un manque ne passe plus inaperçu. Désactivable dans {0} &gt; {1} &gt; « {2} ».</value>
   </data>
+  <data name="V502StandardLookahead" xml:space="preserve">
+    <value>Le {0} planifie désormais à l'avance. Il cherche une rotation complète un peu comme Raphael, assez vite pour tourner pendant que vous fabriquez, et replanifie quand un état change la donne. Avec les mêmes statistiques, il obtient bien plus de qualité, gaspille moins d'étapes et rate moins de fabrications. Pour revenir à l'ancien comportement, désactivez {1} &gt; {2} &gt; « {3} ».</value>
+  </data>
+  <data name="V502ExpertLookahead" xml:space="preserve">
+    <value>Le {0} anticipe désormais lui aussi. Les états des recettes avancées sont trop aléatoires pour un plan fixe : avant chaque action, il simule donc de nombreuses fois la suite de la fabrication, avec des états tirés comme la recette les tire, et utilise une autre action que celle de ses règles habituelles quand elle donne nettement de meilleurs résultats en moyenne. Pour revenir à l'ancien comportement, désactivez {1} &gt; {2} &gt; « {3} ».</value>
+  </data>
+  <data name="V502DynamicOpener" xml:space="preserve">
+    <value>Le {0} propose un nouveau choix « {3} » pour le début des fabrications. Au début de chaque fabrication, il détermine si {4} ou {5} donne la meilleure chance d'atteindre la qualité voulue, et commence par celle-ci. Choisissez-le dans {1} &gt; {2} &gt; « {6} », qui remplace l'ancienne option pour commencer les fabrications par {5}.</value>
+  </data>
 </root>

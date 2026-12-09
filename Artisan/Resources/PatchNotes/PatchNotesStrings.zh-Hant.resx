@@ -202,4 +202,13 @@
   <data name="V502CrystalHighlight" xml:space="preserve">
     <value>當所選配方需要的水晶不足時，製作筆記中的該水晶現在會加上邊框，讓缺少水晶更加醒目。可在 {0} &gt; {1} &gt; 「{2}」中關閉。</value>
   </data>
+  <data name="V502StandardLookahead" xml:space="preserve">
+    <value>{0}現在會預先規劃。它會像 Raphael 一樣搜尋完整的製作流程，速度快到可以在製作時執行，並在狀態改變局面時重新規劃。同樣的屬性能做出高得多的品質，浪費的步驟和失敗的製作也更少。若要恢復舊的行為，請關閉 {1} &gt; {2} &gt;「{3}」。</value>
+  </data>
+  <data name="V502ExpertLookahead" xml:space="preserve">
+    <value>{0}現在也會預先推演了。高難度配方的狀態太過隨機，無法使用固定的計畫，因此每次行動前，它都會按配方的方式隨機產生狀態，把剩餘的製作過程推演很多遍；當另一個行動平均來看明顯更好時，就會改用它而不是常規規則的選擇。若要恢復舊的行為，請關閉 {1} &gt; {2} &gt;「{3}」。</value>
+  </data>
+  <data name="V502DynamicOpener" xml:space="preserve">
+    <value>{0}的起手方式新增了「{3}」選項。每次製作開始時，它會計算{4}和{5}哪個更有可能達到你想要的品質，並以它起手。可以在 {1} &gt; {2} &gt;「{6}」中選擇，它取代了原先以{5}起手的設定。</value>
+  </data>
 </root>

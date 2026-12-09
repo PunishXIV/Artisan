@@ -119,6 +119,8 @@ namespace Artisan.UI
                     reorderMode = false;
                 Theme.GradientDivider();
 
+                MacroSolverSettings.Macro? toDuplicate = null;
+                MacroSolverSettings.Macro? toDelete = null;
                 using (ImRaii.PushStyle(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, Theme.Px(Theme.Space.Xs))))
                 {
                     for (int i = 0; i < macros.Count; i++)
@@ -127,7 +129,12 @@ namespace Artisan.UI
                         if (term.Length > 0 && !Matches(m, term))
                             continue;
 
-                        var selected = MacroRow(m, reorderMode);
+                        var action = MacroRow(m, reorderMode);
+                        var selected = action == RowAction.Open;
+                        if (action == RowAction.Duplicate)
+                            toDuplicate = m;
+                        else if (action == RowAction.Delete)
+                            toDelete = m;
 
                         if (ImGui.IsItemActive() && !ImGui.IsItemHovered() && reorderMode)
                         {
@@ -147,9 +154,36 @@ namespace Artisan.UI
                         }
                     }
                 }
+
+                // Applied after the loop: the collection can't change while it is being walked
+                if (toDuplicate is not null)
+                {
+                    var copy = toDuplicate.JSONClone();
+                    copy.Name = string.Format(ListsStrings.XCopy, toDuplicate.Name);
+                    P.Config.MacroSolverConfig.AddNewMacro(copy);
+                    P.Config.Save();
+                }
+
+                if (toDelete is not null)
+                    DeleteMacro(toDelete);
             }
             catch { }
         }
+
+        /// <summary>Removes a macro, closes its editor if open, and drops the recipe settings that used it.</summary>
+        internal static void DeleteMacro(MacroSolverSettings.Macro macro)
+        {
+            if (P.ws.Windows.FirstOrDefault(x => x is MacroEditor && x.WindowName.EndsWith($"###{macro.ID}")) is { } window)
+                window.IsOpen = false;
+
+            P.Config.MacroSolverConfig.Macros.Remove(macro);
+            foreach (var e in P.Config.RecipeConfigs)
+                if (e.Value.SolverType == typeof(MacroSolverDefinition).FullName && e.Value.SolverFlavour == macro.ID)
+                    P.Config.RecipeConfigs.Remove(e.Key);
+            P.Config.Save();
+        }
+
+        private enum RowAction { None, Open, Duplicate, Delete }
 
         private static string search = string.Empty;
 
@@ -207,17 +241,27 @@ namespace Artisan.UI
 
         /// <summary>
         ///     One macro as a full-width row: name and ID on the left, step count and CP cost as badges on
-        ///     the right. Shows a grip while reordering and an edit hint on hover otherwise. True when clicked.
+        ///     the right, then duplicate and delete (the same as on crafting lists). Shows a grip while reordering.
         /// </summary>
-        private static bool MacroRow(MacroSolverSettings.Macro m, bool reordering)
+        private static RowAction MacroRow(MacroSolverSettings.Macro m, bool reordering)
         {
             var size = new Vector2(ImGui.GetContentRegionAvail().X, Theme.LineRow(40f));
             var pos = ImGui.GetCursorScreenPos();
-            var clicked = ImGui.InvisibleButton($"###{m.ID}", size);
-            var hovered = ImGui.IsItemHovered();
+            var iconButton = Theme.LineRow(30f);
+            var showActions = !reordering;
+            var actionsWidth = showActions ? iconButton * 2f + Theme.Px(Theme.Space.Xs) : 0f;
+            var result = RowAction.None;
+
+            if (ImGui.InvisibleButton($"###{m.ID}", new Vector2(size.X - actionsWidth, size.Y)))
+                result = RowAction.Open;
             var held = ImGui.IsItemActive();
-            if (hovered) ImGui.SetMouseCursor(reordering ? ImGuiMouseCursor.ResizeNs : ImGuiMouseCursor.Hand);
-            var hoverT = Anim.ForItem(Anim.Hover, hovered || (held && reordering));
+            if (ImGui.IsItemHovered()) ImGui.SetMouseCursor(reordering ? ImGuiMouseCursor.ResizeNs : ImGuiMouseCursor.Hand);
+            var mainMin = ImGui.GetItemRectMin();
+            var mainMax = ImGui.GetItemRectMax();
+            var focused = Widgets.HasNavFocus();
+            // The whole row, icons included, counts as hovered
+            var hovered = ImGui.IsWindowHovered(ImGuiHoveredFlags.AllowWhenBlockedByActiveItem) && ImGui.IsMouseHoveringRect(pos, pos + size);
+            var hoverT = Anim.Ease(ImGui.GetID($"###macroRowHover{m.ID}"), hovered || (held && reordering) ? 1f : 0f);
 
             var draw = ImGui.GetWindowDrawList();
             var rounding = Theme.Px(Theme.Radius.Md);
@@ -240,19 +284,8 @@ namespace Artisan.UI
             }
             x += Theme.Px(18f) + Theme.Px(Theme.Space.Sm);
 
-            // Right side, laid out from the edge inwards
-            var right = pos.X + size.X - pad;
-            if (!reordering)
-            {
-                var edit = FontAwesomeIcon.Pen.ToIconString();
-                using (ImRaii.PushFont(UiBuilder.IconFont))
-                {
-                    var g = ImGui.CalcTextSize(edit);
-                    right -= g.X;
-                    draw.AddText(new Vector2(right, pos.Y + (size.Y - g.Y) / 2f), Theme.U32(Theme.Text with { W = hoverT * 0.8f }), edit);
-                }
-                right -= Theme.Px(Theme.Space.Sm);
-            }
+            // Right side, laid out from the edge inwards: the two actions, then the badges
+            var right = pos.X + size.X - pad - actionsWidth;
 
             void BadgeAt(string text, Vector4 colour)
             {
@@ -276,8 +309,25 @@ namespace Artisan.UI
             draw.AddText(new Vector2(x + ImGui.CalcTextSize(m.Name).X + Theme.Px(Theme.Space.Sm), textY), Theme.U32(Theme.TextFaint), $"ID: {m.ID}");
             draw.PopClipRect();
 
-            if (Widgets.HasNavFocus()) Widgets.FocusRing(pos, pos + size, rounding);
-            return clicked;
+            if (focused) Widgets.FocusRing(mainMin, mainMax, rounding);
+
+            if (showActions)
+            {
+                // Each icon is placed outright: SameLine would snap the second one back to the top of the row's line
+                var actionPos = new Vector2(pos.X + size.X - actionsWidth - Theme.Px(Theme.Space.Xs), pos.Y + (size.Y - iconButton) / 2f);
+                ImGui.SetCursorScreenPos(actionPos);
+                if (Widgets.RowIcon($"###dup{m.ID}", FontAwesomeIcon.Copy, ListsStrings.Duplicate, iconButton, Theme.Text, hoverT))
+                    result = RowAction.Duplicate;
+                ImGui.SetCursorScreenPos(actionPos + new Vector2(iconButton + Theme.Px(Theme.Space.Xs), 0f));
+                if (Widgets.RowIcon($"###del{m.ID}", FontAwesomeIcon.Trash, MacrosStrings.DeleteMacroHoldCtrl, iconButton, Theme.Danger, hoverT) && ImGui.GetIO().KeyCtrl)
+                    result = RowAction.Delete;
+
+                // Put the cursor back under the row, whatever the icons did to it
+                ImGui.SetCursorScreenPos(new Vector2(pos.X, pos.Y + size.Y + ImGui.GetStyle().ItemSpacing.Y));
+                ImGui.Dummy(Vector2.Zero);
+            }
+
+            return result;
         }
 
         public static int GetCPCost(MacroSolverSettings.Macro m)

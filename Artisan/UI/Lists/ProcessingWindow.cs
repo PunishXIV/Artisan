@@ -38,6 +38,7 @@ namespace Artisan.UI
 
         public unsafe override void Draw()
         {
+            using var content = Theme.WindowContent();
             try
             {
                 if (!CraftingListUI.Processing)

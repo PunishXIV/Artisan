@@ -277,4 +277,57 @@ RAM이 적다면 이 설정을 바꾸지 않는 것이 좋습니다. 최소 2GB�
   <data name="ProgressOnlySolver" xml:space="preserve">
     <value>진행도 전용 솔버</value>
   </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>미리 내다봄 (규칙: {0})</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>계획 {1}단계 중 {0}단계</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisan이 이 제작의 남은 과정을 미리 계산해 두었습니다. 모두 {1}개의 행동으로 이루어져 있으며, 지금은 {0}번째 행동입니다. 계획을 세울 때 가능한 여러 순서를 시험해 보고, 제작을 완료하면서 품질을 가장 높게 올릴 것으로 보이는 순서를 고릅니다.
+
+계획은 상태가 계속 '보통'이라고 가정합니다. 더 좋거나 나쁜 상태가 나오거나 제작이 예상과 다르게 진행되면 그 시점부터 계획을 새로 세우므로, 단계 수가 처음부터 다시 셀 수 있습니다.
+
+{3} 설정의 '{2}'(으)로 끌 수 있습니다.</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>평소 규칙대로라면 여기서 {0}을(를) 사용했을 것입니다. Artisan이 두 경우 모두 제작의 나머지를 시뮬레이션해 본 결과, 이 행동이 더 좋은 결과를 낼 것으로 보여 대신 사용합니다.
+
+{2} 설정의 '{1}'(으)로 끌 수 있습니다.</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>시작 행동 후 계획</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0}은(는) 설정에서 고른 시작 행동이므로 제작은 항상 이것으로 시작합니다. 다음 단계부터는 제작의 남은 과정에 대한 계획을 따릅니다. 이 계획은 가능한 여러 순서를 미리 시험해 보고, 제작을 완료하면서 품질을 가장 높게 올릴 것으로 보이는 순서를 고른 것입니다.
+
+계획은 상태가 계속 '보통'이라고 가정하며, 제작이 예상과 다르게 진행될 때마다 새로 세워집니다.
+
+{2} 설정의 '{1}'(으)로 계획을 끌 수 있습니다.</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0}은(는) 고난도 솔버 설정에서 고른 시작 행동이므로 제작은 항상 이것으로 시작합니다. 다음 단계부터는 각 행동 전에 이 레시피와 같은 방식으로 무작위로 정해지는 상태로 제작의 나머지를 여러 번 시뮬레이션하고, 가장 좋은 결과가 나오는 행동을 사용합니다.
+
+{2} 설정의 '{1}'(으)로 끌 수 있습니다.</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>계획 약 {1}단계 중 {0}단계</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>고난도 레시피의 상태는 너무 무작위라 하나의 고정된 계획을 따를 수 없어서, Artisan은 단계마다 새로 계획을 세웁니다. 지금 의미 있는 각 행동에 대해 이 레시피와 같은 방식으로 무작위로 정해지는 상태로 제작의 나머지를 {0}번씩 시뮬레이션하고, 가장 좋은 결과가 나오는 행동을 고릅니다. 단계 수는 전형적인 시뮬레이션에 걸리는 단계 수이므로 추정치이며, 상태가 나올 때마다 바뀝니다.</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>고난도 규칙대로라면 여기서 {0}을(를) 사용했겠지만, 이 행동이 확실히 더 좋은 결과를 냈습니다.</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>{1} 설정의 '{0}'(으)로 끌 수 있습니다.</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>시작 행동 (자동 선택)</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>'{2}'이(가) 이 제작의 시작으로 {0}을(를) 골랐습니다. Artisan이 {0} 이후와 {1} 이후의 나머지 제작을 무작위 상태로, 솔버가 실제로 행동을 고르는 방식대로 여러 번 시뮬레이션한 결과, {0} 쪽이 원하는 품질에 더 자주 도달했습니다.
+
+{3} 설정의 '{4}'에서 바꿀 수 있습니다.</value>
+  </data>
 </root>

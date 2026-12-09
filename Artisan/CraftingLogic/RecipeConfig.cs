@@ -122,24 +122,21 @@ public class RecipeConfig
         ImGui.SetCursorPosX(labelStart + LabelColumnWidth());
     }
 
-    public float GetLargestName()
+    /// <summary>How wide the dropdowns are, before scaling: in the mini-menu's compact mode, and otherwise.</summary>
+    private const float CompactComboWidth = 200f, FullComboWidth = 280f;
+
+    public float GetLargestName() => (compact ? CompactComboWidth : FullComboWidth).Scale();
+
+    /// <summary>
+    ///     Sizes the dropdown after a label. A set width rather than whatever is left: the mini-menu sizes itself
+    ///     to its content, so a dropdown that only took what was left would never let the window grow wide
+    ///     enough to show what's chosen in it.
+    /// </summary>
+    private void SetComboWidth(bool hasButton)
     {
-        try
-        {
-            if (compact)
-                return CompactComboWidth.Scale();
-
-            return 32f + 350f; //Bandaid fix for the time being as below might crash
-        }
-        catch (Exception ex)
-        {
-            ex.Log();
-            return 0;
-        }
+        if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
+        else ImGui.SetNextItemWidth(GetLargestName());
     }
-
-    /// <summary>How wide the dropdowns are in the mini-menu's compact mode, before scaling.</summary>
-    private const float CompactComboWidth = 170f;
 
     /// <summary>
     ///     Set while the mini-menu is being drawn in its compact mode: the dropdowns are narrower, the
@@ -265,8 +262,7 @@ public class RecipeConfig
         var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.FoodUsage);
         AlignToLabelColumn(labelStart);
-        if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
+        SetComboWidth(hasButton);
         if (ImGui.BeginCombo("##foodBuff", FoodName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -314,8 +310,7 @@ public class RecipeConfig
         var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.MedicineUsage);
         AlignToLabelColumn(labelStart);
-        if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
+        SetComboWidth(hasButton);
         if (ImGui.BeginCombo("##potBuff", PotionName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -363,8 +358,7 @@ public class RecipeConfig
         var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.ManualUsage);
         AlignToLabelColumn(labelStart);
-        if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
+        SetComboWidth(hasButton);
         if (ImGui.BeginCombo("##manualBuff", ManualName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -400,8 +394,7 @@ public class RecipeConfig
         var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.SquadronManual);
         AlignToLabelColumn(labelStart);
-        if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
-        else ImGui.PushItemWidth(MathF.Min(GetLargestName(), ImGui.GetContentRegionAvail().X));
+        SetComboWidth(hasButton);
         if (ImGui.BeginCombo("##squadronManualBuff", SquadronManualName))
         {
             if (this != P.Config.DefaultConsumables)
@@ -464,7 +457,7 @@ public class RecipeConfig
         var labelStart = ImGui.GetCursorPosX();
         ImGuiEx.TextV(SolversStrings.Solver);
         AlignToLabelColumn(labelStart);
-        if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
+        SetComboWidth(hasButton);
 
         if (ImGui.BeginCombo("##solver", solver.Name))
         {
@@ -522,7 +515,7 @@ public class RecipeConfig
             }
             AlignToLabelColumn(labelStart);
 
-            if (hasButton) ImGuiEx.SetNextItemFullWidth(-120);
+            SetComboWidth(hasButton);
             if (ImGui.BeginCombo("##expertProfile", expertProfile.Name))
             {
                 foreach (var c in P.Config.ExpertSolverProfiles.GetExpertProfilesWithDefault())

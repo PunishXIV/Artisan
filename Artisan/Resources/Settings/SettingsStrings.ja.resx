@@ -190,9 +190,6 @@
   <data name="HideQuestHelper" xml:space="preserve">
     <value>クエストヘルパーを非表示にする</value>
   </data>
-  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
-    <value>無効の場合、各製作は [s!MuscleMemory] から開始します。</value>
-  </data>
   <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
     <value>有効の場合、価格を取得するにはアイテムごとにボタンをクリックする必要があります。</value>
   </data>
@@ -359,9 +356,6 @@
   <data name="StandardRecipeSolverSettings" xml:space="preserve">
     <value>標準レシピソルバー設定</value>
   </data>
-  <data name="StartCraftsWithSReflect" xml:space="preserve">
-    <value>[s!Reflect] から製作を開始する</value>
-  </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade] は、最適な場面ではこの設定に関係なく使用されます。</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
     <value>この設定を有効にすると、&lt;wait.2&gt; や &lt;wait.3&gt; を使ったゲーム内マクロのように、自動アクションごとにディレイが入ります。無効の場合は、各アクションの後にArtisanが待機する時間を手動で設定できます。</value>
-  </data>
-  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
-    <value>耐久の低いレシピで有利になる傾向があります。</value>
   </data>
   <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
     <value>バフの効果時間中、標準ソルバーをエキスパートソルバーに切り替えます。ミラクルマテリアルはスタック制の永続バフではなく時間制のバフです。標準ソルバーでレシピをシミュレートする際は、各スキルのアニメーションの長さをもとにバフの持続時間を推定します。</value>
@@ -478,5 +469,26 @@
   </data>
   <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
     <value>選択したレシピに必要なクリスタルが足りない場合、製作手帳でそのクリスタルを枠で囲みます。</value>
+  </data>
+  <data name="StandardSolverLookahead" xml:space="preserve">
+    <value>製作を先読みして計画する</value>
+  </data>
+  <data name="StandardSolverLookaheadHelp" xml:space="preserve">
+    <value>ソルバーがRaphaelのように製作全体を先に計画します。製作中に動かせるほど高速です。通常状態を前提に、最も少ない工程で最も高い品質に届くローテーションを探し、状態によって状況が変わるたびに計画し直します。さらに使える他の全アクションをいつものルールと比較し、最も良く完成するものを選びます。オフにすると、ソルバーのルールだけで判断します。</value>
+  </data>
+  <data name="ExpertSolverLookahead" xml:space="preserve">
+    <value>ランダムな状態で先読みする</value>
+  </data>
+  <data name="ExpertSolverLookaheadHelp" xml:space="preserve">
+    <value>各アクションの前に、ソルバーは製作の残りを何度も試算します。状態は高難易度レシピと同じようにランダムに決まり、その後のアクションはいつものルールで選びます。これをいつもの選択と、他に意味のある全アクションについて行い、平均して明らかに良い結果になる場合だけ別のアクションを使います。1手ごとの計算が少し長くなります。オフにすると、ソルバーのルールだけで判断します。</value>
+  </data>
+  <data name="StandardDynamicOpener" xml:space="preserve">
+    <value>開幕アクションを自動で選ぶ</value>
+  </data>
+  <data name="StandardOpener" xml:space="preserve">
+    <value>開幕アクション</value>
+  </data>
+  <data name="StandardOpenerHelp" xml:space="preserve">
+    <value>品質を狙う製作をソルバーがどう始めるかを選びます。{0}は序盤に工程を大きく進めます。{1}はすぐに品質を上げ始め、耐久の低いレシピに向いています。「{2}」は製作のはじめに{0}と{1}のどちらが目標の品質に届く見込みが高いかを計算し、そちらで始めます。</value>
   </data>
 </root>

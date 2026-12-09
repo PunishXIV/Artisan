@@ -57,8 +57,15 @@ namespace Artisan.CraftingLists
             }
         }
 
-        /// <summary>New list, and the two ways of importing one.</summary>
+        /// <summary>New list, and the two ways of importing one, in a card like the Macros tab's.</summary>
         private static void DrawToolbar()
+        {
+            using (Widgets.Card("listsActions"))
+                DrawToolbarButtons();
+            ImGui.Spacing();
+        }
+
+        private static void DrawToolbarButtons()
         {
             var labels = new[] { ListsStrings.NewList, ListsStrings.ImportListFromClipboardArtisanExport, $"Teamcraft: {ListsStrings.Import}" };
             var icons = new[] { FontAwesomeIcon.Plus, FontAwesomeIcon.Clipboard, FontAwesomeIcon.Download };
@@ -89,8 +96,6 @@ namespace Artisan.CraftingLists
                         break;
                 }
             }
-
-            ImGui.Spacing();
         }
 
         private static void ImportFromClipboard()
@@ -363,10 +368,10 @@ namespace Artisan.CraftingLists
                 // row's line, leaving it higher than the first.
                 var actionPos = new Vector2(pos.X + size.X - actionsWidth - Theme.Px(Theme.Space.Xs), pos.Y + (size.Y - iconButton) / 2f);
                 ImGui.SetCursorScreenPos(actionPos);
-                if (RowIcon($"###dup{list.ID}", FontAwesomeIcon.Copy, ListsStrings.Duplicate, iconButton, Theme.Text, hoverT))
+                if (Widgets.RowIcon($"###dup{list.ID}", FontAwesomeIcon.Copy, ListsStrings.Duplicate, iconButton, Theme.Text, hoverT))
                     result = RowAction.Duplicate;
                 ImGui.SetCursorScreenPos(actionPos + new Vector2(iconButton + Theme.Px(Theme.Space.Xs), 0f));
-                if (RowIcon($"###del{list.ID}", FontAwesomeIcon.Trash, ListsStrings.DeleteListHoldCtrl, iconButton, Theme.Danger, hoverT) && ImGui.GetIO().KeyCtrl)
+                if (Widgets.RowIcon($"###del{list.ID}", FontAwesomeIcon.Trash, ListsStrings.DeleteListHoldCtrl, iconButton, Theme.Danger, hoverT) && ImGui.GetIO().KeyCtrl)
                     result = RowAction.Delete;
 
                 // Put the cursor back under the row, whatever the icons did to it
@@ -375,35 +380,6 @@ namespace Artisan.CraftingLists
             }
 
             return result;
-        }
-
-        /// <summary>A small icon button on a row, visible while the row is hovered. True when clicked.</summary>
-        private static bool RowIcon(string id, FontAwesomeIcon icon, string tooltip, float size, Vector4 colour, float rowHover)
-        {
-            var pos = ImGui.GetCursorScreenPos();
-            var clicked = ImGui.InvisibleButton(id, new Vector2(size));
-            var hovered = ImGui.IsItemHovered();
-            var hoverT = Anim.ForItem(Anim.Hover, hovered);
-            if (hovered)
-            {
-                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-                ImGui.SetTooltip(tooltip);
-            }
-
-            var draw = ImGui.GetWindowDrawList();
-            if (hoverT > 0.01f)
-                draw.AddRectFilled(pos, pos + new Vector2(size), Theme.U32(colour with { W = 0.16f * hoverT }), Theme.Px(Theme.Radius.Sm));
-
-            var glyph = icon.ToIconString();
-            using (ImRaii.PushFont(UiBuilder.IconFont))
-            {
-                var g = ImGui.CalcTextSize(glyph);
-                var visible = MathF.Max(rowHover * 0.7f, hoverT);
-                draw.AddText(pos + (new Vector2(size) - g) / 2f, Theme.U32(Theme.Lerp(Theme.TextMuted, colour, hoverT) with { W = MathF.Max(0.25f, visible) }), glyph);
-            }
-
-            if (Widgets.HasNavFocus()) Widgets.FocusRing(pos, pos + new Vector2(size), Theme.Px(Theme.Radius.Sm));
-            return clicked;
         }
 
         /// <summary>The selected list's name and what can be done with it: start, restock, export.</summary>

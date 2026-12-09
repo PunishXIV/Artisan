@@ -337,4 +337,7 @@
   <data name="SimulatorIntro" xml:space="preserve">
     <value>Try any recipe against a solver or macro without spending materials. Step through a single craft, or run it many times to see how reliably it finishes.</value>
   </data>
+  <data name="ResultSimulating" xml:space="preserve">
+    <value>Simulating…</value>
+  </data>
 </root>

@@ -430,6 +430,24 @@ namespace Artisan.Resources.PatchNotes {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The {0} has a new &quot;{3}&quot; choice for how crafts start. At the start of each craft it works out whether {4} or {5} gives the best chance of reaching the quality you want, and opens with that one. Pick it in {1} &gt; {2} &gt; &quot;{6}&quot;, which replaces the old setting for starting crafts with {5}..
+        /// </summary>
+        internal static string V502DynamicOpener {
+            get {
+                return ResourceManager.GetString("V502DynamicOpener", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The {0} now looks ahead too. Expert conditions are too random for a fixed plan, so before each action it plays the rest of the craft out many times with conditions rolled the way the recipe rolls them, and uses a different action from its usual rules when that comes out clearly better on average. To go back to the old behaviour, turn off {1} &gt; {2} &gt; &quot;{3}&quot;..
+        /// </summary>
+        internal static string V502ExpertLookahead {
+            get {
+                return ResourceManager.GetString("V502ExpertLookahead", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Gathered ingredients and fish can now be grouped by where they&apos;re found. Turn on &quot;{0}&quot; in the {1} or {2} section of a list&apos;s {3} tab..
         /// </summary>
         internal static string V502IngredientsByLocation {
@@ -471,6 +489,15 @@ namespace Artisan.Resources.PatchNotes {
         internal static string V502ProgressOnlyUnlock {
             get {
                 return ResourceManager.GetString("V502ProgressOnlyUnlock", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The {0} now plans ahead. It searches for a whole rotation much as Raphael does, fast enough to run while you craft, and plans again when a condition changes things. It gets a lot more quality out of the same stats, wastes fewer steps and fails fewer crafts. To go back to the old behaviour, turn off {1} &gt; {2} &gt; &quot;{3}&quot;..
+        /// </summary>
+        internal static string V502StandardLookahead {
+            get {
+                return ResourceManager.GetString("V502StandardLookahead", resourceCulture);
             }
         }
         

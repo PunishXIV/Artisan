@@ -337,4 +337,7 @@
   <data name="SimulatorIntro" xml:space="preserve">
     <value>素材を消費せずに、任意のレシピをソルバーやマクロで試せます。1回の製作を1手ずつ確認したり、何度も実行して成功の安定性を確かめたりできます。</value>
   </data>
+  <data name="ResultSimulating" xml:space="preserve">
+    <value>シミュレート中…</value>
+  </data>
 </root>

@@ -337,4 +337,7 @@
   <data name="SimulatorIntro" xml:space="preserve">
     <value>Teste ein beliebiges Rezept mit einem Solver oder Makro, ohne Materialien zu verbrauchen. Gehe eine einzelne Herstellung Schritt für Schritt durch oder lasse sie viele Male laufen, um zu sehen, wie zuverlässig sie gelingt.</value>
   </data>
+  <data name="ResultSimulating" xml:space="preserve">
+    <value>Wird simuliert …</value>
+  </data>
 </root>

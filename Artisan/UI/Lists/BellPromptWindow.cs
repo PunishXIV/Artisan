@@ -178,6 +178,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             if (pending is null)
             {
                 IsOpen = false;

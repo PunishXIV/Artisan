@@ -1,4 +1,5 @@
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface.Utility.Raii;
 using System;
 using System.Numerics;
 
@@ -236,8 +237,14 @@ internal static class Theme {
         ImGui.GetTextLineHeight() * lines + Px(gap) * Math.Max(0, lines - 1);
     public static Vector2 Px(float x, float y) => new(x * ImGuiHelpers.GlobalScale, y * ImGuiHelpers.GlobalScale);
 
-    /// <summary>Pushes the theme's colours and style vars; dispose to restore.</summary>
-    public static Scope Apply() {
+    /// <summary>The theme's frame padding, which follows the UI spacing setting.</summary>
+    private static Vector2 FramePadding => Px(Space.Sm, Spacing switch { UiSpacing.Compact => 4f, UiSpacing.Dense => 2f, _ => 5f });
+
+    /// <summary>
+    ///     Pushes the theme's colours and style vars; dispose to restore. Without <paramref name="framePadding"/>,
+    ///     frames keep the padding they had, for <see cref="PushForWindow"/> (see there).
+    /// </summary>
+    public static Scope Apply(bool framePadding = true) {
         var s = new Scope();
 
         s.Color(ImGuiCol.WindowBg, Bg);
@@ -297,7 +304,8 @@ internal static class Theme {
         s.Var(ImGuiStyleVar.PopupRounding, Px(Radius.Md));
         s.Var(ImGuiStyleVar.ScrollbarRounding, Px(Radius.Pill));
         s.Var(ImGuiStyleVar.TabRounding, Px(Radius.Sm));
-        s.Var(ImGuiStyleVar.FramePadding, Px(Space.Sm, Spacing switch { UiSpacing.Compact => 4f, UiSpacing.Dense => 2f, _ => 5f }));
+        if (framePadding)
+            s.Var(ImGuiStyleVar.FramePadding, FramePadding);
         s.Var(ImGuiStyleVar.ItemSpacing, Px(Space.Sm, Space.Sm));
         s.Var(ImGuiStyleVar.WindowPadding, Px(Space.Lg, Space.Lg));
         s.Var(ImGuiStyleVar.ScrollbarSize, Px(10f));
@@ -320,12 +328,34 @@ internal static class Theme {
 
     private static Scope? _windowScope;
 
-    /// <summary>Pushes the theme for a window; call from PreDraw and pair with <see cref="PopForWindow"/> in PostDraw.</summary>
-    public static void PushForWindow() => _windowScope ??= Apply();
+    /// <summary>The frame padding the title bar is laid out with: Dalamud's, from before <see cref="PushForWindow"/>.</summary>
+    private static Vector2 _titleFramePadding;
+
+    /// <summary>
+    ///     Pushes the theme for a window; call from PreDraw and pair with <see cref="PopForWindow"/> in PostDraw,
+    ///     and open <see cref="WindowContent"/> at the top of Draw.
+    /// </summary>
+    /// <remarks>
+    ///     The title bar keeps Dalamud's frame padding, like every other plugin's window: the theme's is pushed by
+    ///     <see cref="WindowContent"/> for the contents only. The ImGui Dalamud ships lays out the close and minimize
+    ///     buttons by the frame padding alone (no gap between them), and Dalamud's own title bar buttons (the cog,
+    ///     the pin menu) by its defaults, so with the theme's wider padding the buttons ran into each other.
+    /// </remarks>
+    public static void PushForWindow() {
+        if (_windowScope != null)
+            return;
+        _titleFramePadding = ImGui.GetStyle().FramePadding;
+        _windowScope = Apply(framePadding: false);
+    }
+
+    /// <summary>Gives a themed window's contents the theme's frame padding; dispose at the end of Draw.</summary>
+    public static IDisposable WindowContent() => ImRaii.PushStyle(ImGuiStyleVar.FramePadding, FramePadding, _windowScope != null);
 
     /// <summary>Restores what <see cref="PushForWindow"/> pushed. Safe to call when nothing is pushed.</summary>
     public static void PopForWindow() {
-        _windowScope?.Dispose();
+        if (_windowScope == null)
+            return;
+        _windowScope.Dispose();
         _windowScope = null;
     }
 
@@ -335,7 +365,8 @@ internal static class Theme {
         var winSize = ImGui.GetWindowSize();
         var draw = ImGui.GetWindowDrawList();
         draw.PushClipRect(winPos, winPos + winSize, false);
-        var y = winPos.Y + ImGui.GetFrameHeight();
+        // The title bar is laid out with Dalamud's frame padding, not the theme's the contents use
+        var y = winPos.Y + ImGui.GetFontSize() + (_windowScope != null ? _titleFramePadding.Y : ImGui.GetStyle().FramePadding.Y) * 2f;
         var from = U32(AccentFrom);
         var to = U32(AccentTo);
         draw.AddRectFilledMultiColor(new Vector2(winPos.X, y), new Vector2(winPos.X + winSize.X, y + Px(2f)), from, to, to, from);

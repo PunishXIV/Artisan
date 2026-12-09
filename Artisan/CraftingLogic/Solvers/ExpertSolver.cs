@@ -80,7 +80,22 @@ public class ExpertSolver : Solver
         ActiveProfile = activeProfile;
     }
 
-    public override Recommendation Solve(CraftState craft, StepState step) => SolveNextStep(ActiveProfile, craft, step);
+    /// <summary>Off for the solver's own playouts, and wherever the rules alone are wanted.</summary>
+    public bool Lookahead { get; set; } = true;
+
+    public override Recommendation Solve(CraftState craft, StepState step)
+    {
+        // The rules label their branches ("mid pre quality: iq" and so on) for whoever reads the code; players get the
+        // lookahead's notes instead, which say what was weighed up and how the craft is expected to go
+        var rec = SolveNextStep(ActiveProfile, craft, step) with { Comment = "" };
+        if (Lookahead && P.Config.ExpertSolverLookahead)
+            rec = ExpertSolverLookahead.Improve(ActiveProfile, craft, step, rec);
+        return rec;
+    }
+
+    /// <summary>The quality the solver aims for: the recipe's required quality, else its top collectable tier (or its maximum, where the settings ask for that).</summary>
+    internal static int QualityTarget(ExpertSolverSettings cfg, CraftState craft)
+        => craft.CraftRequiredQuality > 0 ? craft.CraftRequiredQuality : (craft.IshgardExpert && cfg.MaxIshgardRecipes) || (craft.IsCosmic && cfg.MaxCosmicRecipes) ? craft.CraftQualityMax : craft.CraftQualityMin3; // TODO: reconsider, this is a bit of a hack
 
 
     public static Recommendation SolveNextStep(ExpertProfile profile, CraftState craft, StepState step)
@@ -112,7 +127,7 @@ public class ExpertSolver : Solver
         var progressDeficit = remainingProgress - estCarefulSynthProgress; // if >0, we need more progress before we can start finisher
         var cpAvailableForQuality = step.RemainingCP - reservedCPForProgress;
 
-        var qualityTarget = craft.CraftRequiredQuality > 0 ? craft.CraftRequiredQuality : (craft.IshgardExpert && cfg.MaxIshgardRecipes) || (craft.IsCosmic && cfg.MaxCosmicRecipes) ? craft.CraftQualityMax : craft.CraftQualityMin3; // TODO: reconsider, this is a bit of a hack
+        var qualityTarget = QualityTarget(cfg, craft);
         if (step.Index == 1)
         {
             // always open with special action

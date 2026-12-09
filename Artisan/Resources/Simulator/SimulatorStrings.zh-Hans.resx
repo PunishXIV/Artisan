@@ -337,4 +337,7 @@
   <data name="SimulatorIntro" xml:space="preserve">
     <value>无需消耗材料，即可用求解器或宏试做任意配方。可以逐步查看单次制作，也可以多次运行以了解其完成的稳定程度。</value>
   </data>
+  <data name="ResultSimulating" xml:space="preserve">
+    <value>正在模拟…</value>
+  </data>
 </root>

@@ -304,6 +304,8 @@ namespace Artisan.UI
                 ImGui.SameLine();
                 ImGui.AlignTextToFramePadding();
                 Muted($"({_nextRec.Comment})");
+                if (_nextRec.Explain != null)
+                    Widgets.HelpMarker(_nextRec.Explain());
             }
         }
 

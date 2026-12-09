@@ -73,6 +73,7 @@ namespace Artisan
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             try
             {
                 if (!WindowVisible() || !GenericHelpers.IsScreenReady())

@@ -787,6 +787,7 @@ namespace Artisan.CraftingLogic.Solvers
                 SettingsSearch.Row(SolversStrings.MacroGenerationTimeoutMinutes);
                 changed |= ImGui.SliderInt(SolversStrings.MacroGenerationTimeoutMinutes, ref TimeOutMins, 1, 15);
                 ImGuiComponents.HelpMarker(SolversStrings.IfASolutionTakesLongerThanThis);
+                ImGui.PopItemWidth();
 
                 ImGui.Unindent();
                 ImGui.Dummy(new Vector2(0, 2f));

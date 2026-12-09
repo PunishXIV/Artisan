@@ -92,6 +92,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             try
             {
                 if (!IsOpen)
@@ -166,6 +167,7 @@ namespace Artisan.UI
                             P.Config.MaxMaterialMiracles = maxMiracles;
                         changed = true;
                     }
+                    ImGui.PopItemWidth();
 
                     if (expCfg.OverrideCosmicRecipeSettings && SolverIs(config, "expert")) ImGui.EndDisabled();
                     var mmNote = "To change Raphael solver usage, go to Settings > Raphael Solver Settings.";
@@ -196,6 +198,7 @@ namespace Artisan.UI
                                 }
                                 ImGui.EndCombo();
                             }
+                            ImGui.PopItemWidth();
                             ImGui.SameLine(0.0f, 4.0f);
                             ExpertSettingsUI.DrawIconText(CraftingStrings.ExWhenToStart);
                         }
@@ -218,6 +221,7 @@ namespace Artisan.UI
                                     P.Config.MinimumStepsBeforeMiracle = delayMatMiracle;
                                 changed = true;
                             }
+                            ImGui.PopItemWidth();
                             if (SolverIs(config, "expert"))
                             {
                                 ImGui.SameLine(0.0f, 4.0f);
@@ -249,6 +253,7 @@ namespace Artisan.UI
                                 config.expertMaxSteadyUses = (uint)maxSteady;
                             changed = true;
                         }
+                        ImGui.PopItemWidth();
                         if (expCfg.OverrideCosmicRecipeSettings) ImGui.EndDisabled();
                         ImGuiComponents.HelpMarker(CraftingStrings.ThisSettingOnlyAppliesToTheExpert2);
                     }

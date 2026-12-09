@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverProfiles;
 using Skills = Artisan.RawInformation.Character.Skills;
 
@@ -24,7 +25,11 @@ public interface ISolverDefinition
 // base class for solvers; instances of solvers can be stateful, so be sure to clone if you want to do some simulation without disturbing original state
 public abstract class Solver
 {
-    public record struct Recommendation(Skills Action, string Comment = "");
+    /// <param name="Explain">
+    ///     Optional: a longer account of the comment for players, shown on hover. Built only when it's shown, as
+    ///     simulations ask for many recommendations nobody reads.
+    /// </param>
+    public record struct Recommendation(Skills Action, string Comment = "", Func<string>? Explain = null);
 
     public virtual Solver Clone() => (Solver)MemberwiseClone(); // shallow copy by default
     public abstract Recommendation Solve(CraftState craft, StepState step); // note that this function potentially mutates state!

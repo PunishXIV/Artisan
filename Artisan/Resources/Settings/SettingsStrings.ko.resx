@@ -190,9 +190,6 @@
   <data name="HideQuestHelper" xml:space="preserve">
     <value>퀘스트 도우미 숨기기</value>
   </data>
-  <data name="IfDisabledEachCraftWillStartWith" xml:space="preserve">
-    <value>끄면 모든 제작을 [s!MuscleMemory](으)로 시작합니다.</value>
-  </data>
   <data name="IfEnabledYouWillHaveToClick" xml:space="preserve">
     <value>켜면 아이템마다 버튼을 눌러야 가격을 가져옵니다.</value>
   </data>
@@ -359,9 +356,6 @@
   <data name="StandardRecipeSolverSettings" xml:space="preserve">
     <value>표준 레시피 솔버 설정</value>
   </data>
-  <data name="StartCraftsWithSReflect" xml:space="preserve">
-    <value>[s!Reflect](으)로 제작 시작</value>
-  </data>
   <data name="STricksOfTradeWillBeUsedRegardlessWhen" xml:space="preserve">
     <value>[s!TricksOfTrade]은(는) 최적인 상황에서는 이 설정과 관계없이 사용됩니다.</value>
   </data>
@@ -391,9 +385,6 @@
   </data>
   <data name="ThisSettingWillDelayEachAutomaticAction" xml:space="preserve">
     <value>이 설정을 켜면 &lt;wait.2&gt;나 &lt;wait.3&gt;을 쓴 게임 내 매크로처럼 자동 기술마다 지연이 들어갑니다. 끄면 Artisan이 각 기술 뒤에 기다릴 시간을 직접 설정할 수 있습니다.</value>
-  </data>
-  <data name="ThisTendsToBeMoreFavourableFor" xml:space="preserve">
-    <value>내구도가 낮은 레시피에 더 유리한 편입니다.</value>
   </data>
   <data name="ThisWillSwitchTheStandardSolverOver" xml:space="preserve">
     <value>버프가 지속되는 동안 표준 솔버를 전문가 솔버로 전환합니다. 재료의 기적은 중첩이 있는 영구 버프가 아니라 시간제 버프입니다. 표준 솔버로 레시피를 시뮬레이션할 때는 각 기술의 애니메이션 길이를 바탕으로 버프 지속 시간을 추정합니다.</value>
@@ -478,5 +469,26 @@
   </data>
   <data name="HighlightMissingCrystalsHelp" xml:space="preserve">
     <value>선택한 레시피에 필요한 크리스탈이 부족하면 제작 수첩에서 해당 크리스탈에 테두리를 표시합니다.</value>
+  </data>
+  <data name="StandardSolverLookahead" xml:space="preserve">
+    <value>제작을 미리 계획하기</value>
+  </data>
+  <data name="StandardSolverLookaheadHelp" xml:space="preserve">
+    <value>솔버가 Raphael처럼 제작 전체를 미리 계획하며, 제작 중에 실행할 수 있을 만큼 빠릅니다. 보통 상태를 가정하고 가장 적은 단계로 가장 높은 품질에 도달하는 순서를 찾으며, 상태 때문에 상황이 바뀌면 다시 계획합니다. 또한 사용할 수 있는 다른 모든 행동을 평소 규칙과 비교해 가장 잘 완성되는 쪽을 고릅니다. 끄면 솔버의 규칙만으로 판단합니다.</value>
+  </data>
+  <data name="ExpertSolverLookahead" xml:space="preserve">
+    <value>무작위 상태로 미리 내다보기</value>
+  </data>
+  <data name="ExpertSolverLookaheadHelp" xml:space="preserve">
+    <value>각 행동 전에 솔버가 제작의 나머지를 여러 번 시뮬레이션합니다. 상태는 고난도 레시피처럼 무작위로 정해지고, 이후의 행동은 평소 규칙대로 고릅니다. 평소 선택과 그 밖의 의미 있는 모든 행동에 대해 이렇게 해 보고, 평균적으로 확실히 더 좋은 결과가 나올 때만 다른 행동을 사용합니다. 단계마다 계산이 조금 더 걸립니다. 끄면 솔버의 규칙만으로 판단합니다.</value>
+  </data>
+  <data name="StandardDynamicOpener" xml:space="preserve">
+    <value>시작 행동 자동 선택</value>
+  </data>
+  <data name="StandardOpener" xml:space="preserve">
+    <value>시작 행동</value>
+  </data>
+  <data name="StandardOpenerHelp" xml:space="preserve">
+    <value>품질을 노리는 제작을 솔버가 어떻게 시작할지 정합니다. {0}은(는) 초반에 공정을 크게 진행합니다. {1}은(는) 바로 품질을 올리기 시작하며 내구도가 낮은 레시피에 잘 맞습니다. '{2}'은(는) 제작을 시작할 때마다 {0}과(와) {1} 중 원하는 품질에 도달할 가능성이 더 높은 쪽을 계산해 그것으로 시작합니다.</value>
   </data>
 </root>

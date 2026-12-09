@@ -41,7 +41,28 @@ namespace Artisan.CraftingLogic.Solvers
             _fallback = new ExpertSolver();
         }
 
+        /// <summary>
+        ///     Whether this solver may look ahead before answering. A solver that only keeps up with a craft for
+        ///     someone else (the macro solver while its macro still has steps) turns this off, so it does not pay
+        ///     for a search whose answer is thrown away.
+        /// </summary>
+        public bool Lookahead { get; set; } = true;
+
         public override Recommendation Solve(CraftState craft, StepState step)
+        {
+            var rec = SolveByRules(craft, step);
+            if (Lookahead && P.Config.StandardOpener == StandardOpener.Dynamic)
+                rec = StandardSolverLookahead.ChooseOpener(this, craft, step, rec);
+            if (Lookahead && P.Config.StandardSolverLookahead)
+                rec = StandardSolverLookahead.Improve(this, craft, step, rec);
+            return rec;
+        }
+
+        /// <summary>
+        ///     The rule-based answer for <paramref name="step"/>, without looking ahead. This also brings the
+        ///     solver's memory of the craft up to date with the action that led here, so call it once per step.
+        /// </summary>
+        internal Recommendation SolveByRules(CraftState craft, StepState step)
         {
             var rec = GetRecommendation(craft, step);
 
@@ -87,6 +108,52 @@ namespace Artisan.CraftingLogic.Solvers
             }
 
             return rec;
+        }
+
+        // The plan the lookahead is following, if any: its actions, the state expected before each, and the next one due
+        private Skills[]? _plan;
+        private StepState[]? _planExpected;
+        private int _planNext;
+
+        internal void SetPlan(Skills[] plan, StepState[] expected)
+        {
+            _plan = plan;
+            _planExpected = expected;
+            _planNext = 1; // the first action is being handed out now
+        }
+
+        internal void ClearPlan() => _plan = null;
+
+        /// <summary>The plan's next action, if the craft is exactly where the plan expected it to be by now.</summary>
+        internal (Skills Action, int Index, int Length)? NextPlanned(StepState step)
+        {
+            if (_plan == null || _planExpected == null || _planNext >= _plan.Length || !SamePlace(step, _planExpected[_planNext]))
+                return null;
+            var index = _planNext++;
+            return (_plan[index], index, _plan.Length);
+        }
+
+        /// <summary>What's left of the plan being followed, whether or not the craft went as it expected; empty if there's none.</summary>
+        internal Skills[] PlanRemainder() => _plan != null && _planNext < _plan.Length ? _plan[_planNext..] : [];
+
+        /// <summary>
+        ///     Whether two steps are the same as far as the rest of the craft goes. The condition counts: anything
+        ///     but what the plan assumed is a reason to plan again.
+        /// </summary>
+        private static bool SamePlace(StepState a, StepState b)
+            => a.Progress == b.Progress && a.Quality == b.Quality && a.Durability == b.Durability && a.RemainingCP == b.RemainingCP
+            && a.Condition == b.Condition && a.IQStacks == b.IQStacks && a.WasteNotLeft == b.WasteNotLeft && a.ManipulationLeft == b.ManipulationLeft
+            && a.GreatStridesLeft == b.GreatStridesLeft && a.InnovationLeft == b.InnovationLeft && a.VenerationLeft == b.VenerationLeft
+            && a.MuscleMemoryLeft == b.MuscleMemoryLeft && a.FinalAppraisalLeft == b.FinalAppraisalLeft && a.PrevComboAction == b.PrevComboAction
+            && a.TrainedPerfectionAvailable == b.TrainedPerfectionAvailable && a.TrainedPerfectionActive == b.TrainedPerfectionActive
+            && a.HeartAndSoulActive == b.HeartAndSoulActive && a.ExpedienceLeft == b.ExpedienceLeft;
+
+        /// <summary>A copy that plays a craft out by its rules alone, for the lookahead to try moves on.</summary>
+        internal StandardSolver CloneForPlayout()
+        {
+            var copy = (StandardSolver)Clone();
+            copy.Lookahead = false;
+            return copy;
         }
 
         private static bool InTouchRotation(CraftState craft, StepState step)
@@ -150,7 +217,9 @@ namespace Artisan.CraftingLogic.Solvers
 
         public Recommendation GetRecommendation(CraftState craft, StepState step)
         {
-            var fallbackRec = _fallback.Solve(craft, step);
+            // The expert solver only steps in under Material Miracle. It keeps nothing between steps, so it need
+            // not be asked on crafts that can't have a Material Miracle; that keeps lookahead playouts cheap.
+            var fallbackRec = craft.MissionHasMaterialMiracle ? _fallback!.Solve(craft, step) : default;
 
             _manipulationUsed |= step.PrevComboAction == Skills.Manipulation;
             _trainedEyeUsed |= step.PrevComboAction == Skills.TrainedEye;
@@ -193,7 +262,7 @@ namespace Artisan.CraftingLogic.Solvers
 
             if (goingForQuality)
             {
-                if (!P.Config.UseQualityStarter && craft.StatLevel >= Simulator.MinLevel(Skills.MuscleMemory))
+                if (P.Config.StandardOpener != StandardOpener.Reflect && craft.StatLevel >= Simulator.MinLevel(Skills.MuscleMemory))
                 {
                     if (Simulator.CanUseAction(craft, step, Skills.MuscleMemory) && !CanFinishCraft(craft, step, Skills.MuscleMemory)) return new(Skills.MuscleMemory);
 
@@ -208,7 +277,7 @@ namespace Artisan.CraftingLogic.Solvers
                     //    return new(act);
                 }
 
-                if (P.Config.UseQualityStarter)
+                if (P.Config.StandardOpener == StandardOpener.Reflect)
                 {
                     if (Simulator.CanUseAction(craft, step, Skills.Reflect)) return new(Skills.Reflect);
                 }
@@ -306,7 +375,7 @@ namespace Artisan.CraftingLogic.Solvers
             return result;
         }
 
-        private static bool GoingForQuality(CraftState craft, StepState step, out int maxQuality)
+        internal static bool GoingForQuality(CraftState craft, StepState step, out int maxQuality)
         {
             bool wantMoreQuality;
             if (craft.CraftQualityMin1 == 0)

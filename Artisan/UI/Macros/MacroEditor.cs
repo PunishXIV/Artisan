@@ -56,6 +56,7 @@ namespace Artisan.UI
 
         public override void Draw()
         {
+            using var content = Theme.WindowContent();
             try
             {
                 if (SelectedMacro.ID == 0)
@@ -200,10 +201,7 @@ namespace Artisan.UI
                 }
                 else
                 {
-                    P.Config.MacroSolverConfig.Macros.Remove(SelectedMacro);
-                    foreach (var e in P.Config.RecipeConfigs)
-                        if (e.Value.SolverType == typeof(MacroSolverDefinition).FullName && e.Value.SolverFlavour == SelectedMacro.ID)
-                            P.Config.RecipeConfigs.Remove(e.Key); // TODO: do we want to preserve other configs?..
+                    MacroUI.DeleteMacro(SelectedMacro);
                 }
                 P.Config.Save();
                 SelectedMacro = new();

@@ -277,4 +277,57 @@
   <data name="ProgressOnlySolver" xml:space="preserve">
     <value>仅进展求解器</value>
   </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>已预先推演（规则：{0}）</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>计划：第 {0} 步，共 {1} 步</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisan 已经预先算好了这次制作剩余的步骤：一共 {1} 个技能，现在是第 {0} 个。制定计划时，它会尝试许多可能的技能顺序，选出既能完成制作、又有望达到最高品质的那一种。
+
+计划假设状态一直保持“通常”。如果出现更好或更差的状态，或者制作的进展与计划预期不同，Artisan 会从当前这一步重新制定计划，因此步数可能会重新计算。
+
+可以在{3}设置中通过“{2}”关闭此功能。</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>按照平常的规则，这里本应使用{0}。Artisan 把两种选择下剩余的制作过程都推演了一遍，这个技能预计能得到更好的结果，因此改用它。
+
+可以在{2}设置中通过“{1}”关闭此功能。</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>起手技能，之后按计划</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0}是你在设置中选择的起手技能，所以制作总是从它开始。从下一步起，Artisan 会按照为剩余制作过程预先制定的计划进行。计划是通过尝试许多可能的技能顺序，选出既能完成制作、又有望达到最高品质的那一种。
+
+计划假设状态一直保持“通常”，一旦制作的进展与预期不同就会重新制定。
+
+可以在{2}设置中通过“{1}”关闭计划功能。</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0}是高难度求解器设置中的起手技能，所以制作总是从它开始。从下一步起，每次行动前，Artisan 都会按这个配方的方式随机生成状态，把剩余的制作过程推演很多遍，并使用结果最好的技能。
+
+可以在{2}设置中通过“{1}”关闭此功能。</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>计划：第 {0} 步，共约 {1} 步</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>高难度配方的状态太过随机，无法照着一个固定的计划走，所以 Artisan 每一步都会重新制定计划。它会按这个配方的方式随机生成状态，对此时每个合理的技能各把剩余的制作过程推演 {0} 遍，然后选出结果最好的那个。步数是一次典型推演所需的步数，因此只是估计，会随着状态的出现而变化。</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>按照高难度规则，这里本应使用{0}，但这个技能的结果明显更好。</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>可以在{1}设置中通过“{0}”关闭此功能。</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>动态起手</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>“{2}”选择了以{0}开始这次制作。Artisan 在随机出现的状态下，按求解器实际选择技能的方式，把{0}之后和{1}之后剩余的制作过程各推演了很多遍，{0}更常达到你想要的品质。
+
+可以在{3}设置的“{4}”中更改。</value>
+  </data>
 </root>

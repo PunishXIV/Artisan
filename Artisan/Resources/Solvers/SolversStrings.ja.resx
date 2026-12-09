@@ -277,4 +277,57 @@ RAMが少ない場合は、これらの設定を変更しないようにして�
   <data name="ProgressOnlySolver" xml:space="preserve">
     <value>工数のみソルバー</value>
   </data>
+  <data name="LookaheadComment" xml:space="preserve">
+    <value>先読み済み（ルール: {0}）</value>
+  </data>
+  <data name="PlannedComment" xml:space="preserve">
+    <value>計画 {0}/{1} 手目</value>
+  </data>
+  <data name="PlannedCommentHelp" xml:space="preserve">
+    <value>Artisanはこの製作の残りを前もって計算しています。全{1}手の手順で、今は{0}手目です。計画を立てる際は多くの手順の組み合わせを試し、製作を完了させつつ品質が最も高くなる見込みのものを選びます。
+
+計画は状態が「通常」のまま続くことを前提にしています。良い状態や悪い状態が出たときや、製作が想定と違う展開になったときは、その時点から計画を立て直すため、手数の表示が最初から数え直しになることがあります。
+
+{3}の設定にある「{2}」でオフにできます。</value>
+  </data>
+  <data name="LookaheadCommentHelp" xml:space="preserve">
+    <value>通常のルールでは、ここで{0}を使うところでした。Artisanが両方の場合について製作の残りを試算した結果、このアクションの方が良い結果になる見込みのため、こちらを使います。
+
+{2}の設定にある「{1}」でオフにできます。</value>
+  </data>
+  <data name="OpenerComment" xml:space="preserve">
+    <value>開幕アクションの後に計画</value>
+  </data>
+  <data name="OpenerCommentHelp" xml:space="preserve">
+    <value>{0}は設定で選んだ開幕アクションのため、製作は常にこれから始まります。次の手からは、製作の残りを前もって計算した計画に従います。計画は多くの手順の組み合わせを試し、製作を完了させつつ品質が最も高くなる見込みのものを選んだものです。
+
+計画は状態が「通常」のまま続くことを前提にしており、製作が想定と違う展開になるたびに立て直されます。
+
+{2}の設定にある「{1}」で計画をオフにできます。</value>
+  </data>
+  <data name="ExpertOpenerCommentHelp" xml:space="preserve">
+    <value>{0}は高難易度用ソルバーの設定で選んだ開幕アクションのため、製作は常にこれから始まります。次の手からは、各アクションの前に、このレシピと同じようにランダムに決まる状態で製作の残りを何度も試算し、最も良い結果になるアクションを使います。
+
+{2}の設定にある「{1}」でオフにできます。</value>
+  </data>
+  <data name="ExpertPlannedComment" xml:space="preserve">
+    <value>計画 {0}/約{1} 手目</value>
+  </data>
+  <data name="ExpertPlanHelp" xml:space="preserve">
+    <value>高難易度レシピの状態はランダムすぎて固定の計画には従えないため、Artisanは毎手ごとに計画を立て直します。今使える意味のある各アクションについて、このレシピと同じようにランダムに決まる状態で製作の残りを{0}回ずつ試算し、最も良い結果になるものを選びます。手数は典型的な試算でかかる手数なので見込みであり、状態が出るたびに変わります。</value>
+  </data>
+  <data name="ExpertPlanRulesSaid" xml:space="preserve">
+    <value>高難易度用ルールではここで{0}を使うところでしたが、このアクションの方が明らかに良い結果になりました。</value>
+  </data>
+  <data name="ExpertPlanFootnote" xml:space="preserve">
+    <value>{1}の設定にある「{0}」でオフにできます。</value>
+  </data>
+  <data name="DynamicOpenerComment" xml:space="preserve">
+    <value>開幕アクション（自動選択）</value>
+  </data>
+  <data name="DynamicOpenerCommentHelp" xml:space="preserve">
+    <value>「{2}」がこの製作の開始に{0}を選びました。Artisanが{0}の後と{1}の後で、状態をランダムに決め、ソルバーが実際と同じようにアクションを選ぶ形で製作の残りを何度も試算したところ、{0}の方が目標の品質に届くことが多くありました。
+
+{3}の設定の「{4}」で変更できます。</value>
+  </data>
 </root>

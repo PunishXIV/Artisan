@@ -654,6 +654,35 @@ internal static class Widgets {
         }
     }
 
+    /// <summary>
+    ///     A small icon button at the end of a list row, faint until the row (<paramref name="rowHover"/>) or the
+    ///     button itself is hovered. True when clicked.
+    /// </summary>
+    public static bool RowIcon(string id, FontAwesomeIcon icon, string tooltip, float size, Vector4 colour, float rowHover) {
+        var pos = ImGui.GetCursorScreenPos();
+        var clicked = ImGui.InvisibleButton(id, new Vector2(size));
+        var hovered = ImGui.IsItemHovered();
+        var hoverT = Anim.ForItem(Anim.Hover, hovered);
+        if (hovered) {
+            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            ImGui.SetTooltip(tooltip);
+        }
+
+        var draw = ImGui.GetWindowDrawList();
+        if (hoverT > 0.01f)
+            draw.AddRectFilled(pos, pos + new Vector2(size), Theme.U32(colour with { W = 0.16f * hoverT }), Theme.Px(Theme.Radius.Sm));
+
+        var glyph = icon.ToIconString();
+        using (ImRaii.PushFont(UiBuilder.IconFont)) {
+            var g = ImGui.CalcTextSize(glyph);
+            var visible = MathF.Max(rowHover * 0.7f, hoverT);
+            draw.AddText(pos + (new Vector2(size) - g) / 2f, Theme.U32(Theme.Lerp(Theme.TextMuted, colour, hoverT) with { W = MathF.Max(0.25f, visible) }), glyph);
+        }
+
+        if (HasNavFocus()) FocusRing(pos, pos + new Vector2(size), Theme.Px(Theme.Radius.Sm));
+        return clicked;
+    }
+
     private static bool _searchFocusRequested;
 
     /// <summary>A text input with a hint that shows a gradient ring while focused. True when the text changed.</summary>

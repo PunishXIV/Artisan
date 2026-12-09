@@ -337,4 +337,7 @@
   <data name="SimulatorIntro" xml:space="preserve">
     <value>Essayez n'importe quelle recette avec un solveur ou une macro sans consommer de matériaux. Parcourez une synthèse étape par étape, ou lancez-la de nombreuses fois pour voir à quel point elle aboutit de façon fiable.</value>
   </data>
+  <data name="ResultSimulating" xml:space="preserve">
+    <value>Simulation…</value>
+  </data>
 </root>

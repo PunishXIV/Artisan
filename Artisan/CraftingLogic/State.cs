@@ -50,6 +50,14 @@ public record class CraftState
     public Lumina.Excel.Sheets.Recipe Recipe;
     public Lumina.Excel.Sheets.RecipeLevelTable LevelTable;
 
+    /// <summary>
+    ///     How likely each condition is to come up next: the craft's own odds if it has them (the simulator window sets
+    ///     them), else the measured odds for its set of conditions. Crafts in the game don't carry odds of their own.
+    /// </summary>
+    public float[] ConditionOdds => CraftConditionProbabilities.Length > 0 ? CraftConditionProbabilities
+        : !CraftExpert ? NormalCraftConditionProbabilities(StatLevel)
+        : ExpertConditionOdds.TryGetValue((ushort)ConditionFlags, out var odds) ? odds : ExpertConditionOdds[0];
+
     public static float[] NormalCraftConditionProbabilities(int statLevel) => [1, statLevel >= 63 ? 0.25f : 0.2f, 0.04f];
 
     // these probabilities were gathered with at least 10,000 steps collected per condition set

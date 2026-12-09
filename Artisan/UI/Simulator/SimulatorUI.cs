@@ -356,12 +356,8 @@ namespace Artisan.UI
         /// <summary>How likely each condition is to come up next, before any changes made here.</summary>
         private static float[] DefaultOdds(CraftState craft, Recipe recipe)
         {
-            if (!craft.CraftExpert)
-                return CraftState.NormalCraftConditionProbabilities(craft.StatLevel);
-
             // Every set of possible conditions has its own measured odds
-            var flags = recipe.RecipeLevelTable.Value.ConditionsFlag;
-            return CraftState.ExpertConditionOdds.TryGetValue(flags, out var odds) ? odds : CraftState.ExpertConditionOdds[0];
+            return (craft with { CraftConditionProbabilities = [], ConditionFlags = (global::Artisan.CraftingLogic.CraftData.ConditionFlags)recipe.RecipeLevelTable.Value.ConditionsFlag }).ConditionOdds;
         }
 
         private static void BuildSolverTemplate()

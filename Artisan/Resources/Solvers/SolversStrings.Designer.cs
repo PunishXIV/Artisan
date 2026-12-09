@@ -223,6 +223,26 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Dynamic opener.
+        /// </summary>
+        internal static string DynamicOpenerComment {
+            get {
+                return ResourceManager.GetString("DynamicOpenerComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to &quot;{2}&quot; picked {0} to start this craft. Artisan played the rest of the craft out many times after {0} and after {1}, with conditions rolled at random and the solver choosing every action the way it really will, and {0} reached the quality you want more often.
+        ///
+        ///You can change this with &quot;{4}&quot; in the {3} settings..
+        /// </summary>
+        internal static string DynamicOpenerCommentHelp {
+            get {
+                return ResourceManager.GetString("DynamicOpenerCommentHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Enables a checkbox on the Crafting Log mini-menu. This setting will try to find a solution that works for any permutation of per-step crafting conditions..
         /// </summary>
         internal static string EnablesACheckboxOnTheCraftingLog {
@@ -278,6 +298,53 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} is the opener from the expert solver settings, so the craft always starts with it. From the next step on, before each action Artisan plays the rest of the craft out many times, with conditions rolled at random the way this recipe rolls them, and uses whichever action comes out best.
+        ///
+        ///You can turn this off with &quot;{1}&quot; in the {2} settings..
+        /// </summary>
+        internal static string ExpertOpenerCommentHelp {
+            get {
+                return ResourceManager.GetString("ExpertOpenerCommentHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to You can turn this off with &quot;{0}&quot; in the {1} settings..
+        /// </summary>
+        internal static string ExpertPlanFootnote {
+            get {
+                return ResourceManager.GetString("ExpertPlanFootnote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expert conditions are too random to follow one fixed plan, so Artisan makes a new one at every step. It plays the rest of the craft out {0} times, with conditions rolled at random the way this recipe rolls them, for every action that makes sense now, and picks the one that comes out best. The step count is how long a typical one of those playouts takes, so it&apos;s an estimate and changes as conditions turn up..
+        /// </summary>
+        internal static string ExpertPlanHelp {
+            get {
+                return ResourceManager.GetString("ExpertPlanHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Plan, step {0} of about {1}.
+        /// </summary>
+        internal static string ExpertPlannedComment {
+            get {
+                return ResourceManager.GetString("ExpertPlannedComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The expert rules would have used {0} here, but this action came out clearly ahead..
+        /// </summary>
+        internal static string ExpertPlanRulesSaid {
+            get {
+                return ResourceManager.GetString("ExpertPlanRulesSaid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to [Expert] Please run this recipe in the simulator for results..
         /// </summary>
         internal static string ExpertPleaseRunThisRecipeInThe {
@@ -292,6 +359,15 @@ namespace Artisan.Resources.Solvers {
         internal static string ExpertProfile {
             get {
                 return ResourceManager.GetString("ExpertProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Expert Recipe Solver.
+        /// </summary>
+        internal static string ExpertRecipeSolver {
+            get {
+                return ResourceManager.GetString("ExpertRecipeSolver", resourceCulture);
             }
         }
         
@@ -363,6 +439,26 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Looked ahead (rules said {0}).
+        /// </summary>
+        internal static string LookaheadComment {
+            get {
+                return ResourceManager.GetString("LookaheadComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artisan&apos;s usual rules would have used {0} here. Artisan played the rest of the craft out both ways, and this action should end with a better result, so it&apos;s being used instead.
+        ///
+        ///You can turn this off with &quot;{1}&quot; in the {2} settings..
+        /// </summary>
+        internal static string LookaheadCommentHelp {
+            get {
+                return ResourceManager.GetString("LookaheadCommentHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Macro Generation.
         /// </summary>
         internal static string MacroGeneration {
@@ -426,6 +522,28 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Opener, then the plan.
+        /// </summary>
+        internal static string OpenerComment {
+            get {
+                return ResourceManager.GetString("OpenerComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} is the opener from your settings, so the craft always starts with it. From the next step on, Artisan follows a plan for the rest of the craft, worked out in advance by trying many possible action sequences and keeping the one that should reach the most quality while still finishing.
+        ///
+        ///The plan expects the condition to stay normal, and is made again whenever the craft goes differently.
+        ///
+        ///You can turn planning off with &quot;{1}&quot; in the {2} settings..
+        /// </summary>
+        internal static string OpenerCommentHelp {
+            get {
+                return ResourceManager.GetString("OpenerCommentHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Overwrite crafts that already have a macro assigned to them.
         /// </summary>
         internal static string OverwriteCraftsThatAlreadyHaveAMacro {
@@ -444,11 +562,51 @@ namespace Artisan.Resources.Solvers {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Plan, step {0} of {1}.
+        /// </summary>
+        internal static string PlannedComment {
+            get {
+                return ResourceManager.GetString("PlannedComment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Artisan has worked out the rest of this craft in advance, as {1} actions in a row, and this is action {0}. To make the plan, it tries out many possible sequences and keeps the one that should reach the most quality while still finishing the craft.
+        ///
+        ///The plan expects the condition to stay normal. When a better or worse condition turns up, or the craft goes differently from what the plan expected, Artisan makes a new plan from that point, so the count can start again.
+        ///
+        ///You can turn this off with &quot;{2}&quot; in the { [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string PlannedCommentHelp {
+            get {
+                return ResourceManager.GetString("PlannedCommentHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Progress Only Solver.
+        /// </summary>
+        internal static string ProgressOnlySolver {
+            get {
+                return ResourceManager.GetString("ProgressOnlySolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Raphael has timed out or cancelled before a solution could be generated. Crafting will not start, please restart this craft..
         /// </summary>
         internal static string RaphaelHasTimedOutOrCancelledBefore {
             get {
                 return ResourceManager.GetString("RaphaelHasTimedOutOrCancelledBefore", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Raphael Recipe Solver.
+        /// </summary>
+        internal static string RaphaelRecipeSolver {
+            get {
+                return ResourceManager.GetString("RaphaelRecipeSolver", resourceCulture);
             }
         }
         
@@ -504,6 +662,24 @@ namespace Artisan.Resources.Solvers {
         internal static string SquadronManual {
             get {
                 return ResourceManager.GetString("SquadronManual", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard Recipe Solver.
+        /// </summary>
+        internal static string StandardRecipeSolver {
+            get {
+                return ResourceManager.GetString("StandardRecipeSolver", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Standard.
+        /// </summary>
+        internal static string StandardSolverShort {
+            get {
+                return ResourceManager.GetString("StandardSolverShort", resourceCulture);
             }
         }
         
@@ -657,51 +833,6 @@ namespace Artisan.Resources.Solvers {
         internal static string YouDoNotHaveEnoughXFor {
             get {
                 return ResourceManager.GetString("YouDoNotHaveEnoughXFor", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Standard Recipe Solver.
-        /// </summary>
-        internal static string StandardRecipeSolver {
-            get {
-                return ResourceManager.GetString("StandardRecipeSolver", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Expert Recipe Solver.
-        /// </summary>
-        internal static string ExpertRecipeSolver {
-            get {
-                return ResourceManager.GetString("ExpertRecipeSolver", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Standard.
-        /// </summary>
-        internal static string StandardSolverShort {
-            get {
-                return ResourceManager.GetString("StandardSolverShort", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Raphael Recipe Solver.
-        /// </summary>
-        internal static string RaphaelRecipeSolver {
-            get {
-                return ResourceManager.GetString("RaphaelRecipeSolver", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to Progress Only Solver.
-        /// </summary>
-        internal static string ProgressOnlySolver {
-            get {
-                return ResourceManager.GetString("ProgressOnlySolver", resourceCulture);
             }
         }
     }
