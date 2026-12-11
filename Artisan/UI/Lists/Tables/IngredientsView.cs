@@ -217,8 +217,24 @@ namespace Artisan.UI.Tables
 
         // ---------------------------------------------------------------- drawing
 
+        // Starts out unseen, as the language could have changed while the ingredients were being gathered
+        private int languageSeen = -1;
+
+        /// <summary>Ingredients keep the rows their names come from, and the table its headings, so get them again when the language changes.</summary>
+        private void RefreshLanguage()
+        {
+            if (!Localization.Changed(ref languageSeen))
+                return;
+
+            foreach (var item in ListItems)
+                item.RefreshLanguage();
+            tableColumns = null;
+            tableDirty = true;
+        }
+
         public void Draw(ref bool hqOnly)
         {
+            RefreshLanguage();
             UpdateSubcraftCounts();
 
             if (P.Config.IngredientsTableView)
@@ -531,7 +547,7 @@ namespace Artisan.UI.Tables
             if (!HasZone(item))
                 return (true, 0, string.Empty, string.Empty);
             var zone = item.GatherZone;
-            return (false, zone.ExVersion.RowId, zone.PlaceNameRegion.ValueNullable?.Name.ToString() ?? string.Empty, zone.PlaceName.Value.Name.ToString());
+            return (false, zone.ExVersion.RowId, zone.PlaceNameRegion.IsValid ? zone.PlaceNameRegion.Localized().Name.ToString() : string.Empty, zone.PlaceName.Localized().Name.ToString());
         }
 
         /// <summary>A small heading over one zone's gathered ingredients: a map pin, the zone, its region, and a count.</summary>
@@ -546,9 +562,9 @@ namespace Artisan.UI.Tables
                 ImGui.TextUnformatted((HasZone(item) ? FontAwesomeIcon.MapMarkerAlt : FontAwesomeIcon.Question).ToIconString());
             }
             ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
-            ImGui.TextUnformatted(HasZone(item) ? item.GatherZone.PlaceName.Value.Name.ToString() : ListsStrings.LocationUnknown);
+            ImGui.TextUnformatted(HasZone(item) ? item.GatherZone.PlaceName.Localized().Name.ToString() : ListsStrings.LocationUnknown);
 
-            var region = HasZone(item) ? item.GatherZone.PlaceNameRegion.ValueNullable?.Name.ToString() ?? string.Empty : string.Empty;
+            var region = HasZone(item) && item.GatherZone.PlaceNameRegion.IsValid ? item.GatherZone.PlaceNameRegion.Localized().Name.ToString() : string.Empty;
             var suffix = region.Length > 0 ? $"{region} · {count}" : count.ToString();
             ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
             using (ImRaii.PushColor(ImGuiCol.Text, muted))
@@ -710,7 +726,7 @@ namespace Artisan.UI.Tables
             if (row.ListMakes > 0)
                 detail = $"{string.Format(ListsStrings.ListCraftsX, row.ListMakes)} · {detail}";
             if (item.GatherZone.RowId != 1)
-                detail += $" · {item.GatherZone.PlaceName.Value.Name}";
+                detail += $" · {item.GatherZone.PlaceName.Localized().Name}";
             if (item.UsedInCrafts.Count > 0)
                 detail += $" · {ListsStrings.UsedToCraft}: {string.Join(", ", item.UsedInCrafts.Select(u => u.NameOfRecipe()))}";
 

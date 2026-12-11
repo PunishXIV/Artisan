@@ -127,7 +127,7 @@ namespace Artisan.CraftingLists
                     var recipesToAdd = new List<ListItem>();
                     foreach (var recipe in recipes.Recipe.Where(x => x.IsValid && x.RowId != 0))
                     {
-                        Svc.Log.Debug($"Adding {recipe.Value.ItemResult.Value.Name} to {list.Name}");
+                        Svc.Log.Debug($"Adding {recipe.Value.ItemResult.Localized().Name} to {list.Name}");
                         CraftingListUI.AddAllSubcrafts(recipe.Value, list, recipe.Value.ItemResult.Value.IsCollectable ? 6 : 1);
                         recipesToAdd.Add(new ListItem()
                         {

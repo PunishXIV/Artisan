@@ -206,13 +206,13 @@
     <value>Artisanの手動用推奨ハイライトを使用するには、習得済みの製作アクションをすべて、表示されているホットバーに登録してください。</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>言語</value>
+    <value>Artisanの言語</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>自動 (Dalamudに従う)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Artisanのテキストの言語を変更します。表示されるアイテム、アクション、レシピの名前も含まれます。ゲームから直接読み取る一部の名前は、引き続きゲームクライアントの言語に従います。</value>
+    <value>メニューや設定など、Artisan自体のテキストの言語を変更します。</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>ミニメニューの現在位置を固定する</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>リセットしたレシピ: {0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>ゲームデータの言語</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>自動 (Artisanに従う)</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>アイテム、アクション、レシピの名前など、Artisanがゲームから直接取得して表示するテキストの言語を変更します。自動ではArtisanと同じ言語を使用し、ゲームにその言語がない場合はゲームクライアントの言語を使用します。一部の名前は常にゲームクライアントの言語に従います。</value>
   </data>
 </root>

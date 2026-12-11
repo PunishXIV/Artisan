@@ -247,7 +247,7 @@ public class RecipeConfig
     /// <summary>The recipe's icon and name over an accent rule. Drawn without a width of its own, so an auto-sized window can still shrink.</summary>
     private static void DrawRecipeHeader(Recipe recipe)
     {
-        var name = recipe.ItemResult.Value.Name.ToDalamudString().ToString();
+        var name = recipe.ItemResult.Localized().Name.ToDalamudString().ToString();
         var height = ImGui.GetFrameHeight();
         var pos = ImGui.GetCursorScreenPos();
         var draw = ImGui.GetWindowDrawList();

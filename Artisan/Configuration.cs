@@ -85,6 +85,8 @@ namespace Artisan
 
         /// <summary>Language code for Artisan's own text. Empty follows Dalamud's UI language.</summary>
         public string Language = string.Empty;
+        /// <summary>Language code for text taken from the game's own data. Empty follows Artisan's language.</summary>
+        public string GameLanguage = string.Empty;
         public bool ShowOnlyCraftable = false;
         public bool ShowOnlyCraftableRetainers = false;
         public bool Materia = false;

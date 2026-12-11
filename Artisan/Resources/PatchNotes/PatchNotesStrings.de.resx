@@ -217,4 +217,7 @@
   <data name="V502ResetData" xml:space="preserve">
     <value>Es gibt den neuen Bereich {0} &gt; „{1}“. Dort lassen sich Gericht, Arznei, Leitfäden oder Solver bei allen Rezepten auf einmal auf den Standard zurücksetzen, und es wird angezeigt, wie viele Rezepte jeweils betroffen wären. „{2}“ ist von {3} dorthin umgezogen.</value>
   </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisans eigene Texte und die Texte aus dem Spiel, z. B. Namen von Gegenständen und Aktionen, können jetzt in verschiedenen Sprachen angezeigt werden. Wähle sie mit „{2}“ und „{3}“ unter {0} &gt; {1}.</value>
+  </data>
 </root>

@@ -142,7 +142,7 @@ public unsafe static class PreCrafting
     {
         try
         {
-            Svc.Log.Debug($"Starting {type} crafting: {recipe.RowId} '{recipe.ItemResult.Value.Name.ToDalamudString()}'");
+            Svc.Log.Debug($"Starting {type} crafting: {recipe.RowId} '{recipe.ItemResult.Localized().Name.ToDalamudString()}'");
 
             var requiredClass = (Job)((uint)Job.CRP + recipe.CraftType.RowId);
             var config = P.Config.RecipeConfigs.GetValueOrDefault(recipe.RowId) ?? new();
@@ -157,13 +157,13 @@ public unsafe static class PreCrafting
             // handle errors when we're forbidden from rectifying them automatically
             if (P.Config.DontEquipItems && needClassChange)
             {
-                DuoLog.Error(string.Format(CraftingStrings.CantCraftXWrongClassXNeeded, recipe.ItemResult.Value.Name.ToDalamudString(), requiredClass));
+                DuoLog.Error(string.Format(CraftingStrings.CantCraftXWrongClassXNeeded, recipe.ItemResult.Localized().Name.ToDalamudString(), requiredClass));
                 PauseOrDisableModes();
                 return;
             }
             if (P.Config.DontEquipItems && needEquipItem)
             {
-                DuoLog.Error(string.Format(CraftingStrings.CantCraftXRequiredItemXNot, recipe.ItemResult.Value.Name.ToDalamudString(), recipe.ItemRequired.Value.Name));
+                DuoLog.Error(string.Format(CraftingStrings.CantCraftXRequiredItemXNot, recipe.ItemResult.Localized().Name.ToDalamudString(), recipe.ItemRequired.Localized().Name));
                 PauseOrDisableModes();
                 return;
             }
@@ -191,7 +191,7 @@ public unsafe static class PreCrafting
             {
                 List<string> missingIngredients = MissingIngredients(recipe);
 
-                DuoLog.Error(string.Format(CraftingStrings.NotAllIngredientsForXFoundMissing, recipe.ItemResult.Value.Name.ToDalamudString(), string.Join(", ", missingIngredients)));
+                DuoLog.Error(string.Format(CraftingStrings.NotAllIngredientsForXFoundMissing, recipe.ItemResult.Localized().Name.ToDalamudString(), string.Join(", ", missingIngredients)));
                 return;
             }
 
@@ -247,7 +247,7 @@ public unsafe static class PreCrafting
     {
         List<string> missingConsumables = MissingConsumables(config);
 
-        DuoLog.Error(string.Format(CraftingStrings.CantCraftXRequiredConsumablesNotUp, recipe.ItemResult.Value.Name.ToDalamudString(), string.Join(", ", missingConsumables)));
+        DuoLog.Error(string.Format(CraftingStrings.CantCraftXRequiredConsumablesNotUp, recipe.ItemResult.Localized().Name.ToDalamudString(), string.Join(", ", missingConsumables)));
     }
 
     internal static bool NeedsConsumablesCheck(CraftType type, RecipeConfig? config, Recipe recipe)

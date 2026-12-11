@@ -206,13 +206,13 @@
     <value>In order to use Artisan's manual recommendation highlights, please slot every crafting action you have unlocked to a visible hotbar.</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>Language</value>
+    <value>Artisan language</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>Automatic (follow Dalamud)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Changes the language of Artisan's text, including the names of items, actions and recipes it shows. A few names read directly from the game still follow your game client.</value>
+    <value>Changes the language of Artisan's own text, such as its menus and settings.</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>Lock current mini-menu position</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>Recipes reset: {0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>Game data language</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>Automatic (follow Artisan)</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>Changes the language of anything Artisan shows straight from the game, such as the names of items, actions and recipes. Automatic uses the same language as Artisan, or your game client's if the game doesn't include that language. A few names always follow your game client.</value>
   </data>
 </root>

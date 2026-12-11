@@ -20,7 +20,8 @@ namespace Artisan.CraftingLists
     internal partial class CraftingListUI
     {
         public static unsafe InventoryManager* invManager = InventoryManager.Instance();
-        public static ConcurrentDictionary<Recipe, bool> CraftableItems = new();
+        /// <summary>Whether each recipe (by ID, as its row isn't the same in another language) can be crafted from what's held.</summary>
+        public static ConcurrentDictionary<uint, bool> CraftableItems = new();
         internal static NewCraftingList selectedList = new();
         public static bool Processing;
         public static uint CurrentProcessedItem;
@@ -263,7 +264,7 @@ namespace Artisan.CraftingLists
 
         public static unsafe bool CheckForIngredients(Recipe recipe, bool fetchFromCache = true, bool checkRetainer = false)
         {
-            if (fetchFromCache && CraftableItems.TryGetValue(recipe, out bool canCraft)) return canCraft;
+            if (fetchFromCache && CraftableItems.TryGetValue(recipe.RowId, out bool canCraft)) return canCraft;
 
             foreach (var value in recipe.Ingredients().Where(x => x.Item.RowId != 0 && x.Amount > 0))
             {
@@ -276,7 +277,7 @@ namespace Artisan.CraftingLists
 
                     if (value.Amount > inventoryCount)
                     {
-                        CraftableItems[recipe] = false;
+                        CraftableItems[recipe.RowId] = false;
                         return false;
                     }
                 }
@@ -287,7 +288,7 @@ namespace Artisan.CraftingLists
 
             }
 
-            CraftableItems[recipe] = true;
+            CraftableItems[recipe.RowId] = true;
             return true;
         }
 

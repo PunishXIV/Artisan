@@ -206,13 +206,13 @@
     <value>Um Artisans Hervorhebungen für manuelle Empfehlungen zu nutzen, lege bitte jede freigeschaltete Handwerksaktion in einem sichtbaren Kommandomenü ab.</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>Sprache</value>
+    <value>Sprache von Artisan</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>Automatisch (Dalamud folgen)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Ändert die Sprache von Artisans Texten, einschließlich der angezeigten Namen von Gegenständen, Aktionen und Rezepten. Einige direkt aus dem Spiel gelesene Namen richten sich weiterhin nach deinem Spielclient.</value>
+    <value>Ändert die Sprache von Artisans eigenen Texten, z. B. Menüs und Einstellungen.</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>Aktuelle Position des Mini-Menüs sperren</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>Zurückgesetzte Rezepte: {0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>Sprache der Spieldaten</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>Automatisch (Artisan folgen)</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>Ändert die Sprache von allem, was Artisan direkt aus dem Spiel anzeigt, z. B. die Namen von Gegenständen, Aktionen und Rezepten. „Automatisch“ verwendet dieselbe Sprache wie Artisan oder die deines Spielclients, falls das Spiel diese Sprache nicht enthält. Einige Namen richten sich immer nach deinem Spielclient.</value>
   </data>
 </root>

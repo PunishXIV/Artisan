@@ -34,7 +34,7 @@ namespace Artisan.CraftingLists
                 if (i >= sublist.Count) break;
 
                 var recipe = LuminaSheets.RecipeSheet[sublist[i].ID];
-                Svc.Log.Debug($"{recipe.ItemResult.Value.Name.ToDalamudString().ToString()} {sublist.Count}");
+                Svc.Log.Debug($"{recipe.ItemResult.Localized().Name.ToDalamudString().ToString()} {sublist.Count}");
                 ExtractRecipes(sublist, recipe);
             }
 

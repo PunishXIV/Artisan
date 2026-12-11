@@ -217,4 +217,7 @@
   <data name="V502ResetData" xml:space="preserve">
     <value>Une nouvelle section {0} &gt; « {1} » permet de remettre par défaut la nourriture, les remèdes, les manuels ou les solveurs de toutes les recettes d'un coup, en indiquant combien de recettes chaque bouton modifierait. « {2} » y a été déplacé depuis {3}.</value>
   </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Les textes d'Artisan et ceux qui viennent du jeu, comme les noms d'objets et d'actions, peuvent maintenant être dans des langues différentes. Réglez-les avec « {2} » et « {3} » dans {0} &gt; {1}.</value>
+  </data>
 </root>

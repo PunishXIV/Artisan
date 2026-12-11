@@ -3,6 +3,7 @@ using Artisan.RawInformation;
 using Dalamud.Game;
 using ECommons.DalamudServices;
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
@@ -30,6 +31,24 @@ namespace Artisan.Resources
             ("ko", "한국어"),
         ];
 
+        /// <summary>The languages whose game data the global client ships, so can be picked for it. The codes are from <see cref="SupportedLanguages"/>.</summary>
+        private static readonly (string Code, ClientLanguage Language)[] GlobalGameLanguages =
+        [
+            ("en", ClientLanguage.English),
+            ("de", ClientLanguage.German),
+            ("fr", ClientLanguage.French),
+            ("ja", ClientLanguage.Japanese),
+        ];
+
+        /// <summary>
+        /// The entries of <see cref="SupportedLanguages"/> that game data can be shown in. Empty on the regional
+        /// clients (Chinese, Korean, Traditional Chinese), which only ship their own language.
+        /// </summary>
+        internal static IEnumerable<(string Code, string Name)> SupportedGameLanguages
+            => IsGlobalClient ? SupportedLanguages.Where(l => GlobalGameLanguages.Any(g => g.Code == l.Code)) : [];
+
+        private static bool IsGlobalClient => GlobalGameLanguages.Any(g => g.Language == Svc.ClientState.ClientLanguage);
+
         /// <summary>The .NET culture whose resx files hold a language, where it differs from Dalamud's code.</summary>
         private static string CultureNameFor(string code) => code switch
         {
@@ -37,6 +56,21 @@ namespace Artisan.Resources
             "tw" => "zh-Hant",
             _ => code,
         };
+
+        /// <summary>
+        /// Goes up each time a language is applied. Anything that keeps text or sheet rows, rather than looking them up
+        /// as it draws, compares this with the value it last saw to know when to fetch them again.
+        /// </summary>
+        internal static int Revision { get; private set; }
+
+        /// <summary>True, once, when a language has been applied since <paramref name="seen"/> was last updated here.</summary>
+        internal static bool Changed(ref int seen)
+        {
+            if (seen == Revision)
+                return false;
+            seen = Revision;
+            return true;
+        }
 
         internal static void Init()
         {
@@ -49,7 +83,10 @@ namespace Artisan.Resources
             Svc.PluginInterface.LanguageChanged -= OnDalamudLanguageChanged;
         }
 
-        /// <summary>Applies the configured language, or Dalamud's UI language when none is configured.</summary>
+        /// <summary>
+        /// Applies the configured languages. Artisan's own text falls back to Dalamud's UI language when none is
+        /// configured, and game data falls back to the language of Artisan's own text.
+        /// </summary>
         internal static void Apply()
         {
             var code = string.IsNullOrEmpty(P.Config?.Language) ? Svc.PluginInterface.UiLanguage : P.Config.Language;
@@ -58,8 +95,8 @@ namespace Artisan.Resources
             foreach (var property in CultureProperties.Value)
                 property.SetValue(null, culture);
 
-            // Reload the cached game sheets so item, action and recipe names match the language just applied.
-            var sheetLanguage = ResolveSheetLanguage(culture);
+            // Reload the cached game sheets so item, action and recipe names match the game data language.
+            var sheetLanguage = ResolveSheetLanguage(string.IsNullOrEmpty(P.Config?.GameLanguage) ? code : P.Config.GameLanguage);
             if (LuminaSheets.RecipeSheet is not null && LuminaSheets.Language != sheetLanguage)
             {
                 LuminaSheets.Init(sheetLanguage);
@@ -68,28 +105,27 @@ namespace Artisan.Resources
                 if (ConsumableChecker.Food is not null)
                     ConsumableChecker.Init();
             }
+
+            Revision++;
         }
 
         /// <summary>
-        /// The game language matching <paramref name="culture"/>. Regional clients (Chinese, Korean, Traditional Chinese)
+        /// The game language matching <paramref name="code"/>. Regional clients (Chinese, Korean, Traditional Chinese)
         /// only ship their own language, so those always keep the client's language, and the global client keeps its
-        /// own language when Artisan is set to a language it does not ship.
+        /// own language when asked for one it does not ship (Chinese or Korean).
         /// </summary>
-        private static ClientLanguage ResolveSheetLanguage(CultureInfo culture)
+        private static ClientLanguage ResolveSheetLanguage(string? code)
         {
-            var client = Svc.ClientState.ClientLanguage;
-            if (client is not (ClientLanguage.Japanese or ClientLanguage.English or ClientLanguage.German or ClientLanguage.French))
-                return client;
-
-            return culture.TwoLetterISOLanguageName switch
+            if (IsGlobalClient)
             {
-                "ja" => ClientLanguage.Japanese,
-                "de" => ClientLanguage.German,
-                "fr" => ClientLanguage.French,
-                "en" => ClientLanguage.English,
-                // Chinese and Korean are not in the global client, so game data stays in the client's own language.
-                _ => client,
-            };
+                foreach (var (supported, language) in GlobalGameLanguages)
+                {
+                    if (string.Equals(supported, code, StringComparison.OrdinalIgnoreCase))
+                        return language;
+                }
+            }
+
+            return Svc.ClientState.ClientLanguage;
         }
 
         /// <summary>

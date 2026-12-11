@@ -285,19 +285,19 @@ namespace Artisan.CraftingLogic.Solvers
                         {
                             if (c.StatLevel < 7)
                             {
-                                Svc.Log.Debug($"Skipping {c.Recipe.RowId} ({c.Recipe.ItemResult.Value.Name}) - Raphael solver not unlocked");
+                                Svc.Log.Debug($"Skipping {c.Recipe.RowId} ({c.Recipe.ItemResult.Localized().Name}) - Raphael solver not unlocked");
                                 continue;
                             }
                             if (autoSwitchOk(c.Recipe.RowId))
                             {
-                                //Svc.Log.Information($"Switching {c.Recipe.RowId} ({c.Recipe.ItemResult.Value.Name}) to Raphael solver");
+                                //Svc.Log.Information($"Switching {c.Recipe.RowId} ({c.Recipe.ItemResult.Localized().Name}) to Raphael solver");
                                 var switchConfig = P.Config.RecipeConfigs.GetValueOrDefault(c.Recipe.RowId) ?? new();
                                 switchConfig.SolverType = opt.Def.GetType().FullName!;
                                 switchConfig.SolverFlavour = opt.Flavour;
                                 P.Config.RecipeConfigs[c.Recipe.RowId] = switchConfig;
                             }
                             else
-                                Svc.Log.Information($"Skipping {c.Recipe.RowId} ({c.Recipe.ItemResult.Value.Name}) because it already has a macro assigned");
+                                Svc.Log.Information($"Skipping {c.Recipe.RowId} ({c.Recipe.ItemResult.Localized().Name}) because it already has a macro assigned");
                         }
                     }
                 }

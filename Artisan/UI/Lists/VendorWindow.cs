@@ -31,6 +31,7 @@ namespace Artisan.UI
         /// <summary>Whether Item Vendor Location is installed, checked when the window opens (the check is too slow for every frame).</summary>
         private bool itemVendorLocation;
         private List<Listing> listings = new();
+        private int languageSeen;
 
         public VendorWindow() : base("###ArtisanVendors", ImGuiWindowFlags.NoCollapse)
         {
@@ -54,6 +55,7 @@ namespace Artisan.UI
 
             instance.itemId = itemId;
             instance.listings = BuildListings(itemId);
+            instance.languageSeen = Localization.Revision;
             instance.itemVendorLocation = DalamudReflector.TryGetDalamudPlugin("ItemVendorLocation", out _, false, true);
             instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(520f), Theme.Px(420f)));
             instance.PositionCondition = ImGuiCond.Appearing;
@@ -84,7 +86,7 @@ namespace Artisan.UI
                 if (Vendors.TryGetSpot(offer.NpcId, out var spot) && territories.TryGetRow(spot.Territory, out var territory) && maps.TryGetRow(spot.Map, out var map))
                 {
                     var coords = MapUtil.WorldToMap(new Vector2(spot.Position.X, spot.Position.Z), map);
-                    all.Add(new Listing(name, spot, territory.PlaceName.Value.Name.ToString(), coords, offer.Count, offer.Prices, Travel.NearestAetheryte(spot.Territory, map, Travel.WorldToPixel(spot.Position, map))));
+                    all.Add(new Listing(name, spot, territory.PlaceName.Localized().Name.ToString(), coords, offer.Count, offer.Prices, Travel.NearestAetheryte(spot.Territory, map, Travel.WorldToPixel(spot.Position, map))));
                 }
                 else
                 {
@@ -128,6 +130,9 @@ namespace Artisan.UI
                 IsOpen = false;
                 return;
             }
+
+            if (Localization.Changed(ref languageSeen))
+                listings = BuildListings(itemId);
 
             Travel.ItemHeading(item);
 

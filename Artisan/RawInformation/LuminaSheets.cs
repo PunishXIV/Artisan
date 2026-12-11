@@ -47,7 +47,7 @@ namespace Artisan.RawInformation
         public static Dictionary<uint, CompanyCraftSequence>? WorkshopSequenceSheet;
         public static Dictionary<uint, CompanyCraftSupplyItem>? WorkshopSupplyItemSheet;
 
-        /// <summary>Language the cached sheets were loaded in. Follows Artisan's language where the game client has that language.</summary>
+        /// <summary>Language the cached sheets were loaded in. See <see cref="Configuration.GameLanguage"/>.</summary>
         public static ClientLanguage Language => language ?? Svc.ClientState.ClientLanguage;
         private static ClientLanguage? language;
 
@@ -71,11 +71,11 @@ namespace Artisan.RawInformation
            .Where(x => x.ItemResult.RowId > 0)
                 .DistinctBy(x => x.RowId)
                 .OrderBy(x => x.RecipeLevelTable.Value.ClassJobLevel)
-                .ThenBy(x => x.ItemResult.Value.Name.ToDalamudString().ToString())
+                .ThenBy(x => x.ItemResult.Localized().Name.ToDalamudString().ToString())
                 .ToDictionary(x => x.RowId, x => x);
             
             recipeLookup = RecipeSheet.Values
-                .ToLookup(x => x.ItemResult.Value.Name.ToDalamudString().ToString());
+                .ToLookup(x => x.ItemResult.Localized().Name.ToDalamudString().ToString());
 
             GatheringItemSheet = Sheet<GatheringItem>()?
                 .Where(x => x.GatheringItemLevel.Value.GatheringItemLevel > 0)
@@ -218,6 +218,14 @@ namespace Artisan.RawInformation
 
     public static class SheetExtensions
     {
+        /// <summary>
+        /// The row a link points to, in <see cref="LuminaSheets.Language"/>. Use this rather than the link's own Value
+        /// for anything displayed: sheets with no text of their own (recipes, zones, maps, workshop projects) have no
+        /// language, so a link from one of them always gives the game client's language instead.
+        /// </summary>
+        public static T Localized<T>(this RowRef<T> link) where T : struct, IExcelRow<T>
+            => LuminaSheets.Sheet<T>().TryGetRow(link.RowId, out var row) ? row : link.Value;
+
         public static string NameOfAction(this Skills skill, bool raphParseEn = false)
             => skill.NameOfAction(raphParseEn ? ClientLanguage.English : LuminaSheets.Language);
 
@@ -275,7 +283,7 @@ namespace Artisan.RawInformation
             if (!LuminaSheets.RecipeSheet.ContainsKey(id))
                 return "";
 
-            return LuminaSheets.RecipeSheet[id].ItemResult.Value.Name.ToDalamudString().ToString();
+            return LuminaSheets.RecipeSheet[id].ItemResult.Localized().Name.ToDalamudString().ToString();
         }
 
         public static string NameOfQuest(this ushort id)

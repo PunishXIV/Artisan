@@ -38,6 +38,7 @@ namespace Artisan.UI
         private uint itemId;
         private List<Listing> listings = new();
         private long countedAt;
+        private int languageSeen;
 
         public SourcesWindow() : base("###ArtisanSources", ImGuiWindowFlags.NoCollapse)
         {
@@ -63,17 +64,23 @@ namespace Artisan.UI
                 return;
 
             instance.itemId = itemId;
-            instance.listings = OtherSources.For(itemId)
+            instance.BuildListings();
+            instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(480f), Theme.Px(420f)));
+            instance.PositionCondition = ImGuiCond.Appearing;
+            instance.IsOpen = true;
+            instance.BringToFront();
+        }
+
+        private void BuildListings()
+        {
+            languageSeen = Localization.Revision;
+            listings = OtherSources.For(itemId)
                 .Select(Describe)
                 .OfType<Listing>()
                 .DistinctBy(l => (l.Kind, l.Name, l.Detail))
                 .OrderBy(l => l.Kind)
                 .ToList();
-            instance.Count();
-            instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(480f), Theme.Px(420f)));
-            instance.PositionCondition = ImGuiCond.Appearing;
-            instance.IsOpen = true;
-            instance.BringToFront();
+            Count();
         }
 
         /// <summary>The heading for a kind of source.</summary>
@@ -174,7 +181,7 @@ namespace Artisan.UI
                 {
                     if (!LuminaSheets.Sheet<RetainerTask>().TryGetRow(source.Id, out var task))
                         return null;
-                    var classes = task.ClassJobCategory.ValueNullable?.Name.ToString() ?? string.Empty;
+                    var classes = task.ClassJobCategory.IsValid ? task.ClassJobCategory.Localized().Name.ToString() : string.Empty;
                     var name = task.IsRandom && LuminaSheets.Sheet<RetainerTaskRandom>().TryGetRow(task.Task.RowId, out var random)
                         ? random.Name.ToString()
                         : classes;
@@ -211,7 +218,7 @@ namespace Artisan.UI
             var map = level.Map.Value;
             var position = new Vector3(level.X, level.Y, level.Z);
             var coords = MapUtil.WorldToMap(new Vector2(level.X, level.Z), map);
-            zone = $"{map.PlaceName.Value.Name} ({coords.X:0.0}, {coords.Y:0.0})";
+            zone = $"{map.PlaceName.Localized().Name} ({coords.X:0.0}, {coords.Y:0.0})";
             aetheryte = Travel.NearestAetheryte(level.Territory.RowId, map, Travel.WorldToPixel(position, map));
             return new Vendors.Spot(level.Territory.RowId, map.RowId, position);
         }
@@ -250,6 +257,9 @@ namespace Artisan.UI
 
             if (Environment.TickCount64 - countedAt > 2000)
                 Count();
+
+            if (Localization.Changed(ref languageSeen))
+                BuildListings();
 
             Travel.ItemHeading(item);
 

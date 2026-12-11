@@ -206,13 +206,13 @@
     <value>Pour utiliser la mise en surbrillance des recommandations manuelles d'Artisan, veuillez placer chaque action d'artisanat débloquée dans une barre de raccourcis visible.</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>Langue</value>
+    <value>Langue d'Artisan</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>Automatique (suivre Dalamud)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Change la langue des textes d'Artisan, y compris les noms d'objets, d'actions et de recettes qu'il affiche. Quelques noms lus directement dans le jeu suivent toujours votre client de jeu.</value>
+    <value>Change la langue des textes d'Artisan, comme ses menus et ses paramètres.</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>Verrouiller la position actuelle du mini-menu</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>Recettes réinitialisées : {0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>Langue des données du jeu</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>Automatique (suivre Artisan)</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>Change la langue de tout ce qu'Artisan affiche directement depuis le jeu, comme les noms d'objets, d'actions et de recettes. Le mode automatique utilise la même langue qu'Artisan, ou celle de votre client de jeu si le jeu ne propose pas cette langue. Quelques noms suivent toujours votre client de jeu.</value>
   </data>
 </root>

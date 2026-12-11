@@ -457,6 +457,15 @@ namespace Artisan.Resources.PatchNotes {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Artisan&apos;s own text and the text it takes from the game, such as item and action names, can now be in different languages. Set them with &quot;{2}&quot; and &quot;{3}&quot; in {0} &gt; {1}..
+        /// </summary>
+        internal static string V502GameLanguage {
+            get {
+                return ResourceManager.GetString("V502GameLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Gathered ingredients and fish can now be grouped by where they&apos;re found. Turn on &quot;{0}&quot; in the {1} or {2} section of a list&apos;s {3} tab..
         /// </summary>
         internal static string V502IngredientsByLocation {

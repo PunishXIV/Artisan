@@ -31,6 +31,7 @@ namespace Artisan.UI
         private uint itemId;
         private List<Listing> listings = new();
         private long countedAt;
+        private int languageSeen;
 
         public DesynthWindow() : base("###ArtisanDesynth", ImGuiWindowFlags.NoCollapse)
         {
@@ -52,9 +53,19 @@ namespace Artisan.UI
             if (instance is null)
                 return;
 
-            var classJobs = LuminaSheets.Sheet<ClassJob>();
             instance.itemId = itemId;
-            instance.listings = Desynthesis.SourcesOf(itemId)
+            instance.BuildListings();
+            instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(460f), Theme.Px(400f)));
+            instance.PositionCondition = ImGuiCond.Appearing;
+            instance.IsOpen = true;
+            instance.BringToFront();
+        }
+
+        private void BuildListings()
+        {
+            languageSeen = Localization.Revision;
+            var classJobs = LuminaSheets.Sheet<ClassJob>();
+            listings = Desynthesis.SourcesOf(itemId)
                 .Select(id => LuminaSheets.ItemSheet!.TryGetValue(id, out var item) ? item : (Item?)null)
                 .OfType<Item>()
                 .Where(item => item.Name.ToString().Length > 0)
@@ -62,11 +73,7 @@ namespace Artisan.UI
                     classJobs.TryGetRow(item.ClassJobRepair.RowId, out var job) ? job.Name.ToString() : string.Empty,
                     item.LevelItem.RowId))
                 .ToList();
-            instance.Count();
-            instance.Position = BellPromptWindow.NearMouse(new Vector2(Theme.Px(460f), Theme.Px(400f)));
-            instance.PositionCondition = ImGuiCond.Appearing;
-            instance.IsOpen = true;
-            instance.BringToFront();
+            Count();
         }
 
         /// <summary>Recounts what's held, and puts what can be desynthesised now at the top.</summary>
@@ -112,6 +119,9 @@ namespace Artisan.UI
             // Counts change as things are bought, desynthesised and fetched, but not so fast they need reading every frame
             if (Environment.TickCount64 - countedAt > 2000)
                 Count();
+
+            if (Localization.Changed(ref languageSeen))
+                BuildListings();
 
             Travel.ItemHeading(item);
 

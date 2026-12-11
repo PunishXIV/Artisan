@@ -100,7 +100,7 @@ namespace Artisan.UI
         public static unsafe void TeleportButton(uint aetheryteId)
         {
             var name = aetheryteId != 0 && LuminaSheets.Sheet<Aetheryte>().TryGetRow(aetheryteId, out var aetheryte)
-                ? aetheryte.PlaceName.Value.Name.ToString()
+                ? aetheryte.PlaceName.Localized().Name.ToString()
                 : string.Empty;
             var unlocked = aetheryteId != 0 && UIState.Instance()->IsAetheryteUnlocked(aetheryteId);
 

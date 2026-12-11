@@ -206,13 +206,13 @@
     <value>要使用 Artisan 的手動推薦醒目提示，請將你已習得的每個製作技能都放到可見的快捷列上。</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>語言</value>
+    <value>Artisan 語言</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>自動（跟隨 Dalamud）</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>變更 Artisan 文字的語言，包括它顯示的物品、技能與配方名稱。少數直接從遊戲讀取的名稱仍會跟隨遊戲用戶端。</value>
+    <value>變更 Artisan 自身文字的語言，例如選單與設定。</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>鎖定迷你選單的目前位置</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>已重設的配方：{0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>遊戲資料語言</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>自動（跟隨 Artisan）</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>變更 Artisan 直接從遊戲中讀取並顯示的內容的語言，例如物品、技能與配方名稱。自動模式使用與 Artisan 相同的語言；如果遊戲不包含該語言，則使用遊戲用戶端的語言。少數名稱始終跟隨遊戲用戶端。</value>
   </data>
 </root>

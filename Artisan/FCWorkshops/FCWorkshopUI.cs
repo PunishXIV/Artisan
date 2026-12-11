@@ -86,7 +86,7 @@ namespace Artisan.FCWorkshops
             var comboWidth = MathF.Max(Theme.Px(200f), ImGui.GetContentRegionAvail().X - loopsWidth - loopsLabel - gap * 2f);
 
             var preview = SelectedProject != 0
-                ? LuminaSheets.WorkshopSequenceSheet[SelectedProject].ResultItem.Value.Name.ToString()
+                ? LuminaSheets.WorkshopSequenceSheet[SelectedProject].ResultItem.Localized().Name.ToString()
                 : WorkshopsStrings.SelectAProject;
 
             ImGui.SetNextItemWidth(comboWidth);
@@ -101,9 +101,9 @@ namespace Artisan.FCWorkshops
 
                     foreach (var option in LuminaSheets.WorkshopSequenceSheet.Values
                                  .Where(x => x.RowId > 0 && x.ResultItem.RowId != 0)
-                                 .Where(x => x.ResultItem.Value.Name.ToString().Contains(Search, StringComparison.CurrentCultureIgnoreCase)))
+                                 .Where(x => x.ResultItem.Localized().Name.ToString().Contains(Search, StringComparison.CurrentCultureIgnoreCase)))
                     {
-                        if (ImGui.Selectable($"{option.ResultItem.Value.Name}###project{option.RowId}", option.RowId == SelectedProject))
+                        if (ImGui.Selectable($"{option.ResultItem.Localized().Name}###project{option.RowId}", option.RowId == SelectedProject))
                             SelectedProject = option.RowId;
                     }
                 }
@@ -122,7 +122,7 @@ namespace Artisan.FCWorkshops
         {
             using var card = Widgets.Card("fcSummary");
 
-            var item = project.ResultItem.Value;
+            var item = project.ResultItem.Localized();
             var iconTask = P.Icons.TryLoadIconAsync(item.Icon);
             var iconSize = Theme.Row(40f, Theme.TextLines(2));
             if (iconTask.IsCompletedSuccessfully && iconTask.Result is { } icon)
@@ -182,7 +182,7 @@ namespace Artisan.FCWorkshops
         /// <summary>One part of the project, folded away until opened: what the part needs in total, then each of its phases.</summary>
         private static void DrawPart(CompanyCraftPart part)
         {
-            var partName = part.CompanyCraftType.Value.Name.ToString();
+            var partName = part.CompanyCraftType.Localized().Name.ToString();
             using var card = Widgets.CollapsibleCard($"fcPart{part.RowId}", FontAwesomeIcon.PuzzlePiece, partName);
             if (!card.Open)
                 return;
@@ -350,7 +350,7 @@ namespace Artisan.FCWorkshops
             if (existingList == null)
             {
                 existingList = new NewCraftingList();
-                existingList.Name = $"{CurrentProject.ResultItem.Value.Name.ToString()} - Part {partNum} x{NumberOfLoops}";
+                existingList.Name = $"{CurrentProject.ResultItem.Localized().Name.ToString()} - Part {partNum} x{NumberOfLoops}";
                 existingList.SetID();
                 existingList.Save(true);
             }
@@ -366,13 +366,13 @@ namespace Artisan.FCWorkshops
         private static void CreateProjectList(CompanyCraftSequence value, bool includePrecraft)
         {
             NewCraftingList existingList = new NewCraftingList();
-            existingList.Name = $"{CurrentProject.ResultItem.Value.Name.ToString()} x{NumberOfLoops}";
+            existingList.Name = $"{CurrentProject.ResultItem.Localized().Name.ToString()} x{NumberOfLoops}";
             existingList.SetID();
             existingList.Save(true);
 
             foreach (var part in value.CompanyCraftPart.Where(x => x.RowId > 0))
             {
-                string partNum = part.Value.CompanyCraftType.Value.Name.ToString();
+                string partNum = part.Value.CompanyCraftType.Localized().Name.ToString();
                 var phaseNum = 1;
                 foreach (var phase in part.Value.CompanyCraftProcess.Where(x => x.RowId > 0))
                 {
@@ -390,11 +390,11 @@ namespace Artisan.FCWorkshops
                 existingList = new NewCraftingList();
                 if (projectOverride != null)
                 {
-                    existingList.Name = $"{projectOverride.Value.ResultItem.Value.Name.ToString()} - {partNum}, Phase {phaseNum} x{NumberOfLoops}";
+                    existingList.Name = $"{projectOverride.Value.ResultItem.Localized().Name.ToString()} - {partNum}, Phase {phaseNum} x{NumberOfLoops}";
                 }
                 else
                 {
-                    existingList.Name = $"{CurrentProject.ResultItem.Value.Name.ToString()} - {partNum}, Phase {phaseNum} x{NumberOfLoops}";
+                    existingList.Name = $"{CurrentProject.ResultItem.Localized().Name.ToString()} - {partNum}, Phase {phaseNum} x{NumberOfLoops}";
                 }
                 existingList.SetID();
                 existingList.Save(true);
@@ -410,7 +410,7 @@ namespace Artisan.FCWorkshops
                     {
                         if (includePrecraft)
                         {
-                            Svc.Log.Debug($"I want to add {recipeID.ItemResult.Value.Name.ToDalamudString().ToString()} {timesToAdd} times");
+                            Svc.Log.Debug($"I want to add {recipeID.ItemResult.Localized().Name.ToDalamudString().ToString()} {timesToAdd} times");
                             CraftingListUI.AddAllSubcrafts(recipeID, existingList, timesToAdd);
                         }
 

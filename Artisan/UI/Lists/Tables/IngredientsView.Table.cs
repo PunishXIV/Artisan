@@ -255,7 +255,7 @@ namespace Artisan.UI.Tables
 
         private static string UsedInText(Ingredient item) => string.Join(", ", item.UsedInCrafts.Select(x => x.NameOfRecipe()));
 
-        private static string ZoneName(Ingredient item) => item.GatherZone.PlaceName.Value.Name.ToString();
+        private static string ZoneName(Ingredient item) => item.GatherZone.PlaceName.Localized().Name.ToString();
 
         private string CheapestText(Ingredient item)
         {

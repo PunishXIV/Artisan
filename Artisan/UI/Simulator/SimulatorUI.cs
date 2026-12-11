@@ -47,10 +47,11 @@ namespace Artisan.UI
         private static readonly List<Recipe> _recipeResults = new();
         private static bool _recipeResultsCut;
         private static List<(Recipe Recipe, string Name)>? _recipeNames;
+        private static int _languageSeen = Localization.Revision;
         private const int RecipeResultLimit = 200;
 
         // Ingredients
-        private sealed record Ingredient(int Index, uint ItemId, string Name, int Amount, bool CanBeHq);
+        private sealed record Ingredient(int Index, uint ItemId, int Amount, bool CanBeHq);
         private static readonly List<Ingredient> _ingredients = new();
         /// <summary>How many of each ingredient are HQ, by recipe and by the ingredient's place in it.</summary>
         private static readonly Dictionary<uint, int[]> _hqLayouts = new();
@@ -102,6 +103,7 @@ namespace Artisan.UI
             try
             {
                 _preview = null;
+                RefreshLanguage();
                 RefreshSetup();
                 PollSearch();
                 PollMass();
@@ -122,6 +124,23 @@ namespace Artisan.UI
                     _lastDrawError = ex.Message;
                     ex.Log();
                 }
+            }
+        }
+
+        /// <summary>The recipe search and the chosen solver keep names, so get them again when the language changes.</summary>
+        private static void RefreshLanguage()
+        {
+            if (!Localization.Changed(ref _languageSeen))
+                return;
+
+            _recipeNames = null;
+            _recipeResultsFor = null;
+            if (_solverDesc is { } chosen && _craft is not null)
+            {
+                var renamed = CraftingProcessor.GetAvailableSolversForRecipe(_craft, false)
+                    .FirstOrDefault(x => x.Def == chosen.Def && x.Flavour == chosen.Flavour);
+                if (renamed != default)
+                    _solverDesc = renamed;
             }
         }
 
@@ -170,7 +189,7 @@ namespace Artisan.UI
                     continue;
                 if (!LuminaSheets.ItemSheet.TryGetValue(ingredient.Item.RowId, out var item))
                     continue;
-                _ingredients.Add(new Ingredient(place, item.RowId, item.Name.ToString(), ingredient.Amount, item.CanBeHq));
+                _ingredients.Add(new Ingredient(place, item.RowId, ingredient.Amount, item.CanBeHq));
             }
 
             if (!_hqLayouts.ContainsKey(recipe.RowId))
@@ -490,7 +509,7 @@ namespace Artisan.UI
                 return _recipeResults;
 
             _recipeNames ??= LuminaSheets.RecipeSheet!.Values
-                .Select(r => (r, r.ItemResult.Value.Name.ToDalamudString().ToString()))
+                .Select(r => (r, r.ItemResult.Localized().Name.ToDalamudString().ToString()))
                 .Where(x => x.Item2.Length > 0)
                 .ToList();
 
@@ -559,7 +578,7 @@ namespace Artisan.UI
                         ImGui.TableNextRow();
                         ImGui.TableNextColumn();
                         ImGui.AlignTextToFramePadding();
-                        ImGui.TextUnformatted(ingredient.Name);
+                        ImGui.TextUnformatted(ingredient.ItemId.NameOfItem());
 
                         ImGui.TableNextColumn();
                         if (ingredient.CanBeHq)

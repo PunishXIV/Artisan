@@ -206,13 +206,13 @@
     <value>Artisan의 수동 추천 강조 표시를 사용하려면 습득한 제작 기술을 모두 보이는 단축바에 등록해 주세요.</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>언어</value>
+    <value>Artisan 언어</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>자동 (Dalamud 따름)</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>Artisan 텍스트의 언어를 변경합니다. 표시되는 아이템, 기술, 레시피 이름도 포함됩니다. 게임에서 직접 읽어 오는 일부 이름은 계속 게임 클라이언트 언어를 따릅니다.</value>
+    <value>메뉴나 설정 등 Artisan 자체 텍스트의 언어를 변경합니다.</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>미니 메뉴의 현재 위치 고정</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>초기화한 레시피: {0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>게임 데이터 언어</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>자동 (Artisan 따름)</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>아이템, 기술, 레시피 이름 등 Artisan이 게임에서 직접 가져와 표시하는 텍스트의 언어를 변경합니다. 자동은 Artisan과 같은 언어를 사용하며, 게임에 해당 언어가 없으면 게임 클라이언트 언어를 사용합니다. 일부 이름은 항상 게임 클라이언트 언어를 따릅니다.</value>
   </data>
 </root>

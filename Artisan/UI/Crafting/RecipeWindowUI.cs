@@ -265,9 +265,14 @@ namespace Artisan
 
                     searched = !compNode->Component->UldManager.SearchNodeById(18)->IsVisible();
 
+                    // Typed into the game's own box, so it may be in the client's language or the one Artisan shows
+                    bool Matches(Recipe x)
+                        => Regex.IsMatch(x.ItemResult.Localized().Name.ToDalamudString().ToString(), Search, RegexOptions.IgnoreCase)
+                        || (LuminaSheets.Language != Svc.ClientState.ClientLanguage && Regex.IsMatch(x.ItemResult.Value.Name.ToDalamudString().ToString(), Search, RegexOptions.IgnoreCase));
+
                     if (Search.Length > 0 && !searched)
                     {
-                        if (LuminaSheets.RecipeSheet.Values.Count(x => Regex.Match(x.ItemResult.Value.Name.ToDalamudString().ToString(), Search, RegexOptions.IgnoreCase).Success) > 0)
+                        if (LuminaSheets.RecipeSheet.Values.Any(Matches))
                         {
                             ImGui.Begin($"###Search{searchNode->NodeId}", ImGuiWindowFlags.NoScrollbar
                                 | ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoNavFocus
@@ -277,10 +282,10 @@ namespace Artisan
                             ImGui.SetNextItemWidth(size.Length() - 12f);
 
                             int results = 0;
-                            foreach (var recipe in LuminaSheets.RecipeSheet.Values.Where(x => Regex.Match(x.ItemResult.Value.Name.ToDalamudString().ToString(), Search, RegexOptions.IgnoreCase).Success))
+                            foreach (var recipe in LuminaSheets.RecipeSheet.Values.Where(Matches))
                             {
                                 if (results >= 24) continue;
-                                var selected = ImGui.Selectable($"{recipe.ItemResult.Value.Name.ToDalamudString()} ({(Job)recipe.CraftType.RowId + 8})###{recipe.RowId}");
+                                var selected = ImGui.Selectable($"{recipe.ItemResult.Localized().Name.ToDalamudString()} ({(Job)recipe.CraftType.RowId + 8})###{recipe.RowId}");
                                 if (selected)
                                 {
                                     var orid = Operations.GetSelectedRecipeEntry();
@@ -393,7 +398,7 @@ namespace Artisan
 
             var part = matchingPart.Value;
             var phase = part.CompanyCraftProcess[phaseNum - 1];
-            FCWorkshopUI.CreatePhaseList(phase.Value!, part.CompanyCraftType.Value.Name.GetText(), phaseNum, includePrecrafts, null, project);
+            FCWorkshopUI.CreatePhaseList(phase.Value!, part.CompanyCraftType.Localized().Name.GetText(), phaseNum, includePrecrafts, null, project);
             Notify.Success(CommonStrings.FCWorkshopListCreated);
         }
 

@@ -195,7 +195,7 @@ namespace Artisan.UI
                         ImGui.TableNextRow();
                         var recipe = LuminaSheets.RecipeSheet[k];
                         ImGui.TableNextColumn();
-                        ImGui.Text(recipe.ItemResult.Value.Name.ToDalamudString().ToString());
+                        ImGui.Text(recipe.ItemResult.Localized().Name.ToDalamudString().ToString());
                         ImGui.TableNextColumn();
                         ImGui.Text($"{v.requiredFood}");
                         ImGui.TableNextColumn();
@@ -231,7 +231,7 @@ namespace Artisan.UI
                     ImGui.Text($"Current Quality: {Crafting.CurStep.Quality}");
                     ImGui.Text($"Max Quality: {Crafting.CurCraft.CraftQualityMax}");
                     ImGui.Text($"Quality Percent: {Calculations.GetHQChance(Crafting.CurStep.Quality * 100.0 / Crafting.CurCraft.CraftQualityMax)}");
-                    ImGui.Text($"Item name: {Crafting.CurRecipe?.ItemResult.Value.Name.ToDalamudString()}");
+                    ImGui.Text($"Item name: {Crafting.CurRecipe?.ItemResult.Localized().Name.ToDalamudString()}");
                     ImGui.Text($"Current Condition: {Crafting.CurStep.Condition}");
                     ImGui.Text($"Current Step: {Crafting.CurStep.Index}");
                     ImGui.Text($"Quick Synth: {Crafting.QuickSynthState.Cur} / {Crafting.QuickSynthState.Max}");
@@ -782,7 +782,7 @@ namespace Artisan.UI
         private static void DrawRecipeEntry(string tag, RecipeNoteRecipeEntry* e)
         {
             var recipe = LuminaSheets.Sheet<Recipe>()?.GetRow(e->RecipeId);
-            using var n = ImRaii.TreeNode($"{tag}: {e->RecipeId} '{recipe?.ItemResult.Value.Name.ToDalamudString()}'###{tag}");
+            using var n = ImRaii.TreeNode($"{tag}: {e->RecipeId} '{recipe?.ItemResult.Localized().Name.ToDalamudString()}'###{tag}");
             if (!n)
                 return;
 

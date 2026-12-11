@@ -649,7 +649,7 @@ namespace Artisan.UI.KTK
                 var amountToWithdraw = ingredient.Amount * restockVal;
                 var available = RetainerInfo.GetRetainerItemCount(ingredient.Item.RowId);
                 if (available < amountToWithdraw)
-                    DuoLog.Warning(string.Format(CraftingStrings.NotEnoughStockForXInRetainers, ingredient.Item.Name, amountToWithdraw, available));
+                    DuoLog.Warning(string.Format(CraftingStrings.NotEnoughStockForXInRetainers, ingredient.Item.RowId.NameOfItem(), amountToWithdraw, available));
 
                 ingredients.Add((ingredient.Item.RowId, amountToWithdraw));
             }

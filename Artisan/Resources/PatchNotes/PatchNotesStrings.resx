@@ -217,4 +217,7 @@
   <data name="V502ResetData" xml:space="preserve">
     <value>There's a new {0} &gt; "{1}" section. It can put food, medicine, manuals or solvers back to the default on every recipe at once, and shows how many recipes each would change. "{2}" has moved there from {3}.</value>
   </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisan's own text and the text it takes from the game, such as item and action names, can now be in different languages. Set them with "{2}" and "{3}" in {0} &gt; {1}.</value>
+  </data>
 </root>

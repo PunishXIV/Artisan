@@ -448,6 +448,33 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Game data language.
+        /// </summary>
+        internal static string GameLanguage {
+            get {
+                return ResourceManager.GetString("GameLanguage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Automatic (follow Artisan).
+        /// </summary>
+        internal static string GameLanguageAutomatic {
+            get {
+                return ResourceManager.GetString("GameLanguageAutomatic", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Changes the language of anything Artisan shows straight from the game, such as the names of items, actions and recipes. Automatic uses the same language as Artisan, or your game client&apos;s if the game doesn&apos;t include that language. A few names always follow your game client..
+        /// </summary>
+        internal static string GameLanguageHelp {
+            get {
+                return ResourceManager.GetString("GameLanguageHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to General Settings.
         /// </summary>
         internal static string GeneralSettings {
@@ -565,7 +592,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Language.
+        ///   Looks up a localized string similar to Artisan language.
         /// </summary>
         internal static string Language {
             get {
@@ -583,7 +610,7 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Changes the language of Artisan&apos;s text, including the names of items, actions and recipes it shows. A few names read directly from the game still follow your game client..
+        ///   Looks up a localized string similar to Changes the language of Artisan&apos;s own text, such as its menus and settings..
         /// </summary>
         internal static string LanguageHelp {
             get {

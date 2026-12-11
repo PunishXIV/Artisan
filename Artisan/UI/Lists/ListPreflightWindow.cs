@@ -320,7 +320,7 @@ namespace Artisan.UI
             foreach (var gap in group)
             {
                 ImGui.PushStyleColor(ImGuiCol.Text, Theme.Warning);
-                ImGui.TextUnformatted($"{gap.Item.Name} ×{gap.Short}");
+                ImGui.TextUnformatted($"{gap.Item.RowId.NameOfItem()} ×{gap.Short}");
                 ImGui.PopStyleColor();
 
                 ImGui.PushStyleColor(ImGuiCol.Text, Theme.TextMuted);

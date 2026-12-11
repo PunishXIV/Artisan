@@ -206,13 +206,13 @@
     <value>要使用 Artisan 的手动推荐高亮，请将你已习得的每个制作技能都放到可见的热键栏上。</value>
   </data>
   <data name="Language" xml:space="preserve">
-    <value>语言</value>
+    <value>Artisan 语言</value>
   </data>
   <data name="LanguageAutomatic" xml:space="preserve">
     <value>自动（跟随 Dalamud）</value>
   </data>
   <data name="LanguageHelp" xml:space="preserve">
-    <value>更改 Artisan 文本的语言，包括它显示的物品、技能和配方名称。少数直接从游戏读取的名称仍会跟随游戏客户端。</value>
+    <value>更改 Artisan 自身文本的语言，例如菜单和设置。</value>
   </data>
   <data name="LockCurrentMiniMenuPosition" xml:space="preserve">
     <value>锁定迷你菜单的当前位置</value>
@@ -520,5 +520,14 @@
   </data>
   <data name="ResetDone" xml:space="preserve">
     <value>已重置的配方：{0}</value>
+  </data>
+  <data name="GameLanguage" xml:space="preserve">
+    <value>游戏数据语言</value>
+  </data>
+  <data name="GameLanguageAutomatic" xml:space="preserve">
+    <value>自动（跟随 Artisan）</value>
+  </data>
+  <data name="GameLanguageHelp" xml:space="preserve">
+    <value>更改 Artisan 直接从游戏中读取并显示的内容的语言，例如物品、技能和配方名称。自动模式使用与 Artisan 相同的语言；如果游戏不包含该语言，则使用游戏客户端的语言。少数名称始终跟随游戏客户端。</value>
   </data>
 </root>

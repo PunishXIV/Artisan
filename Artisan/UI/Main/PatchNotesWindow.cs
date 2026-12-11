@@ -134,6 +134,10 @@ namespace Artisan.UI
                         SettingsStrings.ExpertRecipeSolverSettings, SettingsStrings.ExpertSolverLookahead), DrawExpertLookaheadToggle),
                     new Change(() => string.Format(PatchNotesStrings.V502ProgressOnlyUnlock, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.ProgressOnlyToUnlockQuickSynth, CommonStrings.Endurance)),
                 ]),
+                new(() => PatchNotesStrings.HeadingLanguages,
+                [
+                    new Change(() => string.Format(PatchNotesStrings.V502GameLanguage, CommonStrings.Settings, SettingsStrings.GeneralSettings, SettingsStrings.Language, SettingsStrings.GameLanguage), DrawLanguages),
+                ]),
                 new(() => PatchNotesStrings.HeadingMisc,
                 [
                     new Change(() => string.Format(PatchNotesStrings.V502CrystalHighlight, CommonStrings.Settings, SettingsStrings.UISettings, SettingsStrings.HighlightMissingCrystals)),
@@ -368,6 +372,12 @@ namespace Artisan.UI
         private static void DrawExpertLookaheadToggle()
         {
             if (Widgets.ToggleSwitchLabeled($"{SettingsStrings.ExpertSolverLookahead}###patchNotesExpertLookahead", ref P.Config.ExpertSolverLookahead))
+                P.Config.Save();
+        }
+
+        private static void DrawLanguages()
+        {
+            if (PluginUI.DrawLanguages("patchNotesLanguage"))
                 P.Config.Save();
         }
 

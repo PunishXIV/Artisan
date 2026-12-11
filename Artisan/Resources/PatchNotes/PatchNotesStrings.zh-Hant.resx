@@ -217,4 +217,7 @@
   <data name="V502ResetData" xml:space="preserve">
     <value>新增了{0} &gt;「{1}」部分。可以一次把所有配方的食物、藥品、指南或求解器恢復為預設，並顯示每項會影響多少個配方。「{2}」已從{3}移到這裡。</value>
   </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisan 自身的文字與來自遊戲的文字（例如物品與技能名稱）現在可以使用不同的語言。可在 {0} &gt; {1} 的「{2}」與「{3}」中設定。</value>
+  </data>
 </root>

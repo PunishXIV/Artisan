@@ -144,7 +144,7 @@ namespace Artisan.UI
                     };
                     if (Notification)
                     {
-                        P.TM.Enqueue(() => Notify.Success(string.Format(AssignerStrings.AssignedXX, rec.CraftType.Value.Name, rec.ItemResult.Value.Name)));
+                        P.TM.Enqueue(() => Notify.Success(string.Format(AssignerStrings.AssignedXX, rec.CraftType.Localized().Name, rec.ItemResult.Localized().Name)));
                         P.TM.DelayNext(75);
                     }
                 }

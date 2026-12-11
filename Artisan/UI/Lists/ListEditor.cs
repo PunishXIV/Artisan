@@ -163,6 +163,8 @@ internal class ListEditor : Window, IDisposable
         using var content = Theme.WindowContent();
         try
         {
+            RefreshLanguage();
+
             // Dalamud scales Size by the global scale when it applies it, so remember it unscaled
             lastSize = ImGui.GetWindowSize() / ImGuiHelpers.GlobalScale;
 
@@ -334,7 +336,7 @@ internal class ListEditor : Window, IDisposable
             {
                 foreach (var rec in copyList.Recipes.Distinct())
                 {
-                    ImGui.Text($"- {LuminaSheets.RecipeSheet[rec.ID].ItemResult.Value.Name.ToDalamudString()} x{rec.Quantity}");
+                    ImGui.Text($"- {LuminaSheets.RecipeSheet[rec.ID].ItemResult.Localized().Name.ToDalamudString()} x{rec.Quantity}");
                 }
 
                 ImGui.EndListBox();
@@ -468,7 +470,7 @@ internal class ListEditor : Window, IDisposable
 
         var preview = SelectedRecipe is null
                           ? string.Empty
-                          : $"{SelectedRecipe!.Value.ItemResult.Value.Name.ToDalamudString().ToString()} ({LuminaSheets.ClassJobSheet[SelectedRecipe!.Value.CraftType.RowId + 8].Abbreviation.ToString()})";
+                          : $"{SelectedRecipe!.Value.ItemResult.Localized().Name.ToDalamudString().ToString()} ({LuminaSheets.ClassJobSheet[SelectedRecipe!.Value.CraftType.RowId + 8].Abbreviation.ToString()})";
 
         if (ImGui.BeginCombo(CommonStrings.SelectRecipe, preview))
         {
@@ -528,7 +530,7 @@ internal class ListEditor : Window, IDisposable
         }
         if (ImGui.IsItemHovered())
         {
-            ImGuiEx.Tooltip(string.Format(ListsStrings.ThisWillSortYourListByRecipe, LuminaSheets.RecipeSheet[35508].ItemResult.Value.Name.ToDalamudString(), LuminaSheets.ItemSheet[36186].Name, LuminaSheets.ItemSheet[36189].Name, LuminaSheets.RecipeSheet[5299].ItemResult.Value.Name.ToDalamudString()));
+            ImGuiEx.Tooltip(string.Format(ListsStrings.ThisWillSortYourListByRecipe, LuminaSheets.RecipeSheet[35508].ItemResult.Localized().Name.ToDalamudString(), LuminaSheets.ItemSheet[36186].Name, LuminaSheets.ItemSheet[36189].Name, LuminaSheets.RecipeSheet[5299].ItemResult.Localized().Name.ToDalamudString()));
         }
 
         ImGui.SameLine();
@@ -562,7 +564,7 @@ internal class ListEditor : Window, IDisposable
         if (withSubcrafts)
             CraftingListUI.AddAllSubcrafts(r, SelectedList, 1, timesToAdd);
 
-        Svc.Log.Debug($"Adding: {r.ItemResult.Value.Name.ToDalamudString().ToString()} {timesToAdd} times");
+        Svc.Log.Debug($"Adding: {r.ItemResult.Localized().Name.ToDalamudString().ToString()} {timesToAdd} times");
         if (!SelectedList.Recipes.TryGetFirst(x => x.ID == r.RowId, out var listItem))
         {
             listItem = new ListItem() { ID = r.RowId, Quantity = 0 };
@@ -652,6 +654,19 @@ internal class ListEditor : Window, IDisposable
     //}
 
     private Dictionary<uint, string> RecipeLabels = new Dictionary<uint, string>();
+    private int languageSeen = Localization.Revision;
+
+    /// <summary>Names shown here are kept, so get them again when the language changes.</summary>
+    private void RefreshLanguage()
+    {
+        if (!Localization.Changed(ref languageSeen))
+            return;
+
+        RecipeLabels.Clear();
+        if (SelectedRecipe is { } selected && LuminaSheets.RecipeSheet!.TryGetValue(selected.RowId, out var relocalized))
+            SelectedRecipe = relocalized;
+    }
+
     private void DrawRecipeList()
     {
         if (P.Config.ShowOnlyCraftable && !RetainerInfo.CacheBuilt)
@@ -674,9 +689,7 @@ internal class ListEditor : Window, IDisposable
         }
 
         IEnumerable<Recipe> recipes = P.Config.ShowOnlyCraftable && RetainerInfo.CacheBuilt
-    ? CraftingListUI.CraftableItems
-        .Where(x => x.Value)
-        .Select(x => x.Key)
+    ? LuminaSheets.RecipeSheet.Values.Where(x => CraftingListUI.CraftableItems.TryGetValue(x.RowId, out var craftable) && craftable)
     : LuminaSheets.RecipeSheet.Values;
 
         recipes = recipes.Where(x => IsValidRecipe(x));
@@ -725,7 +738,7 @@ internal class ListEditor : Window, IDisposable
             if (!string.IsNullOrEmpty(Search))
             {
                 return Regex.IsMatch(
-                    recipe.ItemResult.Value.Name.GetText(true),
+                    recipe.ItemResult.Localized().Name.GetText(true),
                     Search,
                     RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
             }
@@ -740,7 +753,7 @@ internal class ListEditor : Window, IDisposable
             if (!RecipeLabels.TryGetValue(recipe.RowId, out var label))
             {
                 label =
-                    $"{recipe.ItemResult.Value.Name.ToDalamudString()} " +
+                    $"{recipe.ItemResult.Localized().Name.ToDalamudString()} " +
                     $"({LuminaSheets.ClassJobSheet[recipe.CraftType.RowId + 8].Abbreviation} " +
                     $"{recipe.RecipeLevelTable.Value.ClassJobLevel})";
 
@@ -763,7 +776,7 @@ internal class ListEditor : Window, IDisposable
     private void DrawRecipeOptions()
     {
         {
-            List<uint> craftingJobs = LuminaSheets.RecipeSheet.Values.Where(x => x.ItemResult.Value.Name.ToDalamudString().ToString() == SelectedRecipe!.Value.ItemResult.Value.Name.ToDalamudString().ToString()).Select(x => x.CraftType.Value.RowId + 8).ToList();
+            List<uint> craftingJobs = LuminaSheets.RecipeSheet.Values.Where(x => x.ItemResult.Localized().Name.ToDalamudString().ToString() == SelectedRecipe!.Value.ItemResult.Localized().Name.ToDalamudString().ToString()).Select(x => x.CraftType.Value.RowId + 8).ToList();
             string[]? jobstrings = LuminaSheets.ClassJobSheet.Values.Where(x => craftingJobs.Any(y => y == x.RowId)).Select(x => x.Abbreviation.ToString()).ToArray();
             ImGui.Text(string.Format(ListsStrings.CraftedByX, string.Join(", ", jobstrings)));
         }
@@ -866,7 +879,7 @@ internal class ListEditor : Window, IDisposable
                             }
 
                             var spearfish = LuminaSheets.SpearfishingItemSheet?.Where(x => x.Value.Item.Value.RowId == value.Item.RowId).FirstOrDefault().Value;
-                            if (spearfish != null && spearfish.Value.Item.Value.Name.ToString() == ingredient)
+                            if (spearfish != null && spearfish.Value.Item.Localized().Name.ToString() == ingredient)
                             {
                                 ImGui.Text($"{LuminaSheets.ClassJobSheet[18].Abbreviation.ToString()}");
                                 continue;
@@ -1253,7 +1266,7 @@ internal class ListEditor : Window, IDisposable
                 ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
             }
             ImGui.AlignTextToFramePadding();
-            ImGui.TextUnformatted($"{recipe.ItemResult.Value.Name}");
+            ImGui.TextUnformatted($"{recipe.ItemResult.Localized().Name}");
             ImGui.SameLine(0, Theme.Px(Theme.Space.Sm));
             ImGui.SetCursorPosY(ImGui.GetCursorPosY() + (ImGui.GetFrameHeight() - ImGui.GetTextLineHeight() - Theme.Px(4f)) / 2f);
             Widgets.Badge(LuminaSheets.ClassJobSheet[recipe.CraftType.RowId + 8].Abbreviation.ToString(), Theme.Info);
@@ -1639,7 +1652,7 @@ internal class RecipeSelector : ItemSelector<ListItem>
                 recipe = recipeById;
         }
         else if (LuminaSheets.RecipeSheet.Values.TryGetFirst(
-                     x => x.ItemResult.Value.Name.ToDalamudString().ToString().Equals(name, StringComparison.CurrentCultureIgnoreCase),
+                     x => x.ItemResult.Localized().Name.ToDalamudString().ToString().Equals(name, StringComparison.CurrentCultureIgnoreCase),
                      out var recipeByName))
         {
             recipe = recipeByName;
@@ -1694,7 +1707,9 @@ internal class RecipeSelector : ItemSelector<ListItem>
     private long rowInfoAt;
     private float nameColumn, quantityColumn, totalColumn;
 
-    /// <summary>Recipe names and icons, which don't change, kept across refreshes.</summary>
+    private int languageSeen = Localization.Revision;
+
+    /// <summary>Recipe names and icons, which only change with the language, kept across refreshes.</summary>
     private readonly Dictionary<uint, (string Name, Dalamud.Interface.Textures.TextureWraps.IDalamudTextureWrap? Icon)> looks = new();
 
     protected override void BeforeRows()
@@ -1735,6 +1750,12 @@ internal class RecipeSelector : ItemSelector<ListItem>
     /// </summary>
     private void RefreshRowInfo()
     {
+        if (Localization.Changed(ref languageSeen))
+        {
+            looks.Clear();
+            rowInfoAt = 0;
+        }
+
         var now = Environment.TickCount64;
         if (now - rowInfoAt < 500 && Items.Count == rowInfoCount)
             return;

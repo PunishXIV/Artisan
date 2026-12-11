@@ -34,6 +34,7 @@ namespace Artisan.UI
         private bool monsterLootHunter;
         /// <summary>Null until the spawn points have loaded.</summary>
         private List<Listing>? listings;
+        private int languageSeen;
 
         public MonsterWindow() : base("###ArtisanMonsters", ImGuiWindowFlags.NoCollapse)
         {
@@ -94,7 +95,7 @@ namespace Artisan.UI
                     var territory = map.TerritoryType.RowId;
                     located.Add(new Listing(name,
                         points.Min(p => p.Level), points.Max(p => p.Level), points.All(p => p.Fate != 0),
-                        territory, map.RowId, map.PlaceName.Value.Name.ToString(), centre,
+                        territory, map.RowId, map.PlaceName.Localized().Name.ToString(), centre,
                         Travel.NearestAetheryte(territory, map, Travel.CoordsToPixel(centre, map))));
                 }
             }
@@ -125,6 +126,9 @@ namespace Artisan.UI
                 IsOpen = false;
                 return;
             }
+
+            if (Localization.Changed(ref languageSeen))
+                listings = null;
 
             Travel.ItemHeading(item);
 

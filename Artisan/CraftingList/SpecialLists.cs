@@ -476,7 +476,7 @@ namespace Artisan.CraftingLists
             if (!string.IsNullOrEmpty(Contains))
             {
                 Regex regex = new Regex(Contains);
-                recipes.RemoveAll(x => !regex.IsMatch(x.ItemResult.Value.Name.ToDalamudString().ToString()));
+                recipes.RemoveAll(x => !regex.IsMatch(x.ItemResult.Localized().Name.ToDalamudString().ToString()));
             }
 
             if (recipes.Count == 0)

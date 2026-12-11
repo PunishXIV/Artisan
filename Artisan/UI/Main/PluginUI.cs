@@ -485,6 +485,54 @@ namespace Artisan.UI
             return changed;
         }
 
+        /// <summary>The language choices, shared by their settings card and the patch notes. True when one changed.</summary>
+        internal static bool DrawLanguages(string id)
+        {
+            SettingsSearch.Row(SettingsStrings.Language);
+            var changed = DrawLanguageCombo(SettingsStrings.Language, $"{id}Artisan", SettingsStrings.LanguageAutomatic,
+                SettingsStrings.LanguageHelp, Localization.SupportedLanguages, ref P.Config.Language);
+
+            // Regional clients only have game data in their own language, so there is nothing to choose
+            if (Localization.SupportedGameLanguages.Any())
+            {
+                SettingsSearch.Row(SettingsStrings.GameLanguage);
+                changed |= DrawLanguageCombo(SettingsStrings.GameLanguage, $"{id}Game", SettingsStrings.GameLanguageAutomatic,
+                    SettingsStrings.GameLanguageHelp, Localization.SupportedGameLanguages, ref P.Config.GameLanguage);
+            }
+
+            return changed;
+        }
+
+        /// <summary>A language dropdown: an automatic choice, then <paramref name="languages"/>. Applies a new choice straight away, and is true when it changed.</summary>
+        private static bool DrawLanguageCombo(string label, string id, string automatic, string help,
+            System.Collections.Generic.IEnumerable<(string Code, string Name)> languages, ref string selected)
+        {
+            var current = selected;
+            var picked = current;
+            ImGui.SetNextItemWidth(Theme.Px(250f));
+            if (ImGui.BeginCombo($"{label}###{id}", languages.FirstOrDefault(x => x.Code == current).Name ?? automatic))
+            {
+                if (ImGui.Selectable(automatic, string.IsNullOrEmpty(current)))
+                    picked = string.Empty;
+
+                foreach (var (code, name) in languages)
+                {
+                    if (ImGui.Selectable(name, current == code))
+                        picked = code;
+                }
+
+                ImGui.EndCombo();
+            }
+            ImGuiComponents.HelpMarker(help);
+
+            if (picked == current)
+                return false;
+
+            selected = picked;
+            Localization.Apply();
+            return true;
+        }
+
         private void DrawOverview()
         {
             // Hero: the wordmark, then the welcome text
@@ -772,30 +820,7 @@ namespace Artisan.UI
                 ImGuiComponents.HelpMarker(string.Format(SettingsStrings.ProgressOnlyToUnlockQuickSynthHelp, CommonStrings.Endurance, EnduranceStrings.UseQuickSynthesisWherePossible));
 
                 ImGui.PushItemWidth(250);
-                var currentLanguage = Localization.SupportedLanguages.FirstOrDefault(x => x.Code == P.Config.Language).Name ?? SettingsStrings.LanguageAutomatic;
-                SettingsSearch.Row(SettingsStrings.Language);
-                if (ImGui.BeginCombo(SettingsStrings.Language + "###ArtisanLanguage", currentLanguage))
-                {
-                    if (ImGui.Selectable(SettingsStrings.LanguageAutomatic, string.IsNullOrEmpty(P.Config.Language)))
-                    {
-                        P.Config.Language = string.Empty;
-                        Localization.Apply();
-                        changed = true;
-                    }
-
-                    foreach (var (code, name) in Localization.SupportedLanguages)
-                    {
-                        if (ImGui.Selectable(name, P.Config.Language == code))
-                        {
-                            P.Config.Language = code;
-                            Localization.Apply();
-                            changed = true;
-                        }
-                    }
-
-                    ImGui.EndCombo();
-                }
-                ImGuiComponents.HelpMarker(SettingsStrings.LanguageHelp);
+                changed |= DrawLanguages("settingsLanguage");
 
                 changed |= Widgets.ToggleSwitchLabeled(SettingsStrings.DisableEnduranceAndPauseListsWhenDuty, ref P.Config.RequestToStopDuty);
 

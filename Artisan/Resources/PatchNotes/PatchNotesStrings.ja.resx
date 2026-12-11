@@ -217,4 +217,7 @@
   <data name="V502ResetData" xml:space="preserve">
     <value>{0} &gt; 「{1}」が新しく追加されました。すべてのレシピの食事、薬品、マニュアル、ソルバーをまとめてデフォルトに戻せ、それぞれ何件のレシピが変わるかも表示されます。「{2}」は{3}からここへ移動しました。</value>
   </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>Artisan自体のテキストと、アイテム名やアクション名などゲームから取得するテキストを、別々の言語で表示できるようになりました。{0} &gt; {1}の「{2}」と「{3}」で設定できます。</value>
+  </data>
 </root>

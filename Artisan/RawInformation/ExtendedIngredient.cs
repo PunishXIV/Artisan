@@ -115,6 +115,15 @@ namespace Artisan.RawInformation
             IngredientHelper = ingredientHelpers;
         }
 
+        /// <summary>Gets the sheet rows its names are read from again, after the language has changed.</summary>
+        public void RefreshLanguage()
+        {
+            if (LuminaSheets.ItemSheet!.TryGetValue(Data.RowId, out var item))
+                Data = item;
+            if (LuminaSheets.Sheet<TerritoryType>().TryGetRow(GatherZone.RowId, out var zone))
+                GatherZone = zone;
+        }
+
         public virtual event EventHandler<bool>? OnRemainingChange;
 
         public int Inventory => CraftingListUI.NumberOfIngredient(Data.RowId);

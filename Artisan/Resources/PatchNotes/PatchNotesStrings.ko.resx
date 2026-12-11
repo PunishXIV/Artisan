@@ -217,4 +217,7 @@
   <data name="V502ResetData" xml:space="preserve">
     <value>{0} &gt; "{1}" 항목이 새로 생겼습니다. 모든 레시피의 음식, 약품, 교본, 솔버를 한 번에 기본값으로 되돌릴 수 있으며, 각각 몇 개의 레시피가 바뀌는지 보여 줍니다. "{2}"은(는) {3}에서 이곳으로 옮겨졌습니다.</value>
   </data>
+  <data name="V502GameLanguage" xml:space="preserve">
+    <value>이제 Artisan 자체 텍스트와 아이템 및 기술 이름처럼 게임에서 가져오는 텍스트를 서로 다른 언어로 표시할 수 있습니다. {0} &gt; {1}의 "{2}" 및 "{3}"에서 설정하세요.</value>
+  </data>
 </root>
