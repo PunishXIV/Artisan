@@ -12,6 +12,13 @@ public class MacroSolverSettings
         public string Name = "";
         public MacroOptions Options = new();
         public List<MacroStep> Steps = new();
+
+        public Macro Copy()
+        {
+            var copy = (Macro)MemberwiseClone();
+            copy.Steps = new(Steps);
+            return copy;
+        }
     }
 
     public class MacroOptions

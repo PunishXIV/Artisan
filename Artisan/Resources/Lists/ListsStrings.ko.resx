@@ -245,9 +245,6 @@
   <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
     <value>남은 물고기를 모두 Feesh가 낚게 합니다. 이 목록이 끝나거나 삭제될 때까지 Feesh의 가방 정리 대상에서 보호됩니다.</value>
   </data>
-  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
-    <value>Shift를 누르고 있으면 남은 수량에서 필요 수량으로 바뀝니다.</value>
-  </data>
   <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
     <value>제작 가능한 재료는 소지품과 집사가 가진 HQ 수량만 표시합니다.</value>
   </data>
@@ -570,6 +567,7 @@
 - Gatherbuddy
 - Gather &amp; Chill (아이템을 채집하거나 채집 목록에 추가)
 - WahTools (Feesh로 물고기 낚기)
+- Knightshopper (상점에서 재료 구매)
 - Monster Loot Hunter</value>
   </data>
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
@@ -964,5 +962,50 @@
   </data>
   <data name="LoadingXOfY" xml:space="preserve">
     <value>{0}/{1}</value>
+  </data>
+  <data name="AddToKnightshopperList" xml:space="preserve">
+    <value>Knightshopper 목록에 추가</value>
+  </data>
+  <data name="BuyWithKnightshopper" xml:space="preserve">
+    <value>Knightshopper로 구매 ({0})</value>
+  </data>
+  <data name="StopKnightshopper" xml:space="preserve">
+    <value>Knightshopper 중지</value>
+  </data>
+  <data name="KnightshopperBuyingXX" xml:space="preserve">
+    <value>Knightshopper로 {1} {0}개를 구매하는 중입니다.</value>
+  </data>
+  <data name="KnightshopperCouldNotBuyX" xml:space="preserve">
+    <value>Knightshopper가 {0} 구매를 시작하지 못했습니다: {1}</value>
+  </data>
+  <data name="KnightshopperNotAllowed" xml:space="preserve">
+    <value>Knightshopper가 구매를 허용하지 않았습니다. Knightshopper 설정에서 IPC 구매를 켜고 허용된 플러그인에 Artisan을 추가하세요.</value>
+  </data>
+  <data name="KnightshopperFinished" xml:space="preserve">
+    <value>Knightshopper가 구매를 마쳤습니다.</value>
+  </data>
+  <data name="KnightshopperStopped" xml:space="preserve">
+    <value>Knightshopper가 구매를 중지했습니다.</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopper가 구매를 마치지 못했습니다: {0}</value>
+  </data>
+  <data name="KnightshopperPreviewFailed" xml:space="preserve">
+    <value>Knightshopper가 가져오기 미리보기를 열지 못했습니다: {0}</value>
+  </data>
+  <data name="SendTo" xml:space="preserve">
+    <value>보내기...</value>
+  </data>
+  <data name="AddAllToKnightshopperList" xml:space="preserve">
+    <value>모두 Knightshopper 목록에 추가</value>
+  </data>
+  <data name="AddAllToKnightshopperListHelp" xml:space="preserve">
+    <value>이 분류에서 아직 필요하고 상점에서 판매하는 재료를 모두 담은 Knightshopper 가져오기 미리보기를 엽니다. Knightshopper에서 목록을 저장하고 시작하기 전까지는 아무것도 구매하지 않습니다.</value>
+  </data>
+  <data name="ExportMenu" xml:space="preserve">
+    <value>내보내기...</value>
+  </data>
+  <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
+    <value>모든 분류에서 아직 필요하고 상점에서 판매하는 재료를 모두 담은 Knightshopper 가져오기 미리보기를 엽니다. 이 목록에서 직접 제작하는 것은 제외됩니다. Knightshopper에서 목록을 저장하고 시작하기 전까지는 아무것도 구매하지 않습니다.</value>
   </data>
 </root>

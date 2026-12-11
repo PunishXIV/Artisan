@@ -47,7 +47,7 @@ internal static class ExpertSolverLookahead
     ///     A few cores for the playouts at most, so the game, which runs in the same process, keeps the rest. On a
     ///     small CPU that's one core, and the playouts simply take longer off the game thread.
     /// </summary>
-    private static readonly ParallelOptions Threads = new() { MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 4, 1, 4) };
+    private static readonly ParallelOptions Threads = new() { TaskScheduler = SolverThreads.Background, MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 4, 1, 4) };
 
     /// <summary>A playout this long has gone wrong somewhere; real crafts are far shorter.</summary>
     private const int MaxPlayoutSteps = 60;

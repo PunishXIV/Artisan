@@ -245,9 +245,6 @@
   <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
     <value>Demande à Feesh de pêcher tous les poissons restants. Ils sont protégés du nettoyage de sac de Feesh jusqu'à ce que cette liste soit terminée ou supprimée.</value>
   </data>
-  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
-    <value>Maintenez Maj pour passer de restant à requis.</value>
-  </data>
   <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
     <value>Pour les ingrédients pouvant être fabriqués, seules les quantités HQ de l'inventaire et des servants seront affichées.</value>
   </data>
@@ -570,6 +567,7 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
 - Gatherbuddy
 - Gather &amp; Chill (récolter des objets ou les ajouter à sa liste de récolte)
 - WahTools (pêcher des poissons avec Feesh)
+- Knightshopper (acheter des ingrédients aux marchands)
 - Monster Loot Hunter</value>
   </data>
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
@@ -964,5 +962,50 @@ Cela ajuste également la colonne "restant" du tableau des ingrédients et la va
   </data>
   <data name="LoadingXOfY" xml:space="preserve">
     <value>{0} sur {1}</value>
+  </data>
+  <data name="AddToKnightshopperList" xml:space="preserve">
+    <value>Ajouter à une liste Knightshopper</value>
+  </data>
+  <data name="BuyWithKnightshopper" xml:space="preserve">
+    <value>Acheter avec Knightshopper ({0})</value>
+  </data>
+  <data name="StopKnightshopper" xml:space="preserve">
+    <value>Arrêter Knightshopper</value>
+  </data>
+  <data name="KnightshopperBuyingXX" xml:space="preserve">
+    <value>Achat de {0}x {1} avec Knightshopper.</value>
+  </data>
+  <data name="KnightshopperCouldNotBuyX" xml:space="preserve">
+    <value>Knightshopper n'a pas pu acheter {0} : {1}</value>
+  </data>
+  <data name="KnightshopperNotAllowed" xml:space="preserve">
+    <value>Knightshopper n'a pas autorisé l'achat. Activez les achats par IPC dans ses paramètres et ajoutez Artisan aux plugins autorisés.</value>
+  </data>
+  <data name="KnightshopperFinished" xml:space="preserve">
+    <value>Knightshopper a terminé ses achats.</value>
+  </data>
+  <data name="KnightshopperStopped" xml:space="preserve">
+    <value>Knightshopper a interrompu ses achats.</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopper n'a pas pu terminer ses achats : {0}</value>
+  </data>
+  <data name="KnightshopperPreviewFailed" xml:space="preserve">
+    <value>Knightshopper n'a pas pu ouvrir l'aperçu d'importation : {0}</value>
+  </data>
+  <data name="SendTo" xml:space="preserve">
+    <value>Envoyer à…</value>
+  </data>
+  <data name="AddAllToKnightshopperList" xml:space="preserve">
+    <value>Tout ajouter à une liste Knightshopper</value>
+  </data>
+  <data name="AddAllToKnightshopperListHelp" xml:space="preserve">
+    <value>Ouvre un aperçu d'importation dans Knightshopper avec tout ce qu'il manque encore dans cette catégorie et que vendent des marchands. Rien n'est acheté tant que vous n'y avez pas enregistré et lancé la liste.</value>
+  </data>
+  <data name="ExportMenu" xml:space="preserve">
+    <value>Exporter…</value>
+  </data>
+  <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
+    <value>Ouvre un aperçu d'importation dans Knightshopper avec tout ce qu'il vous manque encore et que vendent des marchands, toutes catégories confondues. Ce que la liste fabrique elle-même n'est pas inclus. Rien n'est acheté tant que vous n'y avez pas enregistré et lancé la liste.</value>
   </data>
 </root>

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Buffers;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using Condition = Artisan.CraftingLogic.CraftData.Condition;
@@ -132,8 +133,14 @@ internal static class StandardSolverPlanner
             MaxBudget = (int)Math.Min(4000, key.MaxCP + 20 + DuraCost * (key.MaxDurability / 5 + 1 + 8 + 8 + 4));
             QualityBound = BuildQualityBound(false);
             StepQuality = BuildQualityBound(true);
-            ProgressCost = BuildProgressCost(false);
-            ProgressSteps = Array.ConvertAll(BuildProgressCost(true), v => (byte)Math.Min(255, v));
+            ProgressCost = new double[PIndex(key.MaxProgress + 1, 0, 0)];
+            BuildProgressCost(ProgressCost, false);
+            ProgressSteps = new byte[ProgressCost.Length];
+            var steps = ArrayPool<double>.Shared.Rent(ProgressCost.Length);
+            BuildProgressCost(steps, true);
+            for (var i = 0; i < ProgressSteps.Length; i++)
+                ProgressSteps[i] = (byte)Math.Min(255, steps[i]);
+            ArrayPool<double>.Shared.Return(steps);
         }
 
         public bool IsAllowed(Skills a) => Allowed[Array.IndexOf(Actions, a)];
@@ -159,11 +166,8 @@ internal static class StandardSolverPlanner
             };
             if (potency == 0)
                 return 0;
-            // Same arithmetic, in the same types, as Simulator.CalculateQuality
-            float buffMod = (1 + (gs ? 1 : 0) + (inno ? 0.5f : 0)) * (100 + 10 * iq) / 100;
-            float effPotency = potency * buffMod;
-            float condMod = cond switch { CondGood => Key.SplendorCosmic ? 1.75f : 1.5f, CondExcellent => 4, CondPoor => 0.5f, _ => 1 };
-            return (int)(Key.BaseQuality * condMod * effPotency / 100);
+            var conditionQuarters = cond switch { CondGood => Key.SplendorCosmic ? 7 : 6, CondExcellent => 16, CondPoor => 2, _ => 4 };
+            return Simulator.QualityIncrease(Key.BaseQuality, potency, iq, gs, inno, conditionQuarters);
         }
 
         public int Quality(in PState s, Skills a) => QualityGain(a, s.IQ, s.Innovation > 0, s.GreatStrides > 0, s.Cond);
@@ -183,14 +187,7 @@ internal static class StandardSolverPlanner
             return potency == 0 ? 0 : ProgressFor(potency, s.MuscleMemory > 0, s.Veneration > 0);
         }
 
-        private int ProgressFor(int potency, bool mume, bool vene)
-        {
-            // Same arithmetic, in the same types, as Simulator.CalculateProgress
-            float buffMod = 1 + (mume ? 1 : 0) + (vene ? 0.5f : 0);
-            float effPotency = potency * buffMod;
-            float condMod = 1;
-            return (int)(Key.BaseProgress * condMod * effPotency / 100);
-        }
+        private int ProgressFor(int potency, bool mume, bool vene) => Simulator.ProgressIncrease(Key.BaseProgress, potency, mume, vene, false);
 
         /// <summary>
         ///     The most quality each budget can buy, from each IQ/Innovation/Great Strides/combo state, using touches
@@ -248,12 +245,12 @@ internal static class StandardSolverPlanner
         }
 
         /// <summary>The least CP (durability counted as CP) that gets the remaining progress done, with Veneration used as well as it can be.</summary>
-        private double[] BuildProgressCost(bool bySteps)
+        private void BuildProgressCost(double[] table, bool bySteps)
         {
             Skills[] synths = [Skills.BasicSynthesis, Skills.CarefulSynthesis, Skills.Groundwork, Skills.PrudentSynthesis, Skills.DelicateSynthesis];
             var usable = Array.FindAll(synths, IsAllowed);
             var veneration = IsAllowed(Skills.Veneration);
-            var table = new double[PIndex(Key.MaxProgress + 1, 0, 0)];
+            Array.Clear(table, 0, PIndex(1, 0, 0)); // a rented array isn't empty
             for (var r = 1; r <= Key.MaxProgress; r++)
             for (var vene = 4; vene >= 0; vene--)
             for (var mume = 0; mume <= 5; mume++)
@@ -280,7 +277,6 @@ internal static class StandardSolverPlanner
                     best = Math.Min(best, (bySteps ? 1 : 18) + table[PIndex(r, 4, Math.Max(0, mume - 1))]);
                 table[PIndex(r, vene, mume)] = best;
             }
-            return table;
         }
     }
 
@@ -323,15 +319,19 @@ internal static class StandardSolverPlanner
 
         var key = new CraftKey(craft.StatLevel, Simulator.BaseProgress(craft), Simulator.BaseQuality(craft), craft.StatCP, craft.CraftProgress, craft.CraftQualityMax,
             craft.CraftDurability, craft.UnlockedManipulation, craft.SplendorCosmic, target, P.Config.MaxIQPrepTouch);
+
+        var start = FromStep(step);
+        var width = replan ? ReplanWidth : BeamWidth;
+        // Looked up before the tables, so a plan already made doesn't rebuild them
+        if (Plans.TryGetValue((key, start, width), out var made))
+            return made;
+
         // A craft's tables run to a few MB; a handful covers a crafting list's worth of recipes
         if (Models.Count > 4)
             Models.Clear();
         var model = Models.GetOrAdd(key, k => new Lazy<Model>(() => new Model(k))).Value;
-
-        var start = FromStep(step);
         if (Plans.Count > 50_000)
             Plans.Clear();
-        var width = replan ? ReplanWidth : BeamWidth;
         return Plans.GetOrAdd((key, start, width), _ => Search(model, start, width));
     }
 
@@ -365,25 +365,66 @@ internal static class StandardSolverPlanner
         public int Steps;
     }
 
+    // A search's working memory, kept between searches: megabytes of garbage per plan would stall the game when collected
+    private sealed class Scratch
+    {
+        public readonly List<Node> Children = new();
+        public readonly Dictionary<PState, int> Seen = new();
+        public readonly List<int> Front = new();
+        public Node[] Layer = [];
+        public long[] Keys = [];
+        public int[] Order = [];
+        public (long Group, int Quality, int Durability, int CP, int Index)[] Groups = [];
+        public bool[] Alive = [];
+
+        public static T[] Room<T>(ref T[] array, int size)
+        {
+            if (array.Length < size)
+                array = new T[Math.Max(size, array.Length * 2)];
+            return array;
+        }
+    }
+
+    private const int ScratchKept = 4;
+    private static readonly ConcurrentBag<Scratch> Scratches = new();
+
     private static Skills[]? Search(Model m, PState start, int width)
     {
+        if (!Scratches.TryTake(out var scratch))
+            scratch = new();
+        try
+        {
+            return Search(m, start, width, scratch);
+        }
+        finally
+        {
+            if (Scratches.Count < ScratchKept)
+                Scratches.Add(scratch);
+        }
+    }
+
+    private static Skills[]? Search(Model m, PState start, int width, Scratch scratch)
+    {
         var target = m.Key.Target;
-        var layers = new List<Node[]>();
-        var layer = new[] { new Node { State = start, Parent = -1, Action = Skills.None } };
-        layers.Add(layer);
+        // How each layer's crafts were reached, to trace the plan back; the crafts themselves are only kept for one layer
+        var layers = new List<(int Parent, Skills Action)[]>();
+        var layer = Scratch.Room(ref scratch.Layer, Math.Max(1, width));
+        layer[0] = new Node { State = start, Parent = -1, Action = Skills.None };
+        var layerCount = 1;
+        layers.Add([(-1, Skills.None)]);
 
         // Best finished craft so far: its quality (capped at the target) and time, and where it ends
         var bestQuality = -1;
         var bestSeconds = float.MaxValue;
         (int Layer, int Index, Skills Action) bestEnd = (-1, -1, Skills.None);
 
-        var children = new List<Node>(width * Actions.Length);
-        var seen = new Dictionary<PState, int>(width * Actions.Length);
-        for (var depth = 0; depth < MaxDepth && layer.Length > 0; depth++)
+        var children = scratch.Children;
+        var seen = scratch.Seen;
+        for (var depth = 0; depth < MaxDepth && layerCount > 0; depth++)
         {
             children.Clear();
             seen.Clear();
-            for (var p = 0; p < layer.Length; p++)
+            for (var p = 0; p < layerCount; p++)
             {
                 ref readonly var parent = ref layer[p];
                 for (var i = 0; i < Actions.Length; i++)
@@ -430,31 +471,35 @@ internal static class StandardSolverPlanner
             }
 
             if (children.Count > width)
-                RemoveDominated(children);
+                RemoveDominated(children, scratch);
 
             if (children.Count > width)
             {
                 // As Raphael orders its search: most quality, then fewest steps, then (ours) most to spare.
                 // Packed into one number so the sort compares integers rather than calling back for each pair.
-                var keys = new long[children.Count];
-                var order = new int[children.Count];
-                for (var i = 0; i < keys.Length; i++)
+                var keys = Scratch.Room(ref scratch.Keys, children.Count);
+                var order = Scratch.Room(ref scratch.Order, children.Count);
+                for (var i = 0; i < children.Count; i++)
                 {
                     var c = children[i];
                     keys[i] = -(((long)c.Rank << 32) | ((long)(255 - Math.Min(c.Steps, 255)) << 22) | (long)Math.Clamp(c.Slack, 0, (1 << 22) - 1));
                     order[i] = i;
                 }
-                Array.Sort(keys, order);
-                var kept = new Node[width];
+                Array.Sort(keys, order, 0, children.Count);
                 for (var i = 0; i < width; i++)
-                    kept[i] = children[order[i]];
-                layer = kept;
+                    layer[i] = children[order[i]];
+                layerCount = width;
             }
             else
             {
-                layer = children.ToArray();
+                children.CopyTo(layer);
+                layerCount = children.Count;
             }
-            layers.Add(layer);
+
+            var reached = new (int, Skills)[layerCount];
+            for (var i = 0; i < layerCount; i++)
+                reached[i] = (layer[i].Parent, layer[i].Action);
+            layers.Add(reached);
         }
 
         if (bestEnd.Layer < 0)
@@ -472,21 +517,22 @@ internal static class StandardSolverPlanner
     ///     durability and CP. Raphael keeps Pareto fronts for the same reason; here it frees beam slots for crafts
     ///     that are actually different.
     /// </summary>
-    private static void RemoveDominated(List<Node> children)
+    private static void RemoveDominated(List<Node> children, Scratch scratch)
     {
         // Group crafts that differ only in quality, durability and CP, best quality first; then a craft is beaten
         // exactly when one already kept from its group has at least its durability and CP.
         var n = children.Count;
-        var keys = new (long Group, int Quality, int Durability, int CP, int Index)[n];
+        var keys = Scratch.Room(ref scratch.Groups, n);
         for (var i = 0; i < n; i++)
         {
             var s = children[i].State;
             keys[i] = (Structure(s), -s.Quality, -s.Durability, -s.CP, i);
         }
-        Array.Sort(keys);
+        Array.Sort(keys, 0, n);
 
-        var alive = new bool[n];
-        var front = new List<int>();
+        var alive = Scratch.Room(ref scratch.Alive, n);
+        Array.Clear(alive, 0, n);
+        var front = scratch.Front;
         for (var i = 0; i < n; i++)
         {
             if (i == 0 || keys[i].Group != keys[i - 1].Group)

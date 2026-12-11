@@ -518,6 +518,12 @@
   <data name="ResetCosmicHelp" xml:space="preserve">
     <value>刪除為宇宙探索配方儲存的所有設定：求解器、消耗品和高難度設定。</value>
   </data>
+  <data name="ResetAllRecipeConfigs" xml:space="preserve">
+    <value>重設所有配方的設定</value>
+  </data>
+  <data name="ResetAllRecipeConfigsHelp" xml:space="preserve">
+    <value>刪除為所有配方儲存的全部設定：求解器、消耗品和高難度設定。同時也會縮小 Artisan 設定檔的大小。</value>
+  </data>
   <data name="ResetDone" xml:space="preserve">
     <value>已重設的配方：{0}</value>
   </data>

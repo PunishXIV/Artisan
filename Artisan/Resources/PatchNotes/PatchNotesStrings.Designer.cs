@@ -538,6 +538,24 @@ namespace Artisan.Resources.PatchNotes {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Artisan now works with Knightshopper. With it installed, &quot;{1}&quot; &gt; &quot;{2}&quot; on any heading in a list&apos;s {0} tab sends it everything there that you still need and vendors sell. You can also right-click an ingredient to add just that one or to buy it straight away. Buying needs you to allow Artisan in Knightshopper&apos;s settings..
+        /// </summary>
+        internal static string V503Knightshopper {
+            get {
+                return ResourceManager.GetString("V503Knightshopper", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to In a list&apos;s {0} tab, the buttons for sending ingredients to other plugins are now together in &quot;{1}&quot; menus: one on each heading, and one for the whole list. The two export buttons are now one &quot;{2}&quot; menu..
+        /// </summary>
+        internal static string V503SendTo {
+            get {
+                return ResourceManager.GetString("V503SendTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to What&apos;s new in Artisan.
         /// </summary>
         internal static string WindowTitle {

@@ -190,10 +190,11 @@ public static unsafe class Crafting
                     var wksRow = GenericHelpers.FindRow<WKSMissionToDoEvalutionRefin>(x => x.RowId == recipe.CollectableMetadata.RowId);
                     if (wksRow != null)
                     {
-                        var scale = res.LevelTable.Quality * ((double)res.Recipe.QualityFactor / 100) / 1000;
-                        res.CraftQualityMin1 = (int)Math.Floor(wksRow.Value.Unknown0 * scale) * 10;
-                        res.CraftQualityMin2 = (int)Math.Floor(wksRow.Value.Unknown1 * scale) * 10;
-                        res.CraftQualityMin3 = (int)Math.Floor(wksRow.Value.Unknown2 * scale) * 10;
+                        // Percent of max quality, to the nearest 10 below. Whole numbers: floats can land a whole 10 short
+                        var quality = (long)res.LevelTable.Quality * res.Recipe.QualityFactor;
+                        res.CraftQualityMin1 = (int)(wksRow.Value.Unknown0 * quality / 100_000) * 10;
+                        res.CraftQualityMin2 = (int)(wksRow.Value.Unknown1 * quality / 100_000) * 10;
+                        res.CraftQualityMin3 = (int)(wksRow.Value.Unknown2 * quality / 100_000) * 10;
                     }
                     break;
                 // Check for any other Generic Collectable
@@ -386,15 +387,13 @@ public static unsafe class Crafting
         if (CurCraft != null)
         {
             CurCraft.InitialQuality = InitialQuality;
+            if (CurCraft.MissionHasSteadyHand)
+                CurCraft.CurrentSteadyHandCharges = SteadyHandCharges();
             if (P.Config.RecipeConfigs.TryGetValue(CurRecipe.Value.RowId, out var rc))
             {
                 Svc.Log.Debug($"Checking for delins");
                 if (CurCraft.Specialist && !EnoughDelinsForCraft(rc, CurCraft, out _) && !rc.CurrentSolverType.Contains("Raphael"))
                     CurCraft.Specialist = false;
-
-                Svc.Log.Debug("Updating Steady Hand Charges");
-                if (CurCraft.MissionHasSteadyHand)
-                    CurCraft.CurrentSteadyHandCharges = SteadyHandCharges();
 
                 var raphConfig = RaphaelCache.GetRaphConfig(CurCraft, true);
                 if (rc.CurrentSolverType.Contains("Raphael") && !RaphaelCache.HasSolution(CurCraft, raphConfig, out _))

@@ -10,7 +10,7 @@ namespace Artisan.GameInterop;
 /// </summary>
 internal static class CraftTiming
 {
-    /// <summary>How far a saved figure has to move before it's worth writing the config again.</summary>
+    /// <summary>How far a saved figure has to move before it's worth saving again.</summary>
     private const double SaveThreshold = 0.02;
 
     private static double pace = P.Config.CraftPace > 0 ? P.Config.CraftPace : 1;
@@ -47,6 +47,6 @@ internal static class CraftTiming
             return;
         P.Config.CraftPace = pace;
         P.Config.CraftGapSeconds = gapSeconds;
-        P.Config.Save();
+        P.Config.SaveLater();
     }
 }

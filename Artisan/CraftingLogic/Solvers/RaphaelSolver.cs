@@ -544,6 +544,8 @@ namespace Artisan.CraftingLogic.Solvers
 
             // either load the current cache or, if missing, try to convert a v5 cache
             var v6cache = LoadRaphaelCacheFromFile(config);
+            if (Player.Available)
+                _cacheOwner = Player.CID;
             if (!v6cache.IsEmpty)
             {
                 Svc.Log.Info($"Loaded existing Raphael cache from file ({v6cache.Keys.Count} entries)");
@@ -584,27 +586,50 @@ namespace Artisan.CraftingLogic.Solvers
             return [];
         }
 
-        public static void WriteRaphaelCache(Configuration config)
+        private static ulong _cacheOwner; // the character whose cache was last loaded
+        private static (string Path, string Json) _lastWritten;
+
+        public static void Clear()
+        {
+            CurrentCache = [];
+            _cacheOwner = 0;
+        }
+
+        /// <summary>Copies the cache, giving back what writes the copy to file, on any thread. Null if there's nothing to write.</summary>
+        public static Action? PrepareWrite(Configuration config)
         {
             if (!Player.Available)
-                return;
+                return null;
+            // Empty because this character's hasn't been loaded yet, so it mustn't replace their file
+            if (CurrentCache.IsEmpty && _cacheOwner != Player.CID)
+                return null;
 
             var root = Path.Combine(config.ConfigDirectory.FullName, Player.CID.ToString());
-            var file = new FileInfo(Path.Combine(root, RaphaelFileName));
+            var cache = new ConcurrentDictionary<RaphaelOptions, Macro>(CurrentCache.Select(x => new KeyValuePair<RaphaelOptions, Macro>(x.Key, x.Value.Copy())));
+            return () => Write(root, cache);
+        }
+
+        private static void Write(string root, ConcurrentDictionary<RaphaelOptions, Macro> cache)
+        {
+            var path = Path.Combine(root, RaphaelFileName);
             try
             {
-                var stringCache = ConvertToStringCache(CurrentCache);
-                var json = JObject.FromObject(stringCache).ToString();
-                if (!Path.Exists(root))
-                    Directory.CreateDirectory(root);
+                var json = JObject.FromObject(ConvertToStringCache(cache)).ToString(Newtonsoft.Json.Formatting.None);
+                if (_lastWritten == (path, json))
+                    return;
 
-                File.WriteAllText(file.FullName, json);
+                Directory.CreateDirectory(root);
+                // Swapped in whole, so the game closing partway through can't leave half a file
+                File.WriteAllText(path + ".tmp", json);
+                File.Move(path + ".tmp", path, true);
+                _lastWritten = (path, json);
             }
             catch (Exception e)
             {
-                Svc.Log.Error($"Error saving raphael cache file \"{file.FullName}\":\n{e}");
+                Svc.Log.Error($"Error saving raphael cache file \"{path}\":\n{e}");
             }
         }
+
         public static void ConvertV5ToV6(Configuration config)
         {
             ConcurrentDictionary<RaphaelOptions, MacroSolverSettings.Macro> v6Cache = [];

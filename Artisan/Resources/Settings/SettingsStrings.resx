@@ -518,6 +518,12 @@
   <data name="ResetCosmicHelp" xml:space="preserve">
     <value>Removes every setting saved for Cosmic Exploration recipes: solver, consumables and expert settings.</value>
   </data>
+  <data name="ResetAllRecipeConfigs" xml:space="preserve">
+    <value>Reset All Recipe Configs</value>
+  </data>
+  <data name="ResetAllRecipeConfigsHelp" xml:space="preserve">
+    <value>Removes every setting saved for every recipe: solver, consumables and expert settings. This also makes Artisan's config file smaller.</value>
+  </data>
   <data name="ResetDone" xml:space="preserve">
     <value>Recipes reset: {0}</value>
   </data>

@@ -105,6 +105,7 @@ namespace Artisan.UI
                 _preview = null;
                 RefreshLanguage();
                 RefreshSetup();
+                PollJob();
                 PollSearch();
                 PollMass();
 
@@ -618,7 +619,7 @@ namespace Artisan.UI
             }
 
             var max = _craft?.CraftQualityMax ?? Calculations.RecipeMaxQuality(recipe);
-            var percent = max > 0 ? Math.Clamp((double)_startQuality / max * 100, 0, 100) : 0;
+            var percent = max > 0 ? Math.Clamp(_startQuality * 100.0 / max, 0, 100) : 0;
             Muted(string.Format(SimulatorStrings.StartingQualityXXXHQChance, _startQuality, max, Calculations.GetHQChance(percent), percent.ToString("N0")), true);
         }
 

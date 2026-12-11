@@ -83,6 +83,15 @@ namespace Artisan.CraftingLists
 
         [NonSerialized]
         public bool Locked = false;
+
+        public NewCraftingList Copy()
+        {
+            var copy = (NewCraftingList)MemberwiseClone();
+            copy.Recipes = new(Recipes);
+            copy.ExpandedList = new(ExpandedList);
+            copy.SuppliedItems = new(SuppliedItems);
+            return copy;
+        }
     }
 
     public class ListItem

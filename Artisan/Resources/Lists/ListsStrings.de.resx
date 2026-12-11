@@ -245,9 +245,6 @@ Schritt 5. Gib deiner Liste einen Namen und klicke auf Importieren.</value>
   <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
     <value>Lässt Feesh alle verbleibenden Fische fangen. Sie sind vor Feeshs Taschenbereinigung geschützt, bis diese Liste abgeschlossen oder gelöscht wird.</value>
   </data>
-  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
-    <value>Umschalt gedrückt halten, um von verbleibend auf benötigt zu wechseln.</value>
-  </data>
   <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
     <value>Bei herstellbaren Zutaten werden nur die HQ-Bestände in Inventar und bei Gehilfen angezeigt.</value>
   </data>
@@ -570,6 +567,7 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
 - Gatherbuddy
 - Gather &amp; Chill (Gegenstände sammeln oder zu dessen Sammelliste hinzufügen)
 - WahTools (Fische mit Feesh fangen)
+- Knightshopper (Zutaten bei Händlern kaufen)
 - Monster Loot Hunter</value>
   </data>
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
@@ -964,5 +962,50 @@ Dadurch werden auch die Spalte "Verbleibend" der Zutatentabelle und die Farbvali
   </data>
   <data name="LoadingXOfY" xml:space="preserve">
     <value>{0} von {1}</value>
+  </data>
+  <data name="AddToKnightshopperList" xml:space="preserve">
+    <value>Zur Knightshopper-Liste hinzufügen</value>
+  </data>
+  <data name="BuyWithKnightshopper" xml:space="preserve">
+    <value>Mit Knightshopper kaufen ({0})</value>
+  </data>
+  <data name="StopKnightshopper" xml:space="preserve">
+    <value>Knightshopper stoppen</value>
+  </data>
+  <data name="KnightshopperBuyingXX" xml:space="preserve">
+    <value>Kaufe {0}x {1} mit Knightshopper.</value>
+  </data>
+  <data name="KnightshopperCouldNotBuyX" xml:space="preserve">
+    <value>Knightshopper konnte {0} nicht kaufen: {1}</value>
+  </data>
+  <data name="KnightshopperNotAllowed" xml:space="preserve">
+    <value>Knightshopper hat den Kauf nicht erlaubt. Aktiviere in seinen Einstellungen Käufe per IPC und füge Artisan zu den erlaubten Plugins hinzu.</value>
+  </data>
+  <data name="KnightshopperFinished" xml:space="preserve">
+    <value>Knightshopper hat den Einkauf abgeschlossen.</value>
+  </data>
+  <data name="KnightshopperStopped" xml:space="preserve">
+    <value>Knightshopper hat den Einkauf abgebrochen.</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopper konnte den Einkauf nicht abschließen: {0}</value>
+  </data>
+  <data name="KnightshopperPreviewFailed" xml:space="preserve">
+    <value>Knightshopper konnte die Importvorschau nicht öffnen: {0}</value>
+  </data>
+  <data name="SendTo" xml:space="preserve">
+    <value>Senden an …</value>
+  </data>
+  <data name="AddAllToKnightshopperList" xml:space="preserve">
+    <value>Alle zur Knightshopper-Liste hinzufügen</value>
+  </data>
+  <data name="AddAllToKnightshopperListHelp" xml:space="preserve">
+    <value>Öffnet eine Importvorschau in Knightshopper mit allem unter dieser Überschrift, was noch benötigt wird und bei Händlern erhältlich ist. Es wird nichts gekauft, bis du die Liste dort speicherst und startest.</value>
+  </data>
+  <data name="ExportMenu" xml:space="preserve">
+    <value>Exportieren …</value>
+  </data>
+  <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
+    <value>Öffnet eine Importvorschau in Knightshopper mit allem, was du noch brauchst und Händler verkaufen, aus allen Kategorien. Was diese Liste selbst herstellt, wird ausgelassen. Es wird nichts gekauft, bis du die Liste dort speicherst und startest.</value>
   </data>
 </root>

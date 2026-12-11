@@ -10,6 +10,8 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace Artisan
 {
@@ -247,10 +249,95 @@ namespace Artisan
             }
         }
 
+        private const int SaveDelayMs = 250;
+        private const int SaveRetryMs = 2000;
+        private const int SaveRetries = 3;
+
+        [NonSerialized]
+        private long saveAt; // when to save, or 0
+        [NonSerialized]
+        private bool savePending; // to go with the next save
+        [NonSerialized]
+        private Task saving = Task.CompletedTask;
+        [NonSerialized]
+        private int saveFailures;
+
+        // Written in the background shortly after, so several in a row (a slider being dragged) make one
         public void Save()
         {
-            RaphaelCache.WriteRaphaelCache(this);
-            Svc.PluginInterface.SavePluginConfig(this);
+            if (saveAt == 0)
+                saveAt = Environment.TickCount64 + SaveDelayMs;
+        }
+
+        /// <summary>For changes that can wait: saved along with the next that can't, or at logout or unload.</summary>
+        public void SaveLater() => savePending = true;
+
+        /// <summary>Starts a save that's due. Every frame, on the game thread.</summary>
+        public void UpdateSaving()
+        {
+            if (saveAt == 0 || Environment.TickCount64 < saveAt || !saving.IsCompleted)
+                return;
+            if (TakeSnapshot() is { } write)
+                saving = Task.Run(() => TryWrite(write));
+        }
+
+        /// <summary>Saves anything outstanding before returning.</summary>
+        public void FlushSaves()
+        {
+            saving.Wait();
+            if ((saveAt != 0 || savePending) && TakeSnapshot() is { } write)
+                TryWrite(write);
+        }
+
+        /// <summary>Copies what's to be saved, so it can be written while the game goes on changing it.</summary>
+        private Action? TakeSnapshot()
+        {
+            saveAt = 0;
+            savePending = false;
+            try
+            {
+                // The collections are copied, as one changing partway through would fail the save. What's in them isn't: a
+                // value changing just means it's saved again.
+                var copy = (Configuration)MemberwiseClone();
+                copy.RecipeConfigs = new(RecipeConfigs);
+                copy.CraftingLists = CraftingLists.ToList();
+                copy.NewCraftingLists = NewCraftingLists.Select(x => x.Copy()).ToList();
+                copy.MacroSolverConfig = new() { Macros = MacroSolverConfig.Macros.Select(x => x.Copy()).ToList() };
+                copy.ExpertSolverProfiles = new() { ExpertProfiles = ExpertSolverProfiles.ExpertProfiles.ToList() };
+                copy.RetainerIDs = new(RetainerIDs);
+                copy.UnavailableRetainerIDs = new(UnavailableRetainerIDs);
+                var writeRaphael = RaphaelCache.PrepareWrite(this);
+                return () =>
+                {
+                    Svc.PluginInterface.SavePluginConfig(copy);
+                    writeRaphael?.Invoke();
+                };
+            }
+            catch (Exception e)
+            {
+                SaveFailed(e);
+                return null;
+            }
+        }
+
+        private void TryWrite(Action write)
+        {
+            try
+            {
+                write();
+                saveFailures = 0;
+            }
+            catch (Exception e)
+            {
+                SaveFailed(e);
+            }
+        }
+
+        private void SaveFailed(Exception e)
+        {
+            Svc.Log.Error(e, "Failed to save the config");
+            if (++saveFailures <= SaveRetries)
+                saveAt = Environment.TickCount64 + SaveRetryMs;
         }
 
         public static Configuration Load()

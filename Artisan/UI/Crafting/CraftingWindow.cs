@@ -934,7 +934,7 @@ namespace Artisan.UI
         /// <summary>Works something out off the game thread, then hands the answer over on the game thread. Failures are dropped.</summary>
         private static void InBackground<T>(Func<T> work, Action<T> done)
         {
-            Task.Run(work).ContinueWith(t =>
+            SolverThreads.Run(work).ContinueWith(t =>
             {
                 if (t.IsCompletedSuccessfully)
                     Svc.Framework.RunOnFrameworkThread(() => done(t.Result));

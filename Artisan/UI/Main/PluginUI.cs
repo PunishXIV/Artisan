@@ -1286,6 +1286,8 @@ namespace Artisan.UI
             var cosmic = configs.Keys.Where(k => LuminaSheets.Sheet<Recipe>().GetRowOrDefault(k)?.Number == 0).ToList();
             ResetRow("resetCosmic", SettingsStrings.ResetAllCosmicExplorationRecipeConfigs, SettingsStrings.ResetCosmicHelp, cosmic, null);
 
+            ResetRow("resetAllRecipes", SettingsStrings.ResetAllRecipeConfigs, SettingsStrings.ResetAllRecipeConfigsHelp, configs.Keys, null);
+
             ImGui.Dummy(new Vector2(0, 5f));
         }
 

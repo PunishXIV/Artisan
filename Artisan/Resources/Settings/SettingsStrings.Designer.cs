@@ -907,6 +907,24 @@ namespace Artisan.Resources.Settings {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Reset All Recipe Configs.
+        /// </summary>
+        internal static string ResetAllRecipeConfigs {
+            get {
+                return ResourceManager.GetString("ResetAllRecipeConfigs", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Removes every setting saved for every recipe: solver, consumables and expert settings. This also makes Artisan&apos;s config file smaller..
+        /// </summary>
+        internal static string ResetAllRecipeConfigsHelp {
+            get {
+                return ResourceManager.GetString("ResetAllRecipeConfigsHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Recipes with their own choice go back to the default set in {0}..
         /// </summary>
         internal static string ResetConsumableHelp {

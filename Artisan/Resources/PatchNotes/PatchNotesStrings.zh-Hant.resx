@@ -220,4 +220,10 @@
   <data name="V502GameLanguage" xml:space="preserve">
     <value>Artisan 自身的文字與來自遊戲的文字（例如物品與技能名稱）現在可以使用不同的語言。可在 {0} &gt; {1} 的「{2}」與「{3}」中設定。</value>
   </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>Artisan 現已支援 Knightshopper。安裝後，在清單的「{0}」分頁中，點擊任意分類上的「{1}」&gt;「{2}」，即可將該分類下仍需要且商店有售的材料全部傳送給它。也可以右鍵點擊某個材料，只新增該材料或立即購買。購買前需要在 Knightshopper 的設定中允許 Artisan。</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>在清單的「{0}」分頁中，將材料傳送給其他插件的按鈕現已合併到「{1}」選單中：每個分類一個，整個清單一個。兩個匯出按鈕也合併為一個「{2}」選單。</value>
+  </data>
 </root>

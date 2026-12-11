@@ -99,7 +99,7 @@ internal static class StandardSolverLookahead
     /// </summary>
     private static readonly ConcurrentDictionary<OpenerKey, Skills> Openers = new();
 
-    private static readonly ParallelOptions OpenerThreads = new() { MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 4, 1, 4) };
+    private static readonly ParallelOptions OpenerThreads = new() { TaskScheduler = SolverThreads.Background, MaxDegreeOfParallelism = Math.Clamp(Environment.ProcessorCount / 4, 1, 4) };
 
     /// <summary>
     ///     Plays the craft out <see cref="OpenerSamples"/> times after each opener, with conditions rolled the way the

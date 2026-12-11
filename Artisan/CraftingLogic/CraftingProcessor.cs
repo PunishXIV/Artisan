@@ -81,6 +81,7 @@ public static class CraftingProcessor
         Crafting.CraftStarted -= OnCraftStarted;
         Crafting.CraftAdvanced -= OnCraftAdvanced;
         Crafting.CraftFinished -= OnCraftFinished;
+        SolverThreads.Stop();
     }
 
     public static IEnumerable<ISolverDefinition.Desc> GetAvailableSolversForRecipe(CraftState craft, bool returnUnsupported, Type? skipSolver = null)
@@ -223,6 +224,8 @@ public static class CraftingProcessor
         Thinking = true;
         _solving = _solving.ContinueWith(_ =>
         {
+            if (solver != _activeSolver)
+                return; // the craft ended before its turn came
             Solver.Recommendation rec;
             try
             {
@@ -234,7 +237,7 @@ public static class CraftingProcessor
                 rec = new();
             }
             Svc.Framework.RunOnFrameworkThread(() => Deliver(generation, solver, recipe, solverRef, craft, step, rec));
-        }, TaskScheduler.Default);
+        }, SolverThreads.Live);
     }
 
     private static void Deliver(int generation, Solver solver, Lumina.Excel.Sheets.Recipe? recipe, SolverRef solverRef, CraftState craft, StepState step, Solver.Recommendation rec)

@@ -245,9 +245,6 @@ Step 5. Give your list a name and click import.</value>
   <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
     <value>Has Feesh catch all remaining fish. They are kept safe from Feesh's bag cleaning until this list is finished or deleted.</value>
   </data>
-  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
-    <value>Hold shift to change from remaining to required.</value>
-  </data>
   <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
     <value>For ingredients that can be crafted, this will only show inventory and retainer counts that are HQ.</value>
   </data>
@@ -570,6 +567,7 @@ This will also adjust the ingredient table's remaining column and colour validat
 - Gatherbuddy
 - Gather &amp; Chill (Gather items or add them to its gather list)
 - WahTools (Catch fish with Feesh)
+- Knightshopper (Buy ingredients from vendors)
 - Monster Loot Hunter</value>
   </data>
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
@@ -964,5 +962,50 @@ This will also adjust the ingredient table's remaining column and colour validat
   </data>
   <data name="LoadingXOfY" xml:space="preserve">
     <value>{0} of {1}</value>
+  </data>
+  <data name="AddToKnightshopperList" xml:space="preserve">
+    <value>Add to Knightshopper List</value>
+  </data>
+  <data name="BuyWithKnightshopper" xml:space="preserve">
+    <value>Buy with Knightshopper ({0})</value>
+  </data>
+  <data name="StopKnightshopper" xml:space="preserve">
+    <value>Stop Knightshopper</value>
+  </data>
+  <data name="KnightshopperBuyingXX" xml:space="preserve">
+    <value>Buying {0}x {1} with Knightshopper.</value>
+  </data>
+  <data name="KnightshopperCouldNotBuyX" xml:space="preserve">
+    <value>Knightshopper could not buy {0}: {1}</value>
+  </data>
+  <data name="KnightshopperNotAllowed" xml:space="preserve">
+    <value>Knightshopper didn't allow the purchase. Turn on IPC purchases in its settings and add Artisan to its allowed plugins.</value>
+  </data>
+  <data name="KnightshopperFinished" xml:space="preserve">
+    <value>Knightshopper finished buying.</value>
+  </data>
+  <data name="KnightshopperStopped" xml:space="preserve">
+    <value>Knightshopper stopped buying.</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopper could not finish buying: {0}</value>
+  </data>
+  <data name="KnightshopperPreviewFailed" xml:space="preserve">
+    <value>Knightshopper could not open the import preview: {0}</value>
+  </data>
+  <data name="SendTo" xml:space="preserve">
+    <value>Send To...</value>
+  </data>
+  <data name="AddAllToKnightshopperList" xml:space="preserve">
+    <value>Add All to Knightshopper List</value>
+  </data>
+  <data name="AddAllToKnightshopperListHelp" xml:space="preserve">
+    <value>Opens a Knightshopper import preview with everything still needed under this heading that vendors sell. Nothing is bought until you save the list and start it there.</value>
+  </data>
+  <data name="ExportMenu" xml:space="preserve">
+    <value>Export...</value>
+  </data>
+  <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
+    <value>Opens a Knightshopper import preview with everything you still need that vendors sell, from every category. What this list crafts itself is left out. Nothing is bought until you save the list and start it there.</value>
   </data>
 </root>

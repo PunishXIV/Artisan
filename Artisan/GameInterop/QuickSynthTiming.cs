@@ -228,6 +228,6 @@ internal static class QuickSynthTiming
         P.Config.QuickSynthFirstSeconds = First.TotalSeconds;
         P.Config.QuickSynthItemSeconds = Item.TotalSeconds;
         P.Config.QuickSynthTailSeconds = Tail.TotalSeconds;
-        P.Config.Save();
+        P.Config.SaveLater();
     }
 }

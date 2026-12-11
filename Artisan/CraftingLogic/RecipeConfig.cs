@@ -11,10 +11,10 @@ using ECommons;
 using ECommons.ExcelServices;
 using ECommons.ImGuiMethods;
 using Lumina.Excel.Sheets;
-using Newtonsoft.Json;
 using System;
 using System.Linq;
 using System.Numerics;
+using System.Runtime.Serialization;
 using static Artisan.CraftingLogic.Solvers.ExpertSolverSettings;
 
 namespace Artisan.CraftingLogic;
@@ -22,6 +22,9 @@ namespace Artisan.CraftingLogic;
 [Serializable]
 public class RecipeConfig
 {
+    // IgnoreDataMember rather than Newtonsoft's JsonIgnore, which Dalamud doesn't recognise when Artisan has loaded a
+    // Newtonsoft.Json of its own
+
     public const uint Default = 0;
     public const uint Disabled = 1;
 
@@ -30,9 +33,9 @@ public class RecipeConfig
     [NonSerialized]
     public int TempSolverFlavour = -1;
 
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public string CurrentSolverType => TempSolverType != "" ? TempSolverType : SolverType;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public int CurrentSolverFlavour => TempSolverFlavour != -1 ? TempSolverFlavour : SolverFlavour;
 
     [NonSerialized]
@@ -76,46 +79,46 @@ public class RecipeConfig
     public bool requiredPotionHQ = true;
 
 
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool FoodEnabled => RequiredFood != Disabled;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool PotionEnabled => RequiredPotion != Disabled;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool ManualEnabled => RequiredManual != Disabled;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool SquadronManualEnabled => RequiredSquadronManual != Disabled;
 
 
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint RequiredFood => TempRequiredFood != 0 ? TempRequiredFood : (requiredFood == Default ? P.Config.DefaultConsumables.requiredFood : requiredFood);
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint RequiredPotion => TempRequiredPotion != 0 ? TempRequiredPotion : (requiredPotion == Default ? P.Config.DefaultConsumables.requiredPotion : requiredPotion);
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint RequiredManual => TempRequiredManual != 0 ? TempRequiredManual : (requiredManual == Default ? P.Config.DefaultConsumables.requiredManual : requiredManual);
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint RequiredSquadronManual => TempRequiredSquadronManual != 0 ? TempRequiredSquadronManual : (requiredSquadronManual == Default ? P.Config.DefaultConsumables.requiredSquadronManual : requiredSquadronManual);
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool RequiredFoodHQ => TempRequiredFood != 0 ? TempFoodHQ : (requiredFood == Default ? P.Config.DefaultConsumables.requiredFoodHQ : requiredFoodHQ);
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool RequiredPotionHQ => TempRequiredPotion != 0 ? TempPotionHQ : (requiredPotion == Default ? P.Config.DefaultConsumables.requiredPotionHQ : requiredPotionHQ);
 
 
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public string FoodName => requiredFood == Default && TempRequiredFood == 0 ? $"{P.Config.DefaultConsumables.FoodName} (Default)" : RequiredFood == Disabled ? "Disabled" : $"{(RequiredFoodHQ ? " " : "")}{ConsumableChecker.Food.FirstOrDefault(x => x.Id == RequiredFood).Name} (Qty: {ConsumableChecker.NumberOfConsumable(RequiredFood, RequiredFoodHQ)})";
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public string PotionName => requiredPotion == Default && TempRequiredPotion == 0 ? $"{P.Config.DefaultConsumables.PotionName} (Default)" : RequiredPotion == Disabled ? "Disabled" : $"{(RequiredPotionHQ ? " " : "")}{ConsumableChecker.Pots.FirstOrDefault(x => x.Id == RequiredPotion).Name} (Qty: {ConsumableChecker.NumberOfConsumable(RequiredPotion, RequiredPotionHQ)})";
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public string ManualName => requiredManual == Default && TempRequiredManual == 0 ? $"{P.Config.DefaultConsumables.ManualName} (Default)" : RequiredManual == Disabled ? "Disabled" : $"{ConsumableChecker.Manuals.FirstOrDefault(x => x.Id == RequiredManual).Name} (Qty: {ConsumableChecker.NumberOfConsumable(RequiredManual, false)})";
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public string SquadronManualName => requiredSquadronManual == Default && TempRequiredSquadronManual == 0 ? $"{P.Config.DefaultConsumables.SquadronManualName} (Default)" : RequiredSquadronManual == Disabled ? "Disabled" : $"{ConsumableChecker.SquadronManuals.FirstOrDefault(x => x.Id == RequiredSquadronManual).Name} (Qty: {ConsumableChecker.NumberOfConsumable(RequiredSquadronManual, false)})";
 
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public int ExpertProfileID => TempExpertProfileID ?? expertProfileID;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint ExpertMaxSteadyUses => TempExpertMaxSteadyUses ?? expertMaxSteadyUses;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint ExpertMaxMaterialMiracleUses => TempExpertUseMaterialMiracle != null ? TempExpertUseMaterialMiracle == true ? (uint)1 : (uint)0 : TempExpertMaxMaterialMiracleUses ?? expertMaxMaterialMiracleUses;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public uint ExpertMinimumStepsBeforeMiracle => TempExpertMinimumStepsBeforeMiracle ?? expertMinimumStepsBeforeMiracle;
 
     /// <summary>
@@ -195,11 +198,11 @@ public class RecipeConfig
             ImGuiEx.TextCentered(text);
     }
 
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool SolverIsRaph => CurrentSolverType == typeof(RaphaelSolverDefintion).FullName!;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool SolverIsStandard => CurrentSolverType == typeof(StandardSolverDefinition).FullName!;
-    [JsonIgnore] // worked out from the fields, so not saved
+    [IgnoreDataMember] // worked out from the fields, so not saved
     public bool SolverIsExpert => CurrentSolverType == typeof(ExpertSolverDefinition).FullName!;
 
     public bool Draw(uint recipeId, bool compactLayout = false)

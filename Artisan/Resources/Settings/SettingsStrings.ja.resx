@@ -518,6 +518,12 @@
   <data name="ResetCosmicHelp" xml:space="preserve">
     <value>コスモエクスプローラーのレシピに保存されたすべての設定（ソルバー、消耗品、高難度設定）を削除します。</value>
   </data>
+  <data name="ResetAllRecipeConfigs" xml:space="preserve">
+    <value>すべてのレシピ設定をリセット</value>
+  </data>
+  <data name="ResetAllRecipeConfigsHelp" xml:space="preserve">
+    <value>すべてのレシピに保存された設定（ソルバー、消耗品、高難度設定）をすべて削除します。Artisanの設定ファイルも小さくなります。</value>
+  </data>
   <data name="ResetDone" xml:space="preserve">
     <value>リセットしたレシピ: {0}</value>
   </data>

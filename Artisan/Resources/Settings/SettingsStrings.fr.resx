@@ -518,6 +518,12 @@
   <data name="ResetCosmicHelp" xml:space="preserve">
     <value>Supprime tous les réglages enregistrés pour les recettes d'exploration cosmique : solveur, consommables et réglages experts.</value>
   </data>
+  <data name="ResetAllRecipeConfigs" xml:space="preserve">
+    <value>Réinitialiser toutes les configurations de recettes</value>
+  </data>
+  <data name="ResetAllRecipeConfigsHelp" xml:space="preserve">
+    <value>Supprime tous les réglages enregistrés pour toutes les recettes : solveur, consommables et réglages experts. Cela réduit aussi la taille du fichier de configuration d'Artisan.</value>
+  </data>
   <data name="ResetDone" xml:space="preserve">
     <value>Recettes réinitialisées : {0}</value>
   </data>

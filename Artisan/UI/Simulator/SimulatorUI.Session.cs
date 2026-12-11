@@ -55,11 +55,61 @@ namespace Artisan.UI
         private static Simulator.CraftStatus CurrentStatus =>
             _craft != null && Current is { } step ? Simulator.Status(_craft, step) : Simulator.CraftStatus.InProgress;
 
-        private static Solver.Recommendation SafeSolve(StepState step)
+        // ---------------------------------------------------------------- solving, off the main thread
+
+        /// <summary>What solving gave: the solver and its next action, and the session's steps, unless those weren't solved (null).</summary>
+        private sealed record SolveResult(Solver Solver, Solver.Recommendation NextRec, List<SimStep>? Steps);
+
+        /// <param name="Target">How many steps the session will have at most, for runs.</param>
+        private sealed record SolveJob(Task<SolveResult> Task, CancellationTokenSource Cancel, bool IsRun, int Target);
+
+        private static SolveJob? _job;
+
+        /// <summary>The session's steps are being worked out, so they can't be changed by hand.</summary>
+        private static bool Running => _job is { IsRun: true };
+
+        private static void StartJob(bool isRun, int target, Func<CancellationToken, SolveResult> work)
         {
+            CancelJob();
+            var cancel = new CancellationTokenSource();
+            _job = new(SolverThreads.Run(() => work(cancel.Token)), cancel, isRun, target);
+        }
+
+        private static void CancelJob()
+        {
+            _job?.Cancel.Cancel();
+            _job = null;
+        }
+
+        private static void PollJob()
+        {
+            if (_job is not { Task.IsCompleted: true } job)
+                return;
+
+            _job = null;
+            if (!job.Task.IsCompletedSuccessfully)
+            {
+                job.Task.Exception?.Log();
+                return;
+            }
+
+            var result = job.Task.Result;
+            _solver = result.Solver;
+            _nextRec = result.NextRec;
+            if (result.Steps != null)
+            {
+                _steps.Clear();
+                _steps.AddRange(result.Steps);
+            }
+        }
+
+        private static Solver.Recommendation SafeSolve(Solver solver, CraftState craft, StepState step, CancellationToken token)
+        {
+            if (token.IsCancellationRequested)
+                return default;
             try
             {
-                return _solver != null && _craft != null ? _solver.Solve(_craft, step) : default;
+                return solver.Solve(craft, step);
             }
             catch (Exception ex)
             {
@@ -68,74 +118,88 @@ namespace Artisan.UI
             }
         }
 
-        /// <summary>Back to the first step, with a fresh solver and the rolls that <paramref name="seed"/> gives.</summary>
-        private static void Restart(int seed)
+        /// <summary>Lets the solver act until the session has <paramref name="target"/> steps or it has nothing left to do.</summary>
+        private static SolveResult Play(CraftState craft, Solver solver, StepState step, Solver.Recommendation nextRec, List<SimStep> steps, Random rng, int target, CancellationToken token)
         {
+            while (steps.Count < target && nextRec.Action != Skills.None)
+            {
+                var successRoll = rng.NextSingle();
+                var conditionRoll = rng.NextSingle();
+                var (result, next) = Simulator.Execute(craft, step, nextRec.Action, successRoll, conditionRoll);
+                if (result == Simulator.ExecuteResult.CantUse)
+                    break;
+
+                steps.Add(new SimStep
+                {
+                    Action = nextRec.Action,
+                    State = next,
+                    SuccessRoll = successRoll,
+                    ConditionRoll = conditionRoll,
+                    Failed = result == Simulator.ExecuteResult.Failed,
+                });
+                step = next;
+                nextRec = Simulator.Status(craft, next) == Simulator.CraftStatus.InProgress ? SafeSolve(solver, craft, next, token) : default;
+            }
+            return new(solver, nextRec, steps);
+        }
+
+        /// <summary>
+        ///     Back to the first step, with a fresh solver and the rolls that <paramref name="seed"/> gives, then on to
+        ///     <paramref name="target"/> steps. The steps from before stay until the new ones are ready.
+        /// </summary>
+        private static void Restart(int seed, int target = 0, bool toEnd = false)
+        {
+            CancelJob();
             _seed = seed;
             _rng = new Random(seed);
-            _steps.Clear();
             _pure = true;
-            _ranToEnd = false;
+            _ranToEnd = toEnd;
             _nextRec = default;
             _solver = null;
             _initial = _craft != null ? Simulator.CreateInitial(_craft, _startQuality) : null;
 
-            if (_initial != null && SolverReady)
+            if (_craft is not { } craft || _initial is not { } initial || !SolverReady)
             {
-                _solver = _solverTemplate!.Clone();
-                _nextRec = SafeSolve(_initial);
+                _steps.Clear();
+                return;
             }
+
+            var solver = _solverTemplate!.Clone();
+            var rng = _rng;
+            StartJob(true, target, token => Play(craft, solver, initial, SafeSolve(solver, craft, initial, token), [], rng, target, token));
         }
 
-        /// <summary>Lets the solver take its next action. False when it has nothing left to do.</summary>
-        private static bool SolveNext()
+        /// <summary>Carries the session on from where it stands.</summary>
+        private static void Continue(int target, bool toEnd)
         {
-            if (_solver == null || _craft == null || Current is not { } step || _nextRec.Action == Skills.None)
-                return false;
+            if (_job != null)
+                return;
 
-            var successRoll = _rng.NextSingle();
-            var conditionRoll = _rng.NextSingle();
-            var (result, next) = Simulator.Execute(_craft, step, _nextRec.Action, successRoll, conditionRoll);
-            if (result == Simulator.ExecuteResult.CantUse)
-                return false;
-
-            _steps.Add(new SimStep
+            if (_solver == null)
             {
-                Action = _nextRec.Action,
-                State = next,
-                SuccessRoll = successRoll,
-                ConditionRoll = conditionRoll,
-                Failed = result == Simulator.ExecuteResult.Failed,
-            });
-            _nextRec = Simulator.Status(_craft, next) == Simulator.CraftStatus.InProgress ? SafeSolve(next) : default;
-            return true;
+                if (SolverReady && _steps.Count == 0)
+                    Restart(_seedRng.Next(), target, toEnd);
+                return;
+            }
+
+            _ranToEnd = toEnd;
+            if (_craft is not { } craft || Current is not { } step || _nextRec.Action == Skills.None)
+                return;
+
+            var solver = _solver.Clone();
+            var (nextRec, steps, rng) = (_nextRec, _steps.ToList(), _rng);
+            StartJob(true, target, token => Play(craft, solver, step, nextRec, steps, rng, target, token));
         }
 
-        private static void SolveAll()
-        {
-            if (_solver == null && SolverReady && _steps.Count == 0)
-                Restart(_seedRng.Next());
+        private static void SolveAll() => Continue(MaxSteps, true);
 
-            var guard = 0;
-            while (guard++ < MaxSteps && SolveNext()) { }
-            _ranToEnd = true;
-        }
-
-        private static void StepOnce()
-        {
-            if (_solver == null && SolverReady && _steps.Count == 0)
-                Restart(_seedRng.Next());
-
-            SolveNext();
-            _ranToEnd = false;
-        }
+        private static void StepOnce() => Continue(_steps.Count + 1, false);
 
         /// <summary>A whole craft by the solver, from the first step.</summary>
         private static void Run(int seed)
         {
             BuildSolverTemplate();
-            Restart(seed);
-            SolveAll();
+            Restart(seed, MaxSteps, true);
         }
 
         /// <summary>
@@ -144,7 +208,7 @@ namespace Artisan.UI
         /// </summary>
         private static void AddManual(Skills action)
         {
-            if (_craft == null || Current is not { } step)
+            if (Running || _craft == null || Current is not { } step)
                 return;
 
             var (result, next) = Simulator.Execute(_craft, step, action, 0f, 1f);
@@ -168,27 +232,34 @@ namespace Artisan.UI
         /// </summary>
         private static void ResyncSolver()
         {
+            CancelJob();
             _solver = null;
             _nextRec = default;
-            if (_craft == null || _initial == null || !SolverReady)
+            if (_craft is not { } craft || _initial is not { } initial || !SolverReady)
                 return;
 
-            _solver = _solverTemplate!.Clone();
-            _nextRec = SafeSolve(_initial);
-            foreach (var step in _steps)
+            var solver = _solverTemplate!.Clone();
+            var states = _steps.Select(s => s.State).Prepend(initial).ToArray();
+            StartJob(false, 0, token =>
             {
-                if (Simulator.Status(_craft, step.State) != Simulator.CraftStatus.InProgress)
+                Solver.Recommendation rec = default;
+                foreach (var state in states)
                 {
-                    _nextRec = default;
-                    break;
+                    if (Simulator.Status(craft, state) != Simulator.CraftStatus.InProgress)
+                    {
+                        rec = default;
+                        break;
+                    }
+                    rec = SafeSolve(solver, craft, state, token);
                 }
-                _nextRec = SafeSolve(step.State);
-            }
+                return new(solver, rec, null);
+            });
         }
 
         /// <summary>Plays the given actions again from the first step with the rolls they had. Ones that can no longer be used are dropped.</summary>
         private static void Replay(List<SimStep> actions)
         {
+            CancelJob();
             _steps.Clear();
             _ranToEnd = false;
             if (_craft == null)
@@ -218,7 +289,7 @@ namespace Artisan.UI
 
         private static void RemoveStep(int index)
         {
-            if (index < 0 || index >= _steps.Count)
+            if (Running || index < 0 || index >= _steps.Count)
                 return;
 
             var remaining = _steps.ToList();
@@ -230,14 +301,13 @@ namespace Artisan.UI
         /// <summary>Drops everything after the given step.</summary>
         private static void RewindTo(int index)
         {
-            if (index < 0 || index >= _steps.Count - 1)
+            if (Running || index < 0 || index >= _steps.Count - 1)
                 return;
 
             if (_pure && SolverReady)
             {
                 // Rebuilt from the seed, so solving on from here gives the same steps as before
-                Restart(_seed);
-                while (_steps.Count <= index && SolveNext()) { }
+                Restart(_seed, index + 1);
                 return;
             }
 
@@ -248,6 +318,7 @@ namespace Artisan.UI
 
         private static void ClearSession()
         {
+            CancelJob();
             _steps.Clear();
             _pure = true;
             _ranToEnd = false;
@@ -265,7 +336,7 @@ namespace Artisan.UI
                 return;
             }
 
-            if (_steps.Count == 0)
+            if (_steps.Count == 0 && !Running)
             {
                 ClearSession();
                 return;
@@ -280,13 +351,7 @@ namespace Artisan.UI
                     return;
                 }
 
-                var count = _steps.Count;
-                var ranToEnd = _ranToEnd;
-                Restart(_seed);
-                if (ranToEnd)
-                    SolveAll();
-                else
-                    while (_steps.Count < count && SolveNext()) { }
+                Restart(_seed, Running ? _job!.Target : _ranToEnd ? MaxSteps : _steps.Count, _ranToEnd);
                 return;
             }
 
@@ -371,8 +436,7 @@ namespace Artisan.UI
 
             if (task.Result is { } seed)
             {
-                Restart(seed);
-                SolveAll();
+                Restart(seed, MaxSteps, true);
             }
             else if (!cancelled)
             {

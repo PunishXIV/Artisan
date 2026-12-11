@@ -518,6 +518,12 @@
   <data name="ResetCosmicHelp" xml:space="preserve">
     <value>우주 탐사 레시피에 저장된 모든 설정(솔버, 소모품, 고난도 설정)을 삭제합니다.</value>
   </data>
+  <data name="ResetAllRecipeConfigs" xml:space="preserve">
+    <value>모든 레시피 설정 초기화</value>
+  </data>
+  <data name="ResetAllRecipeConfigsHelp" xml:space="preserve">
+    <value>모든 레시피에 저장된 모든 설정(솔버, 소모품, 고난도 설정)을 삭제합니다. Artisan 설정 파일의 크기도 줄어듭니다.</value>
+  </data>
   <data name="ResetDone" xml:space="preserve">
     <value>초기화한 레시피: {0}</value>
   </data>

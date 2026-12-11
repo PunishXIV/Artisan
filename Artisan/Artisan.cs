@@ -113,6 +113,7 @@ public unsafe class Artisan : IDalamudPlugin
         }
         IPC.IPC.Init();
         Feesh.Init();
+        Knightshopper.Init();
         VNavmesh.Init();
         RetainerInfo.Init();
         CraftingListContextMenu.Init();
@@ -148,9 +149,10 @@ public unsafe class Artisan : IDalamudPlugin
 
     private void OnLogout(int type, int code)
     {
+        P.Config.FlushSaves();
         Endurance.ToggleEndurance(false);
         CraftingListUI.Processing = false;
-        RaphaelCache.CurrentCache = [];
+        RaphaelCache.Clear();
         Crafting.CurState = Crafting.State.InvalidState;
 
         Svc.Log.Debug($"Cleared out states due to logging in/out. Type: {type}, Code: {code}");
@@ -226,6 +228,8 @@ public unsafe class Artisan : IDalamudPlugin
 
     private void OnFrameworkUpdate(IFramework framework)
     {
+        P.Config.UpdateSaving();
+
         if (!Svc.ClientState.IsLoggedIn)
         {
             Endurance.ToggleEndurance(false);
@@ -261,6 +265,7 @@ public unsafe class Artisan : IDalamudPlugin
 
     public void Dispose()
     {
+        Config?.FlushSaves();
         PluginUi.Dispose();
         Localization.Dispose();
         UI.AccentLogo.Dispose();
@@ -298,6 +303,7 @@ public unsafe class Artisan : IDalamudPlugin
         RetainerInfo.Dispose();
         IPC.IPC.Dispose();
         Feesh.Dispose();
+        Knightshopper.Dispose();
         BellPromptWindow.Cancel();
         ListPreflightWindow.StopWatchingRestock();
 

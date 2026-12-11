@@ -220,4 +220,10 @@
   <data name="V502GameLanguage" xml:space="preserve">
     <value>Artisan's own text and the text it takes from the game, such as item and action names, can now be in different languages. Set them with "{2}" and "{3}" in {0} &gt; {1}.</value>
   </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>Artisan now works with Knightshopper. With it installed, "{1}" &gt; "{2}" on any heading in a list's {0} tab sends it everything there that you still need and vendors sell. You can also right-click an ingredient to add just that one or to buy it straight away. Buying needs you to allow Artisan in Knightshopper's settings.</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>In a list's {0} tab, the buttons for sending ingredients to other plugins are now together in "{1}" menus: one on each heading, and one for the whole list. The two export buttons are now one "{2}" menu.</value>
+  </data>
 </root>

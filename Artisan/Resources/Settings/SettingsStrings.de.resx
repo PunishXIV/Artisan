@@ -518,6 +518,12 @@
   <data name="ResetCosmicHelp" xml:space="preserve">
     <value>Entfernt alle für Rezepte der Kosmo-Erkundung gespeicherten Einstellungen: Solver, Verbrauchsgegenstände und Experten-Einstellungen.</value>
   </data>
+  <data name="ResetAllRecipeConfigs" xml:space="preserve">
+    <value>Alle Rezeptkonfigurationen zurücksetzen</value>
+  </data>
+  <data name="ResetAllRecipeConfigsHelp" xml:space="preserve">
+    <value>Entfernt alle für sämtliche Rezepte gespeicherten Einstellungen: Solver, Verbrauchsgegenstände und Experten-Einstellungen. Dadurch wird auch Artisans Konfigurationsdatei kleiner.</value>
+  </data>
   <data name="ResetDone" xml:space="preserve">
     <value>Zurückgesetzte Rezepte: {0}</value>
   </data>

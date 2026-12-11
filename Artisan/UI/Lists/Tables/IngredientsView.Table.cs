@@ -645,38 +645,17 @@ namespace Artisan.UI.Tables
             if (Widgets.ToggleSwitchLabeled(ListsStrings.EnableColourValidation, ref P.Config.DefaultColourValidation))
                 P.Config.Save();
 
-            // Hold shift to export everything the list needs, rather than only what is still missing
-            if (ImGui.GetIO().KeyShift)
-            {
-                Inline(ImGuiHelpers.GetButtonSize(ListsStrings.ExportRequiredIngredientsAsPlainText).X);
-                if (ImGui.Button(ListsStrings.ExportRequiredIngredientsAsPlainText))
-                    Export(ListItems.Where(x => x.Required > 0).Select(x => (x.Required, x)), ListsStrings.RequiredItemsCopiedToClipboard, ListsStrings.NoItemsRequiredToBeCopied);
-            }
-            else
-            {
-                Inline(ImGuiHelpers.GetButtonSize(ListsStrings.ExportRemainingIngredientsAsPlainText).X);
-                if (ImGui.Button(ListsStrings.ExportRemainingIngredientsAsPlainText))
-                    Export(ListItems.Where(x => x.Remaining > 0).Select(x => (x.Remaining, x)), ListsStrings.RemainingItemsCopiedToClipboard, ListsStrings.NoItemsRemainingToBeCopied);
-                if (ImGui.IsItemHovered())
-                    ImGuiEx.Tooltip(ListsStrings.HoldShiftToChangeFromRemainingTo);
-            }
+            Inline(ImGuiHelpers.GetButtonSize(ListsStrings.ExportMenu).X);
+            DrawActionMenu(ListsStrings.ExportMenu, "export", ExportActions());
 
-            if (GatherChill.IsEnabled())
+            // Rows aren't otherwise refreshed in table view
+            if (Knightshopper.CanImport)
+                RefreshRows(hqOnly);
+            var sends = SendActions(null);
+            if (sends.Count > 0)
             {
-                Inline(ImGuiHelpers.GetButtonSize(ListsStrings.SendRemainingToGatherChill).X);
-                if (ImGui.Button(ListsStrings.SendRemainingToGatherChill))
-                    SendToGatherChill();
-                if (ImGui.IsItemHovered())
-                    ImGuiEx.Tooltip(ListsStrings.ReplacesGatherChillsGatherListWithAll);
-            }
-
-            if (Feesh.IsEnabled())
-            {
-                Inline(ImGuiHelpers.GetButtonSize(ListsStrings.SendRemainingToFeesh).X);
-                if (ImGui.Button(ListsStrings.SendRemainingToFeesh))
-                    SendToFeesh();
-                if (ImGui.IsItemHovered())
-                    ImGuiEx.Tooltip(ListsStrings.HasFeeshCatchAllRemainingFishThey);
+                Inline(ImGuiHelpers.GetButtonSize(ListsStrings.SendTo).X);
+                DrawActionMenu(ListsStrings.SendTo, "sendAll", sends);
             }
 
             Inline(ImGuiHelpers.GetButtonSize(ListsStrings.NeedHelp).X);
@@ -705,7 +684,7 @@ namespace Artisan.UI.Tables
 
         private static void DrawTableHelp()
         {
-            var windowSize = new Vector2(1024 * ImGuiHelpers.GlobalScale, ImGui.GetTextLineHeightWithSpacing() * 13 + 2 * ImGui.GetFrameHeightWithSpacing());
+            var windowSize = new Vector2(1024 * ImGuiHelpers.GlobalScale, ImGui.GetTextLineHeightWithSpacing() * 14 + 2 * ImGui.GetFrameHeightWithSpacing());
             ImGui.SetNextWindowSize(windowSize);
             ImGui.SetNextWindowPos((ImGui.GetIO().DisplaySize - windowSize) / 2);
 

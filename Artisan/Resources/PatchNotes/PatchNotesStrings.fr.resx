@@ -220,4 +220,10 @@
   <data name="V502GameLanguage" xml:space="preserve">
     <value>Les textes d'Artisan et ceux qui viennent du jeu, comme les noms d'objets et d'actions, peuvent maintenant être dans des langues différentes. Réglez-les avec « {2} » et « {3} » dans {0} &gt; {1}.</value>
   </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>Artisan fonctionne désormais avec Knightshopper. S'il est installé, « {1} » &gt; « {2} » sur n'importe quelle catégorie de l'onglet {0} d'une liste lui envoie tout ce qu'il vous y manque encore et que vendent des marchands. Un clic droit sur un ingrédient permet aussi de n'ajouter que celui-ci ou de l'acheter immédiatement. Pour acheter, vous devez autoriser Artisan dans les paramètres de Knightshopper.</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>Dans l'onglet {0} d'une liste, les boutons qui envoient des ingrédients à d'autres plugins sont maintenant réunis dans des menus « {1} » : un par catégorie et un pour toute la liste. Les deux boutons d'exportation forment désormais un seul menu « {2} ».</value>
+  </data>
 </root>

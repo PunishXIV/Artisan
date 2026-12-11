@@ -79,6 +79,24 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add All to Knightshopper List.
+        /// </summary>
+        internal static string AddAllToKnightshopperList {
+            get {
+                return ResourceManager.GetString("AddAllToKnightshopperList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Opens a Knightshopper import preview with everything still needed under this heading that vendors sell. Nothing is bought until you save the list and start it there..
+        /// </summary>
+        internal static string AddAllToKnightshopperListHelp {
+            get {
+                return ResourceManager.GetString("AddAllToKnightshopperListHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add all visible.
         /// </summary>
         internal static string AddAllVisible {
@@ -115,6 +133,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Opens a Knightshopper import preview with everything you still need that vendors sell, from every category. What this list crafts itself is left out. Nothing is bought until you save the list and start it there..
+        /// </summary>
+        internal static string AddEverythingToKnightshopperListHelp {
+            get {
+                return ResourceManager.GetString("AddEverythingToKnightshopperListHelp", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add the missing crafts.
         /// </summary>
         internal static string AddMissingCrafts {
@@ -129,6 +156,15 @@ namespace Artisan.Resources.Lists {
         internal static string AddToGatherChillList {
             get {
                 return ResourceManager.GetString("AddToGatherChillList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Add to Knightshopper List.
+        /// </summary>
+        internal static string AddToKnightshopperList {
+            get {
+                return ResourceManager.GetString("AddToKnightshopperList", resourceCulture);
             }
         }
         
@@ -300,6 +336,15 @@ namespace Artisan.Resources.Lists {
         internal static string BuildingRetainerCacheXX {
             get {
                 return ResourceManager.GetString("BuildingRetainerCacheXX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buy with Knightshopper ({0}).
+        /// </summary>
+        internal static string BuyWithKnightshopper {
+            get {
+                return ResourceManager.GetString("BuyWithKnightshopper", resourceCulture);
             }
         }
         
@@ -673,6 +718,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Export....
+        /// </summary>
+        internal static string ExportMenu {
+            get {
+                return ResourceManager.GetString("ExportMenu", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export Remaining Ingredients as Plain Text.
         /// </summary>
         internal static string ExportRemainingIngredientsAsPlainText {
@@ -998,15 +1052,6 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Hold shift to change from remaining to required..
-        /// </summary>
-        internal static string HoldShiftToChangeFromRemainingTo {
-            get {
-                return ResourceManager.GetString("HoldShiftToChangeFromRemainingTo", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to How to get.
         /// </summary>
         internal static string HowToGet {
@@ -1147,6 +1192,69 @@ namespace Artisan.Resources.Lists {
         internal static string ItemName {
             get {
                 return ResourceManager.GetString("ItemName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Buying {0}x {1} with Knightshopper..
+        /// </summary>
+        internal static string KnightshopperBuyingXX {
+            get {
+                return ResourceManager.GetString("KnightshopperBuyingXX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knightshopper could not buy {0}: {1}.
+        /// </summary>
+        internal static string KnightshopperCouldNotBuyX {
+            get {
+                return ResourceManager.GetString("KnightshopperCouldNotBuyX", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knightshopper could not finish buying: {0}.
+        /// </summary>
+        internal static string KnightshopperFailed {
+            get {
+                return ResourceManager.GetString("KnightshopperFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knightshopper finished buying..
+        /// </summary>
+        internal static string KnightshopperFinished {
+            get {
+                return ResourceManager.GetString("KnightshopperFinished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knightshopper didn&apos;t allow the purchase. Turn on IPC purchases in its settings and add Artisan to its allowed plugins..
+        /// </summary>
+        internal static string KnightshopperNotAllowed {
+            get {
+                return ResourceManager.GetString("KnightshopperNotAllowed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knightshopper could not open the import preview: {0}.
+        /// </summary>
+        internal static string KnightshopperPreviewFailed {
+            get {
+                return ResourceManager.GetString("KnightshopperPreviewFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Knightshopper stopped buying..
+        /// </summary>
+        internal static string KnightshopperStopped {
+            get {
+                return ResourceManager.GetString("KnightshopperStopped", resourceCulture);
             }
         }
         
@@ -2060,6 +2168,15 @@ namespace Artisan.Resources.Lists {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Send To....
+        /// </summary>
+        internal static string SendTo {
+            get {
+                return ResourceManager.GetString("SendTo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Sent {0} items to Gather &amp; Chill..
         /// </summary>
         internal static string SentXItemsToGatherChill {
@@ -2371,6 +2488,15 @@ namespace Artisan.Resources.Lists {
         internal static string StopGatherChill {
             get {
                 return ResourceManager.GetString("StopGatherChill", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop Knightshopper.
+        /// </summary>
+        internal static string StopKnightshopper {
+            get {
+                return ResourceManager.GetString("StopKnightshopper", resourceCulture);
             }
         }
         
@@ -2693,6 +2819,7 @@ namespace Artisan.Resources.Lists {
         ///- Gatherbuddy
         ///- Gather &amp; Chill (Gather items or add them to its gather list)
         ///- WahTools (Catch fish with Feesh)
+        ///- Knightshopper (Buy ingredients from vendors)
         ///- Monster Loot Hunter.
         /// </summary>
         internal static string YouCanExtendTheFunctionalityOfThe {

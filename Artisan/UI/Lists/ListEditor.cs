@@ -543,10 +543,7 @@ internal class ListEditor : Window, IDisposable
             ImGuiEx.Tooltip(ListsStrings.ThisWillToggleAllItemsInThis);
         }
 
-        Task.Run(() =>
-        {
-            listTime = CraftingListUI.GetListTimer(SelectedList);
-        });
+        UpdateListTime();
         string duration = listTime == TimeSpan.Zero ? "Unknown" : string.Format("{0:D2}d {1:D2}h {2:D2}m {3:D2}s", listTime.Days, listTime.Hours, listTime.Minutes, listTime.Seconds);
         ImGui.SameLine();
         ImGui.Text(string.Format(ListsStrings.ApproximateListTimeX, duration));
@@ -636,6 +633,25 @@ internal class ListEditor : Window, IDisposable
     }
 
     TimeSpan listTime;
+    Task? listTimeTask;
+    long listTimeNext;
+
+    // Simulates every recipe in the list, so one run at a time, and less often the longer it takes
+    private void UpdateListTime()
+    {
+        var now = Environment.TickCount64;
+        if (listTimeTask is { IsCompleted: false } || now < listTimeNext)
+            return;
+
+        listTimeTask = SolverThreads.Run(() =>
+        {
+            var started = Environment.TickCount64;
+            listTime = CraftingListUI.GetListTimer(SelectedList);
+            var done = Environment.TickCount64;
+            listTimeNext = done + Math.Max(500, (done - started) * 10);
+            return true;
+        });
+    }
 
     //private void CheckIngredientRecipe(uint ing, ListOrderCheck orderCheck)
     //{

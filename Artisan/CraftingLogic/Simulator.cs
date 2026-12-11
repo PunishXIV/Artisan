@@ -214,7 +214,7 @@ public static class Simulator
                 var simCraft = craft;
                 var started = now;
                 var simEntry = entry;
-                entry.Pending = Task.Run(() =>
+                entry.Pending = SolverThreads.Run(() =>
                 {
                     var result = SimulateHint(solver, simCraft, startingQuality);
                     simEntry.CostMs = Environment.TickCount64 - started;
@@ -236,7 +236,7 @@ public static class Simulator
         var time = SolverUtils.EstimateCraftTime(solver, craft, startingQuality);
         var result = SolverUtils.SimulateSolverExecution(solver, craft, startingQuality);
         var status = result != null ? Status(craft, result) : CraftStatus.InProgress;
-        var hq = result != null ? Calculations.GetHQChance((float)result.Quality / craft.CraftQualityMax * 100) : 0;
+        var hq = result != null ? Calculations.GetHQChance(result.Quality * 100.0 / craft.CraftQualityMax) : 0;
 
         string Percent(int value, int max) => ((float)value / max * 100).ToString("f0");
         var seconds = time.TotalSeconds.ToString("f0");
@@ -562,12 +562,23 @@ public static class Simulator
         if (potency == 0)
             return 0;
 
-        float buffMod = 1 + (step.MuscleMemoryLeft > 0 ? 1 : 0) + (step.VenerationLeft > 0 ? 0.5f : 0);
-        float effPotency = potency * buffMod;
-
-        float condMod = step.Condition == Condition.Malleable ? 1.5f : 1;
-        return (int)(BaseProgress(craft) * condMod * effPotency / 100);
+        return ProgressIncrease(BaseProgress(craft), potency, step.MuscleMemoryLeft > 0, step.VenerationLeft > 0, step.Condition == Condition.Malleable);
     }
+
+    // Whole numbers throughout: the game rounds down only at the end, and floats can land just under (425 x 4.2 as 1784.99)
+    public static int ProgressIncrease(int baseProgress, int potency, bool muscleMemory, bool veneration, bool malleable)
+    {
+        var halves = 2 + (muscleMemory ? 2 : 0) + (veneration ? 1 : 0);
+        return (int)((long)baseProgress * potency * halves * (malleable ? 3 : 2) / 400);
+    }
+
+    /// <param name="conditionQuarters">The condition's multiplier, times four.</param>
+    public static int QualityIncrease(int baseQuality, int potency, int innerQuiet, bool greatStrides, bool innovation, int conditionQuarters)
+    {
+        var halves = 2 + (greatStrides ? 2 : 0) + (innovation ? 1 : 0);
+        return (int)((long)baseQuality * potency * halves * (10 + innerQuiet) * conditionQuarters / 8000);
+    }
+
 
     public static int CalculateQuality(CraftState craft, StepState step, Skills action)
     {
@@ -594,17 +605,14 @@ public static class Simulator
         if (potency == 0)
             return 0;
 
-        float buffMod = (1 + (step.GreatStridesLeft > 0 ? 1 : 0) + (step.InnovationLeft > 0 ? 0.5f : 0)) * (100 + 10 * step.IQStacks) / 100;
-        float effPotency = potency * buffMod;
-
-        float condMod = step.Condition switch
+        var conditionQuarters = step.Condition switch
         {
-            Condition.Good => craft.SplendorCosmic ? 1.75f : 1.5f,
-            Condition.Excellent => 4,
-            Condition.Poor => 0.5f,
-            _ => 1
+            Condition.Good => craft.SplendorCosmic ? 7 : 6,
+            Condition.Excellent => 16,
+            Condition.Poor => 2,
+            _ => 4
         };
-        return (int)(BaseQuality(craft) * condMod * effPotency / 100);
+        return QualityIncrease(BaseQuality(craft), potency, step.IQStacks, step.GreatStridesLeft > 0, step.InnovationLeft > 0, conditionQuarters);
     }
 
     public static bool WillFinishCraft(CraftState craft, StepState step, Skills action) => step.FinalAppraisalLeft == 0 && step.Progress + CalculateProgress(craft, step, action) >= craft.CraftProgress;

@@ -245,9 +245,6 @@
   <data name="HasFeeshCatchAllRemainingFishThey" xml:space="preserve">
     <value>让 Feesh 钓取所有剩余的鱼。在此清单完成或删除之前，这些鱼不会被 Feesh 的背包清理功能处理。</value>
   </data>
-  <data name="HoldShiftToChangeFromRemainingTo" xml:space="preserve">
-    <value>按住 Shift 可从剩余切换为所需。</value>
-  </data>
   <data name="HQCountsInventoryAndRetainerHelp" xml:space="preserve">
     <value>对于可制作的材料，只显示背包和雇员处的 HQ 数量。</value>
   </data>
@@ -570,6 +567,7 @@
 - Gatherbuddy
 - Gather &amp; Chill（采集物品或将其添加到它的采集清单）
 - WahTools（用 Feesh 钓鱼）
+- Knightshopper（从商店购买材料）
 - Monster Loot Hunter</value>
   </data>
   <data name="YouDoNotHaveQuickSynthConsumables" xml:space="preserve">
@@ -964,5 +962,50 @@
   </data>
   <data name="LoadingXOfY" xml:space="preserve">
     <value>{0}/{1}</value>
+  </data>
+  <data name="AddToKnightshopperList" xml:space="preserve">
+    <value>添加到 Knightshopper 清单</value>
+  </data>
+  <data name="BuyWithKnightshopper" xml:space="preserve">
+    <value>用 Knightshopper 购买（{0}）</value>
+  </data>
+  <data name="StopKnightshopper" xml:space="preserve">
+    <value>停止 Knightshopper</value>
+  </data>
+  <data name="KnightshopperBuyingXX" xml:space="preserve">
+    <value>正在用 Knightshopper 购买 {0}x {1}。</value>
+  </data>
+  <data name="KnightshopperCouldNotBuyX" xml:space="preserve">
+    <value>Knightshopper 无法购买 {0}：{1}</value>
+  </data>
+  <data name="KnightshopperNotAllowed" xml:space="preserve">
+    <value>Knightshopper 不允许此次购买。请在其设置中启用 IPC 购买，并将 Artisan 添加到允许的插件中。</value>
+  </data>
+  <data name="KnightshopperFinished" xml:space="preserve">
+    <value>Knightshopper 已完成购买。</value>
+  </data>
+  <data name="KnightshopperStopped" xml:space="preserve">
+    <value>Knightshopper 已停止购买。</value>
+  </data>
+  <data name="KnightshopperFailed" xml:space="preserve">
+    <value>Knightshopper 无法完成购买：{0}</value>
+  </data>
+  <data name="KnightshopperPreviewFailed" xml:space="preserve">
+    <value>Knightshopper 无法打开导入预览：{0}</value>
+  </data>
+  <data name="SendTo" xml:space="preserve">
+    <value>发送到…</value>
+  </data>
+  <data name="AddAllToKnightshopperList" xml:space="preserve">
+    <value>全部添加到 Knightshopper 清单</value>
+  </data>
+  <data name="AddAllToKnightshopperListHelp" xml:space="preserve">
+    <value>打开 Knightshopper 的导入预览，其中包含此分类下仍需要且商店有售的所有材料。在 Knightshopper 中保存并启动清单之前，不会购买任何物品。</value>
+  </data>
+  <data name="ExportMenu" xml:space="preserve">
+    <value>导出…</value>
+  </data>
+  <data name="AddEverythingToKnightshopperListHelp" xml:space="preserve">
+    <value>打开 Knightshopper 的导入预览，其中包含所有分类下仍需要且商店有售的材料。此清单自行制作的物品不包含在内。在 Knightshopper 中保存并启动清单之前，不会购买任何物品。</value>
   </data>
 </root>

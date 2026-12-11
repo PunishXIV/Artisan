@@ -83,7 +83,10 @@ namespace Artisan.UI
             using (ImRaii.Disabled(Searching))
             {
                 if (ImGuiComponents.IconButtonWithText(FontAwesomeIcon.Undo, reset))
+                {
+                    ClearSession();
                     Restart(_seedRng.Next());
+                }
             }
 
             Theme.GradientDivider();

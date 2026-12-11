@@ -220,4 +220,10 @@
   <data name="V502GameLanguage" xml:space="preserve">
     <value>Artisan自体のテキストと、アイテム名やアクション名などゲームから取得するテキストを、別々の言語で表示できるようになりました。{0} &gt; {1}の「{2}」と「{3}」で設定できます。</value>
   </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>ArtisanがKnightshopperに対応しました。インストールしていると、リストの{0}タブの各見出しにある「{1}」&gt;「{2}」で、まだ必要でショップで販売されている素材をすべてKnightshopperに送れます。素材を右クリックすれば、その素材だけを追加したり、すぐに購入したりすることもできます。購入するには、Knightshopperの設定でArtisanを許可する必要があります。</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>リストの{0}タブで、素材を他のプラグインに送るボタンを「{1}」メニューにまとめました。各見出しに1つと、リスト全体用に1つあります。2つのエクスポートボタンも、1つの「{2}」メニューになりました。</value>
+  </data>
 </root>

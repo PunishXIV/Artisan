@@ -220,4 +220,10 @@
   <data name="V502GameLanguage" xml:space="preserve">
     <value>이제 Artisan 자체 텍스트와 아이템 및 기술 이름처럼 게임에서 가져오는 텍스트를 서로 다른 언어로 표시할 수 있습니다. {0} &gt; {1}의 "{2}" 및 "{3}"에서 설정하세요.</value>
   </data>
+  <data name="V503Knightshopper" xml:space="preserve">
+    <value>이제 Artisan이 Knightshopper와 연동됩니다. Knightshopper를 설치하면 목록의 {0} 탭에 있는 각 분류의 "{1}" &gt; "{2}"로 아직 필요하고 상점에서 판매하는 재료를 모두 보낼 수 있습니다. 재료를 우클릭해 그 재료만 추가하거나 바로 구매할 수도 있습니다. 구매하려면 Knightshopper 설정에서 Artisan을 허용해야 합니다.</value>
+  </data>
+  <data name="V503SendTo" xml:space="preserve">
+    <value>목록의 {0} 탭에서 재료를 다른 플러그인으로 보내는 버튼을 "{1}" 메뉴로 모았습니다. 분류마다 하나씩, 그리고 목록 전체용으로 하나가 있습니다. 내보내기 버튼 두 개도 하나의 "{2}" 메뉴가 되었습니다.</value>
+  </data>
 </root>

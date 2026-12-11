@@ -110,6 +110,14 @@ namespace Artisan.UI
         /// </summary>
         private static readonly Release[] History =
         [
+            new("5.0.3", new Version(5, 0, 3), new Version(5, 0, 4, 0),
+            [
+                new(() => PatchNotesStrings.HeadingCraftingLists,
+                [
+                    () => string.Format(PatchNotesStrings.V503Knightshopper, ListsStrings.Ingredients, ListsStrings.SendTo, ListsStrings.AddAllToKnightshopperList),
+                    () => string.Format(PatchNotesStrings.V503SendTo, ListsStrings.Ingredients, ListsStrings.SendTo, ListsStrings.ExportMenu),
+                ]),
+            ]),
             new("5.0.2", new Version(5, 0, 2), new Version(5, 0, 3, 0),
             [
                 new(() => PatchNotesStrings.HeadingCraftingLists,
