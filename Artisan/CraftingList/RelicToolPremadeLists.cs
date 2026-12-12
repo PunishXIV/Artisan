@@ -1,5 +1,6 @@
 using Artisan.RawInformation;
 using ECommons.DalamudServices;
+using FFXIVClientStructs.FFXIV.Client.Game;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -45,14 +46,14 @@ internal static partial class RelicToolPremadeLists
     
     private readonly record struct RelicJobPremadeEntry(RelicToolStep Step, uint JobSlot, string Job, int Quantity, uint RecipeId);
 
-    public static void EnsureBuilt(List<NewCraftingList> premadeCraftingLists)
+    public static bool EnsureBuilt(List<NewCraftingList> premadeCraftingLists)
     {
         bool added = false;
         foreach (RelicToolPremadeEntry def in Definitions)
         {
             var subStep = LuminaSheets.RecipeSheet[def.RecipeId].CraftType.RowId;
             uint id = ToListId(def.Step, subStep);
-            if (premadeCraftingLists.Any(x => x.ID == id))
+            if (IsSavedAndCurrent(premadeCraftingLists, id, [(def.RecipeId, def.Quantity)]))
                 continue;
 
             if (!TryBuildList(def, id, out NewCraftingList? list) || list is null)
@@ -68,7 +69,7 @@ internal static partial class RelicToolPremadeLists
         foreach (RelicWeaponPremadeEntry def in WeaponDefinitions)
         {
             uint id = ToListId(def.Step, AllClassesSlot);
-            if (premadeCraftingLists.Any(x => x.ID == id))
+            if (IsSavedAndCurrent(premadeCraftingLists, id, def.Recipes))
                 continue;
 
             premadeCraftingLists.Add(BuildList(id, $"Relic Weapon — {StepLabel(def.Step)}", def.Recipes));
@@ -78,7 +79,7 @@ internal static partial class RelicToolPremadeLists
         foreach (RelicJobPremadeEntry def in JobDefinitions)
         {
             uint id = ToListId(def.Step, def.JobSlot);
-            if (premadeCraftingLists.Any(x => x.ID == id))
+            if (IsSavedAndCurrent(premadeCraftingLists, id, [(def.RecipeId, def.Quantity)]))
                 continue;
 
             premadeCraftingLists.Add(BuildList(id, $"Relic Weapon — {StepLabel(def.Step)} — {def.Job}", [(def.RecipeId, def.Quantity)]));
@@ -87,6 +88,44 @@ internal static partial class RelicToolPremadeLists
 
         if (added)
             Svc.Log.Information("[Artisan] Built relic-tool premade crafting lists.");
+
+        return added;
+    }
+
+    // Saved lists keep their old amounts and options, so a list that no longer matches its definition is rebuilt.
+    private static bool IsSavedAndCurrent(List<NewCraftingList> premadeCraftingLists, uint id, (uint RecipeId, int Quantity)[] recipes)
+    {
+        var saved = premadeCraftingLists.FirstOrDefault(x => x.ID == id);
+        if (saved == null)
+            return false;
+
+        if (saved.SkipIfEnough && !saved.SkipLiteral && !saved.AddAsQuickSynth
+            && recipes.All(r => saved.Recipes.Any(x => x.ID == r.RecipeId && x.Quantity == r.Quantity)))
+            return true;
+
+        premadeCraftingLists.Remove(saved);
+        return false;
+    }
+
+    // Relic trades take HQ parts (Supra is the exception), so NQ copies of a relic list's final part don't count as already made.
+    internal static unsafe int HeldForSkip(NewCraftingList list, uint itemId, Dictionary<uint, int>? materials)
+    {
+        bool needsHq = list.ID >= IdBase && list.ID < IdBase + 1000 && (list.ID - IdBase) / 10 != (int)RelicToolStep.Supra;
+        if (!needsHq || materials?.ContainsKey(itemId) == true || !LuminaSheets.ItemSheet[itemId].CanBeHq)
+            return CraftingListUI.NumberOfIngredient(itemId);
+
+        return InventoryManager.Instance()->GetInventoryItemCount(itemId, true, false, false);
+    }
+
+    // Relic parts must be HQ and owned parts must not be crafted again, whatever the player's list defaults are.
+    private static void ApplyRelicOptions(NewCraftingList list)
+    {
+        list.SkipIfEnough = true;
+        list.SkipLiteral = false;
+        list.AddAsQuickSynth = false;
+        // Save() already marked every recipe for quick synth if that is the player's default.
+        foreach (var item in list.Recipes.Where(x => x.ListItemOptions is not null))
+            item.ListItemOptions!.NQOnly = false;
     }
 
     public static bool TryGetListId(int stepOrdinal, uint craftTypeSlot, out uint listId)
@@ -164,6 +203,7 @@ internal static partial class RelicToolPremadeLists
         CraftingListHelpers.TidyUpList(list);
         list.Locked = false;
         list.Save();
+        ApplyRelicOptions(list);
         return true;
     }
     
@@ -190,6 +230,7 @@ internal static partial class RelicToolPremadeLists
         CraftingListHelpers.TidyUpList(list);
         list.Locked = false;
         list.Save();
+        ApplyRelicOptions(list);
         return list;
     }
 }

@@ -79,12 +79,7 @@ namespace Artisan.CraftingLists
                 needToUpdate |= BuildOtherClassLists(PremadeCraftingLists, 1113, 1135, "Crystarium Deliveries");
                 needToUpdate |= BuildOtherClassLists(PremadeCraftingLists, 1465, 1487, "Wachu Deliveries");
 
-                int premadeCountBefore = PremadeCraftingLists.Count;
-                RelicToolPremadeLists.EnsureBuilt(PremadeCraftingLists);
-                if (PremadeCraftingLists.Count > premadeCountBefore)
-                {
-                    needToUpdate = true;
-                }
+                needToUpdate |= RelicToolPremadeLists.EnsureBuilt(PremadeCraftingLists);
 
                 if (needToUpdate)
                 {

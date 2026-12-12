@@ -47,7 +47,7 @@ namespace Artisan.CraftingLists
 
                 var result = recipe.ItemResult.RowId;
                 var wanted = !list.SkipLiteral && materials.TryGetValue(result, out var used) ? used : entry.Quantity * recipe.AmountResult;
-                if (wanted <= CraftingListUI.NumberOfIngredient(result))
+                if (wanted <= RelicToolPremadeLists.HeldForSkip(list, result, materials))
                     skipped++;
             }
 
@@ -72,7 +72,7 @@ namespace Artisan.CraftingLists
 
                 var result = recipe.ItemResult.RowId;
                 var wanted = !list.SkipLiteral && materials.TryGetValue(result, out var used) ? used : entry.Quantity * recipe.AmountResult;
-                if (wanted <= CraftingListUI.NumberOfIngredient(result))
+                if (wanted <= RelicToolPremadeLists.HeldForSkip(list, result, materials))
                     skipped.Add(entry.ID);
             }
 
