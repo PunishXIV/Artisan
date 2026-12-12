@@ -371,7 +371,7 @@ namespace Artisan.CraftingLists
             {
                 var ItemId = recipe.ItemResult.RowId;
                 int numMats = !selectedList.SkipLiteral && Materials.TryGetValue(recipe.ItemResult.RowId, out var listMats) ? listMats : selectedList.ExpandedList.Count(x => LuminaSheets.RecipeSheet[x].ItemResult.RowId == ItemId) * recipe.AmountResult;
-                if (numMats <= CraftingListUI.NumberOfIngredient(recipe.ItemResult.RowId))
+                if (numMats <= RelicToolPremadeLists.HeldForSkip(selectedList, recipe.ItemResult.RowId, Materials))
                 {
                     DuoLog.Information(string.Format(ListsStrings.SkippingXDueToHavingEnoughIn, recipe.ItemResult.Localized().Name.ToDalamudString()));
 
@@ -548,7 +548,7 @@ namespace Artisan.CraftingLists
         {
             if (selectedList.SkipIfEnough)
             {
-                var inventoryitems = CraftingListUI.NumberOfIngredient(recipe.ItemResult.Value.RowId);
+                var inventoryitems = RelicToolPremadeLists.HeldForSkip(selectedList, recipe.ItemResult.Value.RowId, Materials);
                 var expectedNumber = 0;
                 var stillToCraft = 0;
 
